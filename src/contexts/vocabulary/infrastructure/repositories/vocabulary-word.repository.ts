@@ -3,7 +3,7 @@ import { BaseRepository } from '../../../../shared/infrastructure/database/base.
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, DataSource } from 'typeorm';
+import { DataSource, In, Not, Repository } from 'typeorm';
 import type { IVocabularyWordRepository } from '../../domain/repositories/vocabulary-word.repository.interface';
 import { PaginatedResult } from '../../../../shared/domain/interfaces/paginated-result.interface';
 import { VocabularyWord } from '../../domain/aggregates/vocabulary-word.aggregate';
@@ -91,26 +91,34 @@ export class VocabularyWordRepository
     wordEntity.cefrLevel = word.cefrLevel;
     wordEntity.imageUrl = word.imageUrl;
 
-    wordEntity.definitions = word.definitions.map(
-      (def: VocabularyDefinition) => {
-        const defEntity = new DefinitionEntity();
-        defEntity.id = def.id;
-        defEntity.wordId = word.id;
-        defEntity.partOfSpeech = def.partOfSpeech;
-        defEntity.definition = def.definition;
+    const definitions = word.definitions.map((def) => {
+      const defEntity = new DefinitionEntity();
+      defEntity.id = def.id;
+      defEntity.wordId = word.id;
+      defEntity.partOfSpeech = def.partOfSpeech;
+      defEntity.definition = def.definition;
+      return defEntity;
+    });
 
-        defEntity.examples = def.examples.map((ex: VocabularyExample) => {
-          const exEntity = new ExampleEntity();
-          exEntity.id = ex.id;
-          exEntity.definitionId = def.id;
-          exEntity.sentence = ex.sentence;
-          return exEntity;
-        });
-        return defEntity;
-      },
+    const examples = word.definitions.flatMap((def) =>
+      def.examples.map((ex) => {
+        const exEntity = new ExampleEntity();
+        exEntity.id = ex.id;
+        exEntity.definitionId = def.id;
+        exEntity.sentence = ex.sentence;
+        return exEntity;
+      }),
     );
 
-    await this.wordRepo.save(wordEntity);
+    await this.dataSource.transaction(async (manager) => {
+      await manager.save(wordEntity);
+      await manager.delete(DefinitionEntity, {
+        wordId: word.id,
+        id: Not(In(definitions.map((def) => def.id))),
+      });
+      await manager.save(definitions);
+      await manager.save(examples);
+    });
   }
 
   private toDomain(entity: WordEntity): VocabularyWord {
