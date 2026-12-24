@@ -107,6 +107,81 @@ describe('Memory conversion on Postgres', () => {
     },
   );
 
+  describe('with 10,000 words of one learner', () => {
+    const wordCount = 10_000;
+    const bulkUserId = '00000000-0000-4000-8000-000000000001';
+
+    const countStates = (learnerId: string) =>
+      dataSource
+        .getRepository(MemoryStateEntity)
+        .countBy({ userId: learnerId });
+
+    beforeEach(async () => {
+      await addWord({ level: 1, intervalDays: 0.16, nextReviewAt: DUE });
+      await dataSource.query(
+        `WITH words AS (
+           INSERT INTO vocab_words (term)
+           SELECT gen_random_uuid() FROM generate_series(1, $3::int) RETURNING id
+         ), cards AS (
+           INSERT INTO vocab_flashcards ("folderId", "wordId")
+           SELECT $1::uuid, id FROM words RETURNING id
+         )
+         INSERT INTO vocab_user_progress ("userId", "flashcardId", level, "intervalDays", "nextReviewAt")
+         SELECT $2::uuid, id, 2, 1, now() FROM cards`,
+        [folderIds[0], bulkUserId, wordCount],
+      );
+    });
+
+    it('should convert this learner and the next ones, and go back', async () => {
+      await convertProgress(dataSource, false);
+
+      expect(await countStates(bulkUserId)).toBe(wordCount);
+      expect(await countStates(userId)).toBe(1);
+
+      await dataSource
+        .getRepository(MemoryStateEntity)
+        .update(
+          { userId: bulkUserId },
+          { origin: MemoryOrigin.REVIEW, level: 5 },
+        );
+      expect(await restoreLegacyProgress(dataSource, false)).toEqual({
+        words: wordCount,
+        rows: wordCount,
+        wordsWithoutOldRow: 0,
+      });
+      expect(
+        await dataSource
+          .getRepository(UserProgressEntity)
+          .countBy({ userId: bulkUserId, level: 5 }),
+      ).toBe(wordCount);
+    }, 60_000);
+
+    it('should store nothing for a learner when a later part fails, and finish when run again', async () => {
+      await dataSource.query(`
+        CREATE FUNCTION fail_later_part() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN
+          IF (SELECT count(*) FROM vocab_memory_states) > 5000 THEN
+            RAISE EXCEPTION 'later part';
+          END IF;
+          RETURN NULL;
+        END $$;
+        CREATE TRIGGER fail_later_part AFTER INSERT ON vocab_memory_states
+        FOR EACH STATEMENT EXECUTE FUNCTION fail_later_part()`);
+      try {
+        await expect(convertProgress(dataSource, false)).rejects.toThrow(
+          'later part',
+        );
+      } finally {
+        await dataSource.query('DROP FUNCTION fail_later_part CASCADE');
+      }
+      expect(await countStates(bulkUserId)).toBe(0);
+
+      await convertProgress(dataSource, false);
+      expect(await countStates(bulkUserId)).toBe(wordCount);
+      expect(await countStates(userId)).toBe(1);
+    }, 60_000);
+  });
+
   it('should make a started word at level 0 due now and leave untouched words new', async () => {
     const started = await addWord({ level: 0, learningStep: 1 });
     const failed = await addWord({ level: 0, nextReviewAt: LATER });
