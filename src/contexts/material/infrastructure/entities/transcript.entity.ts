@@ -1,9 +1,10 @@
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
-import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, Column, ManyToOne, JoinColumn, Unique } from 'typeorm';
 import { MaterialEntity } from './material.entity';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 
 @Entity('transcripts')
+@Unique('uq_transcripts_material_sequence', ['materialId', 'sequenceNumber'])
 export class TranscriptEntity extends BaseEntity {
   @Column()
   materialId: string;
@@ -21,8 +22,8 @@ export class TranscriptEntity extends BaseEntity {
   text: I18nString;
 
   @Column({ type: 'float', nullable: true })
-  startTime?: number;
+  startTime: number | null;
 
   @Column({ type: 'float', nullable: true })
-  endTime?: number;
+  endTime: number | null;
 }

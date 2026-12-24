@@ -1,0 +1,6 @@
+export enum TranslationStatus {
+  SOURCED = 'SOURCED',
+  AI_UNREVIEWED = 'AI_UNREVIEWED',
+  HUMAN_REVIEWED = 'HUMAN_REVIEWED',
+  AI_REJECTED = 'AI_REJECTED',
+}

@@ -1,4 +1,4 @@
-import { arpabetToIpa, britfoneToIpa } from '../ipa';
+import { arpabetToIpa, britfoneToIpa, markCompound } from '../ipa';
 import { normalizeWiktionaryIpa } from '../wiktionary';
 
 describe('arpabetToIpa', () => {
@@ -53,4 +53,18 @@ describe('normalizeWiktionaryIpa', () => {
     expect(normalizeWiktionaryIpa('/ɪnˈsəːdʒənt/')).toBe('/ɪnˈsɜːdʒənt/');
     expect(normalizeWiktionaryIpa('/kaˈʃɪə/')).toBe('/kæˈʃɪə/');
   });
+});
+
+describe('markCompound', () => {
+  it.each([
+    ['bedroom', '/ˈbeˌdruːm/', '/ˈbedˌruːm/'],
+    ['walkway', '/ˈwɔːˌkweɪ/', '/ˈwɔːkˌweɪ/'],
+    ['decline', '/dɪˈklaɪn/', '/dɪˈklaɪn/'],
+    ['railway', '/ˈreɪlˌweɪ/', '/ˈreɪlˌweɪ/'],
+  ])(
+    'should start the second part at its own sound when "%s" is a compound',
+    (term, ipa, marked) => {
+      expect(markCompound(term, ipa)).toBe(marked);
+    },
+  );
 });

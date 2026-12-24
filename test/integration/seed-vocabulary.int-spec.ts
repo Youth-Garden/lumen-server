@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { DataSource, EntityManager } from 'typeorm';
-import { TranslationStatus } from '../../src/contexts/vocabulary/domain/types/word-source.type';
+import { TranslationStatus } from '../../src/shared/constants/enums';
 import {
   type DatasetSense,
   type DatasetWord,

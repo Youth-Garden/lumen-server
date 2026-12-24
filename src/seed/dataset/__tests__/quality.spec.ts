@@ -1,4 +1,4 @@
-import { TranslationStatus } from '../../../contexts/vocabulary/domain/types/word-source.type';
+import { TranslationStatus } from '../../../shared/constants/enums';
 import { DatasetSense, DatasetWord, PartOfSpeech } from '../dataset.types';
 import { findWordProblems } from '../quality';
 

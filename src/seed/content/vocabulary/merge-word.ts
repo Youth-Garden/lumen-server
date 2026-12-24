@@ -1,8 +1,6 @@
 import type { DefinitionPronunciation } from '../../../contexts/vocabulary/domain/definition-pronunciation';
-import {
-  TranslationStatus,
-  type WordSources,
-} from '../../../contexts/vocabulary/domain/types/word-source.type';
+import { TranslationStatus } from '../../../shared/constants/enums';
+import { type WordSources } from '../../../contexts/vocabulary/domain/types/word-source.type';
 import type { DefinitionEntity } from '../../../contexts/vocabulary/infrastructure/entities/definition.entity';
 import type { ExampleEntity } from '../../../contexts/vocabulary/infrastructure/entities/example.entity';
 import type { WordEntity } from '../../../contexts/vocabulary/infrastructure/entities/word.entity';

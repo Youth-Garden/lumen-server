@@ -1,5 +1,5 @@
+import { TranslationStatus } from '../../shared/constants/enums';
 import {
-  TranslationStatus,
   WordFieldSource,
   WordSources,
 } from '../../contexts/vocabulary/domain/types/word-source.type';
