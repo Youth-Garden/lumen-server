@@ -102,7 +102,6 @@ describe('ReviewFlashcardHandler', () => {
       'card-1',
       80,
       4,
-      false,
       0,
       2,
       7,

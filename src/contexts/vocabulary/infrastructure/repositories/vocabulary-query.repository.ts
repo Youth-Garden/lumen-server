@@ -30,8 +30,13 @@ import type { I18nString } from '../../../../shared/domain/types/translation.typ
 import { PaginatedResponseDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
 import { toI18nString } from '../../../../shared/utils';
 
-const DUE_PROGRESS_CONDITION =
-  '((progress.level >= 1 OR progress.learningStep >= 5 OR progress.lastReviewedAt IS NOT NULL) AND (progress.nextReviewAt <= :now OR progress.isWilted = true))';
+const DUE_PROGRESS_CONDITION = 'progress.nextReviewAt <= :now';
+const STUDY_ORDER =
+  'CASE WHEN progress.level = 0 THEN 0 WHEN progress.id IS NULL THEN 1 ELSE 2 END';
+
+function isPastDue(nextReviewAt: Date | null | undefined, now: Date): boolean {
+  return Boolean(nextReviewAt && nextReviewAt <= now);
+}
 
 function parseI18nValue(value: unknown): I18nString {
   return toI18nString(value);
@@ -82,7 +87,7 @@ export class VocabularyQueryRepository
         'folder.isSystem AS "isSystem"',
         'folder.authorId AS "authorId"',
         'COUNT(DISTINCT flashcard.id)::int AS "flashcardCount"',
-        'COUNT(DISTINCT CASE WHEN progress.id IS NOT NULL AND (progress.level >= 1 OR progress."learningStep" >= 5) THEN flashcard.id END)::int AS "learnedCount"',
+        'COUNT(DISTINCT CASE WHEN progress.level >= 1 THEN flashcard.id END)::int AS "learnedCount"',
         'COUNT(DISTINCT CASE WHEN progress.id IS NOT NULL AND progress."nextReviewAt" <= :now THEN flashcard.id END)::int AS "dueCount"',
       ])
       .setParameter('now', new Date());
@@ -187,7 +192,7 @@ export class VocabularyQueryRepository
         'folder.isSystem AS "isSystem"',
         'folder.authorId AS "authorId"',
         'COUNT(DISTINCT flashcard.id)::int AS "flashcardCount"',
-        'COUNT(DISTINCT CASE WHEN progress.id IS NOT NULL AND (progress.level >= 1 OR progress."learningStep" >= 5) THEN flashcard.id END)::int AS "learnedCount"',
+        'COUNT(DISTINCT CASE WHEN progress.level >= 1 THEN flashcard.id END)::int AS "learnedCount"',
         'COUNT(DISTINCT CASE WHEN progress.id IS NOT NULL AND progress."nextReviewAt" <= :now THEN flashcard.id END)::int AS "dueCount"',
       ])
       .setParameter('now', new Date())
@@ -272,7 +277,7 @@ export class VocabularyQueryRepository
         'topic.imageUrl AS "imageUrl"',
         'topic.orderIndex AS "orderIndex"',
         'COUNT(DISTINCT flashcard.id)::int AS count',
-        'COUNT(DISTINCT CASE WHEN progress.id IS NOT NULL AND (progress.level >= 1 OR progress."learningStep" >= 5) THEN flashcard.id END)::int AS "learnedCount"',
+        'COUNT(DISTINCT CASE WHEN progress.level >= 1 THEN flashcard.id END)::int AS "learnedCount"',
         'COUNT(DISTINCT CASE WHEN progress.id IS NOT NULL AND progress."nextReviewAt" <= :now THEN flashcard.id END)::int AS "dueCount"',
       ])
       .setParameter('now', new Date())
@@ -437,6 +442,7 @@ export class VocabularyQueryRepository
     const total = await qb.getCount();
     const flashcards = await qb.skip(offset).take(limit).getMany();
 
+    const now = new Date();
     const items = flashcards.map((flashcard) => ({
       id: flashcard.id,
       wordId: flashcard.word.id,
@@ -456,7 +462,7 @@ export class VocabularyQueryRepository
       level: flashcard.progresses?.[0]?.level ?? 0,
       learningStep: flashcard.progresses?.[0]?.learningStep ?? 0,
       masteryScore: flashcard.progresses?.[0]?.masteryScore ?? 0,
-      isWilted: flashcard.progresses?.[0]?.isWilted ?? false,
+      isWilted: isPastDue(flashcard.progresses?.[0]?.nextReviewAt, now),
       definitions: sortByOrderIndex(flashcard.word.definitions).map(
         toWordDefinition,
       ),
@@ -478,6 +484,7 @@ export class VocabularyQueryRepository
 
     if (!validUserId) return [];
 
+    const now = new Date();
     const offset = (page - 1) * limit;
 
     const queryBuilder = this.flashcardRepo
@@ -502,32 +509,24 @@ export class VocabularyQueryRepository
 
     if (includeNew) {
       queryBuilder.andWhere(
-        '(progress.id IS NULL OR progress.nextReviewAt <= :now OR progress.isWilted = true)',
-        { now: new Date() },
+        `(progress.id IS NULL OR progress.level = 0 OR ${DUE_PROGRESS_CONDITION})`,
+        { now },
       );
       queryBuilder
-        .orderBy('progress.id', 'ASC', 'NULLS FIRST')
+        .addSelect(STUDY_ORDER, 'study_order')
+        .orderBy('study_order', 'ASC')
         .addOrderBy('progress.nextReviewAt', 'ASC', 'NULLS FIRST');
     } else {
-      queryBuilder.andWhere(
-        `progress.id IS NOT NULL AND ${DUE_PROGRESS_CONDITION}`,
-        { now: new Date() },
-      );
+      queryBuilder.andWhere(DUE_PROGRESS_CONDITION, { now });
       queryBuilder.orderBy('progress.nextReviewAt', 'ASC');
     }
 
     queryBuilder.addOrderBy('flashcard.id', 'ASC').skip(offset).take(limit);
 
     const flashcards = await queryBuilder.getMany();
-    const now = new Date();
 
     return flashcards.map((fc) => {
       const progress = fc.progresses?.[0];
-      const isDue = Boolean(
-        progress &&
-        (progress.isWilted ||
-          (progress.nextReviewAt && new Date(progress.nextReviewAt) <= now)),
-      );
       return {
         flashcardId: fc.id,
         wordId: fc.word.id,
@@ -536,7 +535,7 @@ export class VocabularyQueryRepository
         folderName: parseI18nValue(fc.folder.name),
         masteryScore: progress?.masteryScore ?? 0,
         level: progress?.level ?? 0,
-        isWilted: isDue || (progress?.isWilted ?? false),
+        isWilted: isPastDue(progress?.nextReviewAt, now),
         learningStep: progress?.learningStep ?? 0,
         reviewCountAtCurrentLevel: progress?.reviewCountAtCurrentLevel ?? 0,
         intervalDays: progress?.intervalDays ?? 0,
@@ -574,58 +573,33 @@ export class VocabularyQueryRepository
       );
     }
 
+    const now = new Date();
     const stagesRaw = await this.progressRepo
       .createQueryBuilder('progress')
       .select('progress.level', 'level')
-      .addSelect('progress.learningStep', 'learningStep')
-      .addSelect('COUNT(DISTINCT progress.flashcardId)::int', 'count')
+      .addSelect('COUNT(progress.id)::int', 'count')
       .innerJoin('progress.flashcard', 'flashcard')
       .innerJoin('flashcard.folder', 'folder')
       .where('progress.userId = :userId', { userId: validUserId })
+      .andWhere('progress.level >= 1')
       .andWhere(visibleFolderCondition('folder'))
       .groupBy('progress.level')
-      .addGroupBy('progress.learningStep')
-      .getRawMany<{
-        level: number | string;
-        learningStep: number | string;
-        count: number | string;
-      }>();
+      .getRawMany<{ level: number; count: number }>();
 
-    const stageCounts: Record<number, number> = {
-      1: 0,
-      2: 0,
-      3: 0,
-      4: 0,
-      5: 0,
-    };
-    let totalLearnedWords = 0;
-
-    stagesRaw.forEach((row) => {
-      const lvl = Number(row.level);
-      const step = Number(row.learningStep);
-      const count =
-        typeof row.count === 'number'
-          ? row.count
-          : parseInt(String(row.count || '0'), 10);
-
-      if (lvl >= 1 && lvl <= 4) {
-        stageCounts[lvl] = (stageCounts[lvl] || 0) + count;
-        totalLearnedWords += count;
-      } else if (lvl >= 5) {
-        stageCounts[5] = (stageCounts[5] || 0) + count;
-        totalLearnedWords += count;
-      } else if (lvl === 0 && step >= 5) {
-        stageCounts[1] = (stageCounts[1] || 0) + count;
-        totalLearnedWords += count;
-      }
-    });
+    const stageCounts = new Map(
+      stagesRaw.map(({ level, count }) => [level, count]),
+    );
+    const totalLearnedWords = stagesRaw.reduce(
+      (sum, { count }) => sum + count,
+      0,
+    );
 
     const memoryLevels = [
-      new MemoryStageDto(1, stageCounts[1] || 0),
-      new MemoryStageDto(2, stageCounts[2] || 0),
-      new MemoryStageDto(3, stageCounts[3] || 0),
-      new MemoryStageDto(4, stageCounts[4] || 0),
-      new MemoryStageDto(5, stageCounts[5] || 0),
+      new MemoryStageDto(1, stageCounts.get(1) ?? 0),
+      new MemoryStageDto(2, stageCounts.get(2) ?? 0),
+      new MemoryStageDto(3, stageCounts.get(3) ?? 0),
+      new MemoryStageDto(4, stageCounts.get(4) ?? 0),
+      new MemoryStageDto(5, stageCounts.get(5) ?? 0),
     ];
 
     const missedRaw = await this.progressRepo
@@ -636,7 +610,9 @@ export class VocabularyQueryRepository
       .leftJoin('word.definitions', 'definition', 'definition.orderIndex = 0')
       .where('progress.userId = :userId', { userId: validUserId })
       .andWhere(visibleFolderCondition('folder'))
-      .andWhere('(progress.isWilted = true OR progress.masteryScore < 60)')
+      .andWhere(`(${DUE_PROGRESS_CONDITION} OR progress.masteryScore < 60)`, {
+        now,
+      })
       .select([
         'flashcard.id AS flashcard_id',
         'word.id AS word_id',
@@ -646,11 +622,11 @@ export class VocabularyQueryRepository
         'word.audioUsUrl AS word_audio_us_url',
         'word.imageUrl AS word_image_url',
         'progress.masteryScore AS progress_mastery_score',
-        'progress.isWilted AS progress_is_wilted',
+        `COALESCE(${DUE_PROGRESS_CONDITION}, false) AS progress_is_wilted`,
         'definition.partOfSpeech AS def_part_of_speech',
         'definition.definition AS def_definition',
       ])
-      .orderBy('progress.isWilted', 'DESC')
+      .orderBy('progress_is_wilted', 'DESC')
       .addOrderBy('progress.masteryScore', 'ASC')
       .addOrderBy('progress.lastReviewedAt', 'DESC')
       .limit(10)
@@ -663,7 +639,7 @@ export class VocabularyQueryRepository
         word_audio_us_url: string | null;
         word_image_url: string | null;
         progress_mastery_score: number | null;
-        progress_is_wilted: boolean | null;
+        progress_is_wilted: boolean;
         def_part_of_speech: string | null;
         def_definition: unknown;
       }>();
@@ -692,7 +668,7 @@ export class VocabularyQueryRepository
           imageUrl: row.word_image_url || null,
           errorRate,
           masteryScore: mastery,
-          isWilted: Boolean(row.progress_is_wilted),
+          isWilted: row.progress_is_wilted,
         }),
       );
 
@@ -705,7 +681,7 @@ export class VocabularyQueryRepository
       .innerJoin('flashcard.folder', 'folder')
       .where('progress.userId = :userId', { userId: validUserId })
       .andWhere(visibleFolderCondition('folder'))
-      .andWhere(DUE_PROGRESS_CONDITION, { now: new Date() })
+      .andWhere(DUE_PROGRESS_CONDITION, { now })
       .getCount();
 
     return new VocabularyOverviewResponseDto(

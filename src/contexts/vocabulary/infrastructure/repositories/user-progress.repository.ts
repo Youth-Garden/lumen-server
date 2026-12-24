@@ -55,7 +55,6 @@ export class UserProgressRepository
     entity.flashcardId = progress.flashcardId;
     entity.masteryScore = progress.masteryScore;
     entity.level = progress.level;
-    entity.isWilted = progress.isWilted;
     entity.learningStep = progress.learningStep;
     entity.reviewCountAtCurrentLevel = progress.reviewCountAtCurrentLevel;
     entity.intervalDays = progress.intervalDays;
@@ -71,7 +70,6 @@ export class UserProgressRepository
       entity.flashcardId,
       entity.masteryScore,
       entity.level,
-      entity.isWilted,
       entity.learningStep,
       entity.reviewCountAtCurrentLevel,
       entity.intervalDays,

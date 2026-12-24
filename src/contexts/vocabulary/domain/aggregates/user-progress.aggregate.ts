@@ -19,7 +19,6 @@ export class UserProgress extends AggregateRoot {
     private readonly _flashcardId: string,
     private _masteryScore: number,
     private _level: number,
-    private _isWilted: boolean,
     private _learningStep: number,
     private _reviewCountAtCurrentLevel: number,
     private _intervalDays: number,
@@ -36,7 +35,6 @@ export class UserProgress extends AggregateRoot {
       flashcardId,
       SRS_CONFIG.MIN_MASTERY_SCORE,
       0,
-      false,
       0,
       0,
       0,
@@ -51,7 +49,6 @@ export class UserProgress extends AggregateRoot {
     flashcardId: string,
     masteryScore: number,
     level: number,
-    isWilted: boolean,
     learningStep: number,
     reviewCountAtCurrentLevel: number,
     intervalDays: number,
@@ -64,7 +61,6 @@ export class UserProgress extends AggregateRoot {
       flashcardId,
       masteryScore,
       level,
-      isWilted,
       learningStep,
       reviewCountAtCurrentLevel,
       intervalDays,
@@ -87,9 +83,6 @@ export class UserProgress extends AggregateRoot {
   }
   get level(): number {
     return this._level;
-  }
-  get isWilted(): boolean {
-    return this._isWilted;
   }
   get learningStep(): number {
     return this._learningStep;
@@ -115,10 +108,8 @@ export class UserProgress extends AggregateRoot {
     return new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
   }
 
-  checkAndSetWilted(): void {
-    if (this._nextReviewAt && new Date() >= this._nextReviewAt) {
-      this._isWilted = true;
-    }
+  private isDueAt(date: Date): boolean {
+    return this._nextReviewAt !== null && this._nextReviewAt <= date;
   }
 
   applyReview(outcome: ReviewOutcome): void {
@@ -133,39 +124,30 @@ export class UserProgress extends AggregateRoot {
   }
 
   reviewCorrect(isFastTrackKnown = false, isFastTrackTempMemory = false): void {
-    this._lastReviewedAt = new Date();
-    this._isWilted = false;
+    const now = new Date();
+    const isDue = this.isDueAt(now);
+    this._lastReviewedAt = now;
 
     if (isFastTrackKnown) {
-      this.applyFastTrack(SRS_CONFIG.FAST_TRACK.KNOWN);
+      this.applyFastTrack(now, SRS_CONFIG.FAST_TRACK.KNOWN);
       return;
     }
 
     if (isFastTrackTempMemory) {
-      this.applyFastTrack(SRS_CONFIG.FAST_TRACK.TEMP_MEMORY);
+      this.applyFastTrack(now, SRS_CONFIG.FAST_TRACK.TEMP_MEMORY);
       return;
     }
 
-    switch (this._level) {
-      case 0:
-        this.progressLearningStep();
-        break;
-      case 1:
-      case 2:
-      case 3:
-      case 4:
-        this.progressGraduation(this._level);
-        break;
-      case 5:
-        this.progressMasteredReview();
-        break;
-      default:
-        break;
+    if (this._level === 0) {
+      this.progressLearningStep(now, isDue);
+    } else if (isDue) {
+      this.progressReview(now);
     }
   }
 
   reviewWrong(): void {
-    this._lastReviewedAt = new Date();
+    const now = new Date();
+    this._lastReviewedAt = now;
 
     this._masteryScore = Math.max(
       SRS_CONFIG.MIN_MASTERY_SCORE,
@@ -173,17 +155,12 @@ export class UserProgress extends AggregateRoot {
     );
     this._level = Math.floor(this._masteryScore / SRS_CONFIG.SCORE_PER_LEVEL);
 
-    this._intervalDays = SRS_CONFIG.DEFAULT_HOURLY_INTERVAL_DAYS;
     this._reviewCountAtCurrentLevel = 0;
-    this._nextReviewAt = this.addHours(
-      this._lastReviewedAt,
-      SRS_CONFIG.DEFAULT_REVIEW_INTERVAL_HOURS,
-    );
+    this.scheduleFirstInterval(now);
   }
 
   resetToUnlearned(): void {
     this._lastReviewedAt = new Date();
-    this._isWilted = false;
     this._level = 0;
     this._learningStep = 0;
     this._masteryScore = 0;
@@ -192,21 +169,21 @@ export class UserProgress extends AggregateRoot {
     this._nextReviewAt = null;
   }
 
-  private applyFastTrack(target: {
-    readonly level: number;
-    readonly masteryScore: number;
-    readonly intervalDays: number;
-  }): void {
+  private applyFastTrack(
+    now: Date,
+    target: {
+      readonly level: number;
+      readonly masteryScore: number;
+      readonly intervalDays: number;
+    },
+  ): void {
     this._level = target.level;
     this._masteryScore = target.masteryScore;
-    this._intervalDays = target.intervalDays;
-    this._nextReviewAt = this.addDays(
-      this._lastReviewedAt!,
-      target.intervalDays,
-    );
+    this._reviewCountAtCurrentLevel = 0;
+    this.scheduleInDays(now, target.intervalDays);
   }
 
-  private progressLearningStep(): void {
+  private progressLearningStep(now: Date, isDue: boolean): void {
     this._learningStep += 1;
     const scorePerStep =
       SRS_CONFIG.LEVEL_0_MAX_MASTERY_SCORE /
@@ -219,39 +196,53 @@ export class UserProgress extends AggregateRoot {
     if (this._learningStep >= SRS_CONFIG.LEARNING_STEPS_TO_GRADUATE) {
       this._level = 1;
       this._masteryScore = SRS_CONFIG.LEVEL_0_MAX_MASTERY_SCORE;
-      this._intervalDays = SRS_CONFIG.DEFAULT_HOURLY_INTERVAL_DAYS;
       this._reviewCountAtCurrentLevel = 0;
-      this._nextReviewAt = this.addHours(
-        this._lastReviewedAt!,
-        SRS_CONFIG.DEFAULT_REVIEW_INTERVAL_HOURS,
-      );
+      this.scheduleFirstInterval(now);
+    } else if (isDue) {
+      this._nextReviewAt = null;
     }
   }
 
-  private progressGraduation(currentLevel: number): void {
-    this._reviewCountAtCurrentLevel += 1;
-    const rule = LEVEL_PROMOTION_RULES[currentLevel];
+  private progressReview(now: Date): void {
+    if (this._level === SRS_CONFIG.MAX_LEVEL) {
+      this.scheduleInDays(
+        now,
+        Math.min(
+          SRS_CONFIG.MAX_INTERVAL_DAYS,
+          this._intervalDays * SRS_CONFIG.LEVEL_5_INTERVAL_MULTIPLIER,
+        ),
+      );
+      return;
+    }
 
-    if (rule && this._reviewCountAtCurrentLevel >= rule.requiredReviews) {
+    const rule = LEVEL_PROMOTION_RULES[this._level];
+    this._reviewCountAtCurrentLevel += 1;
+
+    if (this._reviewCountAtCurrentLevel >= rule.requiredReviews) {
       this._level = rule.nextLevel;
       this._masteryScore = rule.nextMasteryScore;
-      this._intervalDays = rule.nextIntervalDays;
       this._reviewCountAtCurrentLevel = 0;
-      this._nextReviewAt = this.addDays(
-        this._lastReviewedAt!,
-        rule.nextIntervalDays,
+      this.scheduleInDays(now, rule.nextIntervalDays);
+    } else if (this._level === 1) {
+      this.scheduleFirstInterval(now);
+    } else {
+      this.scheduleInDays(
+        now,
+        LEVEL_PROMOTION_RULES[this._level - 1].nextIntervalDays,
       );
     }
   }
 
-  private progressMasteredReview(): void {
-    this._intervalDays = Math.min(
-      SRS_CONFIG.MAX_INTERVAL_DAYS,
-      this._intervalDays * SRS_CONFIG.LEVEL_5_INTERVAL_MULTIPLIER,
+  private scheduleFirstInterval(now: Date): void {
+    this._intervalDays = SRS_CONFIG.DEFAULT_HOURLY_INTERVAL_DAYS;
+    this._nextReviewAt = this.addHours(
+      now,
+      SRS_CONFIG.DEFAULT_REVIEW_INTERVAL_HOURS,
     );
-    this._nextReviewAt = this.addDays(
-      this._lastReviewedAt!,
-      this._intervalDays,
-    );
+  }
+
+  private scheduleInDays(now: Date, days: number): void {
+    this._intervalDays = days;
+    this._nextReviewAt = this.addDays(now, days);
   }
 }

@@ -7,7 +7,7 @@ import { FlashcardEntity } from './flashcard.entity';
 @Index('idx_user_progress_user_flashcard', ['userId', 'flashcardId'], {
   unique: true,
 })
-@Index('idx_user_progress_missed', ['userId', 'isWilted', 'masteryScore'])
+@Index('idx_user_progress_missed', ['userId', 'masteryScore'])
 export class UserProgressEntity extends BaseEntity {
   @Column({ type: 'uuid' })
   userId: string;
@@ -20,9 +20,6 @@ export class UserProgressEntity extends BaseEntity {
 
   @Column({ type: 'int', default: 0 })
   level: number;
-
-  @Column({ type: 'boolean', default: false })
-  isWilted: boolean;
 
   @Column({ type: 'int', default: 0 })
   learningStep: number;
