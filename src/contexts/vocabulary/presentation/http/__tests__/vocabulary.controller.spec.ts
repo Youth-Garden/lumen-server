@@ -183,10 +183,21 @@ describe('VocabularyController', () => {
     ['topics?limit=501', 400],
     [`folders/${ID}/words?limit=501`, 400],
     ['?limit=501', 400],
+    ['', 200],
+    ['?sortBy=createdAt', 200],
+    ['?sortBy=term', 200],
+    ['?sortBy=cefrLevel', 200],
+    ['?sortBy=frequencyRank', 200],
+    ['?sortBy=sources', 400],
+    ['?sortBy=term;drop', 400],
+    ['?sortBy=term&sortBy=createdAt', 400],
   ])('should answer GET %s with %i', async (path, status) => {
     const response = await app.inject({
       method: 'GET',
-      url: path.startsWith('?') ? `${WORDS}${path}` : `${WORDS}/${path}`,
+      url:
+        path === '' || path.startsWith('?')
+          ? `${WORDS}${path}`
+          : `${WORDS}/${path}`,
       headers: { role: Role.USER },
     });
 

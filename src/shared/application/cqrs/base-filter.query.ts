@@ -6,7 +6,6 @@ export abstract class BaseFilterQuery extends PaginatedQuery {
     page?: number,
     limit?: number,
     public readonly search?: string,
-    public readonly sortBy?: string,
     public readonly sortOrder?: SortOrder,
   ) {
     super(page, limit);

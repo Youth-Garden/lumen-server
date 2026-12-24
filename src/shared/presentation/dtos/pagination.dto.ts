@@ -41,14 +41,6 @@ export class BaseFilterDto extends PaginationDto {
   @IsString()
   search?: string;
 
-  @ApiPropertyOptional({
-    description: 'Field to sort by',
-    default: 'createdAt',
-  })
-  @IsOptional()
-  @IsString()
-  sortBy?: string = 'createdAt';
-
   @ApiPropertyOptional({ enum: SortOrder, default: SortOrder.DESC })
   @IsOptional()
   @IsEnum(SortOrder)
