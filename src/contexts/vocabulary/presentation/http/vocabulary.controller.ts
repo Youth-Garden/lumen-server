@@ -239,7 +239,6 @@ export class VocabularyController {
   }
 
   @Get('folders/:id/words')
-  @Get('folders/:id/flashcards')
   @ApiOperation({ summary: 'List flashcards in a folder, filtered by topic' })
   @ApiParam({ name: 'id', description: 'Folder UUID' })
   @ApiResponse({ type: FolderFlashcardsResponseDto, status: 200 })
@@ -366,7 +365,6 @@ export class VocabularyController {
   }
 
   @Get('due')
-  @Get('flashcards/due')
   @ApiOperation({ summary: 'List due words for today' })
   @ApiResponse({ type: [DueWordResponseDto], status: 200 })
   async listDueWords(

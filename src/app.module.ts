@@ -1,7 +1,7 @@
 import { CacheModule } from '@nestjs/cache-manager';
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -21,9 +21,9 @@ import {
 } from './shared/infrastructure/config';
 import { SharedCqrsModule } from './shared/application/cqrs/shared-cqrs.module';
 import { DatabaseModule } from './shared/infrastructure/database/database.module';
-import { RequestContextMiddleware } from './shared/infrastructure/database/request-context.middleware';
 import { KeepAliveService } from './shared/infrastructure/keep-alive/keep-alive.service';
 import { JwtAuthGuard } from './shared/presentation/guards/jwt-auth.guard';
+import { RequestContextInterceptor } from './shared/presentation/interceptors/request-context.interceptor';
 
 @Module({
   imports: [
@@ -76,11 +76,11 @@ import { JwtAuthGuard } from './shared/presentation/guards/jwt-auth.guard';
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
     },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: RequestContextInterceptor,
+    },
   ],
   exports: [TypedConfigService],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(RequestContextMiddleware).forRoutes('*');
-  }
-}
+export class AppModule {}

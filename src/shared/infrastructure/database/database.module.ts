@@ -2,7 +2,6 @@ import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BaseEntityListener } from './base.listener';
-import { RequestContextMiddleware } from './request-context.middleware';
 
 @Global()
 @Module({
@@ -18,7 +17,7 @@ import { RequestContextMiddleware } from './request-context.middleware';
       }),
     }),
   ],
-  providers: [BaseEntityListener, RequestContextMiddleware],
-  exports: [TypeOrmModule, RequestContextMiddleware],
+  providers: [BaseEntityListener],
+  exports: [TypeOrmModule],
 })
 export class DatabaseModule {}
