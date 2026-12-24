@@ -6,6 +6,7 @@ import {
 import { Test } from '@nestjs/testing';
 import RedisMock from 'ioredis-mock';
 import { DataSource } from 'typeorm';
+import { requestIdOptions } from '../../src/shared/presentation/request-id';
 import { createTestDatabase } from '../integration/support/test-database';
 
 type EmailPayload = { to: string; data: { code: string } };
@@ -95,7 +96,7 @@ async function startApp(
     })
     .compile();
   const app = module.createNestApplication<NestFastifyApplication>(
-    new FastifyAdapter({ trustProxy: true }),
+    new FastifyAdapter({ ...requestIdOptions, trustProxy: true }),
   );
   await configureHttpApp(app);
   await app.init();

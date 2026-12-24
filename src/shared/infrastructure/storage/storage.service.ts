@@ -1,5 +1,6 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { describeError } from '../logging/describe-error';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { v2 as cloudinary, UploadApiResponse } from 'cloudinary';
@@ -110,7 +111,7 @@ export class StorageService {
             if (error || !result) {
               this.logger.error(
                 `Failed to upload file ${fileName} to Cloudinary`,
-                error,
+                describeError(error),
               );
               reject(
                 (error as Error) ||
@@ -136,7 +137,10 @@ export class StorageService {
       await this.s3Client.send(command);
       return `${this.publicUrl}/${fileName}`;
     } catch (error) {
-      this.logger.error(`Failed to upload file ${fileName} to R2`, error);
+      this.logger.error(
+        `Failed to upload file ${fileName} to R2`,
+        describeError(error),
+      );
       throw error;
     }
   }
@@ -162,7 +166,7 @@ export class StorageService {
             if (error || !result) {
               this.logger.error(
                 `Failed to upload stream ${fileName} to Cloudinary`,
-                error,
+                describeError(error),
               );
               reject(
                 (error as Error) ||
@@ -190,7 +194,10 @@ export class StorageService {
       await this.s3Client.send(command);
       return `${this.publicUrl}/${fileName}`;
     } catch (error) {
-      this.logger.error(`Failed to upload stream ${fileName} to R2`, error);
+      this.logger.error(
+        `Failed to upload stream ${fileName} to R2`,
+        describeError(error),
+      );
       throw error;
     }
   }
@@ -224,7 +231,7 @@ export class StorageService {
         urlMap[file] = publicUrl;
         this.logger.log(`Uploaded ${file} -> ${publicUrl}`);
       } catch (error) {
-        this.logger.error(`Error uploading ${file}:`, error);
+        this.logger.error(`Error uploading ${file}`, describeError(error));
       }
     }
 
@@ -269,7 +276,7 @@ export class StorageService {
     } catch (error) {
       this.logger.error(
         `Failed to generate presigned URL for ${fileName}`,
-        error,
+        describeError(error),
       );
       throw error;
     }

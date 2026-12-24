@@ -1,4 +1,4 @@
-import { Inject } from '@nestjs/common';
+import { Inject, Logger } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import axios from 'axios';
 import {
@@ -6,6 +6,7 @@ import {
   TokenService,
 } from '../../../../shared/application/services';
 import { AppException } from '../../../../shared/domain/exceptions';
+import { describeError } from '../../../../shared/infrastructure/logging/describe-error';
 import { StorageService } from '../../../../shared/infrastructure/storage/storage.service';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
 import { AuthEx } from '../../domain/exceptions/auth.exception';
@@ -21,6 +22,8 @@ export class GoogleLoginHandler implements ICommandHandler<
   GoogleLoginCommand,
   GoogleLoginResponseDto
 > {
+  private readonly logger = new Logger(GoogleLoginHandler.name);
+
   constructor(
     @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
     private readonly tokenService: TokenService,
@@ -54,10 +57,9 @@ export class GoogleLoginHandler implements ICommandHandler<
       );
       return uploadedUrl;
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : String(err);
-      console.error(
-        'Failed to download/upload Google avatar to storage:',
-        errorMessage,
+      this.logger.error(
+        'Copying the Google picture failed',
+        describeError(err),
       );
       return googlePictureUrl;
     }
