@@ -41,6 +41,11 @@ import { VOCABULARY_QUERY_REPOSITORY } from './application/ports/vocabulary-quer
 import { VocabularyQueryRepository } from './infrastructure/repositories/vocabulary-query.repository';
 
 import { WordRelationEntity } from './infrastructure/entities/word-relation.entity';
+import { MemoryConversionEntity } from './infrastructure/entities/memory-conversion.entity';
+import { MemoryStateEntity } from './infrastructure/entities/memory-state.entity';
+import { ReviewLogEntity } from './infrastructure/entities/review-log.entity';
+import { SchedulerConfigEntity } from './infrastructure/entities/scheduler-config.entity';
+import { StudySettingsEntity } from './infrastructure/entities/study-settings.entity';
 
 @Module({
   imports: [
@@ -55,6 +60,11 @@ import { WordRelationEntity } from './infrastructure/entities/word-relation.enti
       UserProgressEntity,
       SeedVersionEntity,
       WordRelationEntity,
+      SchedulerConfigEntity,
+      MemoryStateEntity,
+      ReviewLogEntity,
+      StudySettingsEntity,
+      MemoryConversionEntity,
     ]),
   ],
   controllers: [VocabularyController],

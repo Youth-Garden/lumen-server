@@ -171,6 +171,57 @@ describe('Study lists on Postgres', () => {
     expect(await list(true, randomUUID())).toEqual([]);
   });
 
+  it('should show the new topic name everywhere after a rename', async () => {
+    const topics = dataSource.getRepository(TopicEntity);
+    const folder = await dataSource
+      .getRepository(FolderEntity)
+      .save({ name: { en: 'Renamed' }, authorId: userId });
+    const topic = await topics.save({
+      folderId: folder.id,
+      name: { en: 'Old', vi: 'Cũ' },
+      imageUrl: 'topic.png',
+    });
+    const [inTopic, withoutTopic] = await dataSource
+      .getRepository(WordEntity)
+      .save([{ term: 'renamed' }, { term: 'untitled' }]);
+    await dataSource.getRepository(FlashcardEntity).save([
+      { folderId: folder.id, wordId: inTopic.id, topicId: topic.id },
+      { folderId: folder.id, wordId: withoutTopic.id },
+    ]);
+    const name = { en: 'New', vi: 'Mới' };
+
+    await topics.update(topic.id, { name });
+
+    const listCards = async (filter?: string) => {
+      const { items } = await queries.findFlashcardsByFolderAndTopic(
+        folder.id,
+        userId,
+        filter,
+        1,
+        20,
+      );
+      return items.map((item) => ({
+        term: item.term,
+        topic: item.topic,
+        topicImageUrl: item.topicImageUrl,
+      }));
+    };
+    const card = { term: 'renamed', topic: name, topicImageUrl: 'topic.png' };
+    expect(await listCards('New')).toEqual([card]);
+    expect(await listCards('Mới')).toEqual([card]);
+    expect(await listCards('Old')).toEqual([]);
+    const all = await listCards();
+    expect(all).toHaveLength(2);
+    expect(all).toContainEqual(card);
+    expect(all).toContainEqual({
+      term: 'untitled',
+      topic: null,
+      topicImageUrl: null,
+    });
+    const [listed] = await queries.findFolderTopics(folder.id, userId);
+    expect(listed.name).toEqual(name);
+  });
+
   it('should offer a reset word again as a new word', async () => {
     await new UserProgressRepository(
       dataSource.getRepository(UserProgressEntity),
