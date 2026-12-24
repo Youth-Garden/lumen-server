@@ -1,4 +1,4 @@
-import { TranslationStatus } from '../../../contexts/vocabulary/domain/types/word-source.type';
+import { TranslationStatus } from '../../../shared/constants/enums';
 import { buildDataset, DatasetInputs } from '../build-dataset';
 import { parseCefrProfile } from '../cefr';
 import { PartOfSpeech, WordListId } from '../dataset.types';

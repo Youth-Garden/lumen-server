@@ -1,7 +1,7 @@
 import type { Locale } from '../../shared/domain/types/translation.type';
+import type { TranslationStatus } from '../../shared/constants/enums';
 import type {
   ExampleAttribution,
-  TranslationStatus,
   WordFieldSource,
   WordSources,
 } from '../../contexts/vocabulary/domain/types/word-source.type';

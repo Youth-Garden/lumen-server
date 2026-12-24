@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
-import { TranslationStatus } from '../../../vocabulary/domain/types/word-source.type';
+import { TranslationStatus } from '../../../../shared/constants/enums';
 import { MaterialLevel, MaterialType } from '../../domain/enums/material.enum';
 
 export class MaterialSummaryResponseDto {

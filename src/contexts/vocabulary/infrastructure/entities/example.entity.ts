@@ -1,9 +1,7 @@
 import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
-import type {
-  ExampleAttribution,
-  TranslationStatus,
-} from '../../domain/types/word-source.type';
+import type { TranslationStatus } from '../../../../shared/constants/enums';
+import type { ExampleAttribution } from '../../domain/types/word-source.type';
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
 import { DefinitionEntity } from './definition.entity';
 

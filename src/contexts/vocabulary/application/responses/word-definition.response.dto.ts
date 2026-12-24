@@ -5,10 +5,8 @@ import {
   type PronunciationFields,
   pickPronunciationFields,
 } from '../../domain/definition-pronunciation';
-import {
-  type ExampleAttribution,
-  TranslationStatus,
-} from '../../domain/types/word-source.type';
+import { TranslationStatus } from '../../../../shared/constants/enums';
+import { type ExampleAttribution } from '../../domain/types/word-source.type';
 
 export class ExampleAttributionResponseDto {
   @ApiProperty()

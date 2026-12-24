@@ -2,7 +2,7 @@ import { VocabularyExample } from './vocabulary-example.entity';
 import { VocabularyWordRelation } from './vocabulary-word-relation.entity';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import type { DefinitionPronunciation } from '../definition-pronunciation';
-import type { TranslationStatus } from '../types/word-source.type';
+import type { TranslationStatus } from '../../../../shared/constants/enums';
 
 export class VocabularyDefinition {
   constructor(

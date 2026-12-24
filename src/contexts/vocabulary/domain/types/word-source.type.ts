@@ -1,9 +1,3 @@
-export enum TranslationStatus {
-  SOURCED = 'SOURCED',
-  AI_UNREVIEWED = 'AI_UNREVIEWED',
-  HUMAN_REVIEWED = 'HUMAN_REVIEWED',
-}
-
 export interface WordFieldSource {
   source: string;
   license: string;

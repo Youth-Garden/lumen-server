@@ -4,7 +4,7 @@ import { TranscriptEntity } from './transcript.entity';
 import { MaterialLevel, MaterialType } from '../../domain/enums/material.enum';
 import type { MaterialSources } from '../../domain/types/material-source.type';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
-import type { TranslationStatus } from '../../../vocabulary/domain/types/word-source.type';
+import type { TranslationStatus } from '../../../../shared/constants/enums';
 
 @Entity('materials')
 @Unique('uq_materials_slug', ['slug'])

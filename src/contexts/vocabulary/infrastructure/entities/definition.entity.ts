@@ -8,7 +8,7 @@ import {
 } from 'typeorm';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import type { DefinitionPronunciation } from '../../domain/definition-pronunciation';
-import type { TranslationStatus } from '../../domain/types/word-source.type';
+import type { TranslationStatus } from '../../../../shared/constants/enums';
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
 import { ExampleEntity } from './example.entity';
 import { WordEntity } from './word.entity';
