@@ -121,7 +121,7 @@ export class LearningProfile {
     }
 
     if (diffDays > 1) {
-      let availableFreezes = this._streakFreezes;
+      const availableFreezes = this._streakFreezes;
 
       const missedDays = diffDays - 1;
       const usedFreezes = Math.min(availableFreezes, missedDays);
