@@ -11,6 +11,7 @@ import { LogoutHandler } from './application/commands/logout.handler';
 import { GetMeHandler } from './application/queries/get-me.handler';
 import { ListSessionsHandler } from './application/queries/list-sessions.handler';
 import { UpdateProfileHandler } from './application/commands/update-profile.handler';
+import { UpdateTimeZoneHandler } from './application/commands/update-time-zone.handler';
 import { UserRepository } from './infrastructure/repositories/user.repository';
 import { OtpRepository } from './infrastructure/repositories/otp.repository';
 import { OTP_REPOSITORY } from './domain/repositories/otp.repository.interface';
@@ -70,6 +71,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     GetMyAccessHandler,
     ListSessionsHandler,
     UpdateProfileHandler,
+    UpdateTimeZoneHandler,
     HashingService,
     TokenService,
     GoogleAuthService,

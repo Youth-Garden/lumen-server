@@ -11,5 +11,6 @@ export function toActivityEntity(activity: Activity): ActivityEntity {
   entity.xpEarned = activity.xpEarned;
   entity.durationMinutes = activity.durationMinutes;
   entity.timestamp = activity.timestamp;
+  entity.localDate = activity.localDate;
   return entity;
 }

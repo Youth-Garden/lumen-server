@@ -25,9 +25,8 @@ export class SendEmailOtpHandler implements ICommandHandler<
     const otpHash = await this.hashingService.hash(otp);
     await this.otpRepository.save(email, otpHash);
 
-    const name = email.split('@')[0] || email;
     try {
-      await this.iamEmailService.sendOtpEmail(email, name, otp);
+      await this.iamEmailService.sendOtpEmail(email, otp, command.language);
     } catch (error) {
       await this.otpRepository.revoke(email, otpHash);
       throw error;

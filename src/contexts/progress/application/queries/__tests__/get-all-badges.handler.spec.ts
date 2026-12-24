@@ -21,9 +21,9 @@ describe('GetAllBadgesHandler', () => {
       Promise.resolve(['GRAMMAR_MASTER', ...codes].reverse().map(badge)),
   };
   const run = async () =>
-    new GetAllBadgesHandler(badgeRepo, profileRepo).execute(
-      new GetAllBadgesQuery('user-1'),
-    );
+    new GetAllBadgesHandler(badgeRepo, profileRepo, {
+      findTimeZone: () => Promise.resolve('Asia/Ho_Chi_Minh'),
+    }).execute(new GetAllBadgesQuery('user-1'));
 
   beforeEach(() => jest.resetAllMocks());
 

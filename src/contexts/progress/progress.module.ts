@@ -12,6 +12,7 @@ import { BadgeRepository } from './infrastructure/repositories/badge.repository'
 import { LeaderboardRepository } from './infrastructure/repositories/leaderboard.repository';
 import { BADGE_REPOSITORY } from './application/ports/badge.repository';
 import { LEADERBOARD_REPOSITORY } from './application/ports/leaderboard.repository';
+import { LearnerTimeZoneModule } from '../../shared/infrastructure/learner-time-zone/learner-time-zone.module';
 import { FlashcardsReviewedListener } from './application/event-handlers/flashcards-reviewed.listener';
 import { GetDashboardHandler } from './application/queries/get-dashboard.handler';
 import { GetRecentActivitiesHandler } from './application/queries/get-recent-activities.handler';
@@ -37,6 +38,7 @@ const CommandHandlers = [UpdateProgressSettingsHandler, BuyStreakFreezeHandler];
 @Module({
   imports: [
     CqrsModule,
+    LearnerTimeZoneModule,
     TypeOrmModule.forFeature([
       LearningProfileEntity,
       ActivityEntity,

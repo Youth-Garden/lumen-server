@@ -6,55 +6,49 @@ import { Resend } from 'resend';
 import { AppException, CommonEx } from '../../domain/exceptions';
 import { TypedConfigService } from '../config';
 import { EmailPayload, EmailTemplateName } from './email.types';
-import { registerHandlebarsHelpers } from './handlebars.helper';
 
+const TEMPLATE_NAMES: EmailTemplateName[] = ['verify-email'];
 const SEND_TIMEOUT_MS = 10_000;
 const EMAIL_ADDRESS = /[^\s@<>()]+@[^\s@<>()]+/g;
+
+interface CompiledTemplate {
+  html: HandlebarsTemplateDelegate;
+  text: HandlebarsTemplateDelegate;
+}
 
 @Injectable()
 export class EmailService implements OnModuleInit {
   private readonly logger = new Logger(EmailService.name);
   private resend?: Resend;
-  private compiledTemplates = new Map<
-    EmailTemplateName,
-    HandlebarsTemplateDelegate
-  >();
+  private compiledTemplates = new Map<EmailTemplateName, CompiledTemplate>();
   private globalCss: string = '';
-
-  private readonly TEMPLATE_CONFIG: Record<
-    EmailTemplateName,
-    { from: string }
-  > = {
-    'verify-email': { from: 'noreply@lumen.app' },
-  };
 
   constructor(private readonly configService: TypedConfigService) {}
 
   onModuleInit(): void {
     this.logger.debug('Precompiling Handlebars email templates...');
-    registerHandlebarsHelpers();
     this.precompileAllTemplates();
     this.logger.debug('✓ Email templates ready');
   }
 
   private precompileAllTemplates(): void {
-    const templateNames = Object.keys(
-      this.TEMPLATE_CONFIG,
-    ) as EmailTemplateName[];
-
     const templatesPath = join(__dirname, 'templates');
     this.globalCss = readFileSync(join(templatesPath, 'styles.css'), 'utf-8');
 
-    for (const name of templateNames) {
-      const source = readFileSync(join(templatesPath, `${name}.html`), 'utf-8');
-      this.compiledTemplates.set(name, Handlebars.compile(source));
+    for (const name of TEMPLATE_NAMES) {
+      const read = (extension: string) =>
+        readFileSync(join(templatesPath, `${name}.${extension}`), 'utf-8');
+      this.compiledTemplates.set(name, {
+        html: Handlebars.compile(read('html')),
+        text: Handlebars.compile(read('txt'), { noEscape: true }),
+      });
     }
   }
 
   private renderTemplate(
     templateName: EmailTemplateName,
     data: Record<string, unknown>,
-  ): string {
+  ): { html: string; text: string } {
     const compiled = this.compiledTemplates.get(templateName);
 
     if (!compiled) {
@@ -67,12 +61,11 @@ export class EmailService implements OnModuleInit {
     const globalData = {
       currentYear: new Date().getFullYear(),
       appName: 'Lumen',
-      supportEmail: 'support@lumen.app',
       css: this.globalCss,
       ...data,
     };
 
-    return compiled(globalData);
+    return { html: compiled.html(globalData), text: compiled.text(globalData) };
   }
 
   async send<T extends Record<string, unknown>>(
@@ -81,14 +74,17 @@ export class EmailService implements OnModuleInit {
     const { to, templateName, subject, data, cc, bcc } = payload;
 
     try {
+      const { apiKey, from } = this.configService.infrastructure.resend;
+      if (!from) throw new Error('EMAIL_FROM is not set');
+      this.resend ??= new Resend(apiKey);
       const result = await withTimeout(
-        this.getClient().emails.send({
-          from: this.TEMPLATE_CONFIG[templateName].from, // TODO: Replace with verified domain when going to production
+        this.resend.emails.send({
+          from,
           to,
           cc,
           bcc,
           subject,
-          html: this.renderTemplate(templateName, data),
+          ...this.renderTemplate(templateName, data),
         }),
         SEND_TIMEOUT_MS,
       );
@@ -103,11 +99,6 @@ export class EmailService implements OnModuleInit {
       );
       return { success: false };
     }
-  }
-
-  private getClient(): Resend {
-    this.resend ??= new Resend(this.configService.infrastructure.resend.apiKey);
-    return this.resend;
   }
 }
 

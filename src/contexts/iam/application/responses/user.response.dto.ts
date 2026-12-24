@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { TimeZoneMode } from '../../domain/enums/time-zone-mode.enum';
 import { User } from '../../domain/entities/user.entity';
 
 export class UserResponseDto {
@@ -20,6 +21,12 @@ export class UserResponseDto {
   @ApiProperty({ required: false })
   createdAt: Date;
 
+  @ApiProperty({ example: 'Asia/Ho_Chi_Minh' })
+  timeZone: string;
+
+  @ApiProperty({ enum: TimeZoneMode })
+  timeZoneMode: TimeZoneMode;
+
   constructor(user: User) {
     this.id = user.id;
     this.email = user.email;
@@ -27,5 +34,7 @@ export class UserResponseDto {
     this.avatarUrl = user.avatarUrl;
     this.phone = user.phone;
     this.createdAt = user.createdAt;
+    this.timeZone = user.timeZone;
+    this.timeZoneMode = user.timeZoneMode;
   }
 }

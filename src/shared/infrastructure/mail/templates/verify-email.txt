@@ -1,0 +1,12 @@
+{{heading}}
+
+{{instruction}}
+
+{{code}}
+
+{{expiry}}
+{{safety}}
+
+{{notRequested}}
+
+© {{currentYear}} {{appName}}

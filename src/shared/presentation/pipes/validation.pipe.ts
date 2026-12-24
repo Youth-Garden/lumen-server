@@ -31,21 +31,21 @@ function findNulCharacter(value: unknown, path: string): string | null {
   return null;
 }
 
+export function rejectNulCharacters(value: unknown, path = ''): void {
+  const field = findNulCharacter(value, path);
+  if (field === null) return;
+  throw new AppException({
+    ...CommonEx.ValidationError,
+    errors: [new ErrorItem('must not contain NUL characters', field)],
+  });
+}
+
 class RequestValidationPipe extends ValidationPipe {
   async transform(
     value: unknown,
     metadata: ArgumentMetadata,
   ): Promise<unknown> {
-    const field =
-      metadata.type === 'custom'
-        ? null
-        : findNulCharacter(value, metadata.data ?? '');
-    if (field !== null) {
-      throw new AppException({
-        ...CommonEx.ValidationError,
-        errors: [new ErrorItem('must not contain NUL characters', field)],
-      });
-    }
+    if (metadata.type !== 'custom') rejectNulCharacters(value, metadata.data);
     return super.transform(value, metadata) as Promise<unknown>;
   }
 }

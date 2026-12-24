@@ -24,7 +24,9 @@ describe('EmailService', () => {
         });
     }
     service = new EmailService({
-      infrastructure: { resend: { apiKey: 're_key' } },
+      infrastructure: {
+        resend: { apiKey: 're_key', from: 'noreply@example.com' },
+      },
     } as TypedConfigService);
     service.onModuleInit();
   });
@@ -40,9 +42,10 @@ describe('EmailService', () => {
       templateName: 'verify-email',
       subject: 'Code',
       data: {
-        name: 'learner',
-        verificationLink: '123456',
-        expiresInMinutes: 5,
+        language: 'vi',
+        heading: 'Mã đăng nhập của bạn',
+        instruction: "Enter the code & don't share it",
+        code: '123456',
       },
     });
 
@@ -55,11 +58,16 @@ describe('EmailService', () => {
 
     await expect(send()).resolves.toEqual({ success: true });
 
-    expect(mockSend).toHaveBeenCalledWith(
-      expect.objectContaining({
-        to: ADDRESS,
-        html: expect.stringContaining('123456') as string,
-      }),
+    const [email] = mockSend.mock.calls[0] as [
+      { from: string; to: string; html: string; text: string },
+    ];
+    expect(email.from).toBe('noreply@example.com');
+    expect(email.to).toBe(ADDRESS);
+    expect(email.html).toContain('<p class="code">123456</p>');
+    expect(email.html.match(/123456/g)).toHaveLength(1);
+    expect(email.html).not.toMatch(/<a\b|<button|href=|mailto:/);
+    expect(email.text).toContain(
+      "Mã đăng nhập của bạn\n\nEnter the code & don't share it\n\n123456\n",
     );
     expect(logged.join('\n')).not.toContain(ADDRESS);
   });

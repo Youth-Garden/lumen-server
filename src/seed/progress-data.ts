@@ -5,7 +5,6 @@ export const progressData = {
     dailyGoalMinutes: 30,
     unlockedBadges: ['FIRST_LESSON_DONE', 'STREAK_3_DAYS'],
     streakFreezes: 2,
-    lastActivityDate: new Date(),
   },
   activities: [
     {

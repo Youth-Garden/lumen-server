@@ -27,4 +27,29 @@ describe('validationSchema', () => {
   ])('should reject a missing RESEND_API_KEY, given %p', (env) => {
     expect(failedKeys(env)).toContain('RESEND_API_KEY');
   });
+
+  it.each(['production', 'development'])(
+    'should need a sender address in %s when RESEND_API_KEY is set',
+    (nodeEnv) => {
+      const env = { NODE_ENV: nodeEnv, RESEND_API_KEY: 're_key' };
+
+      expect(failedKeys(env)).toContain('EMAIL_FROM');
+      expect(failedKeys({ ...env, EMAIL_FROM: '' })).toContain('EMAIL_FROM');
+      expect(failedKeys({ ...env, EMAIL_FROM: 'Lumen' })).toContain(
+        'EMAIL_FROM',
+      );
+      expect(
+        failedKeys({ ...env, EMAIL_FROM: 'noreply@example.com' }),
+      ).not.toContain('EMAIL_FROM');
+    },
+  );
+
+  it.each<Record<string, string>>([{}, { RESEND_API_KEY: '', EMAIL_FROM: '' }])(
+    'should not need a sender address in development without a key, given %p',
+    (env) => {
+      expect(failedKeys({ NODE_ENV: 'development', ...env })).not.toContain(
+        'EMAIL_FROM',
+      );
+    },
+  );
 });

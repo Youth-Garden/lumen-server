@@ -11,8 +11,9 @@ export class LearningProfileEntity extends BaseEntity {
   @Column({ type: 'int', default: 0 })
   streak: number;
 
-  @Column({ type: 'timestamp', nullable: true })
-  lastActivityDate: Date | null;
+  /** The learner's last active day, or a later day saved by a freeze. */
+  @Column({ type: 'date', nullable: true })
+  lastActivityDate: string | null;
 
   @Column({ type: 'int', default: 0 })
   totalPoints: number;

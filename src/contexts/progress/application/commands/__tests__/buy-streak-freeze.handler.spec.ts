@@ -9,7 +9,7 @@ describe('BuyStreakFreezeHandler', () => {
     const profile = LearningProfile.reconstitute(
       'user-1',
       1,
-      new Date(),
+      '2026-09-01',
       points,
       points,
       15,

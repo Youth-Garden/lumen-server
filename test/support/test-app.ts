@@ -8,7 +8,7 @@ import RedisMock from 'ioredis-mock';
 import { DataSource } from 'typeorm';
 import { createTestDatabase } from '../integration/support/test-database';
 
-type EmailPayload = { to: string; data: { verificationLink: string } };
+type EmailPayload = { to: string; data: { code: string } };
 
 export interface TestApp {
   app: NestFastifyApplication;
@@ -37,6 +37,7 @@ const testEnv = (databaseUrl: string): Record<string, string> => ({
   GOOGLE_CLIENT_ID: 'lumen-e2e.apps.googleusercontent.com',
   UPSTASH_REDIS_URL: 'redis://127.0.0.1:1',
   RESEND_API_KEY: 'unused-in-tests',
+  EMAIL_FROM: 'noreply@example.com',
   R2_ACCESS_KEY: 'unused',
   R2_SECRET_KEY: 'unused',
   R2_BUCKET_NAME: 'unused',
@@ -88,7 +89,7 @@ async function startApp(
     .overrideProvider(EmailService)
     .useValue({
       send: ({ to, data }: EmailPayload) => {
-        if (emails.accept) emails.codes.set(to, data.verificationLink);
+        if (emails.accept) emails.codes.set(to, data.code);
         return Promise.resolve({ success: emails.accept });
       },
     })

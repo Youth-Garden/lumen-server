@@ -13,6 +13,7 @@ import { LogoutCommand } from '../../application/commands/logout.command';
 import { RefreshTokenCommand } from '../../application/commands/refresh-token.command';
 import { SendEmailOtpCommand } from '../../application/commands/send-email-otp.command';
 import { UpdateProfileCommand } from '../../application/commands/update-profile.command';
+import { UpdateTimeZoneCommand } from '../../application/commands/update-time-zone.command';
 import { VerifyEmailOtpCommand } from '../../application/commands/verify-email-otp.command';
 import {
   SendEmailOtpDto,
@@ -20,6 +21,7 @@ import {
 } from '../../application/dtos/email-otp.dto';
 import { GoogleLoginDto } from '../../application/dtos/google-login.dto';
 import { UpdateProfileDto } from '../../application/dtos/update-profile.dto';
+import { UpdateTimeZoneDto } from '../../application/dtos/update-time-zone.dto';
 import { GetMeQuery } from '../../application/queries/get-me.query';
 import { GetMyAccessQuery } from '../../application/queries/get-my-access.query';
 import { ListSessionsQuery } from '../../application/queries/list-sessions.query';
@@ -29,6 +31,7 @@ import {
 } from '../../application/responses/auth-tokens.response.dto';
 import { MyAccessResponseDto } from '../../application/responses/my-access.response.dto';
 import { SessionResponseDto } from '../../application/responses/session.response.dto';
+import { TimeZoneResponseDto } from '../../application/responses/time-zone.response.dto';
 import { UserResponseDto } from '../../application/responses/user.response.dto';
 
 @ApiTags('IAM')
@@ -53,7 +56,7 @@ export class IamController {
   @ApiResponse({ status: 503, description: 'The email could not be sent.' })
   async sendEmailOtp(@Body() dto: SendEmailOtpDto): Promise<void> {
     await this.commandBus.execute<SendEmailOtpCommand, void>(
-      new SendEmailOtpCommand(dto.email),
+      new SendEmailOtpCommand(dto.email, dto.language),
     );
   }
 
@@ -238,6 +241,23 @@ export class IamController {
   ): Promise<UserResponseDto> {
     return this.commandBus.execute<UpdateProfileCommand, UserResponseDto>(
       new UpdateProfileCommand(userId, dto.fullName, dto.avatarUrl, dto.phone),
+    );
+  }
+
+  @Put('time-zone')
+  @SignedIn()
+  @ApiOperation({
+    summary: 'Set the time zone that decides the days of the learner',
+  })
+  @ApiBody({ type: UpdateTimeZoneDto })
+  @ApiResponse({ status: 200, type: TimeZoneResponseDto })
+  @ApiResponse({ status: 400, description: 'Validation error.' })
+  async updateTimeZone(
+    @CurrentUser() userId: string,
+    @Body() dto: UpdateTimeZoneDto,
+  ): Promise<TimeZoneResponseDto> {
+    return this.commandBus.execute<UpdateTimeZoneCommand, TimeZoneResponseDto>(
+      new UpdateTimeZoneCommand(userId, dto.timeZone, dto.mode),
     );
   }
 }

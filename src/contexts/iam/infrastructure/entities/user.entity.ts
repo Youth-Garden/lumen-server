@@ -1,6 +1,8 @@
 import { Column, Entity, OneToMany } from 'typeorm';
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
+import { DEFAULT_TIME_ZONE } from '../../../../shared/constants/time-zone.constants';
+import { TimeZoneMode } from '../../domain/enums/time-zone-mode.enum';
 import { UserRoleEntity } from './user-role.entity';
 
 @Entity('iam_users')
@@ -25,6 +27,12 @@ export class UserEntity extends BaseEntity {
 
   @Column({ type: 'uuid', nullable: true })
   planId: string | null;
+
+  @Column({ type: 'varchar', length: 64, default: DEFAULT_TIME_ZONE })
+  timeZone: string;
+
+  @Column({ type: 'varchar', length: 6, default: TimeZoneMode.AUTO })
+  timeZoneMode: TimeZoneMode;
 
   @Column({ type: 'timestamp', nullable: true })
   lockedAt: Date | null;

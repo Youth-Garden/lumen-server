@@ -1,7 +1,7 @@
 import { Inject } from '@nestjs/common';
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
-import { startOfWeek } from '../../../../shared/utils';
+import { startOfServerWeek } from '../../../../shared/utils';
 import { LeaderboardPeriodEnum } from '../../domain/enums/progress.enum';
 import { LEADERBOARD_REPOSITORY } from '../ports/leaderboard.repository';
 import type { ILeaderboardRepository } from '../ports/leaderboard.repository';
@@ -23,7 +23,7 @@ export class GetLeaderboardHandler implements IQueryHandler<
     const result =
       period === LeaderboardPeriodEnum.WEEKLY
         ? await this.leaderboardRepo.findSince(
-            startOfWeek(new Date()),
+            startOfServerWeek(new Date()),
             userId,
             page,
             limit,

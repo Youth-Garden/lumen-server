@@ -4,6 +4,7 @@ import { UserRoleEntity } from '../../contexts/iam/infrastructure/entities/user-
 import { UserEntity } from '../../contexts/iam/infrastructure/entities/user.entity';
 import { MaterialEntity } from '../../contexts/material/infrastructure/entities/material.entity';
 import { TranscriptEntity } from '../../contexts/material/infrastructure/entities/transcript.entity';
+import { toDayInZone } from '../../shared/utils';
 import { ActivityEntity } from '../../contexts/progress/infrastructure/entities/activity.entity';
 import { LearningProfileEntity } from '../../contexts/progress/infrastructure/entities/learning-profile.entity';
 import { materialMockData } from '../material-data';
@@ -103,17 +104,23 @@ async function seedLearnerProgress(manager: EntityManager): Promise<void> {
     return;
   }
   await profiles.save(
-    profiles.create({ userId: learner.id, ...progressData.learningProfile }),
+    profiles.create({
+      ...progressData.learningProfile,
+      userId: learner.id,
+      lastActivityDate: toDayInZone(new Date(), learner.timeZone),
+    }),
   );
   const activities = manager.getRepository(ActivityEntity);
   await activities.save(
-    progressData.activities.map((activity, index) =>
-      activities.create({
+    progressData.activities.map((activity, index) => {
+      const timestamp = new Date(Date.now() - index * ACTIVITY_SPACING_MS);
+      return activities.create({
         ...activity,
         userId: learner.id,
-        timestamp: new Date(Date.now() - index * ACTIVITY_SPACING_MS),
-      }),
-    ),
+        timestamp,
+        localDate: toDayInZone(timestamp, learner.timeZone),
+      });
+    }),
   );
   console.log(
     `Demo progress: 1 profile and ${progressData.activities.length} activities added.`,

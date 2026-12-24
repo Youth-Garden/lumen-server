@@ -7,6 +7,7 @@ import {
   Session,
   SessionMetadata,
 } from '../../domain/repositories/user.repository.interface';
+import { TimeZoneMode } from '../../domain/enums/time-zone-mode.enum';
 import { User } from '../../domain/entities/user.entity';
 import { UserEntity } from '../entities/user.entity';
 import { SessionEntity } from '../entities/session.entity';
@@ -39,6 +40,8 @@ export class UserRepository
       ormEntity.phone,
       ormEntity.lockedAt !== null,
       ormEntity.isDeleted(),
+      ormEntity.timeZone,
+      ormEntity.timeZoneMode,
     );
   }
 
@@ -69,6 +72,14 @@ export class UserRepository
 
     await this.userRepository.save(ormEntity);
     return user;
+  }
+
+  async updateTimeZone(
+    userId: string,
+    timeZone: string,
+    mode: TimeZoneMode,
+  ): Promise<void> {
+    await this.userRepository.update(userId, { timeZone, timeZoneMode: mode });
   }
 
   async createSession(
