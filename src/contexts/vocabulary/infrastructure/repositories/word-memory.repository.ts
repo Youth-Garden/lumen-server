@@ -13,6 +13,7 @@ import { MemoryStateEntity } from '../entities/memory-state.entity';
 import { ReviewLogEntity } from '../entities/review-log.entity';
 import { WordEntity } from '../entities/word.entity';
 import { visibleFolderCondition } from './folder-visibility';
+import { toMemoryState } from './memory-state.mapper';
 
 @Injectable()
 export class WordMemoryRepository implements IWordMemoryRepository {
@@ -109,7 +110,7 @@ export class WordMemoryRepository implements IWordMemoryRepository {
         const entity = stateByWord.get(wordId);
         const snapshot = entity
           ? {
-              state: toState(entity),
+              state: toMemoryState(entity),
               resetAt: entity.resetAt,
               origin: entity.origin,
             }
@@ -172,35 +173,6 @@ function pick(words: Map<string, WordMemory>, wordId: string): WordMemory {
   const word = words.get(wordId);
   if (!word) throw new Error(`The memory of word ${wordId} was not loaded.`);
   return word;
-}
-
-function toState(entity: MemoryStateEntity) {
-  const {
-    stage,
-    stability,
-    stabilityFast,
-    difficulty,
-    intervalDays,
-    dueAt,
-    lastReviewedAt,
-    learningStep,
-    reps,
-    lapses,
-    level,
-  } = entity;
-  return {
-    stage,
-    stability,
-    stabilityFast,
-    difficulty,
-    intervalDays,
-    dueAt,
-    lastReviewedAt,
-    learningStep,
-    reps,
-    lapses,
-    level,
-  };
 }
 
 function toReview(log: ReviewLogEntity): Review {

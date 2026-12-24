@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { isUUID } from 'class-validator';
-import { Repository, SelectQueryBuilder } from 'typeorm';
+import { Repository } from 'typeorm';
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
 import type { IVocabularyQueryRepository } from '../../application/ports/vocabulary-query.repository';
 import { DueWordResponseDto } from '../../application/responses/due-word.response.dto';
@@ -23,6 +22,7 @@ import {
 import { isCefrLevelEstimated } from '../../domain/types/word-source.type';
 import { FlashcardEntity } from '../entities/flashcard.entity';
 import { visibleFolderCondition } from './folder-visibility';
+import { filterByTopic } from './topic-filter';
 import { FolderEntity } from '../entities/folder.entity';
 import { TopicEntity } from '../entities/topic.entity';
 import { UserProgressEntity } from '../entities/user-progress.entity';
@@ -47,25 +47,6 @@ function parseI18nNullableValue(value: unknown): I18nString | null {
   if (value === null || value === undefined) return null;
   const res = toI18nString(value);
   return Object.keys(res).length > 0 ? res : null;
-}
-
-function filterByTopic(
-  query: SelectQueryBuilder<FlashcardEntity>,
-  folderId: string,
-  topic: string,
-): void {
-  if (isUUID(topic)) {
-    query.andWhere('flashcard.topicId = :topic', { topic });
-    return;
-  }
-  query.andWhere(
-    `flashcard.topicId IN (
-        SELECT t.id FROM vocab_topics t
-        WHERE t."folderId" = :folderId
-          AND (t.name->>'en' = :topic OR t.name->>'vi' = :topic)
-      )`,
-    { topic, folderId },
-  );
 }
 
 @Injectable()
