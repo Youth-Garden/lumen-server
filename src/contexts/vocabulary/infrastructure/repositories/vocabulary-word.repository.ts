@@ -1,5 +1,5 @@
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
-import { isUniqueViolation } from '../../../../shared/infrastructure/database/unique-violation';
+import { isConstraintViolation } from '../../../../shared/infrastructure/database/constraint-violation';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
@@ -139,7 +139,7 @@ export class VocabularyWordRepository
         await manager.save(examples);
       });
     } catch (error) {
-      if (isUniqueViolation(error, TERM_UNIQUE_INDEX)) {
+      if (isConstraintViolation(error, TERM_UNIQUE_INDEX)) {
         throw new AppException(VocabEx.WordAlreadyExists);
       }
       throw error;

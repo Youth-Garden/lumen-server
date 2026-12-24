@@ -1,5 +1,5 @@
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
-import { isUniqueViolation } from '../../../../shared/infrastructure/database/unique-violation';
+import { isConstraintViolation } from '../../../../shared/infrastructure/database/constraint-violation';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
@@ -11,6 +11,7 @@ import { visibleFolderCondition } from './folder-visibility';
 import { FlashcardEntity } from '../entities/flashcard.entity';
 
 const FOLDER_WORD_UNIQUE_INDEX = 'idx_flashcards_folder_word';
+const FOLDER_FOREIGN_KEY = 'FK_5d123929907ba4af15016bf2d4b';
 
 @Injectable()
 export class FlashcardRepository
@@ -69,8 +70,11 @@ export class FlashcardRepository
     try {
       await this.repo.save(entity);
     } catch (error) {
-      if (isUniqueViolation(error, FOLDER_WORD_UNIQUE_INDEX)) {
+      if (isConstraintViolation(error, FOLDER_WORD_UNIQUE_INDEX)) {
         throw new AppException(VocabEx.FlashcardAlreadyExists);
+      }
+      if (isConstraintViolation(error, FOLDER_FOREIGN_KEY)) {
+        throw new AppException(VocabEx.FolderNotFound);
       }
       throw error;
     }

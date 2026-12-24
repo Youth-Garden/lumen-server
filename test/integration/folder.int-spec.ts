@@ -2,7 +2,9 @@ import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
+import { setTimeout as delay } from 'timers/promises';
 import { DataSource } from 'typeorm';
+import { CreateFlashcardCommand } from '../../src/contexts/vocabulary/application/commands/create-flashcard.command';
 import { CreateFolderCommand } from '../../src/contexts/vocabulary/application/commands/create-folder.command';
 import { DeleteFlashcardCommand } from '../../src/contexts/vocabulary/application/commands/delete-flashcard.command';
 import { DeleteFolderCommand } from '../../src/contexts/vocabulary/application/commands/delete-folder.command';
@@ -71,6 +73,19 @@ describe('Folders on Postgres', () => {
         new GetFolderByIdQuery(folderId, userId),
       );
 
+  const waitForBlockedQuery = async (): Promise<void> => {
+    const deadline = Date.now() + 5000;
+    while (Date.now() < deadline) {
+      const rows = await dataSource.query<unknown[]>(
+        `SELECT 1 FROM pg_stat_activity
+         WHERE datname = current_database() AND wait_event_type = 'Lock'`,
+      );
+      if (rows.length > 0) return;
+      await delay(20);
+    }
+    throw new Error('No query was blocked by the open transaction.');
+  };
+
   it('should keep the description when only the name changes', async () => {
     await update({ en: 'Trips' });
 
@@ -130,5 +145,29 @@ describe('Folders on Postgres', () => {
     expect(
       await dataSource.getRepository(WordEntity).existsBy({ id: removed.id }),
     ).toBe(true);
+  });
+
+  it('should report a missing folder when it is deleted while a word is being added', async () => {
+    const word = await dataSource
+      .getRepository(WordEntity)
+      .save({ term: 'passport' });
+    const cards = dataSource.getRepository(FlashcardEntity);
+    const deletion = dataSource.createQueryRunner();
+    await deletion.startTransaction();
+    await deletion.manager.delete(FolderEntity, { id: folderId });
+
+    const addition = commandBus.execute(
+      new CreateFlashcardCommand(folderId, word.id, userId),
+    );
+    const outcome = expect(addition).rejects.toMatchObject({
+      code: VocabEx.FolderNotFound.code,
+      httpStatus: 404,
+    });
+    await waitForBlockedQuery();
+    await deletion.commitTransaction();
+    await deletion.release();
+
+    await outcome;
+    expect(await cards.existsBy({ folderId })).toBe(false);
   });
 });
