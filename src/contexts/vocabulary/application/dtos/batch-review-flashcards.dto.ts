@@ -5,10 +5,14 @@ import {
   IsOptional,
   IsArray,
   ValidateNested,
+  ArrayMaxSize,
   ArrayMinSize,
+  ArrayUnique,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+const MAX_REVIEW_BATCH_SIZE = 500;
 
 export class ReviewFlashcardItemDto {
   @ApiProperty({ example: '123e4567-e89b-12d3-a456-426614174000' })
@@ -16,13 +20,12 @@ export class ReviewFlashcardItemDto {
   @IsNotEmpty()
   flashcardId: string;
 
-  @ApiPropertyOptional({
+  @ApiProperty({
     example: true,
     description: 'Whether the user answered correctly',
   })
-  @IsOptional()
   @IsBoolean()
-  isCorrect?: boolean;
+  isCorrect: boolean;
 
   @ApiPropertyOptional({
     example: false,
@@ -56,9 +59,15 @@ export class BatchReviewFlashcardsDto {
   @ApiProperty({
     type: [ReviewFlashcardItemDto],
     description: 'List of flashcard reviews to record in batch',
+    minItems: 1,
+    maxItems: MAX_REVIEW_BATCH_SIZE,
   })
   @IsArray()
   @ArrayMinSize(1)
+  @ArrayMaxSize(MAX_REVIEW_BATCH_SIZE)
+  @ArrayUnique((review?: ReviewFlashcardItemDto) => review?.flashcardId, {
+    message: 'each flashcardId must appear only once',
+  })
   @ValidateNested({ each: true })
   @Type(() => ReviewFlashcardItemDto)
   reviews: ReviewFlashcardItemDto[];

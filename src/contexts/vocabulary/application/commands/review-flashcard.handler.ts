@@ -33,8 +33,11 @@ export class ReviewFlashcardHandler implements ICommandHandler<
       userId,
     } = command;
 
-    const flashcard = await this.flashcardRepo.findById(flashcardId);
-    if (!flashcard) {
+    const flashcards = await this.flashcardRepo.findVisibleByIds(
+      [flashcardId],
+      userId,
+    );
+    if (!flashcards.has(flashcardId)) {
       throw new AppException(VocabEx.FlashcardNotFound);
     }
 

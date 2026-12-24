@@ -16,6 +16,7 @@ import {
   VocabularyOverviewResponseDto,
 } from '../../application/responses/vocabulary-overview.response.dto';
 import { FlashcardEntity } from '../entities/flashcard.entity';
+import { visibleFolderCondition } from './folder-visibility';
 import { FolderEntity } from '../entities/folder.entity';
 import { TopicEntity } from '../entities/topic.entity';
 import { UserProgressEntity } from '../entities/user-progress.entity';
@@ -23,6 +24,9 @@ import { UserProgressEntity } from '../entities/user-progress.entity';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
 import { toI18nString } from '../../../../shared/utils';
+
+const DUE_PROGRESS_CONDITION =
+  '((progress.level >= 1 OR progress.learningStep >= 5 OR progress.lastReviewedAt IS NOT NULL) AND (progress.nextReviewAt <= :now OR progress.isWilted = true))';
 
 function parseI18nValue(value: unknown): I18nString {
   return toI18nString(value);
@@ -79,10 +83,9 @@ export class VocabularyQueryRepository
       .setParameter('now', new Date());
 
     if (validUserId) {
-      queryBuilder.where(
-        'folder.authorId = :userId OR folder.category IS NOT NULL OR folder.isSystem = true',
-        { userId: validUserId },
-      );
+      queryBuilder.where(visibleFolderCondition('folder'), {
+        userId: validUserId,
+      });
     } else {
       queryBuilder.where(
         'folder.category IS NOT NULL OR folder.isSystem = true',
@@ -192,10 +195,10 @@ export class VocabularyQueryRepository
       .addGroupBy('folder.authorId');
 
     if (validUserId) {
-      qb.where(
-        'folder.id = :id AND (folder.authorId = :userId OR folder.category IS NOT NULL OR folder.isSystem = true)',
-        { id, userId: validUserId },
-      );
+      qb.where(`folder.id = :id AND ${visibleFolderCondition('folder')}`, {
+        id,
+        userId: validUserId,
+      });
     } else {
       qb.where(
         'folder.id = :id AND (folder.category IS NOT NULL OR folder.isSystem = true)',
@@ -305,9 +308,10 @@ export class VocabularyQueryRepository
   }
 
   async findAllTopics(
-    search?: string,
-    page = 1,
-    limit = 20,
+    userId: string,
+    search: string | undefined,
+    page: number,
+    limit: number,
   ): Promise<FolderTopicResponseDto[]> {
     const qb = this.topicRepo
       .createQueryBuilder('topic')
@@ -326,6 +330,7 @@ export class VocabularyQueryRepository
         'folder.name AS "folderName"',
         'COUNT(flashcard.id)::int AS count',
       ])
+      .where(visibleFolderCondition('folder'), { userId })
       .groupBy('topic.id')
       .addGroupBy('topic.name::text')
       .addGroupBy('topic."imageUrl"')
@@ -334,10 +339,11 @@ export class VocabularyQueryRepository
       .addGroupBy('folder.name::text')
       .addGroupBy('topic.created_at')
       .orderBy('topic."orderIndex"', 'ASC')
-      .addOrderBy('topic.created_at', 'ASC');
+      .addOrderBy('topic.created_at', 'ASC')
+      .addOrderBy('topic.id', 'ASC');
 
     if (search && search.trim()) {
-      qb.where(
+      qb.andWhere(
         "(topic.name->>'en' ILIKE :search OR topic.name->>'vi' ILIKE :search OR folder.name->>'en' ILIKE :search OR folder.name->>'vi' ILIKE :search)",
         { search: `%${search.trim()}%` },
       );
@@ -484,7 +490,8 @@ export class VocabularyQueryRepository
         'progress',
         'progress.userId = :userId',
         { userId: validUserId },
-      );
+      )
+      .where(visibleFolderCondition('folder'));
 
     if (validFolderId) {
       queryBuilder.andWhere('folder.id = :folderId', {
@@ -502,13 +509,13 @@ export class VocabularyQueryRepository
         .addOrderBy('progress.nextReviewAt', 'ASC', 'NULLS FIRST');
     } else {
       queryBuilder.andWhere(
-        'progress.id IS NOT NULL AND (progress.level >= 1 OR progress."learningStep" >= 5 OR progress."lastReviewedAt" IS NOT NULL) AND (progress.nextReviewAt <= :now OR progress.isWilted = true)',
+        `progress.id IS NOT NULL AND ${DUE_PROGRESS_CONDITION}`,
         { now: new Date() },
       );
       queryBuilder.orderBy('progress.nextReviewAt', 'ASC');
     }
 
-    queryBuilder.skip(offset).take(limit);
+    queryBuilder.addOrderBy('flashcard.id', 'ASC').skip(offset).take(limit);
 
     const flashcards = await queryBuilder.getMany();
     const now = new Date();
@@ -571,7 +578,10 @@ export class VocabularyQueryRepository
       .select('progress.level', 'level')
       .addSelect('progress.learningStep', 'learningStep')
       .addSelect('COUNT(DISTINCT progress.flashcardId)::int', 'count')
+      .innerJoin('progress.flashcard', 'flashcard')
+      .innerJoin('flashcard.folder', 'folder')
       .where('progress.userId = :userId', { userId: validUserId })
+      .andWhere(visibleFolderCondition('folder'))
       .groupBy('progress.level')
       .addGroupBy('progress.learningStep')
       .getRawMany<{
@@ -620,9 +630,11 @@ export class VocabularyQueryRepository
     const missedRaw = await this.progressRepo
       .createQueryBuilder('progress')
       .innerJoin('progress.flashcard', 'flashcard')
+      .innerJoin('flashcard.folder', 'folder')
       .innerJoin('flashcard.word', 'word')
       .leftJoin('word.definitions', 'definition')
       .where('progress.userId = :userId', { userId: validUserId })
+      .andWhere(visibleFolderCondition('folder'))
       .andWhere('(progress.isWilted = true OR progress.masteryScore < 60)')
       .select([
         'flashcard.id AS flashcard_id',
@@ -688,10 +700,11 @@ export class VocabularyQueryRepository
 
     const dueCountRaw = await this.progressRepo
       .createQueryBuilder('progress')
+      .innerJoin('progress.flashcard', 'flashcard')
+      .innerJoin('flashcard.folder', 'folder')
       .where('progress.userId = :userId', { userId: validUserId })
-      .andWhere('(progress.nextReviewAt <= :now OR progress.isWilted = true)', {
-        now: new Date(),
-      })
+      .andWhere(visibleFolderCondition('folder'))
+      .andWhere(DUE_PROGRESS_CONDITION, { now: new Date() })
       .getCount();
 
     return new VocabularyOverviewResponseDto(

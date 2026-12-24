@@ -6,6 +6,7 @@ import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 import type { IFlashcardRepository } from '../../domain/repositories/flashcard.repository.interface';
 import { Flashcard } from '../../domain/aggregates/flashcard.aggregate';
+import { visibleFolderCondition } from './folder-visibility';
 import { FlashcardEntity } from '../entities/flashcard.entity';
 
 const FOLDER_WORD_UNIQUE_INDEX = 'idx_flashcards_folder_word';
@@ -38,9 +39,16 @@ export class FlashcardRepository
     return Flashcard.restore(entity.id, entity.folderId, entity.wordId);
   }
 
-  async findManyByIds(ids: string[]): Promise<Map<string, Flashcard>> {
-    if (ids.length === 0) return new Map();
-    const entities = await this.repo.find({ where: { id: In(ids) } });
+  async findVisibleByIds(
+    ids: string[],
+    userId: string,
+  ): Promise<Map<string, Flashcard>> {
+    const entities = await this.repo
+      .createQueryBuilder('flashcard')
+      .innerJoin('flashcard.folder', 'folder')
+      .where({ id: In(ids) })
+      .andWhere(visibleFolderCondition('folder'), { userId })
+      .getMany();
     const result = new Map<string, Flashcard>();
     for (const entity of entities) {
       result.set(

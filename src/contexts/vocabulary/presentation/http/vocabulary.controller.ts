@@ -225,10 +225,16 @@ export class VocabularyController {
   })
   @ApiResponse({ type: [FolderTopicResponseDto], status: 200 })
   async listAllTopics(
+    @CurrentUser() userId: string,
     @Query() queryDto: ListTopicsDto,
   ): Promise<FolderTopicResponseDto[]> {
     return this.queryBus.execute<ListAllTopicsQuery, FolderTopicResponseDto[]>(
-      new ListAllTopicsQuery(queryDto.search, queryDto.page, queryDto.limit),
+      new ListAllTopicsQuery(
+        userId,
+        queryDto.search,
+        queryDto.page,
+        queryDto.limit,
+      ),
     );
   }
 

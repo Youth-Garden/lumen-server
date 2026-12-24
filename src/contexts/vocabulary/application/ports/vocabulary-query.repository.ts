@@ -22,9 +22,10 @@ export interface IVocabularyQueryRepository {
     userId: string,
   ): Promise<FolderTopicResponseDto[]>;
   findAllTopics(
-    search?: string,
-    page?: number,
-    limit?: number,
+    userId: string,
+    search: string | undefined,
+    page: number,
+    limit: number,
   ): Promise<FolderTopicResponseDto[]>;
   findFlashcardsByFolderAndTopic(
     folderId: string,

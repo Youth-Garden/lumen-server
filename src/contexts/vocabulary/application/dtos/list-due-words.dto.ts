@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsBoolean, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsOptional, IsUUID } from 'class-validator';
 import { PaginationDto } from '../../../../shared/presentation/dtos/pagination.dto';
 
 export class ListDueWordsDto extends PaginationDto {
@@ -8,7 +8,7 @@ export class ListDueWordsDto extends PaginationDto {
     description: 'Filter due words by specific folder ID',
   })
   @IsOptional()
-  @IsString()
+  @IsUUID()
   folderId?: string;
 
   @ApiPropertyOptional({

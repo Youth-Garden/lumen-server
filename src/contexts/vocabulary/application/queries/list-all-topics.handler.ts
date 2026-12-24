@@ -17,6 +17,7 @@ export class ListAllTopicsHandler implements IQueryHandler<
 
   async execute(query: ListAllTopicsQuery): Promise<FolderTopicResponseDto[]> {
     return this.vocabularyQueryRepository.findAllTopics(
+      query.userId,
       query.search,
       query.page,
       query.limit,

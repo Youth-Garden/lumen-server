@@ -31,7 +31,7 @@ describe('Folder write access', () => {
   };
   const flashcardRepo = {
     findById: jest.fn(),
-    findManyByIds: jest.fn(),
+    findVisibleByIds: jest.fn(),
     findByFolderAndWord: jest.fn(),
     save: jest.fn(),
     delete: jest.fn(),

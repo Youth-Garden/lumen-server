@@ -1,6 +1,8 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsInt, IsOptional, IsString, Min, IsEnum } from 'class-validator';
+import { IsInt, IsOptional, IsString, Max, Min, IsEnum } from 'class-validator';
+
+export const MAX_PAGE_LIMIT = 500;
 
 export enum SortOrder {
   ASC = 'ASC',
@@ -22,12 +24,14 @@ export class PaginationDto {
   @ApiPropertyOptional({
     description: 'Number of items per page',
     minimum: 1,
+    maximum: MAX_PAGE_LIMIT,
     default: 20,
   })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)
+  @Max(MAX_PAGE_LIMIT)
   limit: number = 20;
 }
 

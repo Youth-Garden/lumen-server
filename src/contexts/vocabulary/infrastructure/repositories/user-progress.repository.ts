@@ -43,6 +43,17 @@ export class UserProgressRepository
   }
 
   async save(progress: UserProgress): Promise<void> {
+    await this.repo.save(this.toEntity(progress));
+  }
+
+  async saveAll(progresses: UserProgress[]): Promise<void> {
+    await this.repo.save(
+      progresses.map((progress) => this.toEntity(progress)),
+      { transaction: true },
+    );
+  }
+
+  private toEntity(progress: UserProgress): UserProgressEntity {
     const entity = new UserProgressEntity();
     entity.id = progress.id;
     entity.userId = progress.userId;
@@ -55,7 +66,7 @@ export class UserProgressRepository
     entity.intervalDays = progress.intervalDays;
     entity.lastReviewedAt = progress.lastReviewedAt;
     entity.nextReviewAt = progress.nextReviewAt;
-    await this.repo.save(entity);
+    return entity;
   }
 
   private toAggregate(entity: UserProgressEntity): UserProgress {

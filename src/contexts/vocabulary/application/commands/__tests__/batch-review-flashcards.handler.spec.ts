@@ -2,6 +2,8 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { EventBus } from '@nestjs/cqrs';
 import { BatchReviewFlashcardsHandler } from '../batch-review-flashcards.handler';
 import { BatchReviewFlashcardsCommand } from '../batch-review-flashcards.command';
+import { AppException } from '../../../../../shared/domain/exceptions';
+import { VocabEx } from '../../../domain/exceptions/vocabulary.exception';
 import { USER_PROGRESS_REPOSITORY } from '../../../domain/repositories/user-progress.repository.interface';
 import { FLASHCARD_REPOSITORY } from '../../../domain/repositories/flashcard.repository.interface';
 
@@ -9,16 +11,16 @@ describe('BatchReviewFlashcardsHandler', () => {
   let handler: BatchReviewFlashcardsHandler;
 
   const mockFlashcardRepo = {
-    findManyByIds: jest.fn(),
+    findVisibleByIds: jest.fn(),
   };
 
   const mockProgressRepo = {
     findManyByUserAndFlashcards: jest.fn(),
-    save: jest.fn(),
+    saveAll: jest.fn(),
   };
 
   const mockEventBus = {
-    publish: jest.fn(),
+    publishAll: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -46,61 +48,65 @@ describe('BatchReviewFlashcardsHandler', () => {
     jest.clearAllMocks();
   });
 
-  it('should do nothing if reviews list is empty', async () => {
-    const command = new BatchReviewFlashcardsCommand([], 'user-123');
+  const review = (flashcardId: string, isCorrect: boolean) => ({
+    flashcardId,
+    isCorrect,
+  });
+  const command = new BatchReviewFlashcardsCommand(
+    [review('card-1', true), review('card-2', false)],
+    'user-123',
+  );
+
+  it('should save every card at once and publish one event per card', async () => {
+    mockFlashcardRepo.findVisibleByIds.mockResolvedValue(
+      new Map([
+        ['card-1', {}],
+        ['card-2', {}],
+      ]),
+    );
+    mockProgressRepo.findManyByUserAndFlashcards.mockResolvedValue(new Map());
 
     await handler.execute(command);
 
-    expect(mockFlashcardRepo.findManyByIds).not.toHaveBeenCalled();
-    expect(mockProgressRepo.findManyByUserAndFlashcards).not.toHaveBeenCalled();
-    expect(mockProgressRepo.save).not.toHaveBeenCalled();
-    expect(mockEventBus.publish).not.toHaveBeenCalled();
-  });
-
-  it('should process batch items, skip missing cards, save progress and publish events', async () => {
-    const cardMap = new Map([
-      ['card-valid-1', { id: 'card-valid-1' }],
-      ['card-valid-2', { id: 'card-valid-2' }],
-    ]);
-    mockFlashcardRepo.findManyByIds.mockResolvedValue(cardMap);
-    mockProgressRepo.findManyByUserAndFlashcards.mockResolvedValue(new Map());
-    mockProgressRepo.save.mockResolvedValue(undefined);
-
-    const command = new BatchReviewFlashcardsCommand(
-      [
-        {
-          flashcardId: 'card-valid-1',
-          isCorrect: true,
-          isFastTrackKnown: false,
-          isFastTrackTempMemory: false,
-          isResetToUnlearned: false,
-        },
-        {
-          flashcardId: 'card-missing',
-          isCorrect: true,
-          isFastTrackKnown: false,
-          isFastTrackTempMemory: false,
-          isResetToUnlearned: false,
-        },
-        {
-          flashcardId: 'card-valid-2',
-          isCorrect: false,
-          isFastTrackKnown: false,
-          isFastTrackTempMemory: false,
-          isResetToUnlearned: false,
-        },
-      ],
+    expect(mockFlashcardRepo.findVisibleByIds).toHaveBeenCalledWith(
+      ['card-1', 'card-2'],
       'user-123',
     );
+    expect(mockProgressRepo.saveAll).toHaveBeenCalledTimes(1);
+    expect(mockProgressRepo.saveAll).toHaveBeenCalledWith([
+      expect.objectContaining({ flashcardId: 'card-1' }),
+      expect.objectContaining({ flashcardId: 'card-2' }),
+    ]);
+    expect(mockEventBus.publishAll).toHaveBeenCalledWith([
+      expect.objectContaining({ flashcardId: 'card-1' }),
+      expect.objectContaining({ flashcardId: 'card-2' }),
+    ]);
+  });
 
-    await handler.execute(command);
-
-    expect(mockFlashcardRepo.findManyByIds).toHaveBeenCalledTimes(1);
-    expect(mockProgressRepo.findManyByUserAndFlashcards).toHaveBeenCalledTimes(
-      1,
+  it('should save nothing when one card is missing or not visible', async () => {
+    mockFlashcardRepo.findVisibleByIds.mockResolvedValue(
+      new Map([['card-1', {}]]),
     );
-    // Only 2 valid cards should be saved
-    expect(mockProgressRepo.save).toHaveBeenCalledTimes(2);
-    expect(mockEventBus.publish).toHaveBeenCalledTimes(2);
+    mockProgressRepo.findManyByUserAndFlashcards.mockResolvedValue(new Map());
+
+    await expect(handler.execute(command)).rejects.toThrow(
+      new AppException(VocabEx.FlashcardNotFound),
+    );
+    expect(mockProgressRepo.saveAll).not.toHaveBeenCalled();
+    expect(mockEventBus.publishAll).not.toHaveBeenCalled();
+  });
+
+  it('should publish nothing when saving fails', async () => {
+    mockFlashcardRepo.findVisibleByIds.mockResolvedValue(
+      new Map([
+        ['card-1', {}],
+        ['card-2', {}],
+      ]),
+    );
+    mockProgressRepo.findManyByUserAndFlashcards.mockResolvedValue(new Map());
+    mockProgressRepo.saveAll.mockRejectedValueOnce(new Error('db down'));
+
+    await expect(handler.execute(command)).rejects.toThrow('db down');
+    expect(mockEventBus.publishAll).not.toHaveBeenCalled();
   });
 });

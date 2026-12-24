@@ -6,6 +6,8 @@ import type { IFlashcardRepository } from '../../domain/repositories/flashcard.r
 import { FLASHCARD_REPOSITORY } from '../../domain/repositories/flashcard.repository.interface';
 import type { IUserProgressRepository } from '../../domain/repositories/user-progress.repository.interface';
 import { USER_PROGRESS_REPOSITORY } from '../../domain/repositories/user-progress.repository.interface';
+import { AppException } from '../../../../shared/domain/exceptions';
+import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 import { BatchReviewFlashcardsCommand } from './batch-review-flashcards.command';
 
 @CommandHandler(BatchReviewFlashcardsCommand)
@@ -23,16 +25,18 @@ export class BatchReviewFlashcardsHandler implements ICommandHandler<
 
   async execute(command: BatchReviewFlashcardsCommand): Promise<void> {
     const { reviews, userId } = command;
-    if (!reviews || reviews.length === 0) return;
-
     const flashcardIds = reviews.map((r) => r.flashcardId);
 
     const [flashcards, progressMap] = await Promise.all([
-      this.flashcardRepo.findManyByIds(flashcardIds),
+      this.flashcardRepo.findVisibleByIds(flashcardIds, userId),
       this.progressRepo.findManyByUserAndFlashcards(userId, flashcardIds),
     ]);
 
-    for (const item of reviews) {
+    if (flashcardIds.some((id) => !flashcards.has(id))) {
+      throw new AppException(VocabEx.FlashcardNotFound);
+    }
+
+    const updatedProgresses = reviews.map((item) => {
       const {
         flashcardId,
         isCorrect,
@@ -40,8 +44,6 @@ export class BatchReviewFlashcardsHandler implements ICommandHandler<
         isFastTrackTempMemory,
         isResetToUnlearned,
       } = item;
-
-      if (!flashcards.has(flashcardId)) continue;
 
       const progress =
         progressMap.get(flashcardId) ??
@@ -55,11 +57,16 @@ export class BatchReviewFlashcardsHandler implements ICommandHandler<
         progress.reviewWrong();
       }
 
-      await this.progressRepo.save(progress);
+      return progress;
+    });
 
-      this.eventBus.publish(
-        new FlashcardReviewedEvent(userId, flashcardId, isCorrect ? 1 : 0),
-      );
-    }
+    await this.progressRepo.saveAll(updatedProgresses);
+
+    this.eventBus.publishAll(
+      reviews.map(
+        ({ flashcardId, isCorrect }) =>
+          new FlashcardReviewedEvent(userId, flashcardId, isCorrect ? 1 : 0),
+      ),
+    );
   }
 }

@@ -12,7 +12,7 @@ describe('ReviewFlashcardHandler', () => {
   let handler: ReviewFlashcardHandler;
 
   const mockFlashcardRepo = {
-    findById: jest.fn(),
+    findVisibleByIds: jest.fn(),
   };
 
   const mockProgressRepo = {
@@ -48,7 +48,7 @@ describe('ReviewFlashcardHandler', () => {
   });
 
   it('should throw FlashcardNotFound exception when flashcard does not exist', async () => {
-    mockFlashcardRepo.findById.mockResolvedValue(null);
+    mockFlashcardRepo.findVisibleByIds.mockResolvedValue(new Map());
 
     const command = new ReviewFlashcardCommand(
       'card-invalid',
@@ -65,7 +65,9 @@ describe('ReviewFlashcardHandler', () => {
   });
 
   it('should create new progress, apply correct review, and publish domain event', async () => {
-    mockFlashcardRepo.findById.mockResolvedValue({ id: 'card-1' });
+    mockFlashcardRepo.findVisibleByIds.mockResolvedValue(
+      new Map([['card-1', { id: 'card-1' }]]),
+    );
     mockProgressRepo.findByUserAndFlashcard.mockResolvedValue(null);
     mockProgressRepo.save.mockResolvedValue(undefined);
 
@@ -105,7 +107,9 @@ describe('ReviewFlashcardHandler', () => {
       new Date(),
     );
 
-    mockFlashcardRepo.findById.mockResolvedValue({ id: 'card-1' });
+    mockFlashcardRepo.findVisibleByIds.mockResolvedValue(
+      new Map([['card-1', { id: 'card-1' }]]),
+    );
     mockProgressRepo.findByUserAndFlashcard.mockResolvedValue(existingProgress);
     mockProgressRepo.save.mockResolvedValue(undefined);
 
