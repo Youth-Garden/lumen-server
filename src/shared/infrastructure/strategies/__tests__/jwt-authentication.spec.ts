@@ -9,6 +9,7 @@ import {
 } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
 import { AuthEx } from '../../../../contexts/iam/domain/exceptions/auth.exception';
+import { TokenType } from '../../../constants/enums';
 import { CurrentUser } from '../../../presentation/decorators/current-user.decorator';
 import { Public } from '../../../presentation/decorators/public.decorator';
 import { RefreshToken } from '../../../presentation/decorators/refresh-token.decorator';
@@ -44,7 +45,7 @@ describe('JWT authentication', () => {
   let app: NestFastifyApplication;
   const jwt = new JwtService({ secret: SECRET });
   const bearerFor = (sub: string) =>
-    `Bearer ${jwt.sign({ sub, role: 'USER' })}`;
+    `Bearer ${jwt.sign({ sub, role: 'USER', type: TokenType.ACCESS })}`;
 
   beforeAll(async () => {
     const module = await Test.createTestingModule({
@@ -73,7 +74,13 @@ describe('JWT authentication', () => {
       ['garbage in the cookie', () => ({ jwta: 'a.b.c' })],
       [
         'a valid token of another user in the cookie',
-        () => ({ jwta: jwt.sign({ sub: 'user-b', role: 'ADMIN' }) }),
+        () => ({
+          jwta: jwt.sign({
+            sub: 'user-b',
+            role: 'ADMIN',
+            type: TokenType.ACCESS,
+          }),
+        }),
       ],
     ])('should use the Bearer user when sent with %s', async (_l, cookies) => {
       const response = await app.inject({
@@ -97,13 +104,41 @@ describe('JWT authentication', () => {
           method: 'GET',
           url: '/me',
           headers: authorization ? { authorization } : {},
-          cookies: { jwta: jwt.sign({ sub: 'user-a', role: 'USER' }) },
+          cookies: {
+            jwta: jwt.sign({
+              sub: 'user-a',
+              role: 'USER',
+              type: TokenType.ACCESS,
+            }),
+          },
         });
 
         expect(response.statusCode).toBe(401);
       },
     );
   });
+
+  it.each([
+    [
+      'a refresh token signed with the same secret',
+      { type: TokenType.REFRESH },
+    ],
+    ['a token without a type', {}],
+  ])(
+    'should return 401 when the Bearer token is %s',
+    async (_label, claims) => {
+      const token = jwt.sign({ sub: 'user-a', role: 'USER', ...claims });
+
+      const response = await app.inject({
+        method: 'GET',
+        url: '/me',
+        headers: { authorization: `Bearer ${token}` },
+      });
+
+      expect(response.statusCode).toBe(401);
+      expect(response.json()).toMatchObject({ code: 'UNAUTHORIZED' });
+    },
+  );
 
   describe('refresh token', () => {
     const cookies = { jwtr: 'from-cookie' };
