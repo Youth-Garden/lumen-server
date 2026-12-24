@@ -5,6 +5,7 @@ import {
   DatasetWord,
   WordListId,
 } from './dataset.types';
+import { ImageKind, imageUrl } from './images';
 import { termKey } from './ngsl';
 import { COMMON_TOPIC, GRAMMAR_TOPIC, TOPIC_RULES } from './topics';
 
@@ -102,6 +103,7 @@ export function buildFolders(words: DatasetWord[]): DatasetFolder[] {
     name,
     description,
     category,
+    imageUrl: imageUrl(ImageKind.FOLDER, id),
     topics: buildTopics(
       words
         .filter((word) => id in word.lists)
@@ -143,14 +145,19 @@ function splitTopic(
   terms: string[],
 ): DatasetTopic[] {
   const parts = Math.ceil(terms.length / MAX_TOPIC_WORDS);
-  if (parts <= 1) return [{ id: topic.id, name: topic.name, terms }];
+  const image = imageUrl(ImageKind.TOPIC, topic.id);
+  if (parts <= 1) {
+    return [{ id: topic.id, name: topic.name, imageUrl: image, terms }];
+  }
   const size = Math.ceil(terms.length / parts);
   return Array.from({ length: parts }, (_, i) => ({
-    id: `${topic.id}-${i + 1}`,
+    // The first part keeps the id, so splitting a topic later moves no cards.
+    id: i === 0 ? topic.id : `${topic.id}-${i + 1}`,
     name: {
       en: `${topic.name.en} ${i + 1}`,
       vi: `${topic.name.vi} ${i + 1}`,
     },
+    imageUrl: image,
     terms: terms.slice(i * size, (i + 1) * size),
   }));
 }

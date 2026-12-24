@@ -105,6 +105,7 @@ function createInputs(overrides: Partial<DatasetInputs> = {}): DatasetInputs {
       ],
     ]),
     topicOverrides: new Map(),
+    images: new Map([['big-1', 'big']]),
     pronunciationOverrides: { words: {}, senses: {}, heteronyms: [] },
     ...overrides,
   };
@@ -124,6 +125,7 @@ describe('buildDataset', () => {
       cefrLevel: 'A1',
       phoneticUs: '/bɪɡ/',
       phoneticUk: '/bɪɡ/',
+      imageUrl: '/images/vocabulary/words/big.webp',
       sources: { cefrLevel: { source: 'CEFR-J Vocabulary Profile 1.5' } },
       senses: [
         {

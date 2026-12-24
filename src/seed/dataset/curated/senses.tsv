@@ -2777,9 +2777,9 @@ district	oewn-district__1.15.00..			quận, khu vực
 broad	oewn-broad__3.00.04..			rộng
 broad	oewn-broad__5.00.00.comprehensive.00			rộng lớn, bao quát
 broad	oewn-broad__5.00.00.general.00			khái quát, đại thể
+tire	oewn-tire__1.06.00..			lốp xe
 tire	oewn-tire__2.29.01..			làm mệt mỏi
 tire	oewn-tire__2.29.00..			chán, trở nên mệt
-tire	oewn-tire__1.06.00..			lốp xe
 spring	oewn-spring__1.28.00..			mùa xuân
 spring	oewn-spring__1.06.00..			lò xo
 spring	oewn-spring__1.17.00..			suối, mạch nước
@@ -3320,8 +3320,8 @@ row	oewn-row__2.38.00..			chèo thuyền
 youth	oewn-youth__1.28.00..			tuổi trẻ
 youth	oewn-youth__1.14.00..			giới trẻ
 youth	oewn-youth__1.18.00..			thanh niên
-lock	oewn-lock__2.35.00..			khóa
 lock	oewn-lock__1.06.00..			ổ khóa
+lock	oewn-lock__2.35.00..			khóa
 lock	oewn-lock__1.08.00..			lọn tóc
 fuel	oewn-fuel__1.27.00..			nhiên liệu
 fuel	oewn-fuel__2.40.00..			tiếp nhiên liệu

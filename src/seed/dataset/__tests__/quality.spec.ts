@@ -26,6 +26,7 @@ function findProblems(overrides: Partial<DatasetWord>): string {
     cefrLevel: null,
     phoneticUs: '/rɪˈkɔːrd/',
     phoneticUk: '/rɪˈkɔːd/',
+    imageUrl: null,
     sources: { phoneticUs: source, phoneticUk: source },
     topicId: 'common',
     lists: {},

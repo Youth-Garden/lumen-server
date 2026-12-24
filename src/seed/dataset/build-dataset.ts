@@ -15,6 +15,7 @@ import {
   WordListId,
 } from './dataset.types';
 import { buildFolders, WORD_LISTS } from './folders';
+import { ImageKind, imageUrl } from './images';
 import { NgslRow, termKey } from './ngsl';
 import type { Oewn } from './oewn';
 import {
@@ -57,6 +58,7 @@ export interface DatasetInputs {
   senses: Map<string, CuratedSense[]>;
   examples: Map<string, CuratedExample[]>;
   topicOverrides: Map<string, string>;
+  images: Map<string, string>;
   pronunciationOverrides: PronunciationOverrides;
 }
 
@@ -143,6 +145,8 @@ function buildWord(
       partOfSpeech: partsOfSpeech[0],
     });
   });
+  // A picture of a later sense would not fit the meaning learners see first.
+  const slug = inputs.images.get(senses[0].ref);
   const cefrLevel = resolveCefr(term, partsOfSpeech, inputs, sources);
   if (senses.some((s) => s.synonyms.length > 0 || s.antonyms.length > 0)) {
     sources.relations = SOURCES.oewn;
@@ -153,6 +157,7 @@ function buildWord(
     cefrLevel,
     phoneticUs,
     phoneticUk,
+    imageUrl: slug ? imageUrl(ImageKind.WORD, slug) : null,
     sources,
     topicId: resolveTopic(term, curated, senses, inputs),
     lists,
