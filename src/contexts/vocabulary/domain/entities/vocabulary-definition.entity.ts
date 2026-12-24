@@ -1,6 +1,7 @@
 import { VocabularyExample } from './vocabulary-example.entity';
 import { VocabularyWordRelation } from './vocabulary-word-relation.entity';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
+import type { DefinitionPronunciation } from '../definition-pronunciation';
 import type { TranslationStatus } from '../types/word-source.type';
 
 export class VocabularyDefinition {
@@ -10,6 +11,7 @@ export class VocabularyDefinition {
     public readonly definition: I18nString,
     public readonly orderIndex: number,
     public readonly translationStatus: TranslationStatus | null = null,
+    public readonly pronunciation: DefinitionPronunciation | null = null,
     private _examples: VocabularyExample[] = [],
     private _relations: VocabularyWordRelation[] = [],
   ) {}

@@ -1,5 +1,7 @@
 import { AggregateRoot } from '@nestjs/cqrs';
 import { randomUUID } from 'crypto';
+import { AppException, CommonEx } from '../../../../shared/domain/exceptions';
+import { ErrorItem } from '../../../../shared/presentation/response/error-item';
 import { VocabularyDefinition } from '../entities/vocabulary-definition.entity';
 import { VocabularyWordRelation } from '../entities/vocabulary-word-relation.entity';
 import {
@@ -40,6 +42,7 @@ export class VocabularyWord extends AggregateRoot {
     phoneticUk: string | null = null,
     relations: VocabularyWordRelation[] = [],
   ): VocabularyWord {
+    VocabularyWord.checkFirstDefinition(definitions);
     return new VocabularyWord(
       randomUUID(),
       term,
@@ -157,6 +160,7 @@ export class VocabularyWord extends AggregateRoot {
     phoneticUk?: string | null,
     relations?: VocabularyWordRelation[],
   ): void {
+    if (definitions) VocabularyWord.checkFirstDefinition(definitions);
     this.dropReplacedSources([
       ['cefrLevel', this._cefrLevel, cefrLevel],
       ['phoneticUs', this._phoneticUs, phoneticUs],
@@ -175,6 +179,21 @@ export class VocabularyWord extends AggregateRoot {
     if (phoneticUs !== undefined) this._phoneticUs = phoneticUs;
     if (phoneticUk !== undefined) this._phoneticUk = phoneticUk;
     if (relations !== undefined) this._relations = relations;
+  }
+
+  private static checkFirstDefinition(
+    definitions: VocabularyDefinition[],
+  ): void {
+    if (!definitions[0]?.pronunciation) return;
+    throw new AppException({
+      ...CommonEx.ValidationError,
+      errors: [
+        new ErrorItem(
+          'the first definition uses the pronunciation of the word',
+          'definitions.0.pronunciation',
+        ),
+      ],
+    });
   }
 
   private dropReplacedSources(

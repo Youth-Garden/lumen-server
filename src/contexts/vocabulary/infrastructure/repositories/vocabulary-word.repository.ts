@@ -110,6 +110,7 @@ export class VocabularyWordRepository
       defEntity.definition = def.definition;
       defEntity.orderIndex = def.orderIndex;
       defEntity.translationStatus = def.translationStatus;
+      defEntity.pronunciation = def.pronunciation;
       return defEntity;
     });
 
@@ -155,6 +156,7 @@ export class VocabularyWordRepository
           defEntity.definition,
           defEntity.orderIndex,
           defEntity.translationStatus,
+          defEntity.pronunciation,
         );
         defEntity.examples?.forEach((exEntity) => {
           def.addExample(

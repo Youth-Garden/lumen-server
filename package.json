@@ -18,6 +18,8 @@
     "db:migrate": "ts-node -r tsconfig-paths/register src/shared/infrastructure/database/migrations/run-migrations.ts",
     "admin:grant": "ts-node -r tsconfig-paths/register src/scripts/admin-grant.ts",
     "admin:list": "ts-node -r tsconfig-paths/register src/scripts/admin-list.ts",
+    "memory:convert": "ts-node -r tsconfig-paths/register src/scripts/memory-convert.ts",
+    "memory:restore-legacy": "ts-node -r tsconfig-paths/register src/scripts/memory-restore-legacy.ts",
     "seed": "ts-node -r tsconfig-paths/register src/seed.ts",
     "seed:demo": "ts-node -r tsconfig-paths/register src/scripts/seed-demo.ts",
     "seed:reset": "ts-node -r tsconfig-paths/register src/scripts/reset-database.ts",

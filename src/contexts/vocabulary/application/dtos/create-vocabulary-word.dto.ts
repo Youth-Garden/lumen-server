@@ -4,10 +4,16 @@ import {
   ValidateNested,
   IsArray,
   IsNotEmpty,
+  IsObject,
   Length,
+  ValidateIf,
 } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  MAX_PHONETIC_LENGTH,
+  type PronunciationFields,
+} from '../../domain/definition-pronunciation';
 import { MAX_TERM_LENGTH, normalizeTerm } from '../../domain/word-term';
 
 export class CreateVocabularyExampleDto {
@@ -20,6 +26,44 @@ export class CreateVocabularyExampleDto {
   @IsString()
   @IsNotEmpty()
   translationVi: string;
+}
+
+const isNotNull = (_: object, value: unknown) => value !== null;
+
+export class DefinitionPronunciationDto implements PronunciationFields {
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: '/əbˈdʒɛkt/',
+    maxLength: MAX_PHONETIC_LENGTH,
+  })
+  @ValidateIf(isNotNull)
+  @IsString()
+  @Length(1, MAX_PHONETIC_LENGTH)
+  phoneticUs: string | null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: '/əbˈdʒɛkt/',
+    maxLength: MAX_PHONETIC_LENGTH,
+  })
+  @ValidateIf(isNotNull)
+  @IsString()
+  @Length(1, MAX_PHONETIC_LENGTH)
+  phoneticUk: string | null;
+
+  @ApiProperty({ type: String, nullable: true })
+  @ValidateIf(isNotNull)
+  @IsString()
+  @IsNotEmpty()
+  audioUsUrl: string | null;
+
+  @ApiProperty({ type: String, nullable: true })
+  @ValidateIf(isNotNull)
+  @IsString()
+  @IsNotEmpty()
+  audioUkUrl: string | null;
 }
 
 export class CreateVocabularyDefinitionDto {
@@ -40,6 +84,18 @@ export class CreateVocabularyDefinitionDto {
   @IsString()
   @IsNotEmpty()
   translationVi: string;
+
+  @ApiPropertyOptional({
+    type: DefinitionPronunciationDto,
+    nullable: true,
+    description:
+      'Only when this meaning sounds different from the word. Not allowed on the first definition.',
+  })
+  @IsOptional()
+  @IsObject()
+  @ValidateNested()
+  @Type(() => DefinitionPronunciationDto)
+  pronunciation?: DefinitionPronunciationDto | null;
 
   @ApiProperty({ type: [CreateVocabularyExampleDto] })
   @IsArray()
