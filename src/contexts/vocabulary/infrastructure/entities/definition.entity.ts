@@ -7,6 +7,7 @@ import {
   OneToMany,
 } from 'typeorm';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
+import type { DefinitionPronunciation } from '../../domain/definition-pronunciation';
 import type { TranslationStatus } from '../../domain/types/word-source.type';
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
 import { ExampleEntity } from './example.entity';
@@ -40,6 +41,9 @@ export class DefinitionEntity extends BaseEntity {
 
   @Column({ type: 'varchar', nullable: true })
   translationStatus: TranslationStatus | null;
+
+  @Column({ type: 'jsonb', nullable: true })
+  pronunciation: DefinitionPronunciation | null;
 
   @ManyToOne(() => WordEntity, (word) => word.definitions, {
     onDelete: 'CASCADE',

@@ -1,6 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import {
+  type DefinitionPronunciation,
+  type PronunciationFields,
+  pickPronunciationFields,
+} from '../../domain/definition-pronunciation';
+import {
   type ExampleAttribution,
   TranslationStatus,
 } from '../../domain/types/word-source.type';
@@ -42,6 +47,20 @@ export class WordExampleResponseDto {
   attribution: ExampleAttributionResponseDto | null;
 }
 
+export class DefinitionPronunciationResponseDto implements PronunciationFields {
+  @ApiProperty({ type: String, nullable: true })
+  phoneticUs: string | null;
+
+  @ApiProperty({ type: String, nullable: true })
+  phoneticUk: string | null;
+
+  @ApiProperty({ type: String, nullable: true })
+  audioUsUrl: string | null;
+
+  @ApiProperty({ type: String, nullable: true })
+  audioUkUrl: string | null;
+}
+
 export class WordDefinitionResponseDto {
   @ApiProperty()
   id: string;
@@ -57,6 +76,13 @@ export class WordDefinitionResponseDto {
 
   @ApiProperty({ enum: TranslationStatus, nullable: true })
   translationStatus: TranslationStatus | null;
+
+  @ApiProperty({
+    type: DefinitionPronunciationResponseDto,
+    nullable: true,
+    description: 'Set only when this meaning sounds different from the word.',
+  })
+  pronunciation: DefinitionPronunciationResponseDto | null;
 
   @ApiProperty({ type: [WordExampleResponseDto] })
   examples: WordExampleResponseDto[];
@@ -78,6 +104,7 @@ interface DefinitionSource {
   definition: I18nString;
   orderIndex: number;
   translationStatus: TranslationStatus | null;
+  pronunciation: DefinitionPronunciation | null;
   examples: ExampleSource[];
 }
 
@@ -98,6 +125,9 @@ export function toWordDefinition(
     definition: definition.definition,
     orderIndex: definition.orderIndex,
     translationStatus: definition.translationStatus,
+    pronunciation:
+      definition.pronunciation &&
+      pickPronunciationFields(definition.pronunciation),
     examples: sortByOrderIndex(definition.examples).map(toWordExample),
   };
 }

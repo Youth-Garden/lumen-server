@@ -20,6 +20,7 @@ const definition = {
   definition: { en: 'A fruit', vi: 'quả táo' },
   orderIndex: 0,
   translationStatus: TranslationStatus.AI_UNREVIEWED,
+  pronunciation: null,
   examples: [example],
 };
 
@@ -46,6 +47,26 @@ describe('word definition response', () => {
 
     expect(result.translationStatus).toBe(TranslationStatus.AI_UNREVIEWED);
     expect(result.examples.map(({ id }) => id)).toEqual(['ex-1', 'ex-2']);
+  });
+
+  it('should return the own pronunciation without its sources', () => {
+    const fields = {
+      phoneticUs: '/əbˈdʒɛkt/',
+      phoneticUk: null,
+      audioUsUrl: null,
+      audioUkUrl: null,
+    };
+
+    expect(toWordDefinition(definition).pronunciation).toBeNull();
+    expect(
+      toWordDefinition({
+        ...definition,
+        pronunciation: {
+          ...fields,
+          sources: { phoneticUs: { source: 'Wiktionary', license: 'CC' } },
+        },
+      }).pronunciation,
+    ).toEqual(fields);
   });
 
   it('should return a null attribution when the example has no source', () => {
