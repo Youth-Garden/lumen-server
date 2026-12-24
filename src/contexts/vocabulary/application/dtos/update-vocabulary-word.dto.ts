@@ -1,13 +1,14 @@
-import { ApiPropertyOptional, OmitType, PartialType } from '@nestjs/swagger';
-import { IsNotEmpty, IsString, ValidateIf } from 'class-validator';
+import {
+  IntersectionType,
+  OmitType,
+  PartialType,
+  PickType,
+} from '@nestjs/swagger';
 import { CreateVocabularyWordDto } from './create-vocabulary-word.dto';
 
-export class UpdateVocabularyWordDto extends PartialType(
-  OmitType(CreateVocabularyWordDto, ['term']),
-) {
-  @ApiPropertyOptional({ example: 'apple' })
-  @ValidateIf((_dto, value) => value !== undefined)
-  @IsString()
-  @IsNotEmpty()
-  term?: string;
-}
+export class UpdateVocabularyWordDto extends IntersectionType(
+  PartialType(OmitType(CreateVocabularyWordDto, ['term'])),
+  PartialType(PickType(CreateVocabularyWordDto, ['term']), {
+    skipNullProperties: false,
+  }),
+) {}

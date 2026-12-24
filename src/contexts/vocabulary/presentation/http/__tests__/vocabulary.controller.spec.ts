@@ -105,15 +105,40 @@ describe('VocabularyController', () => {
     },
   );
 
-  it('should reject a null term when updating a word', async () => {
-    const response = await app.inject({
-      method: 'PUT',
-      url: `${WORDS}/${ID}`,
-      payload: { term: null },
-      headers: { role: Role.ADMIN },
-    });
+  describe.each(wordRequests.slice(0, 2))('$method word term', (request) => {
+    const send = (term: unknown) =>
+      app.inject({
+        ...request,
+        payload: { ...request.payload, term },
+        headers: { role: Role.ADMIN },
+      });
 
-    expect(response.statusCode).toBe(400);
+    it.each(['', '   ', '\t\n', 'a'.repeat(101), 5, null])(
+      'should reject %j',
+      async (term) => {
+        const response = await send(term);
+
+        expect(response.statusCode).toBe(400);
+        expect(response.json()).toMatchObject({
+          code: 'VALIDATION_ERROR',
+          errors: [{ field: 'term' }],
+        });
+        expect(commandBus.execute).not.toHaveBeenCalled();
+      },
+    );
+
+    it.each([
+      [' new term ', 'new term'],
+      [' qa  zebra ', 'qa zebra'],
+      [` ${'a'.repeat(100)} `, 'a'.repeat(100)],
+    ])('should clean %j before saving', async (term, expected) => {
+      const response = await send(term);
+
+      expect(response.statusCode).toBeLessThan(300);
+      expect(commandBus.execute).toHaveBeenCalledWith(
+        expect.objectContaining({ term: expected }),
+      );
+    });
   });
 
   it.each([

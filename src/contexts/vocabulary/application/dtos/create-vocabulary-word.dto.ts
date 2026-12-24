@@ -4,9 +4,11 @@ import {
   ValidateNested,
   IsArray,
   IsNotEmpty,
+  Length,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { MAX_TERM_LENGTH, normalizeTerm } from '../../domain/word-term';
 
 export class CreateVocabularyExampleDto {
   @ApiProperty({ example: 'This is an example sentence.' })
@@ -47,9 +49,12 @@ export class CreateVocabularyDefinitionDto {
 }
 
 export class CreateVocabularyWordDto {
-  @ApiProperty({ example: 'apple' })
+  @ApiProperty({ example: 'apple', minLength: 1, maxLength: MAX_TERM_LENGTH })
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? normalizeTerm(value) : value,
+  )
   @IsString()
-  @IsNotEmpty()
+  @Length(1, MAX_TERM_LENGTH)
   term: string;
 
   @ApiPropertyOptional({ example: '/ˈæpəl/' })
