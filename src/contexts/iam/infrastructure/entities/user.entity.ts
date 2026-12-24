@@ -23,6 +23,9 @@ export class UserEntity extends BaseEntity {
   @Column({ type: 'varchar', nullable: true })
   avatarUrl: string | null;
 
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  avatarStorageKey: string | null;
+
   @Column({ type: 'varchar', nullable: true })
   phone: string | null;
 

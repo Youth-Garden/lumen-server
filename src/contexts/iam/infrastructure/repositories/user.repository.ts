@@ -35,6 +35,7 @@ export class UserRepository
       ormEntity.isDeleted(),
       ormEntity.timeZone,
       ormEntity.timeZoneMode,
+      ormEntity.avatarStorageKey,
     );
   }
 
@@ -61,6 +62,7 @@ export class UserRepository
     ormEntity.updatedAt = user.updatedAt;
     ormEntity.fullName = user.fullName;
     ormEntity.avatarUrl = user.avatarUrl;
+    ormEntity.avatarStorageKey = user.avatarStorageKey;
     ormEntity.phone = user.phone;
 
     await this.userRepository.save(ormEntity);
