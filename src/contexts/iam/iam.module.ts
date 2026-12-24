@@ -29,6 +29,10 @@ import { UserRoleEntity } from './infrastructure/entities/user-role.entity';
 import { AccountAccessRepository } from './infrastructure/repositories/account-access.repository';
 import { ACCOUNT_ACCESS_REPOSITORY } from '../../shared/application/ports/account-access.repository';
 import { GetMyAccessHandler } from './application/queries/get-my-access.handler';
+import { AuditLogController } from './presentation/http/audit-log.controller';
+import { ListAuditLogsHandler } from './application/queries/list-audit-logs.handler';
+import { AUDIT_LOG_REPOSITORY } from './application/ports/audit-log.repository';
+import { AuditLogRepository } from './infrastructure/repositories/audit-log.repository';
 import { SessionEntity } from './infrastructure/entities/session.entity';
 import { ConfigService } from '@nestjs/config';
 import { IamEmailService } from './application/services/iam-email.service';
@@ -60,7 +64,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     }),
     EmailModule,
   ],
-  controllers: [IamController],
+  controllers: [IamController, AuditLogController],
   providers: [
     SendEmailOtpHandler,
     VerifyEmailOtpHandler,
@@ -69,6 +73,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     LogoutHandler,
     GetMeHandler,
     GetMyAccessHandler,
+    ListAuditLogsHandler,
     ListSessionsHandler,
     UpdateProfileHandler,
     UpdateTimeZoneHandler,
@@ -84,6 +89,10 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     {
       provide: ACCOUNT_ACCESS_REPOSITORY,
       useClass: AccountAccessRepository,
+    },
+    {
+      provide: AUDIT_LOG_REPOSITORY,
+      useClass: AuditLogRepository,
     },
     {
       provide: OTP_REPOSITORY,

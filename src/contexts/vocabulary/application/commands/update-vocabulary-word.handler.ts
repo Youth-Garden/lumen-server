@@ -1,11 +1,13 @@
 import { Inject } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { Permission } from '../../../../shared/constants/enums';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 import type { IVocabularyWordRepository } from '../../domain/repositories/vocabulary-word.repository.interface';
 import { VOCABULARY_WORD_REPOSITORY } from '../../domain/repositories/vocabulary-word.repository.interface';
 import { toDefinitions } from './definition-input';
 import { UpdateVocabularyWordCommand } from './update-vocabulary-word.command';
+import { toWordAuditEntry, toWordAuditSnapshot } from './word-audit-entry';
 
 @CommandHandler(UpdateVocabularyWordCommand)
 export class UpdateVocabularyWordHandler implements ICommandHandler<
@@ -30,6 +32,7 @@ export class UpdateVocabularyWordHandler implements ICommandHandler<
       }
     }
 
+    const before = toWordAuditSnapshot(word);
     word.update(
       command.term,
       command.phonetic,
@@ -45,6 +48,14 @@ export class UpdateVocabularyWordHandler implements ICommandHandler<
       command.phoneticUk,
     );
 
-    await this.repo.save(word);
+    await this.repo.save(
+      word,
+      toWordAuditEntry(
+        Permission.VOCABULARY_UPDATE,
+        word,
+        before,
+        toWordAuditSnapshot(word),
+      ),
+    );
   }
 }

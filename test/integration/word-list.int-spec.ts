@@ -1,4 +1,5 @@
 import { DataSource } from 'typeorm';
+import { AuditLogWriter } from '../../src/contexts/iam/infrastructure/audit/audit-log.writer';
 import { WORD_SORT_FIELDS } from '../../src/contexts/vocabulary/domain/repositories/vocabulary-word.repository.interface';
 import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entities/word.entity';
 import { VocabularyWordRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/vocabulary-word.repository';
@@ -19,6 +20,7 @@ describe('Word list on Postgres', () => {
     words = new VocabularyWordRepository(
       dataSource.getRepository(WordEntity),
       dataSource,
+      new AuditLogWriter(),
     );
     await dataSource.getRepository(WordEntity).save(
       Array.from({ length: 25 }, (_, index) => ({
