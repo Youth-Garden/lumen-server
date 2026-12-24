@@ -17,13 +17,13 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import { Locale } from '../../../../shared/domain/types/translation.type';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
 import { Roles } from '../../../../shared/presentation/decorators/roles.decorator';
 import { CreatedEntityResponseDto } from '../../../../shared/presentation/dtos/created-entity.response.dto';
 import { RolesGuard } from '../../../../shared/presentation/guards/roles.guard';
 import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
-import { toI18nString } from '../../../../shared/utils';
 import { Role } from '../../../iam/domain/enums/role.enum';
 import { BatchReviewFlashcardsCommand } from '../../application/commands/batch-review-flashcards.command';
 import { CreateFlashcardCommand } from '../../application/commands/create-flashcard.command';
@@ -281,8 +281,8 @@ export class VocabularyController {
   ): Promise<CreatedEntityResponseDto> {
     const id = await this.commandBus.execute<CreateFolderCommand, string>(
       new CreateFolderCommand(
-        toI18nString(dto.name),
-        dto.description ? toI18nString(dto.description) : null,
+        { [Locale.EN]: dto.name },
+        dto.description ? { [Locale.EN]: dto.description } : null,
         userId,
       ),
     );
@@ -305,8 +305,10 @@ export class VocabularyController {
       new UpdateFolderCommand(
         id,
         userId,
-        dto.name ? toI18nString(dto.name) : undefined,
-        dto.description ? toI18nString(dto.description) : undefined,
+        dto.name ? { [Locale.EN]: dto.name } : undefined,
+        typeof dto.description === 'string'
+          ? { [Locale.EN]: dto.description }
+          : dto.description,
       ),
     );
   }

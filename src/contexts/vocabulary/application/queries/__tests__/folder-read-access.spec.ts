@@ -15,6 +15,7 @@ describe('Folder read access', () => {
   const folderRepo = {
     findById: jest.fn(),
     save: jest.fn(),
+    update: jest.fn(),
     delete: jest.fn(),
     findByUserId: jest.fn(),
   };
