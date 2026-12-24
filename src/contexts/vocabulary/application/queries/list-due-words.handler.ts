@@ -35,6 +35,7 @@ export class ListDueWordsHandler implements IQueryHandler<
       query.page,
       query.limit,
       query.includeNew,
+      query.topic,
     );
   }
 }

@@ -40,6 +40,7 @@ export interface IVocabularyQueryRepository {
     page: number,
     limit: number,
     includeNew?: boolean,
+    topic?: string,
   ): Promise<DueWordResponseDto[]>;
   getOverview(userId: string): Promise<VocabularyOverviewResponseDto>;
 }

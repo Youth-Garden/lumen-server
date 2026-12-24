@@ -7,6 +7,7 @@ export class ListDueWordsQuery extends PaginatedQuery {
     page: number = 1,
     limit: number = 20,
     public readonly includeNew?: boolean,
+    public readonly topic?: string,
   ) {
     super(page, limit);
   }

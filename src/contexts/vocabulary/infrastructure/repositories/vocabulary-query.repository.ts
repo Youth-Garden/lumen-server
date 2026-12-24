@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { isUUID } from 'class-validator';
+import { Repository, SelectQueryBuilder } from 'typeorm';
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
 import type { IVocabularyQueryRepository } from '../../application/ports/vocabulary-query.repository';
 import { DueWordResponseDto } from '../../application/responses/due-word.response.dto';
@@ -46,6 +47,27 @@ function parseI18nNullableValue(value: unknown): I18nString | null {
   if (value === null || value === undefined) return null;
   const res = toI18nString(value);
   return Object.keys(res).length > 0 ? res : null;
+}
+
+function filterByTopic(
+  query: SelectQueryBuilder<FlashcardEntity>,
+  folderId: string,
+  topic: string,
+): void {
+  if (isUUID(topic)) {
+    query.andWhere('flashcard.topicId = :topic', { topic });
+    return;
+  }
+  query.andWhere(
+    `(flashcard.topicId IN (
+        SELECT t.id FROM vocab_topics t
+        WHERE t."folderId" = :folderId
+          AND (t.name->>'en' = :topic OR t.name->>'vi' = :topic)
+      )
+      OR flashcard.topic->>'en' = :topic
+      OR flashcard.topic->>'vi' = :topic)`,
+    { topic, folderId },
+  );
 }
 
 @Injectable()
@@ -414,21 +436,7 @@ export class VocabularyQueryRepository
       .leftJoinAndSelect('definition.examples', 'example')
       .where('flashcard."folderId" = :folderId', { folderId });
 
-    if (topic) {
-      const isUuid =
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          topic,
-        );
-      if (isUuid) {
-        qb.andWhere('flashcard."topicId" = :topicId', { topicId: topic });
-      } else {
-        qb.leftJoin('flashcard.topicEntity', 'topicEntity');
-        qb.andWhere(
-          "(flashcard.\"topicId\" IN (SELECT t.id FROM vocab_topics t WHERE t.\"folderId\" = :folderId AND (t.name->>'en' = :topic OR t.name->>'vi' = :topic)) OR flashcard.topic->>'en' = :topic OR flashcard.topic->>'vi' = :topic)",
-          { topic, folderId },
-        );
-      }
-    }
+    if (topic) filterByTopic(qb, folderId, topic);
 
     if (validUserId) {
       qb.leftJoinAndSelect(
@@ -477,6 +485,7 @@ export class VocabularyQueryRepository
     page: number,
     limit: number,
     includeNew?: boolean,
+    topic?: string,
   ): Promise<DueWordResponseDto[]> {
     const validUserId = userId && userId !== 'undefined' ? userId : null;
     const validFolderId =
@@ -505,6 +514,7 @@ export class VocabularyQueryRepository
       queryBuilder.andWhere('folder.id = :folderId', {
         folderId: validFolderId,
       });
+      if (topic) filterByTopic(queryBuilder, validFolderId, topic);
     }
 
     if (includeNew) {

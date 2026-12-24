@@ -120,6 +120,57 @@ describe('Study lists on Postgres', () => {
     ]).toEqual([2, 2, 2]);
   });
 
+  it('should filter by topic ID or name even behind 500 earlier cards', async () => {
+    const folder = await dataSource
+      .getRepository(FolderEntity)
+      .save({ name: { en: 'Big' }, authorId: userId });
+    const [travel, food] = await dataSource.getRepository(TopicEntity).save([
+      { folderId: folder.id, name: { en: 'Travel', vi: 'Du lịch' } },
+      { folderId: folder.id, name: { en: 'Food', vi: 'Món ăn' } },
+    ]);
+    const words = await dataSource
+      .getRepository(WordEntity)
+      .save(
+        Array.from({ length: 510 }, (_, index) => ({ term: `big${index}` })),
+      );
+    const saved = await dataSource.getRepository(FlashcardEntity).save(
+      words.map((word, index) => ({
+        folderId: folder.id,
+        wordId: word.id,
+        topicId: index < 505 ? travel.id : food.id,
+      })),
+    );
+    await dataSource.getRepository(UserProgressEntity).save(
+      saved.slice(0, 507).map((card) => ({
+        userId,
+        flashcardId: card.id,
+        level: 1,
+        nextReviewAt: new Date(Date.now() - HOUR),
+      })),
+    );
+    const list = async (includeNew: boolean, topic?: string) => {
+      const items = await queries.findDueWords(
+        userId,
+        folder.id,
+        1,
+        500,
+        includeNew,
+        topic,
+      );
+      return items.map((item) => item.term).sort();
+    };
+
+    for (const topic of [food.id, 'Food', 'Món ăn']) {
+      expect(await list(false, topic)).toEqual(['big505', 'big506']);
+      expect(await list(true, topic)).toEqual(
+        [505, 506, 507, 508, 509].map((index) => `big${index}`),
+      );
+    }
+    expect(await list(true)).toHaveLength(500);
+    expect(await list(true, 'Unknown')).toEqual([]);
+    expect(await list(true, randomUUID())).toEqual([]);
+  });
+
   it('should offer a reset word again as a new word', async () => {
     await new UserProgressRepository(
       dataSource.getRepository(UserProgressEntity),

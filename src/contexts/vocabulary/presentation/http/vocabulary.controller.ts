@@ -378,6 +378,7 @@ export class VocabularyController {
         queryDto.page,
         queryDto.limit,
         queryDto.includeNew ?? false,
+        queryDto.topic,
       ),
     );
   }
