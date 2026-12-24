@@ -81,7 +81,8 @@ src/
 ```bash
 pnpm install
 cp .env.example .env
-pnpm run db:up      # local Postgres/Redis via Docker (if applicable)
+pnpm run db:up      # local Postgres/Redis via Docker, waits until both are ready
+pnpm db:migrate     # create or update tables, run again after pulling new migrations
 pnpm run seed       # add or update system content, never deletes user data
 pnpm run seed:demo  # optional demo users and progress (development only)
 pnpm run start:dev  # watch mode, http://localhost:3000
@@ -91,6 +92,8 @@ pnpm run start:dev  # watch mode, http://localhost:3000
 - `pnpm run build` - compile with `nest build`.
 - `pnpm run start:dev` - development server with watch mode.
 - `pnpm run start:prod` - run the compiled `dist/main`.
+- `pnpm run db:up` - start Postgres and Redis from `docker-compose.yml`.
+- `pnpm db:migrate` - apply new files from `migrations/`. The app never changes tables by itself.
 - `pnpm run seed` - add or update system content (`src/seed.ts`). Local databases only; safe to run again.
 - `pnpm run seed:demo` - add demo users, materials and progress when missing. Development only.
 - `pnpm run seed:reset --confirm-reset=<database>` - **delete every user, all progress and all content**. Development only.
@@ -98,6 +101,11 @@ pnpm run start:dev  # watch mode, http://localhost:3000
 - `pnpm run format` - Prettier formatting.
 - `pnpm run test` - Jest unit tests across CQRS commands, event listeners, domain aggregates, and DTOs (located in `__tests__/` subfolders).
 - `pnpm run test:e2e` - end-to-end tests.
+
+## Migrations
+- Files in `migrations/` run in name order, each in its own transaction, and are recorded with a checksum in `schema_migrations`.
+- Never edit an applied file. Add `NNNN_description.sql` and update the entity in the same commit.
+- A database that has tables but no `schema_migrations` is rejected. Recreate it when it is local and disposable. To keep its data, compare its tables with the entities, then run `pnpm db:migrate --baseline` to mark `0000` as applied.
 
 ## Configuration
 All configuration is validated by `shared/infrastructure/config/validation.schema.ts` (Joi). Required variables: `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `GOOGLE_CLIENT_ID`, `UPSTASH_REDIS_URL`, `RESEND_API_KEY`, `R2_*`, `FRONTEND_URL`. See `.env.example`.

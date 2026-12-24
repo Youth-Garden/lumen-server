@@ -13,7 +13,7 @@ import { RequestContextMiddleware } from './request-context.middleware';
         type: 'postgres',
         url: config.get<string>('database.url'),
         autoLoadEntities: true,
-        synchronize: process.env.NODE_ENV === 'development',
+        synchronize: false,
         subscribers: [BaseEntityListener],
       }),
     }),
