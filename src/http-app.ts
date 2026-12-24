@@ -1,11 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import fastifyCookie from '@fastify/cookie';
+import fastifyMultipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
 import { ClassSerializerInterceptor } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { mkdir } from 'fs/promises';
 import * as path from 'path';
 import { TypedConfigService } from './shared/infrastructure/config/typed-config.service';
+import { LOCAL_MEDIA_PATH } from './shared/infrastructure/storage/local-file-storage';
 import { limitBodyDepth } from './shared/presentation/body-depth';
 import { ExceptionsFilter } from './shared/presentation/filters/exception.filter';
 import { ResponseWrapperInterceptor } from './shared/presentation/interceptors/response-wrapper.interceptor';
@@ -35,6 +38,21 @@ export async function configureHttpApp(
     root: path.join(process.cwd(), 'public'),
     prefix: '/audio/',
   });
+
+  const { storage, directory } = configService.infrastructure.media;
+  if (storage === 'local') {
+    const root = path.resolve(directory);
+    await mkdir(root, { recursive: true });
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    await app.register(fastifyStatic as any, {
+      root,
+      prefix: LOCAL_MEDIA_PATH,
+      decorateReply: false,
+    });
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  await app.register(fastifyMultipart as any);
 
   app.enableCors({
     origin: true,
