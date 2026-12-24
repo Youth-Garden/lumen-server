@@ -12,6 +12,7 @@ export const DATASET_FILES = {
   senses: path.join(DATASET_DIR, 'curated', 'senses.tsv'),
   examples: path.join(DATASET_DIR, 'curated', 'examples.tsv'),
   topicOverrides: path.join(DATASET_DIR, 'curated', 'topic-overrides.tsv'),
+  images: path.join(DATASET_DIR, 'curated', 'images.tsv'),
   pronunciation: path.join(DATASET_DIR, 'curated', 'pronunciation.json'),
   wiktionary: path.join(DATASET_DIR, 'snapshots', 'wiktionary-en.jsonl'),
   tatoeba: path.join(DATASET_DIR, 'snapshots', 'tatoeba.jsonl'),

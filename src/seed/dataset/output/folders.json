@@ -13,6 +13,7 @@
       "en": "Core English",
       "vi": "Tiếng Anh cốt lõi"
     },
+    "imageUrl": "/images/vocabulary/folders/ngsl.webp",
     "topics": [
       {
         "id": "family",
@@ -20,6 +21,7 @@
           "en": "Family & Relationships",
           "vi": "Gia đình & Quan hệ"
         },
+        "imageUrl": "/images/vocabulary/topics/family.webp",
         "terms": [
           "family",
           "friend",
@@ -57,6 +59,7 @@
           "en": "Jobs & People at Work",
           "vi": "Nghề nghiệp & Người đi làm"
         },
+        "imageUrl": "/images/vocabulary/topics/jobs.webp",
         "terms": [
           "work",
           "job",
@@ -153,6 +156,7 @@
           "en": "People & Roles",
           "vi": "Con người & Vai trò"
         },
+        "imageUrl": "/images/vocabulary/topics/people.webp",
         "terms": [
           "people",
           "child",
@@ -223,6 +227,7 @@
           "en": "Health & Medicine",
           "vi": "Sức khỏe & Y tế"
         },
+        "imageUrl": "/images/vocabulary/topics/health.webp",
         "terms": [
           "care",
           "health",
@@ -268,6 +273,7 @@
           "en": "Body & Physical Actions",
           "vi": "Cơ thể & Hoạt động cơ thể"
         },
+        "imageUrl": "/images/vocabulary/topics/body.webp",
         "terms": [
           "see",
           "look",
@@ -341,6 +347,7 @@
           "en": "Food & Drink",
           "vi": "Đồ ăn & Thức uống"
         },
+        "imageUrl": "/images/vocabulary/topics/food.webp",
         "terms": [
           "eat",
           "drink",
@@ -389,6 +396,7 @@
           "en": "Nature, Animals & Plants",
           "vi": "Thiên nhiên, Động vật & Thực vật"
         },
+        "imageUrl": "/images/vocabulary/topics/nature.webp",
         "terms": [
           "water",
           "bear",
@@ -462,6 +470,7 @@
           "en": "Weather & Environment",
           "vi": "Thời tiết & Môi trường"
         },
+        "imageUrl": "/images/vocabulary/topics/weather.webp",
         "terms": [
           "environment",
           "cold",
@@ -490,6 +499,7 @@
           "en": "Time, Dates & Events",
           "vi": "Thời gian & Sự kiện"
         },
+        "imageUrl": "/images/vocabulary/topics/time.webp",
         "terms": [
           "time",
           "year",
@@ -561,6 +571,7 @@
           "en": "Numbers & Measurement",
           "vi": "Con số & Đo lường"
         },
+        "imageUrl": "/images/vocabulary/topics/numbers.webp",
         "terms": [
           "one",
           "first",
@@ -628,6 +639,7 @@
           "en": "Education & Learning",
           "vi": "Giáo dục & Học tập"
         },
+        "imageUrl": "/images/vocabulary/topics/education.webp",
         "terms": [
           "school",
           "course",
@@ -666,6 +678,7 @@
           "en": "Technology & Devices",
           "vi": "Công nghệ & Thiết bị"
         },
+        "imageUrl": "/images/vocabulary/topics/technology.webp",
         "terms": [
           "program",
           "computer",
@@ -708,6 +721,7 @@
           "en": "Science & Research",
           "vi": "Khoa học & Nghiên cứu"
         },
+        "imageUrl": "/images/vocabulary/topics/science.webp",
         "terms": [
           "research",
           "material",
@@ -765,6 +779,7 @@
           "en": "Law, Government & Society",
           "vi": "Pháp luật, Chính quyền & Xã hội"
         },
+        "imageUrl": "/images/vocabulary/topics/law.webp",
         "terms": [
           "country",
           "government",
@@ -857,6 +872,7 @@
           "en": "Money & Finance",
           "vi": "Tiền bạc & Tài chính"
         },
+        "imageUrl": "/images/vocabulary/topics/money.webp",
         "terms": [
           "money",
           "pay",
@@ -951,6 +967,7 @@
           "en": "Business & Work",
           "vi": "Kinh doanh & Công việc"
         },
+        "imageUrl": "/images/vocabulary/topics/business.webp",
         "terms": [
           "company",
           "business",
@@ -1004,6 +1021,7 @@
           "en": "Travel & Transport",
           "vi": "Du lịch & Giao thông"
         },
+        "imageUrl": "/images/vocabulary/topics/travel.webp",
         "terms": [
           "car",
           "train",
@@ -1065,6 +1083,7 @@
           "en": "Clothes & Appearance",
           "vi": "Quần áo & Diện mạo"
         },
+        "imageUrl": "/images/vocabulary/topics/clothes.webp",
         "terms": [
           "wear",
           "dress",
@@ -1093,6 +1112,7 @@
           "en": "Home & Everyday Objects",
           "vi": "Nhà cửa & Đồ dùng"
         },
+        "imageUrl": "/images/vocabulary/topics/home.webp",
         "terms": [
           "home",
           "house",
@@ -1153,6 +1173,7 @@
           "en": "Places & Locations",
           "vi": "Địa điểm & Vị trí"
         },
+        "imageUrl": "/images/vocabulary/topics/places.webp",
         "terms": [
           "place",
           "area",
@@ -1218,6 +1239,7 @@
           "en": "Arts, Sport & Entertainment",
           "vi": "Nghệ thuật, Thể thao & Giải trí"
         },
+        "imageUrl": "/images/vocabulary/topics/arts.webp",
         "terms": [
           "play",
           "win",
@@ -1302,6 +1324,7 @@
           "en": "Things & Products",
           "vi": "Đồ vật & Sản phẩm"
         },
+        "imageUrl": "/images/vocabulary/topics/objects.webp",
         "terms": [
           "paper",
           "picture",
@@ -1364,6 +1387,7 @@
           "en": "Feelings & Attitudes",
           "vi": "Cảm xúc & Thái độ"
         },
+        "imageUrl": "/images/vocabulary/topics/feelings.webp",
         "terms": [
           "like",
           "want",
@@ -1434,11 +1458,12 @@
         ]
       },
       {
-        "id": "communication-1",
+        "id": "communication",
         "name": {
           "en": "Communication & Language 1",
           "vi": "Giao tiếp & Ngôn ngữ 1"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "say",
           "mean",
@@ -1524,6 +1549,7 @@
           "en": "Communication & Language 2",
           "vi": "Giao tiếp & Ngôn ngữ 2"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "ring",
           "proposal",
@@ -1609,6 +1635,7 @@
           "en": "Communication & Language 3",
           "vi": "Giao tiếp & Ngôn ngữ 3"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "passage",
           "excuse",
@@ -1687,11 +1714,12 @@
         ]
       },
       {
-        "id": "thinking-1",
+        "id": "thinking",
         "name": {
           "en": "Thinking & Ideas 1",
           "vi": "Suy nghĩ & Ý tưởng 1"
         },
+        "imageUrl": "/images/vocabulary/topics/thinking.webp",
         "terms": [
           "know",
           "think",
@@ -1789,6 +1817,7 @@
           "en": "Thinking & Ideas 2",
           "vi": "Suy nghĩ & Ý tưởng 2"
         },
+        "imageUrl": "/images/vocabulary/topics/thinking.webp",
         "terms": [
           "trust",
           "alternative",
@@ -1881,11 +1910,12 @@
         ]
       },
       {
-        "id": "movement-1",
+        "id": "movement",
         "name": {
           "en": "Movement & Handling 1",
           "vi": "Di chuyển & Thao tác 1"
         },
+        "imageUrl": "/images/vocabulary/topics/movement.webp",
         "terms": [
           "go",
           "take",
@@ -1952,6 +1982,7 @@
           "en": "Movement & Handling 2",
           "vi": "Di chuyển & Thao tác 2"
         },
+        "imageUrl": "/images/vocabulary/topics/movement.webp",
         "terms": [
           "connect",
           "arrange",
@@ -2017,6 +2048,7 @@
           "en": "Change & Creation",
           "vi": "Thay đổi & Sáng tạo"
         },
+        "imageUrl": "/images/vocabulary/topics/change.webp",
         "terms": [
           "make",
           "change",
@@ -2107,6 +2139,7 @@
           "en": "Social Actions & Cooperation",
           "vi": "Hành động xã hội & Hợp tác"
         },
+        "imageUrl": "/images/vocabulary/topics/social-actions.webp",
         "terms": [
           "do",
           "try",
@@ -2177,6 +2210,7 @@
           "en": "Activities & Actions",
           "vi": "Hoạt động & Hành động"
         },
+        "imageUrl": "/images/vocabulary/topics/actions.webp",
         "terms": [
           "have",
           "get",
@@ -2275,11 +2309,12 @@
         ]
       },
       {
-        "id": "qualities-1",
+        "id": "qualities",
         "name": {
           "en": "Qualities & Abstract Ideas 1",
           "vi": "Tính chất & Khái niệm 1"
         },
+        "imageUrl": "/images/vocabulary/topics/qualities.webp",
         "terms": [
           "way",
           "thing",
@@ -2358,6 +2393,7 @@
           "en": "Qualities & Abstract Ideas 2",
           "vi": "Tính chất & Khái niệm 2"
         },
+        "imageUrl": "/images/vocabulary/topics/qualities.webp",
         "terms": [
           "strength",
           "crisis",
@@ -2436,6 +2472,7 @@
           "en": "States & Relationships",
           "vi": "Trạng thái & Mối liên hệ"
         },
+        "imageUrl": "/images/vocabulary/topics/states.webp",
         "terms": [
           "be",
           "need",
@@ -2479,11 +2516,12 @@
         ]
       },
       {
-        "id": "describing-1",
+        "id": "describing",
         "name": {
           "en": "Describing People & Things 1",
           "vi": "Miêu tả người & Sự vật 1"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "all",
           "some",
@@ -2586,6 +2624,7 @@
           "en": "Describing People & Things 2",
           "vi": "Miêu tả người & Sự vật 2"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "wide",
           "sorry",
@@ -2688,6 +2727,7 @@
           "en": "Describing People & Things 3",
           "vi": "Miêu tả người & Sự vật 3"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "internal",
           "secure",
@@ -2790,6 +2830,7 @@
           "en": "Describing People & Things 4",
           "vi": "Miêu tả người & Sự vật 4"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "spare",
           "apparent",
@@ -2885,11 +2926,12 @@
         ]
       },
       {
-        "id": "adverbs-1",
+        "id": "adverbs",
         "name": {
           "en": "How, When & How Much 1",
           "vi": "Cách thức, Thời điểm & Mức độ 1"
         },
+        "imageUrl": "/images/vocabulary/topics/adverbs.webp",
         "terms": [
           "not",
           "so",
@@ -2995,6 +3037,7 @@
           "en": "How, When & How Much 2",
           "vi": "Cách thức, Thời điểm & Mức độ 2"
         },
+        "imageUrl": "/images/vocabulary/topics/adverbs.webp",
         "terms": [
           "hardly",
           "possibly",
@@ -3094,11 +3137,12 @@
         ]
       },
       {
-        "id": "grammar-1",
+        "id": "grammar",
         "name": {
           "en": "Grammar Words 1",
           "vi": "Từ ngữ pháp 1"
         },
+        "imageUrl": "/images/vocabulary/topics/grammar.webp",
         "terms": [
           "the",
           "and",
@@ -3160,6 +3204,7 @@
           "en": "Grammar Words 2",
           "vi": "Từ ngữ pháp 2"
         },
+        "imageUrl": "/images/vocabulary/topics/grammar.webp",
         "terms": [
           "since",
           "under",
@@ -3220,6 +3265,7 @@
           "en": "Common Words",
           "vi": "Từ thông dụng"
         },
+        "imageUrl": "/images/vocabulary/topics/common.webp",
         "terms": [
           "yeah",
           "active",
@@ -3244,6 +3290,7 @@
       "en": "Core English",
       "vi": "Tiếng Anh cốt lõi"
     },
+    "imageUrl": "/images/vocabulary/folders/ngsl-spoken.webp",
     "topics": [
       {
         "id": "family",
@@ -3251,6 +3298,7 @@
           "en": "Family & Relationships",
           "vi": "Gia đình & Quan hệ"
         },
+        "imageUrl": "/images/vocabulary/topics/family.webp",
         "terms": [
           "couple",
           "friend",
@@ -3272,6 +3320,7 @@
           "en": "People & Roles",
           "vi": "Con người & Vai trò"
         },
+        "imageUrl": "/images/vocabulary/topics/people.webp",
         "terms": [
           "people",
           "kid",
@@ -3298,6 +3347,7 @@
           "en": "Body & Physical Actions",
           "vi": "Cơ thể & Hoạt động cơ thể"
         },
+        "imageUrl": "/images/vocabulary/topics/body.webp",
         "terms": [
           "see",
           "look",
@@ -3322,6 +3372,7 @@
           "en": "Time, Dates & Events",
           "vi": "Thời gian & Sự kiện"
         },
+        "imageUrl": "/images/vocabulary/topics/time.webp",
         "terms": [
           "pause",
           "time",
@@ -3361,6 +3412,7 @@
           "en": "Numbers & Measurement",
           "vi": "Con số & Đo lường"
         },
+        "imageUrl": "/images/vocabulary/topics/numbers.webp",
         "terms": [
           "one",
           "two",
@@ -3409,6 +3461,7 @@
           "en": "Education & Learning",
           "vi": "Giáo dục & Học tập"
         },
+        "imageUrl": "/images/vocabulary/topics/education.webp",
         "terms": [
           "school",
           "course",
@@ -3430,6 +3483,7 @@
           "en": "Money & Finance",
           "vi": "Tiền bạc & Tài chính"
         },
+        "imageUrl": "/images/vocabulary/topics/money.webp",
         "terms": [
           "pay",
           "money",
@@ -3456,6 +3510,7 @@
           "en": "Home & Everyday Objects",
           "vi": "Nhà cửa & Đồ dùng"
         },
+        "imageUrl": "/images/vocabulary/topics/home.webp",
         "terms": [
           "home",
           "house",
@@ -3477,6 +3532,7 @@
           "en": "Places & Locations",
           "vi": "Địa điểm & Vị trí"
         },
+        "imageUrl": "/images/vocabulary/topics/places.webp",
         "terms": [
           "place",
           "area",
@@ -3503,6 +3559,7 @@
           "en": "Feelings & Attitudes",
           "vi": "Cảm xúc & Thái độ"
         },
+        "imageUrl": "/images/vocabulary/topics/feelings.webp",
         "terms": [
           "like",
           "want",
@@ -3526,6 +3583,7 @@
           "en": "Communication & Language",
           "vi": "Giao tiếp & Ngôn ngữ"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "say",
           "mean",
@@ -3589,6 +3647,7 @@
           "en": "Thinking & Ideas",
           "vi": "Suy nghĩ & Ý tưởng"
         },
+        "imageUrl": "/images/vocabulary/topics/thinking.webp",
         "terms": [
           "know",
           "think",
@@ -3645,6 +3704,7 @@
           "en": "Movement & Handling",
           "vi": "Di chuyển & Thao tác"
         },
+        "imageUrl": "/images/vocabulary/topics/movement.webp",
         "terms": [
           "go",
           "come",
@@ -3691,6 +3751,7 @@
           "en": "Change & Creation",
           "vi": "Thay đổi & Sáng tạo"
         },
+        "imageUrl": "/images/vocabulary/topics/change.webp",
         "terms": [
           "make",
           "start",
@@ -3720,6 +3781,7 @@
           "en": "Social Actions & Cooperation",
           "vi": "Hành động xã hội & Hợp tác"
         },
+        "imageUrl": "/images/vocabulary/topics/social-actions.webp",
         "terms": [
           "do",
           "try",
@@ -3739,6 +3801,7 @@
           "en": "Activities & Actions",
           "vi": "Hoạt động & Hành động"
         },
+        "imageUrl": "/images/vocabulary/topics/actions.webp",
         "terms": [
           "have",
           "get",
@@ -3761,6 +3824,7 @@
           "en": "Qualities & Abstract Ideas",
           "vi": "Tính chất & Khái niệm"
         },
+        "imageUrl": "/images/vocabulary/topics/qualities.webp",
         "terms": [
           "thing",
           "way",
@@ -3794,6 +3858,7 @@
           "en": "States & Relationships",
           "vi": "Trạng thái & Mối liên hệ"
         },
+        "imageUrl": "/images/vocabulary/topics/states.webp",
         "terms": [
           "be",
           "need",
@@ -3814,6 +3879,7 @@
           "en": "Describing People & Things",
           "vi": "Miêu tả người & Sự vật"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "unclear",
           "all",
@@ -3915,6 +3981,7 @@
           "en": "How, When & How Much",
           "vi": "Cách thức, Thời điểm & Mức độ"
         },
+        "imageUrl": "/images/vocabulary/topics/adverbs.webp",
         "terms": [
           "not",
           "so",
@@ -3995,6 +4062,7 @@
           "en": "Grammar Words",
           "vi": "Từ ngữ pháp"
         },
+        "imageUrl": "/images/vocabulary/topics/grammar.webp",
         "terms": [
           "the",
           "you",
@@ -4087,6 +4155,7 @@
           "en": "Common Words",
           "vi": "Từ thông dụng"
         },
+        "imageUrl": "/images/vocabulary/topics/common.webp",
         "terms": [
           "yeah",
           "work",
@@ -4180,6 +4249,7 @@
       "en": "Core English",
       "vi": "Tiếng Anh cốt lõi"
     },
+    "imageUrl": "/images/vocabulary/folders/ndl.webp",
     "topics": [
       {
         "id": "family",
@@ -4187,6 +4257,7 @@
           "en": "Family & Relationships",
           "vi": "Gia đình & Quan hệ"
         },
+        "imageUrl": "/images/vocabulary/topics/family.webp",
         "terms": [
           "friend",
           "family",
@@ -4212,6 +4283,7 @@
           "en": "Jobs & People at Work",
           "vi": "Nghề nghiệp & Người đi làm"
         },
+        "imageUrl": "/images/vocabulary/topics/jobs.webp",
         "terms": [
           "work",
           "doctor",
@@ -4233,6 +4305,7 @@
           "en": "People & Roles",
           "vi": "Con người & Vai trò"
         },
+        "imageUrl": "/images/vocabulary/topics/people.webp",
         "terms": [
           "people",
           "child",
@@ -4261,6 +4334,7 @@
           "en": "Body & Physical Actions",
           "vi": "Cơ thể & Hoạt động cơ thể"
         },
+        "imageUrl": "/images/vocabulary/topics/body.webp",
         "terms": [
           "see",
           "look",
@@ -4310,6 +4384,7 @@
           "en": "Food & Drink",
           "vi": "Đồ ăn & Thức uống"
         },
+        "imageUrl": "/images/vocabulary/topics/food.webp",
         "terms": [
           "eat",
           "cookie",
@@ -4348,6 +4423,7 @@
           "en": "Nature, Animals & Plants",
           "vi": "Thiên nhiên, Động vật & Thực vật"
         },
+        "imageUrl": "/images/vocabulary/topics/nature.webp",
         "terms": [
           "animal",
           "water",
@@ -4415,6 +4491,7 @@
           "en": "Time, Dates & Events",
           "vi": "Thời gian & Sự kiện"
         },
+        "imageUrl": "/images/vocabulary/topics/time.webp",
         "terms": [
           "time",
           "day",
@@ -4453,6 +4530,7 @@
           "en": "Numbers & Measurement",
           "vi": "Con số & Đo lường"
         },
+        "imageUrl": "/images/vocabulary/topics/numbers.webp",
         "terms": [
           "one",
           "two",
@@ -4489,6 +4567,7 @@
           "en": "Education & Learning",
           "vi": "Giáo dục & Học tập"
         },
+        "imageUrl": "/images/vocabulary/topics/education.webp",
         "terms": [
           "student",
           "school",
@@ -4513,6 +4592,7 @@
           "en": "Travel & Transport",
           "vi": "Du lịch & Giao thông"
         },
+        "imageUrl": "/images/vocabulary/topics/travel.webp",
         "terms": [
           "car",
           "train",
@@ -4540,6 +4620,7 @@
           "en": "Home & Everyday Objects",
           "vi": "Nhà cửa & Đồ dùng"
         },
+        "imageUrl": "/images/vocabulary/topics/home.webp",
         "terms": [
           "house",
           "home",
@@ -4573,6 +4654,7 @@
           "en": "Places & Locations",
           "vi": "Địa điểm & Vị trí"
         },
+        "imageUrl": "/images/vocabulary/topics/places.webp",
         "terms": [
           "place",
           "town",
@@ -4601,6 +4683,7 @@
           "en": "Arts, Sport & Entertainment",
           "vi": "Nghệ thuật, Thể thao & Giải trí"
         },
+        "imageUrl": "/images/vocabulary/topics/arts.webp",
         "terms": [
           "play",
           "music",
@@ -4637,6 +4720,7 @@
           "en": "Feelings & Attitudes",
           "vi": "Cảm xúc & Thái độ"
         },
+        "imageUrl": "/images/vocabulary/topics/feelings.webp",
         "terms": [
           "like",
           "want",
@@ -4663,6 +4747,7 @@
           "en": "Communication & Language",
           "vi": "Giao tiếp & Ngôn ngữ"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "say",
           "ask",
@@ -4738,6 +4823,7 @@
           "en": "Thinking & Ideas",
           "vi": "Suy nghĩ & Ý tưởng"
         },
+        "imageUrl": "/images/vocabulary/topics/thinking.webp",
         "terms": [
           "know",
           "think",
@@ -4781,6 +4867,7 @@
           "en": "Movement & Handling",
           "vi": "Di chuyển & Thao tác"
         },
+        "imageUrl": "/images/vocabulary/topics/movement.webp",
         "terms": [
           "go",
           "come",
@@ -4848,6 +4935,7 @@
           "en": "Change & Creation",
           "vi": "Thay đổi & Sáng tạo"
         },
+        "imageUrl": "/images/vocabulary/topics/change.webp",
         "terms": [
           "make",
           "start",
@@ -4875,6 +4963,7 @@
           "en": "Social Actions & Cooperation",
           "vi": "Hành động xã hội & Hợp tác"
         },
+        "imageUrl": "/images/vocabulary/topics/social-actions.webp",
         "terms": [
           "do",
           "help",
@@ -4896,6 +4985,7 @@
           "en": "Activities & Actions",
           "vi": "Hoạt động & Hành động"
         },
+        "imageUrl": "/images/vocabulary/topics/actions.webp",
         "terms": [
           "have",
           "get",
@@ -4917,6 +5007,7 @@
           "en": "Qualities & Abstract Ideas",
           "vi": "Tính chất & Khái niệm"
         },
+        "imageUrl": "/images/vocabulary/topics/qualities.webp",
         "terms": [
           "thing",
           "way",
@@ -4935,11 +5026,12 @@
         ]
       },
       {
-        "id": "describing-1",
+        "id": "describing",
         "name": {
           "en": "Describing People & Things 1",
           "vi": "Miêu tả người & Sự vật 1"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "all",
           "good",
@@ -5003,6 +5095,7 @@
           "en": "Describing People & Things 2",
           "vi": "Miêu tả người & Sự vật 2"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "easy",
           "correct",
@@ -5065,6 +5158,7 @@
           "en": "How, When & How Much",
           "vi": "Cách thức, Thời điểm & Mức độ"
         },
+        "imageUrl": "/images/vocabulary/topics/adverbs.webp",
         "terms": [
           "not",
           "there",
@@ -5132,6 +5226,7 @@
           "en": "Grammar Words",
           "vi": "Từ ngữ pháp"
         },
+        "imageUrl": "/images/vocabulary/topics/grammar.webp",
         "terms": [
           "the",
           "I",
@@ -5213,6 +5308,7 @@
           "en": "Common Words",
           "vi": "Từ thông dụng"
         },
+        "imageUrl": "/images/vocabulary/topics/common.webp",
         "terms": [
           "be",
           "live",
@@ -5305,6 +5401,7 @@
       "en": "Study & Work English",
       "vi": "Tiếng Anh học thuật & công việc"
     },
+    "imageUrl": "/images/vocabulary/folders/nawl.webp",
     "topics": [
       {
         "id": "jobs",
@@ -5312,6 +5409,7 @@
           "en": "Jobs & People at Work",
           "vi": "Nghề nghiệp & Người đi làm"
         },
+        "imageUrl": "/images/vocabulary/topics/jobs.webp",
         "terms": [
           "physician",
           "practitioner",
@@ -5341,6 +5439,7 @@
           "en": "People & Roles",
           "vi": "Con người & Vai trò"
         },
+        "imageUrl": "/images/vocabulary/topics/people.webp",
         "terms": [
           "elite",
           "adolescent",
@@ -5361,6 +5460,7 @@
           "en": "Health & Medicine",
           "vi": "Sức khỏe & Y tế"
         },
+        "imageUrl": "/images/vocabulary/topics/health.webp",
         "terms": [
           "diagnosis",
           "mortality",
@@ -5405,6 +5505,7 @@
           "en": "Body & Physical Actions",
           "vi": "Cơ thể & Hoạt động cơ thể"
         },
+        "imageUrl": "/images/vocabulary/topics/body.webp",
         "terms": [
           "receptor",
           "membrane",
@@ -5441,6 +5542,7 @@
           "en": "Nature, Animals & Plants",
           "vi": "Thiên nhiên, Động vật & Thực vật"
         },
+        "imageUrl": "/images/vocabulary/topics/nature.webp",
         "terms": [
           "leaf",
           "insect",
@@ -5477,6 +5579,7 @@
           "en": "Time, Dates & Events",
           "vi": "Thời gian & Sự kiện"
         },
+        "imageUrl": "/images/vocabulary/topics/time.webp",
         "terms": [
           "interval",
           "duration",
@@ -5503,6 +5606,7 @@
           "en": "Numbers & Measurement",
           "vi": "Con số & Đo lường"
         },
+        "imageUrl": "/images/vocabulary/topics/numbers.webp",
         "terms": [
           "matrix",
           "coefficient",
@@ -5546,6 +5650,7 @@
           "en": "Education & Learning",
           "vi": "Giáo dục & Học tập"
         },
+        "imageUrl": "/images/vocabulary/topics/education.webp",
         "terms": [
           "thesis",
           "classroom",
@@ -5575,6 +5680,7 @@
           "en": "Technology & Devices",
           "vi": "Công nghệ & Thiết bị"
         },
+        "imageUrl": "/images/vocabulary/topics/technology.webp",
         "terms": [
           "algorithm",
           "robot",
@@ -5594,6 +5700,7 @@
           "en": "Science & Research",
           "vi": "Khoa học & Nghiên cứu"
         },
+        "imageUrl": "/images/vocabulary/topics/science.webp",
         "terms": [
           "ion",
           "acid",
@@ -5687,6 +5794,7 @@
           "en": "Law, Government & Society",
           "vi": "Pháp luật, Chính quyền & Xã hội"
         },
+        "imageUrl": "/images/vocabulary/topics/law.webp",
         "terms": [
           "regime",
           "ideology",
@@ -5716,6 +5824,7 @@
           "en": "Money & Finance",
           "vi": "Tiền bạc & Tài chính"
         },
+        "imageUrl": "/images/vocabulary/topics/money.webp",
         "terms": [
           "consumption",
           "accumulate",
@@ -5735,6 +5844,7 @@
           "en": "Business & Work",
           "vi": "Kinh doanh & Công việc"
         },
+        "imageUrl": "/images/vocabulary/topics/business.webp",
         "terms": [
           "client",
           "transaction",
@@ -5755,6 +5865,7 @@
           "en": "Places & Locations",
           "vi": "Địa điểm & Vị trí"
         },
+        "imageUrl": "/images/vocabulary/topics/places.webp",
         "terms": [
           "locus",
           "partition",
@@ -5774,6 +5885,7 @@
           "en": "Arts, Sport & Entertainment",
           "vi": "Nghệ thuật, Thể thao & Giải trí"
         },
+        "imageUrl": "/images/vocabulary/topics/arts.webp",
         "terms": [
           "repertoire",
           "composer",
@@ -5793,6 +5905,7 @@
           "en": "Things & Products",
           "vi": "Đồ vật & Sản phẩm"
         },
+        "imageUrl": "/images/vocabulary/topics/objects.webp",
         "terms": [
           "marker",
           "sphere",
@@ -5828,6 +5941,7 @@
           "en": "Communication & Language",
           "vi": "Giao tiếp & Ngôn ngữ"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "publish",
           "denote",
@@ -5922,6 +6036,7 @@
           "en": "Thinking & Ideas",
           "vi": "Suy nghĩ & Ý tưởng"
         },
+        "imageUrl": "/images/vocabulary/topics/thinking.webp",
         "terms": [
           "parameter",
           "aspect",
@@ -5986,6 +6101,7 @@
           "en": "Movement & Handling",
           "vi": "Di chuyển & Thao tác"
         },
+        "imageUrl": "/images/vocabulary/topics/movement.webp",
         "terms": [
           "bound",
           "separation",
@@ -6013,6 +6129,7 @@
           "en": "Change & Creation",
           "vi": "Thay đổi & Sáng tạo"
         },
+        "imageUrl": "/images/vocabulary/topics/change.webp",
         "terms": [
           "induce",
           "transformation",
@@ -6059,6 +6176,7 @@
           "en": "Social Actions & Cooperation",
           "vi": "Hành động xã hội & Hợp tác"
         },
+        "imageUrl": "/images/vocabulary/topics/social-actions.webp",
         "terms": [
           "interact",
           "inhibit",
@@ -6081,6 +6199,7 @@
           "en": "Activities & Actions",
           "vi": "Hoạt động & Hành động"
         },
+        "imageUrl": "/images/vocabulary/topics/actions.webp",
         "terms": [
           "obtain",
           "distribution",
@@ -6127,6 +6246,7 @@
           "en": "Qualities & Abstract Ideas",
           "vi": "Tính chất & Khái niệm"
         },
+        "imageUrl": "/images/vocabulary/topics/qualities.webp",
         "terms": [
           "domain",
           "authority",
@@ -6200,11 +6320,12 @@
         ]
       },
       {
-        "id": "describing-1",
+        "id": "describing",
         "name": {
           "en": "Describing People & Things 1",
           "vi": "Miêu tả người & Sự vật 1"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "dynamic",
           "semantic",
@@ -6297,6 +6418,7 @@
           "en": "Describing People & Things 2",
           "vi": "Miêu tả người & Sự vật 2"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "artificial",
           "problematic",
@@ -6389,6 +6511,7 @@
           "en": "How, When & How Much",
           "vi": "Cách thức, Thời điểm & Mức độ"
         },
+        "imageUrl": "/images/vocabulary/topics/adverbs.webp",
         "terms": [
           "essentially",
           "namely",
@@ -6452,6 +6575,7 @@
           "en": "Common Words",
           "vi": "Từ thông dụng"
         },
+        "imageUrl": "/images/vocabulary/topics/common.webp",
         "terms": [
           "correlate",
           "sensitivity",
@@ -6522,6 +6646,7 @@
       "en": "Study & Work English",
       "vi": "Tiếng Anh học thuật & công việc"
     },
+    "imageUrl": "/images/vocabulary/folders/bsl.webp",
     "topics": [
       {
         "id": "jobs",
@@ -6529,6 +6654,7 @@
           "en": "Jobs & People at Work",
           "vi": "Nghề nghiệp & Người đi làm"
         },
+        "imageUrl": "/images/vocabulary/topics/jobs.webp",
         "terms": [
           "economist",
           "retailer",
@@ -6625,6 +6751,7 @@
           "en": "People & Roles",
           "vi": "Con người & Vai trò"
         },
+        "imageUrl": "/images/vocabulary/topics/people.webp",
         "terms": [
           "ex",
           "foreigner",
@@ -6653,6 +6780,7 @@
           "en": "Health & Medicine",
           "vi": "Sức khỏe & Y tế"
         },
+        "imageUrl": "/images/vocabulary/topics/health.webp",
         "terms": [
           "pharmaceutical",
           "prescription",
@@ -6680,6 +6808,7 @@
           "en": "Food & Drink",
           "vi": "Đồ ăn & Thức uống"
         },
+        "imageUrl": "/images/vocabulary/topics/food.webp",
         "terms": [
           "ingredient",
           "cater",
@@ -6702,6 +6831,7 @@
           "en": "Nature, Animals & Plants",
           "vi": "Thiên nhiên, Động vật & Thực vật"
         },
+        "imageUrl": "/images/vocabulary/topics/nature.webp",
         "terms": [
           "bubble",
           "horizon",
@@ -6725,6 +6855,7 @@
           "en": "Time, Dates & Events",
           "vi": "Thời gian & Sự kiện"
         },
+        "imageUrl": "/images/vocabulary/topics/time.webp",
         "terms": [
           "duration",
           "conversion",
@@ -6763,6 +6894,7 @@
           "en": "Numbers & Measurement",
           "vi": "Con số & Đo lường"
         },
+        "imageUrl": "/images/vocabulary/topics/numbers.webp",
         "terms": [
           "variance",
           "calculation",
@@ -6803,6 +6935,7 @@
           "en": "Education & Learning",
           "vi": "Giáo dục & Học tập"
         },
+        "imageUrl": "/images/vocabulary/topics/education.webp",
         "terms": [
           "assignment",
           "tech",
@@ -6823,6 +6956,7 @@
           "en": "Technology & Devices",
           "vi": "Công nghệ & Thiết bị"
         },
+        "imageUrl": "/images/vocabulary/topics/technology.webp",
         "terms": [
           "media",
           "e-book",
@@ -6870,6 +7004,7 @@
           "en": "Science & Research",
           "vi": "Khoa học & Nghiên cứu"
         },
+        "imageUrl": "/images/vocabulary/topics/science.webp",
         "terms": [
           "absorb",
           "discharge",
@@ -6904,11 +7039,12 @@
         ]
       },
       {
-        "id": "law-1",
+        "id": "law",
         "name": {
           "en": "Law, Government & Society 1",
           "vi": "Pháp luật, Chính quyền & Xã hội 1"
         },
+        "imageUrl": "/images/vocabulary/topics/law.webp",
         "terms": [
           "regime",
           "parliament",
@@ -6973,6 +7109,7 @@
           "en": "Law, Government & Society 2",
           "vi": "Pháp luật, Chính quyền & Xã hội 2"
         },
+        "imageUrl": "/images/vocabulary/topics/law.webp",
         "terms": [
           "ceasefire",
           "combat",
@@ -7031,11 +7168,12 @@
         ]
       },
       {
-        "id": "money-1",
+        "id": "money",
         "name": {
           "en": "Money & Finance 1",
           "vi": "Tiền bạc & Tài chính 1"
         },
+        "imageUrl": "/images/vocabulary/topics/money.webp",
         "terms": [
           "equity",
           "dividend",
@@ -7111,6 +7249,7 @@
           "en": "Money & Finance 2",
           "vi": "Tiền bạc & Tài chính 2"
         },
+        "imageUrl": "/images/vocabulary/topics/money.webp",
         "terms": [
           "cheque",
           "yen",
@@ -7185,6 +7324,7 @@
           "en": "Business & Work",
           "vi": "Kinh doanh & Công việc"
         },
+        "imageUrl": "/images/vocabulary/topics/business.webp",
         "terms": [
           "goods",
           "sponsorship",
@@ -7237,6 +7377,7 @@
           "en": "Travel & Transport",
           "vi": "Du lịch & Giao thông"
         },
+        "imageUrl": "/images/vocabulary/topics/travel.webp",
         "terms": [
           "sub",
           "airport",
@@ -7270,6 +7411,7 @@
           "en": "Home & Everyday Objects",
           "vi": "Nhà cửa & Đồ dùng"
         },
+        "imageUrl": "/images/vocabulary/topics/home.webp",
         "terms": [
           "lease",
           "utility",
@@ -7300,6 +7442,7 @@
           "en": "Places & Locations",
           "vi": "Địa điểm & Vị trí"
         },
+        "imageUrl": "/images/vocabulary/topics/places.webp",
         "terms": [
           "hedge",
           "assembly",
@@ -7332,6 +7475,7 @@
           "en": "Arts, Sport & Entertainment",
           "vi": "Nghệ thuật, Thể thao & Giải trí"
         },
+        "imageUrl": "/images/vocabulary/topics/arts.webp",
         "terms": [
           "gamble",
           "repertoire",
@@ -7356,6 +7500,7 @@
           "en": "Things & Products",
           "vi": "Đồ vật & Sản phẩm"
         },
+        "imageUrl": "/images/vocabulary/topics/objects.webp",
         "terms": [
           "aggregate",
           "infrastructure",
@@ -7398,6 +7543,7 @@
           "en": "Feelings & Attitudes",
           "vi": "Cảm xúc & Thái độ"
         },
+        "imageUrl": "/images/vocabulary/topics/feelings.webp",
         "terms": [
           "sensitivity",
           "reluctant",
@@ -7433,11 +7579,12 @@
         ]
       },
       {
-        "id": "communication-1",
+        "id": "communication",
         "name": {
           "en": "Communication & Language 1",
           "vi": "Giao tiếp & Ngôn ngữ 1"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "mister",
           "portfolio",
@@ -7515,6 +7662,7 @@
           "en": "Communication & Language 2",
           "vi": "Giao tiếp & Ngôn ngữ 2"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "encyclopedia",
           "reassure",
@@ -7591,6 +7739,7 @@
           "en": "Thinking & Ideas",
           "vi": "Suy nghĩ & Ý tưởng"
         },
+        "imageUrl": "/images/vocabulary/topics/thinking.webp",
         "terms": [
           "impact",
           "aspect",
@@ -7678,6 +7827,7 @@
           "en": "Movement & Handling",
           "vi": "Di chuyển & Thao tác"
         },
+        "imageUrl": "/images/vocabulary/topics/movement.webp",
         "terms": [
           "bound",
           "soar",
@@ -7722,6 +7872,7 @@
           "en": "Change & Creation",
           "vi": "Thay đổi & Sáng tạo"
         },
+        "imageUrl": "/images/vocabulary/topics/change.webp",
         "terms": [
           "maximize",
           "minimize",
@@ -7816,6 +7967,7 @@
           "en": "Social Actions & Cooperation",
           "vi": "Hành động xã hội & Hợp tác"
         },
+        "imageUrl": "/images/vocabulary/topics/social-actions.webp",
         "terms": [
           "execute",
           "enforce",
@@ -7862,6 +8014,7 @@
           "en": "Activities & Actions",
           "vi": "Hoạt động & Hành động"
         },
+        "imageUrl": "/images/vocabulary/topics/actions.webp",
         "terms": [
           "distribution",
           "obtain",
@@ -7964,11 +8117,12 @@
         ]
       },
       {
-        "id": "qualities-1",
+        "id": "qualities",
         "name": {
           "en": "Qualities & Abstract Ideas 1",
           "vi": "Tính chất & Khái niệm 1"
         },
+        "imageUrl": "/images/vocabulary/topics/qualities.webp",
         "terms": [
           "authority",
           "maturity",
@@ -8034,6 +8188,7 @@
           "en": "Qualities & Abstract Ideas 2",
           "vi": "Tính chất & Khái niệm 2"
         },
+        "imageUrl": "/images/vocabulary/topics/qualities.webp",
         "terms": [
           "parity",
           "variability",
@@ -8098,6 +8253,7 @@
           "en": "States & Relationships",
           "vi": "Trạng thái & Mối liên hệ"
         },
+        "imageUrl": "/images/vocabulary/topics/states.webp",
         "terms": [
           "incur",
           "offset",
@@ -8126,11 +8282,12 @@
         ]
       },
       {
-        "id": "describing-1",
+        "id": "describing",
         "name": {
           "en": "Describing People & Things 1",
           "vi": "Miêu tả người & Sự vật 1"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "marginal",
           "strategic",
@@ -8237,6 +8394,7 @@
           "en": "Describing People & Things 2",
           "vi": "Miêu tả người & Sự vật 2"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "corrupt",
           "generic",
@@ -8343,6 +8501,7 @@
           "en": "Describing People & Things 3",
           "vi": "Miêu tả người & Sự vật 3"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "satisfactory",
           "idle",
@@ -8444,11 +8603,12 @@
         ]
       },
       {
-        "id": "adverbs-1",
+        "id": "adverbs",
         "name": {
           "en": "How, When & How Much 1",
           "vi": "Cách thức, Thời điểm & Mức độ 1"
         },
+        "imageUrl": "/images/vocabulary/topics/adverbs.webp",
         "terms": [
           "non",
           "sometime",
@@ -8509,6 +8669,7 @@
           "en": "How, When & How Much 2",
           "vi": "Cách thức, Thời điểm & Mức độ 2"
         },
+        "imageUrl": "/images/vocabulary/topics/adverbs.webp",
         "terms": [
           "exclusively",
           "socially",
@@ -8569,6 +8730,7 @@
           "en": "Common Words",
           "vi": "Từ thông dụng"
         },
+        "imageUrl": "/images/vocabulary/topics/common.webp",
         "terms": [
           "pre",
           "emission",
@@ -8616,13 +8778,15 @@
       "en": "Study & Work English",
       "vi": "Tiếng Anh học thuật & công việc"
     },
+    "imageUrl": "/images/vocabulary/folders/tsl.webp",
     "topics": [
       {
-        "id": "jobs-1",
+        "id": "jobs",
         "name": {
           "en": "Jobs & People at Work 1",
           "vi": "Nghề nghiệp & Người đi làm 1"
         },
+        "imageUrl": "/images/vocabulary/topics/jobs.webp",
         "terms": [
           "supervisor",
           "accountant",
@@ -8685,6 +8849,7 @@
           "en": "Jobs & People at Work 2",
           "vi": "Nghề nghiệp & Người đi làm 2"
         },
+        "imageUrl": "/images/vocabulary/topics/jobs.webp",
         "terms": [
           "resignation",
           "reviewer",
@@ -8746,6 +8911,7 @@
           "en": "People & Roles",
           "vi": "Con người & Vai trò"
         },
+        "imageUrl": "/images/vocabulary/topics/people.webp",
         "terms": [
           "reception",
           "banquet",
@@ -8768,6 +8934,7 @@
           "en": "Health & Medicine",
           "vi": "Sức khỏe & Y tế"
         },
+        "imageUrl": "/images/vocabulary/topics/health.webp",
         "terms": [
           "medication",
           "fitness",
@@ -8803,6 +8970,7 @@
           "en": "Food & Drink",
           "vi": "Đồ ăn & Thức uống"
         },
+        "imageUrl": "/images/vocabulary/topics/food.webp",
         "terms": [
           "cafeteria",
           "dine",
@@ -8868,6 +9036,7 @@
           "en": "Weather & Environment",
           "vi": "Thời tiết & Môi trường"
         },
+        "imageUrl": "/images/vocabulary/topics/weather.webp",
         "terms": [
           "recycle",
           "sunny",
@@ -8894,6 +9063,7 @@
           "en": "Time, Dates & Events",
           "vi": "Thời gian & Sự kiện"
         },
+        "imageUrl": "/images/vocabulary/topics/time.webp",
         "terms": [
           "o'clock",
           "deadline",
@@ -8929,6 +9099,7 @@
           "en": "Numbers & Measurement",
           "vi": "Con số & Đo lường"
         },
+        "imageUrl": "/images/vocabulary/topics/numbers.webp",
         "terms": [
           "calculation",
           "kilometer",
@@ -8950,6 +9121,7 @@
           "en": "Education & Learning",
           "vi": "Giáo dục & Học tập"
         },
+        "imageUrl": "/images/vocabulary/topics/education.webp",
         "terms": [
           "seminar",
           "instructor",
@@ -8984,6 +9156,7 @@
           "en": "Technology & Devices",
           "vi": "Công nghệ & Thiết bị"
         },
+        "imageUrl": "/images/vocabulary/topics/technology.webp",
         "terms": [
           "e-book",
           "fax",
@@ -9036,6 +9209,7 @@
           "en": "Science & Research",
           "vi": "Khoa học & Nghiên cứu"
         },
+        "imageUrl": "/images/vocabulary/topics/science.webp",
         "terms": [
           "lab",
           "microscope",
@@ -9057,6 +9231,7 @@
           "en": "Money & Finance",
           "vi": "Tiền bạc & Tài chính"
         },
+        "imageUrl": "/images/vocabulary/topics/money.webp",
         "terms": [
           "refund",
           "invoice",
@@ -9124,6 +9299,7 @@
           "en": "Business & Work",
           "vi": "Kinh doanh & Công việc"
         },
+        "imageUrl": "/images/vocabulary/topics/business.webp",
         "terms": [
           "client",
           "goods",
@@ -9159,6 +9335,7 @@
           "en": "Travel & Transport",
           "vi": "Du lịch & Giao thông"
         },
+        "imageUrl": "/images/vocabulary/topics/travel.webp",
         "terms": [
           "vacation",
           "airport",
@@ -9219,6 +9396,7 @@
           "en": "Clothes & Appearance",
           "vi": "Quần áo & Diện mạo"
         },
+        "imageUrl": "/images/vocabulary/topics/clothes.webp",
         "terms": [
           "cloth",
           "sweater",
@@ -9254,6 +9432,7 @@
           "en": "Home & Everyday Objects",
           "vi": "Nhà cửa & Đồ dùng"
         },
+        "imageUrl": "/images/vocabulary/topics/home.webp",
         "terms": [
           "lobby",
           "lease",
@@ -9336,6 +9515,7 @@
           "en": "Places & Locations",
           "vi": "Địa điểm & Vị trí"
         },
+        "imageUrl": "/images/vocabulary/topics/places.webp",
         "terms": [
           "downtown",
           "outdoor",
@@ -9369,6 +9549,7 @@
           "en": "Arts, Sport & Entertainment",
           "vi": "Nghệ thuật, Thể thao & Giải trí"
         },
+        "imageUrl": "/images/vocabulary/topics/arts.webp",
         "terms": [
           "soccer",
           "gym",
@@ -9416,6 +9597,7 @@
           "en": "Things & Products",
           "vi": "Đồ vật & Sản phẩm"
         },
+        "imageUrl": "/images/vocabulary/topics/objects.webp",
         "terms": [
           "workshop",
           "elevator",
@@ -9468,6 +9650,7 @@
           "en": "Feelings & Attitudes",
           "vi": "Cảm xúc & Thái độ"
         },
+        "imageUrl": "/images/vocabulary/topics/feelings.webp",
         "terms": [
           "annoy",
           "unhappy",
@@ -9495,6 +9678,7 @@
           "en": "Communication & Language",
           "vi": "Giao tiếp & Ngôn ngữ"
         },
+        "imageUrl": "/images/vocabulary/topics/communication.webp",
         "terms": [
           "mister",
           "memo",
@@ -9600,6 +9784,7 @@
           "en": "Thinking & Ideas",
           "vi": "Suy nghĩ & Ý tưởng"
         },
+        "imageUrl": "/images/vocabulary/topics/thinking.webp",
         "terms": [
           "reservation",
           "infer",
@@ -9643,6 +9828,7 @@
           "en": "Movement & Handling",
           "vi": "Di chuyển & Thao tác"
         },
+        "imageUrl": "/images/vocabulary/topics/movement.webp",
         "terms": [
           "enclose",
           "escort",
@@ -9676,6 +9862,7 @@
           "en": "Change & Creation",
           "vi": "Thay đổi & Sáng tạo"
         },
+        "imageUrl": "/images/vocabulary/topics/change.webp",
         "terms": [
           "upgrade",
           "renew",
@@ -9730,6 +9917,7 @@
           "en": "Social Actions & Cooperation",
           "vi": "Hành động xã hội & Hợp tác"
         },
+        "imageUrl": "/images/vocabulary/topics/social-actions.webp",
         "terms": [
           "supervise",
           "quit",
@@ -9759,6 +9947,7 @@
           "en": "Activities & Actions",
           "vi": "Hoạt động & Hành động"
         },
+        "imageUrl": "/images/vocabulary/topics/actions.webp",
         "terms": [
           "obtain",
           "identification",
@@ -9803,6 +9992,7 @@
           "en": "Qualities & Abstract Ideas",
           "vi": "Tính chất & Khái niệm"
         },
+        "imageUrl": "/images/vocabulary/topics/qualities.webp",
         "terms": [
           "inconvenience",
           "convenience",
@@ -9846,11 +10036,12 @@
         ]
       },
       {
-        "id": "describing-1",
+        "id": "describing",
         "name": {
           "en": "Describing People & Things 1",
           "vi": "Miêu tả người & Sự vật 1"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "logical",
           "convenient",
@@ -9942,6 +10133,7 @@
           "en": "Describing People & Things 2",
           "vi": "Miêu tả người & Sự vật 2"
         },
+        "imageUrl": "/images/vocabulary/topics/describing.webp",
         "terms": [
           "punctual",
           "advisory",
@@ -10032,6 +10224,7 @@
           "en": "How, When & How Much",
           "vi": "Cách thức, Thời điểm & Mức độ"
         },
+        "imageUrl": "/images/vocabulary/topics/adverbs.webp",
         "terms": [
           "sincerely",
           "sometime",
@@ -10105,6 +10298,7 @@
           "en": "Common Words",
           "vi": "Từ thông dụng"
         },
+        "imageUrl": "/images/vocabulary/topics/common.webp",
         "terms": [
           "postpone",
           "precede",

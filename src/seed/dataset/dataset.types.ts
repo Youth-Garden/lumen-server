@@ -64,6 +64,7 @@ export interface DatasetWord {
   cefrLevel: string | null;
   phoneticUs: string | null;
   phoneticUk: string | null;
+  imageUrl: string | null;
   sources: WordSources;
   topicId: string;
   lists: Partial<Record<WordListId, number | null>>;
@@ -73,6 +74,7 @@ export interface DatasetWord {
 export interface DatasetTopic {
   id: string;
   name: BilingualText;
+  imageUrl: string;
   terms: string[];
 }
 
@@ -81,6 +83,7 @@ export interface DatasetFolder {
   name: BilingualText;
   description: BilingualText;
   category: BilingualText;
+  imageUrl: string;
   topics: DatasetTopic[];
 }
 

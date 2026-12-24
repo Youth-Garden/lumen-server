@@ -8,6 +8,7 @@ function createWords(topicId: string, count: number): DatasetWord[] {
     cefrLevel: null,
     phoneticUs: null,
     phoneticUk: null,
+    imageUrl: null,
     sources: {},
     topicId,
     lists: { [WordListId.NGSL]: i },
@@ -36,5 +37,6 @@ describe('buildFolders', () => {
       ['Đồ ăn & Thức uống 2', 75],
     ]);
     expect(folder.topics[0].terms[0]).toBe('food000');
+    expect(folder.topics.map((t) => t.id)).toEqual(['food', 'food-2']);
   });
 });
