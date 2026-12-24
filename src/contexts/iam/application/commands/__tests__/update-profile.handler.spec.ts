@@ -1,6 +1,7 @@
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Test } from '@nestjs/testing';
 import { AppException } from '../../../../../shared/domain/exceptions';
+import { TimeZoneMode } from '../../../domain/enums/time-zone-mode.enum';
 import { User } from '../../../domain/entities/user.entity';
 import { AuthProvider } from '../../../domain/enums/auth-provider.enum';
 import { AuthEx } from '../../../domain/exceptions/auth.exception';
@@ -33,6 +34,8 @@ describe('UpdateProfileHandler', () => {
       '0901234567',
       false,
       false,
+      'Asia/Ho_Chi_Minh',
+      TimeZoneMode.AUTO,
     );
     mockUserRepo.findById.mockResolvedValue(user);
     mockUserRepo.save.mockImplementation((saved: User) =>

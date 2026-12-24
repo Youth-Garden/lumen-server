@@ -8,6 +8,8 @@ export class Activity {
     public readonly xpEarned: number,
     public readonly durationMinutes: number,
     public readonly timestamp: Date,
+    /** The learner's day (YYYY-MM-DD) at that time. */
+    public readonly localDate: string,
   ) {}
 
   static create(
@@ -17,29 +19,9 @@ export class Activity {
     title: string,
     description: string,
     xpEarned: number,
-    durationMinutes: number = 0,
-  ): Activity {
-    return new Activity(
-      id,
-      userId,
-      type,
-      title,
-      description,
-      xpEarned,
-      durationMinutes,
-      new Date(),
-    );
-  }
-
-  static restore(
-    id: string,
-    userId: string,
-    type: string,
-    title: string,
-    description: string,
-    xpEarned: number,
     durationMinutes: number,
     timestamp: Date,
+    localDate: string,
   ): Activity {
     return new Activity(
       id,
@@ -50,6 +32,7 @@ export class Activity {
       xpEarned,
       durationMinutes,
       timestamp,
+      localDate,
     );
   }
 }

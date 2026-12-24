@@ -2,6 +2,9 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Inject } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { LEARNER_TIME_ZONE_REPOSITORY } from '../../../../shared/application/ports/learner-time-zone.repository';
+import type { ILearnerTimeZoneRepository } from '../../../../shared/application/ports/learner-time-zone.repository';
+import { startOfDayInZone, toDayInZone } from '../../../../shared/utils';
 import { GetDashboardQuery } from './get-dashboard.query';
 import { LEARNING_PROFILE_REPOSITORY } from '../../domain/repositories/learning-profile.repository.interface';
 import type { ILearningProfileRepository } from '../../domain/repositories/learning-profile.repository.interface';
@@ -26,20 +29,21 @@ export class GetDashboardHandler implements IQueryHandler<
     private readonly activityRepo: IActivityRepository,
     @InjectRepository(DailyGoalHistoryEntity)
     private readonly goalHistoryRepo: Repository<DailyGoalHistoryEntity>,
+    @Inject(LEARNER_TIME_ZONE_REPOSITORY)
+    private readonly timeZoneRepo: ILearnerTimeZoneRepository,
   ) {}
 
   async execute(query: GetDashboardQuery): Promise<DashboardResponseDto> {
-    const todayActivities = await this.activityRepo.findTodayActivities(
+    const timeZone = await this.timeZoneRepo.findTimeZone(query.userId);
+    const today = toDayInZone(new Date(), timeZone);
+    const todayStudyMinutes = await this.activityRepo.findStudyMinutes(
       query.userId,
+      today,
     );
-    const todayStudyMinutes = todayActivities.reduce(
-      (sum, activity) => sum + (activity.durationMinutes || 1),
-      0,
-    );
-
     const profile = await this.loadProfile(
       query.userId,
-      todayActivities.length > 0,
+      today,
+      todayStudyMinutes > 0,
     );
 
     let rawHistories = await this.goalHistoryRepo.find({
@@ -67,8 +71,10 @@ export class GetDashboardHandler implements IQueryHandler<
     );
 
     return new DashboardResponseDto(
-      profile.currentStreak,
-      profile.lastActivity,
+      profile.streakOn(today),
+      profile.lastActivityDay
+        ? startOfDayInZone(profile.lastActivityDay, timeZone)
+        : null,
       profile.points,
       profile.dailyGoalMinutes,
       todayStudyMinutes,
@@ -81,15 +87,16 @@ export class GetDashboardHandler implements IQueryHandler<
 
   private async loadProfile(
     userId: string,
+    today: string,
     hasActivityToday: boolean,
   ): Promise<LearningProfile> {
     const profile = await this.profileRepo.findByUserId(userId);
-    if (profile && !profile.syncStreak(new Date(), hasActivityToday)) {
+    if (profile && !profile.syncStreak(today, hasActivityToday)) {
       return profile;
     }
 
     return this.profileRepo.update(userId, (current) => {
-      current.syncStreak(new Date(), hasActivityToday);
+      current.syncStreak(today, hasActivityToday);
       return current;
     });
   }

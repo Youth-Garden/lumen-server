@@ -1,5 +1,7 @@
 import { AuthProvider } from '../enums/auth-provider.enum';
 import { AppException } from '../../../../shared/domain/exceptions';
+import { DEFAULT_TIME_ZONE } from '../../../../shared/constants/time-zone.constants';
+import { TimeZoneMode } from '../enums/time-zone-mode.enum';
 import { AuthEx } from '../exceptions/auth.exception';
 import { AggregateRoot } from '@nestjs/cqrs';
 import { randomUUID } from 'crypto';
@@ -18,6 +20,8 @@ export class User extends AggregateRoot {
     private _phone: string | null = null,
     private readonly _isLocked = false,
     private readonly _isDeleted = false,
+    private readonly _timeZone = DEFAULT_TIME_ZONE,
+    private readonly _timeZoneMode = TimeZoneMode.AUTO,
   ) {
     super();
   }
@@ -57,6 +61,8 @@ export class User extends AggregateRoot {
     phone: string | null,
     isLocked: boolean,
     isDeleted: boolean,
+    timeZone: string,
+    timeZoneMode: TimeZoneMode,
   ): User {
     return new User(
       id,
@@ -71,6 +77,8 @@ export class User extends AggregateRoot {
       phone,
       isLocked,
       isDeleted,
+      timeZone,
+      timeZoneMode,
     );
   }
 
@@ -109,6 +117,12 @@ export class User extends AggregateRoot {
   }
   get isDeleted(): boolean {
     return this._isDeleted;
+  }
+  get timeZone(): string {
+    return this._timeZone;
+  }
+  get timeZoneMode(): TimeZoneMode {
+    return this._timeZoneMode;
   }
 
   assertCanSignIn(): void {

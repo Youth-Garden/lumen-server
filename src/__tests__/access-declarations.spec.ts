@@ -24,6 +24,7 @@ const EXPECTED_ACCESS: Record<string, string> = {
   'GET /iam/me/access': SIGNED_IN,
   'GET /iam/sessions': SIGNED_IN,
   'PUT /iam/profile': SIGNED_IN,
+  'PUT /iam/time-zone': SIGNED_IN,
   [`GET ${WORDS}`]: PUBLIC,
   [`GET ${WORDS}/:id`]: PUBLIC,
   [`POST ${WORDS}`]: 'vocabulary.create',

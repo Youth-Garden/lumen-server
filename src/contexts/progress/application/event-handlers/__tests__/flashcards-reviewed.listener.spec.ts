@@ -7,9 +7,16 @@ describe('FlashcardsReviewedListener', () => {
     update: jest.fn(),
     recordActivities: jest.fn(),
   };
-  const listener = new FlashcardsReviewedListener(profileRepo);
+  const listener = new FlashcardsReviewedListener(profileRepo, {
+    findTimeZone: () => Promise.resolve('Pacific/Kiritimati'),
+  });
 
-  beforeEach(() => jest.resetAllMocks());
+  beforeEach(() => {
+    jest.resetAllMocks();
+    jest.useFakeTimers({ now: new Date('2026-09-01T10:00:00Z') });
+  });
+
+  afterEach(() => jest.useRealTimers());
 
   it('should record one activity with one XP for every card at once', async () => {
     await listener.handle(
@@ -21,6 +28,8 @@ describe('FlashcardsReviewedListener', () => {
       type: 'flashcard_reviewed',
       xpEarned: 1,
       durationMinutes: 1,
+      timestamp: new Date('2026-09-01T10:00:00Z'),
+      localDate: '2026-09-02',
     });
     expect(profileRepo.recordActivities).toHaveBeenCalledTimes(1);
     expect(profileRepo.recordActivities).toHaveBeenCalledWith('user-123', [

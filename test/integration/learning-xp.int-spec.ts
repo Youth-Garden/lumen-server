@@ -19,7 +19,6 @@ import { UserProgressEntity } from '../../src/contexts/vocabulary/infrastructure
 import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entities/word.entity';
 import { VocabularyModule } from '../../src/contexts/vocabulary/vocabulary.module';
 import { SharedCqrsModule } from '../../src/shared/application/cqrs/shared-cqrs.module';
-import { toLocalDateString } from '../../src/shared/utils';
 import { createTestDatabase, TestDatabase } from './support/test-database';
 
 describe('Learning XP on Postgres', () => {
@@ -200,23 +199,22 @@ describe('Learning XP on Postgres', () => {
     expect([profile.totalPoints, profile.streakFreezes]).toEqual([200, 1]);
   });
 
-  it('should show activity on the local day it happened', async () => {
-    const lateEvening = new Date(2026, 2, 10, 23, 30);
-    const earlyMorning = new Date(2026, 2, 11, 0, 30);
+  it('should show activity on the stored day of the learner', async () => {
     await dataSource.getRepository(ActivityEntity).save(
-      [lateEvening, earlyMorning, earlyMorning].map((timestamp) => ({
+      ['2026-03-10', '2026-03-11', '2026-03-11'].map((localDate) => ({
         userId,
         type: 'flashcard_reviewed',
         title: 'Reviewed Flashcard',
         description: '',
         xpEarned: 1,
-        timestamp,
+        timestamp: new Date('2026-03-10T17:00:00Z'),
+        localDate,
       })),
     );
 
     expect(await queryBus.execute(new GetHeatmapQuery(userId, 2026))).toEqual([
-      { date: toLocalDateString(lateEvening), count: 1 },
-      { date: toLocalDateString(earlyMorning), count: 2 },
+      { date: '2026-03-10', count: 1 },
+      { date: '2026-03-11', count: 2 },
     ]);
   });
 });

@@ -3,9 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
 import { PaginatedResult } from '../../../../shared/domain/interfaces/paginated-result.interface';
-import { startOfDay } from '../../../../shared/utils';
 import { ActivityType } from '../../domain/enums/progress.enum';
-import { Activity } from '../../domain/entities/activity.entity';
 import {
   type DailyActivityTotal,
   IActivityRepository,
@@ -33,7 +31,7 @@ export class ActivityRepository
     const [items, [{ total }]] = await Promise.all([
       this.repository.query<DailyActivityTotal[]>(
         `SELECT
-           to_char("timestamp", 'YYYY-MM-DD') AS date,
+           to_char("localDate", 'YYYY-MM-DD') AS date,
            type,
            COUNT(*)::int AS count,
            SUM("xpEarned")::int AS "xpEarned",
@@ -46,7 +44,7 @@ export class ActivityRepository
         [userId, types, limit, (page - 1) * limit],
       ),
       this.repository.query<[{ total: number }]>(
-        `SELECT COUNT(DISTINCT ("timestamp"::date, type))::int AS total
+        `SELECT COUNT(DISTINCT ("localDate", type))::int AS total
          FROM activities
          WHERE "userId" = $1 AND type = ANY($2)`,
         [userId, types],
@@ -55,51 +53,35 @@ export class ActivityRepository
     return { items, total };
   }
 
-  async findTodayActivities(userId: string): Promise<Activity[]> {
-    const today = startOfDay(new Date());
-
-    const entities = await this.repository
-      .createQueryBuilder('activity')
-      .where('activity.userId = :userId', { userId })
-      .andWhere('activity.timestamp >= :today', { today })
-      .orderBy('activity.timestamp', 'DESC')
-      .getMany();
-
-    return entities.map((entity) => this.toDomain(entity));
+  async findStudyMinutes(userId: string, day: string): Promise<number> {
+    const [{ minutes }] = await this.repository.query<[{ minutes: number }]>(
+      `SELECT COALESCE(SUM(GREATEST("durationMinutes", 1)), 0)::int AS minutes
+       FROM activities
+       WHERE "userId" = $1 AND "localDate" = $2`,
+      [userId, day],
+    );
+    return minutes;
   }
 
   async getHeatmapData(
     userId: string,
-    startDate: Date,
-    endDate?: Date,
+    firstDay: string,
+    lastDay?: string,
   ): Promise<{ date: string; count: number }[]> {
     const qb = this.repository
       .createQueryBuilder('activity')
-      .select("to_char(activity.timestamp, 'YYYY-MM-DD')", 'date')
+      .select("to_char(activity.localDate, 'YYYY-MM-DD')", 'date')
       .addSelect('COUNT(activity.id)::int', 'count')
       .where('activity.userId = :userId', { userId })
-      .andWhere('activity.timestamp >= :startDate', { startDate });
+      .andWhere('activity.localDate >= :firstDay', { firstDay });
 
-    if (endDate) {
-      qb.andWhere('activity.timestamp <= :endDate', { endDate });
+    if (lastDay) {
+      qb.andWhere('activity.localDate <= :lastDay', { lastDay });
     }
 
     return qb
       .groupBy('1')
       .orderBy('1', 'ASC')
       .getRawMany<{ date: string; count: number }>();
-  }
-
-  private toDomain(entity: ActivityEntity): Activity {
-    return Activity.restore(
-      entity.id,
-      entity.userId,
-      entity.type,
-      entity.title,
-      entity.description,
-      entity.xpEarned,
-      entity.durationMinutes,
-      entity.timestamp,
-    );
   }
 }

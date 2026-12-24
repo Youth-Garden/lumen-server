@@ -15,8 +15,10 @@ import { LearningProfileEntity } from '../../src/contexts/progress/infrastructur
 import { ActivityRepository } from '../../src/contexts/progress/infrastructure/repositories/activity.repository';
 import { LeaderboardRepository } from '../../src/contexts/progress/infrastructure/repositories/leaderboard.repository';
 import { LearningProfileRepository } from '../../src/contexts/progress/infrastructure/repositories/learning-profile.repository';
-import { startOfWeek, toLocalDateString } from '../../src/shared/utils';
+import { startOfServerWeek, toDayInZone } from '../../src/shared/utils';
 import { createTestDatabase, TestDatabase } from './support/test-database';
+
+const TIME_ZONE = 'Asia/Ho_Chi_Minh';
 
 describe('Achievements on Postgres', () => {
   let database: TestDatabase;
@@ -68,7 +70,17 @@ describe('Achievements on Postgres', () => {
     timestamp: Date,
     type: string = ActivityType.FLASHCARD_REVIEWED,
   ) =>
-    Activity.restore(randomUUID(), userId, type, 'title', '', xp, 1, timestamp);
+    Activity.create(
+      randomUUID(),
+      userId,
+      type,
+      'title',
+      '',
+      xp,
+      1,
+      timestamp,
+      toDayInZone(timestamp, TIME_ZONE),
+    );
 
   const rankings = (
     userId: string,
@@ -136,7 +148,7 @@ describe('Achievements on Postgres', () => {
 
   it('should start the week on Monday at midnight', async () => {
     const userId = await createUser('Mai');
-    const monday = startOfWeek(new Date());
+    const monday = startOfServerWeek(new Date());
     const sundayNight = new Date(monday.getTime() - 60_000);
     await profiles.recordActivities(userId, [
       activity(userId, 5, sundayNight),
@@ -172,10 +184,10 @@ describe('Achievements on Postgres', () => {
     }
   });
 
-  it('should total activities by local day and type', async () => {
+  it('should total activities by the day of the learner and type', async () => {
     const userId = await createUser('Mai');
-    const evening = new Date(2026, 2, 10, 23, 30);
-    const afterMidnight = new Date(2026, 2, 11, 0, 30);
+    const evening = new Date('2026-03-10T16:59:00Z');
+    const afterMidnight = new Date('2026-03-10T17:01:00Z');
     await profiles.recordActivities(userId, [
       ...Array.from({ length: 20 }, () => activity(userId, 1, evening)),
       activity(userId, 4, evening, ActivityType.DICTATION_COMPLETED),
@@ -190,21 +202,21 @@ describe('Achievements on Postgres', () => {
 
     expect(all.items).toEqual([
       {
-        date: toLocalDateString(afterMidnight),
+        date: '2026-03-11',
         type: 'flashcard_reviewed',
         count: 1,
         xpEarned: 1,
         durationMinutes: 1,
       },
       {
-        date: toLocalDateString(evening),
+        date: '2026-03-10',
         type: 'dictation_completed',
         count: 1,
         xpEarned: 4,
         durationMinutes: 1,
       },
       {
-        date: toLocalDateString(evening),
+        date: '2026-03-10',
         type: 'flashcard_reviewed',
         count: 20,
         xpEarned: 20,

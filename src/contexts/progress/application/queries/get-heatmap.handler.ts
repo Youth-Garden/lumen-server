@@ -1,5 +1,8 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { Inject } from '@nestjs/common';
+import { LEARNER_TIME_ZONE_REPOSITORY } from '../../../../shared/application/ports/learner-time-zone.repository';
+import type { ILearnerTimeZoneRepository } from '../../../../shared/application/ports/learner-time-zone.repository';
+import { addDays, toDayInZone } from '../../../../shared/utils';
 import { GetHeatmapQuery } from './get-heatmap.query';
 import { ACTIVITY_REPOSITORY } from '../../domain/repositories/activity.repository.interface';
 import type { IActivityRepository } from '../../domain/repositories/activity.repository.interface';
@@ -9,19 +12,24 @@ export class GetHeatmapHandler implements IQueryHandler<GetHeatmapQuery> {
   constructor(
     @Inject(ACTIVITY_REPOSITORY)
     private readonly activityRepo: IActivityRepository,
+    @Inject(LEARNER_TIME_ZONE_REPOSITORY)
+    private readonly timeZoneRepo: ILearnerTimeZoneRepository,
   ) {}
 
   async execute(
     query: GetHeatmapQuery,
   ): Promise<{ date: string; count: number }[]> {
-    if (query.year) {
-      const startDate = new Date(query.year, 0, 1, 0, 0, 0, 0);
-      const endDate = new Date(query.year, 11, 31, 23, 59, 59, 999);
-      return this.activityRepo.getHeatmapData(query.userId, startDate, endDate);
+    const { userId, year, days } = query;
+    if (year) {
+      return this.activityRepo.getHeatmapData(
+        userId,
+        `${year}-01-01`,
+        `${year}-12-31`,
+      );
     }
 
-    const startDate = new Date();
-    startDate.setDate(startDate.getDate() - query.days);
-    return this.activityRepo.getHeatmapData(query.userId, startDate);
+    const timeZone = await this.timeZoneRepo.findTimeZone(userId);
+    const today = toDayInZone(new Date(), timeZone);
+    return this.activityRepo.getHeatmapData(userId, addDays(today, -days));
   }
 }
