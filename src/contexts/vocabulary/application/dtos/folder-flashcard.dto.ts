@@ -1,16 +1,39 @@
-import { IsString, IsOptional, IsNotEmpty, IsUUID } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
+import {
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Length,
+} from 'class-validator';
+
+const trimString = ({ value }: { value: unknown }): unknown =>
+  typeof value === 'string' ? value.trim() : value;
 
 export class CreateFolderDto {
-  @ApiProperty({ example: 'My English Folder' })
+  @ApiProperty({
+    example: 'My English Folder',
+    minLength: 1,
+    maxLength: 100,
+  })
+  @Transform(trimString)
   @IsString()
-  @IsNotEmpty()
+  @Length(1, 100)
   name: string;
 
-  @ApiPropertyOptional({ example: 'A folder to learn English vocabulary.' })
-  @IsString()
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    example: 'A folder to learn English vocabulary.',
+    minLength: 1,
+    maxLength: 500,
+  })
+  @Transform(trimString)
   @IsOptional()
-  description: string | null;
+  @IsString()
+  @Length(1, 500)
+  description?: string | null;
 }
 
 export class CreateFlashcardDto {

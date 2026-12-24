@@ -1,5 +1,5 @@
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
-import { isUniqueViolation } from '../../../../shared/infrastructure/database/unique-violation';
+import { isConstraintViolation } from '../../../../shared/infrastructure/database/constraint-violation';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
@@ -7,7 +7,10 @@ import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Not, Raw, Repository } from 'typeorm';
-import type { IVocabularyWordRepository } from '../../domain/repositories/vocabulary-word.repository.interface';
+import type {
+  IVocabularyWordRepository,
+  WordSortField,
+} from '../../domain/repositories/vocabulary-word.repository.interface';
 import { PaginatedResult } from '../../../../shared/domain/interfaces/paginated-result.interface';
 import { VocabularyWord } from '../../domain/aggregates/vocabulary-word.aggregate';
 import { VocabularyDefinition } from '../../domain/entities/vocabulary-definition.entity';
@@ -136,7 +139,7 @@ export class VocabularyWordRepository
         await manager.save(examples);
       });
     } catch (error) {
-      if (isUniqueViolation(error, TERM_UNIQUE_INDEX)) {
+      if (isConstraintViolation(error, TERM_UNIQUE_INDEX)) {
         throw new AppException(VocabEx.WordAlreadyExists);
       }
       throw error;
@@ -217,7 +220,7 @@ export class VocabularyWordRepository
 
   async findAll(filter: {
     search?: string;
-    sortBy?: string;
+    sortBy?: WordSortField;
     sortOrder?: 'ASC' | 'DESC';
     cefrLevel?: string;
     partOfSpeech?: string;
@@ -259,12 +262,7 @@ export class VocabularyWordRepository
     const sortBy = filter.sortBy || 'createdAt';
     const sortOrder = filter.sortOrder || 'DESC';
 
-    // Support sorting by word fields
-    if (sortBy === 'term') {
-      query.orderBy('word.term', sortOrder);
-    } else {
-      query.orderBy(`word.${sortBy}`, sortOrder);
-    }
+    query.orderBy(`word.${sortBy}`, sortOrder).addOrderBy('word.id', 'ASC');
 
     const [entities, total] = await query
       .skip((filter.page - 1) * filter.limit)

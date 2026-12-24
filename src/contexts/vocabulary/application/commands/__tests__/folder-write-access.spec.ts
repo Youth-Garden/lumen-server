@@ -26,6 +26,7 @@ describe('Folder write access', () => {
   const folderRepo = {
     findById: jest.fn(),
     save: jest.fn(),
+    update: jest.fn(),
     delete: jest.fn(),
     findByUserId: jest.fn(),
   };
@@ -45,8 +46,19 @@ describe('Folder write access', () => {
     delete: jest.fn(),
   };
 
+  const saveFolder = jest.fn();
+
   beforeEach(() => {
     jest.resetAllMocks();
+    folderRepo.update.mockImplementation(
+      async (id: string, change: (folder: Folder) => void) => {
+        const folder = (await folderRepo.findById(id)) as Folder | null;
+        if (!folder) return false;
+        change(folder);
+        saveFolder(folder);
+        return true;
+      },
+    );
     wordRepo.findById.mockResolvedValue({ id: 'word-1' });
     flashcardRepo.findByFolderAndWord.mockResolvedValue(null);
     flashcardRepo.findById.mockResolvedValue(
@@ -84,7 +96,7 @@ describe('Folder write access', () => {
         new UpdateFolderHandler(folderRepo).execute(
           new UpdateFolderCommand('folder', USER, { en: 'New' }),
         ),
-      write: folderRepo.save,
+      write: saveFolder,
       hiddenError: VocabEx.FolderNotFound,
     },
     {

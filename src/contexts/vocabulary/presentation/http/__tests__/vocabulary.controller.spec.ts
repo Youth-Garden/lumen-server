@@ -183,14 +183,103 @@ describe('VocabularyController', () => {
     ['topics?limit=501', 400],
     [`folders/${ID}/words?limit=501`, 400],
     ['?limit=501', 400],
+    ['', 200],
+    ['?sortBy=createdAt', 200],
+    ['?sortBy=term', 200],
+    ['?sortBy=cefrLevel', 200],
+    ['?sortBy=frequencyRank', 200],
+    ['?sortBy=sources', 400],
+    ['?sortBy=term;drop', 400],
+    ['?sortBy=term&sortBy=createdAt', 400],
   ])('should answer GET %s with %i', async (path, status) => {
     const response = await app.inject({
       method: 'GET',
-      url: path.startsWith('?') ? `${WORDS}${path}` : `${WORDS}/${path}`,
+      url:
+        path === '' || path.startsWith('?')
+          ? `${WORDS}${path}`
+          : `${WORDS}/${path}`,
       headers: { role: Role.USER },
     });
 
     expect(response.statusCode).toBe(status);
+  });
+
+  const folderRequests = [
+    { method: 'POST' as const, url: `${WORDS}/folders` },
+    { method: 'PUT' as const, url: `${WORDS}/folders/${ID}` },
+  ];
+
+  describe.each(folderRequests)('$method folder', (request) => {
+    const send = (payload: object) =>
+      app.inject({ ...request, payload, headers: { role: Role.USER } });
+
+    it.each([
+      ['name', { name: '' }],
+      ['name', { name: '   ' }],
+      ['name', { name: null }],
+      ['name', { name: { en: 'Folder' } }],
+      ['name', { name: 'a'.repeat(101) }],
+      ['description', { name: 'Folder', description: '' }],
+      ['description', { name: 'Folder', description: '  ' }],
+      ['description', { name: 'Folder', description: 'a'.repeat(501) }],
+    ])('should reject an invalid %s: %j', async (field, payload) => {
+      const response = await send(payload);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toMatchObject({
+        code: 'VALIDATION_ERROR',
+        errors: [{ field }],
+      });
+      expect(commandBus.execute).not.toHaveBeenCalled();
+    });
+
+    it('should trim text and accept the longest values', async () => {
+      const name = 'a'.repeat(100);
+      const description = 'b'.repeat(500);
+
+      const response = await send({
+        name: ` ${name} `,
+        description: ` ${description} `,
+      });
+
+      expect(response.statusCode).toBeLessThan(300);
+      expect(commandBus.execute).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: { en: name },
+          description: { en: description },
+        }),
+      );
+    });
+
+    it('should keep a name that looks like JSON as text', async () => {
+      await send({ name: '{"en": ""}' });
+
+      expect(commandBus.execute).toHaveBeenCalledWith(
+        expect.objectContaining({ name: { en: '{"en": ""}' } }),
+      );
+    });
+
+    it('should pass null to clear the description', async () => {
+      await send({ name: 'Folder', description: null });
+
+      expect(commandBus.execute).toHaveBeenCalledWith(
+        expect.objectContaining({ description: null }),
+      );
+    });
+  });
+
+  it('should leave out the fields missing from a folder update', async () => {
+    const response = await app.inject({
+      method: 'PUT',
+      url: `${WORDS}/folders/${ID}`,
+      payload: {},
+      headers: { role: Role.USER },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(commandBus.execute).toHaveBeenCalledWith(
+      expect.objectContaining({ name: undefined, description: undefined }),
+    );
   });
 
   it('should pass the current user when adding a flashcard', async () => {

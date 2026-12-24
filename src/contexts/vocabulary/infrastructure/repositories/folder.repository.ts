@@ -20,15 +20,7 @@ export class FolderRepository
 
   async findById(id: string): Promise<Folder | null> {
     const entity = await this.repo.findOne({ where: { id } });
-    if (!entity) return null;
-    return Folder.restore(
-      entity.id,
-      entity.name,
-      entity.description,
-      entity.authorId,
-      entity.category,
-      entity.isSystem,
-    );
+    return entity ? this.toDomain(entity) : null;
   }
 
   async save(folder: Folder): Promise<void> {
@@ -42,25 +34,45 @@ export class FolderRepository
     await this.repo.save(entity);
   }
 
+  async update(id: string, change: (folder: Folder) => void): Promise<boolean> {
+    return this.repo.manager.transaction(async (manager) => {
+      const entity = await manager.findOne(FolderEntity, {
+        where: { id },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!entity) return false;
+
+      const folder = this.toDomain(entity);
+      change(folder);
+      entity.name = folder.name;
+      entity.description = folder.description;
+      entity.category = folder.category;
+      await manager.save(entity);
+      return true;
+    });
+  }
+
   async findByUserId(userId: string): Promise<Folder[]> {
     const entities = await this.repo.find({
       where: { authorId: userId },
       order: { createdAt: 'DESC' },
     });
 
-    return entities.map((entity) =>
-      Folder.restore(
-        entity.id,
-        entity.name,
-        entity.description,
-        entity.authorId,
-        entity.category,
-        entity.isSystem,
-      ),
-    );
+    return entities.map((entity) => this.toDomain(entity));
   }
 
   async delete(id: string): Promise<void> {
     await this.repo.delete(id);
+  }
+
+  private toDomain(entity: FolderEntity): Folder {
+    return Folder.restore(
+      entity.id,
+      entity.name,
+      entity.description,
+      entity.authorId,
+      entity.category,
+      entity.isSystem,
+    );
   }
 }
