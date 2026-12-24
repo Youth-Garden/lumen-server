@@ -8,12 +8,17 @@ import * as path from 'path';
 import { TypedConfigService } from './shared/infrastructure/config/typed-config.service';
 import { ExceptionsFilter } from './shared/presentation/filters/exception.filter';
 import { ResponseWrapperInterceptor } from './shared/presentation/interceptors/response-wrapper.interceptor';
+import {
+  addRequestId,
+  REQUEST_ID_HEADER,
+} from './shared/presentation/request-id';
 import { createValidationPipe } from './shared/presentation/pipes/validation.pipe';
 
 export async function configureHttpApp(
   app: NestFastifyApplication,
 ): Promise<void> {
   app.setGlobalPrefix('api');
+  addRequestId(app);
 
   const configService = app.get(TypedConfigService);
   const cookieSecret = configService.app.cookieSecret;
@@ -32,6 +37,7 @@ export async function configureHttpApp(
   app.enableCors({
     origin: true,
     credentials: true,
+    exposedHeaders: [REQUEST_ID_HEADER],
     methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
     allowedHeaders: [
       'Content-Type',

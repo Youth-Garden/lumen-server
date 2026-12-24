@@ -5,8 +5,9 @@ import {
   HttpException,
   Logger,
 } from '@nestjs/common';
-import type { FastifyReply } from 'fastify';
+import type { FastifyReply, FastifyRequest } from 'fastify';
 import { AppException, CommonEx } from '../../domain/exceptions';
+import { describeError } from '../../infrastructure/logging/describe-error';
 import { BaseResponse } from '../response/base-response';
 import { ErrorItem } from '../response/error-item';
 
@@ -64,7 +65,11 @@ export class ExceptionsFilter implements ExceptionFilter {
     }
 
     // 3. Unhandled System Exceptions
-    this.logger.error('Unhandled Exception:', exception);
+    const { method, routeOptions, id } = ctx.getRequest<FastifyRequest>();
+    this.logger.error(
+      `${method} ${routeOptions.url ?? 'unknown route'} failed (request ${id})`,
+      describeError(exception),
+    );
 
     void reply.status(CommonEx.InternalError.httpStatus).send(
       new BaseResponse({

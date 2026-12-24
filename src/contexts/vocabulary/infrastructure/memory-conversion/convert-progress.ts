@@ -6,6 +6,7 @@ import {
 } from '../../domain/memory/legacy-progress';
 import { MemoryScheduler } from '../../domain/memory/memory-scheduler';
 import { MEMORY_SCHEDULER_CONFIG } from '../../domain/memory/memory-scheduler.config';
+import { toChunks } from '../chunks';
 import { MemoryConversionEntity } from '../entities/memory-conversion.entity';
 import { MemoryOrigin } from '../../domain/memory/word-memory';
 import { MemoryStateEntity } from '../entities/memory-state.entity';
@@ -48,8 +49,10 @@ export async function convertProgress(
         now,
         counts,
       );
-      if (!isDryRun && created.length > 0) {
-        await manager.insert(MemoryStateEntity, created);
+      if (!isDryRun) {
+        for (const rows of toChunks(created)) {
+          await manager.insert(MemoryStateEntity, rows);
+        }
       }
       return created;
     });

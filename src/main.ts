@@ -6,12 +6,16 @@ import {
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { configureHttpApp } from './http-app';
+import { AppLogger } from './shared/infrastructure/logging/app-logger';
+import { describeError } from './shared/infrastructure/logging/describe-error';
+import { requestIdOptions } from './shared/presentation/request-id';
 import { TypedConfigService } from './shared/infrastructure/config/typed-config.service';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter(),
+    new FastifyAdapter(requestIdOptions),
+    { logger: new AppLogger() },
   );
 
   await configureHttpApp(app);
@@ -28,7 +32,7 @@ async function bootstrap() {
 
   await app.listen(app.get(TypedConfigService).app.port, '0.0.0.0');
 }
-bootstrap().catch((err) => {
-  console.error(err);
+bootstrap().catch((error: unknown) => {
+  console.error(describeError(error));
   process.exit(1);
 });
