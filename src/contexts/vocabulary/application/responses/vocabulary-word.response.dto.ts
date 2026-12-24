@@ -1,5 +1,4 @@
 import { Expose, Type } from 'class-transformer';
-import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import { WordDefinitionResponseDto } from './word-definition.response.dto';
 import { WordRelationResponseDto } from './word-relation.response.dto';
 
@@ -15,12 +14,6 @@ export class VocabularyWordResponseDto {
 
   @Expose()
   term: string;
-
-  @Expose()
-  topic: I18nString | null;
-
-  @Expose()
-  topicImageUrl: string | null;
 
   @Expose()
   phonetic: string | null;

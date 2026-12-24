@@ -32,6 +32,6 @@ export class TopicEntity extends BaseEntity {
   @JoinColumn({ name: 'folderId' })
   folder: FolderEntity;
 
-  @OneToMany(() => FlashcardEntity, (flashcard) => flashcard.topicEntity)
+  @OneToMany(() => FlashcardEntity, (flashcard) => flashcard.topic)
   flashcards: FlashcardEntity[];
 }

@@ -59,13 +59,11 @@ function filterByTopic(
     return;
   }
   query.andWhere(
-    `(flashcard.topicId IN (
+    `flashcard.topicId IN (
         SELECT t.id FROM vocab_topics t
         WHERE t."folderId" = :folderId
           AND (t.name->>'en' = :topic OR t.name->>'vi' = :topic)
-      )
-      OR flashcard.topic->>'en' = :topic
-      OR flashcard.topic->>'vi' = :topic)`,
+      )`,
     { topic, folderId },
   );
 }
@@ -432,6 +430,7 @@ export class VocabularyQueryRepository
     const qb = this.flashcardRepo
       .createQueryBuilder('flashcard')
       .innerJoinAndSelect('flashcard.word', 'word')
+      .leftJoinAndSelect('flashcard.topic', 'topic')
       .leftJoinAndSelect('word.definitions', 'definition')
       .leftJoinAndSelect('definition.examples', 'example')
       .where('flashcard."folderId" = :folderId', { folderId });
@@ -455,9 +454,8 @@ export class VocabularyQueryRepository
       id: flashcard.id,
       wordId: flashcard.word.id,
       term: flashcard.word.term,
-      topic: flashcard.topic || flashcard.word.topic || null,
-      topicImageUrl:
-        flashcard.topicImageUrl || flashcard.word.topicImageUrl || null,
+      topic: flashcard.topic?.name ?? null,
+      topicImageUrl: flashcard.topic?.imageUrl ?? null,
       phonetic: flashcard.word.phonetic,
       phoneticUs: flashcard.word.phoneticUs,
       phoneticUk: flashcard.word.phoneticUk,

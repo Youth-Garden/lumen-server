@@ -1,5 +1,4 @@
 import { Column, Entity, Index, OneToMany } from 'typeorm';
-import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import type { WordSources } from '../../domain/types/word-source.type';
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
 import { DefinitionEntity } from './definition.entity';
@@ -12,12 +11,6 @@ import { WordRelationEntity } from './word-relation.entity';
 export class WordEntity extends BaseEntity {
   @Column()
   term: string;
-
-  @Column({ type: 'jsonb', nullable: true })
-  topic: I18nString | null;
-
-  @Column({ type: 'varchar', nullable: true })
-  topicImageUrl: string | null;
 
   @Column({ type: 'varchar', nullable: true })
   phonetic: string | null;
