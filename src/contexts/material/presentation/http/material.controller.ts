@@ -1,25 +1,21 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
-import { Public } from '../../../../shared/presentation/decorators/public.decorator';
+import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
+import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
 import { SubmitDictationCommand } from '../../application/commands/submit-dictation.command';
-import {
-  DictationResultDto,
-  SubmitDictationDto,
-} from '../../application/dtos/dictation.dto';
 import { ListMaterialsDto } from '../../application/dtos/list-materials.dto';
+import { SubmitDictationDto } from '../../application/dtos/submit-dictation.dto';
+import { GetMaterialQuery } from '../../application/queries/get-material.query';
+import { ListMaterialsQuery } from '../../application/queries/list-materials.query';
+import { DictationResultResponseDto } from '../../application/responses/dictation-result.response.dto';
 import {
-  GetMaterialByIdQuery,
-  ListMaterialsQuery,
-} from '../../application/queries/get-material.query';
-import {
-  MaterialDto,
-  MaterialListDto,
+  MaterialListResponseDto,
+  MaterialResponseDto,
 } from '../../application/responses/material.response.dto';
 
-@ApiTags('Materials (Content Hub)')
+@ApiTags('Materials')
 @Controller('materials')
 export class MaterialController {
   constructor(
@@ -28,38 +24,44 @@ export class MaterialController {
   ) {}
 
   @Get()
-  @Public()
-  @ApiOperation({ summary: 'List materials (audio, text, etc)' })
-  @ApiResponse({ status: 200, type: MaterialListDto })
+  @SignedIn()
+  @ApiOperation({ summary: 'List the lessons by level' })
+  @ApiResponse({ status: 200, type: MaterialListResponseDto })
   async listMaterials(
-    @Query() queryDto: ListMaterialsDto,
-  ): Promise<MaterialListDto> {
-    return this.queryBus.execute<ListMaterialsQuery, MaterialListDto>(
-      new ListMaterialsQuery(queryDto.type, queryDto.page, queryDto.limit),
+    @CurrentUser() userId: string,
+    @Query() { type, level, page, limit }: ListMaterialsDto,
+  ): Promise<MaterialListResponseDto> {
+    return this.queryBus.execute<ListMaterialsQuery, MaterialListResponseDto>(
+      new ListMaterialsQuery(userId, { type, level }, page, limit),
     );
   }
 
   @Get(':id')
-  @Public()
-  @ApiOperation({ summary: 'Get material details and transcripts' })
-  @ApiResponse({ status: 200, type: MaterialDto })
-  async getMaterialById(@Param('id') id: string): Promise<MaterialDto> {
-    return this.queryBus.execute<GetMaterialByIdQuery, MaterialDto>(
-      new GetMaterialByIdQuery(id),
+  @SignedIn()
+  @ApiOperation({ summary: 'Get a lesson without its answers' })
+  @ApiResponse({ status: 200, type: MaterialResponseDto })
+  @ApiResponse({ status: 404, description: 'There is no such lesson.' })
+  async getMaterial(
+    @CurrentUser() userId: string,
+    @Param('id', createUuidParamPipe('id')) materialId: string,
+  ): Promise<MaterialResponseDto> {
+    return this.queryBus.execute<GetMaterialQuery, MaterialResponseDto>(
+      new GetMaterialQuery(userId, materialId),
     );
   }
 
   @Post('dictation')
   @SignedIn()
-  @ApiOperation({ summary: 'Submit a dictation answer' })
-  @ApiBody({ type: SubmitDictationDto })
-  @ApiResponse({ status: 201, type: DictationResultDto })
+  @ApiOperation({ summary: 'Score a dictation lesson' })
+  @ApiResponse({ status: 201, type: DictationResultResponseDto })
+  @ApiResponse({ status: 404, description: 'Unknown lesson or sentence.' })
   async submitDictation(
-    @Body() dto: SubmitDictationDto,
     @CurrentUser() userId: string,
-  ): Promise<DictationResultDto> {
-    return this.commandBus.execute<SubmitDictationCommand, DictationResultDto>(
-      new SubmitDictationCommand(dto, userId),
-    );
+    @Body() dto: SubmitDictationDto,
+  ): Promise<DictationResultResponseDto> {
+    return this.commandBus.execute<
+      SubmitDictationCommand,
+      DictationResultResponseDto
+    >(new SubmitDictationCommand(userId, dto.materialId, dto.answers));
   }
 }
