@@ -1,5 +1,7 @@
 import { EntityManager } from 'typeorm';
-import { AuditActorType } from '../../../../shared/constants/enums';
+import { AuditTargetType } from '../../../../shared/application/ports/audit-log.writer';
+import { Permission } from '../../../../shared/constants/enums';
+import { AuditLogWriter } from '../audit/audit-log.writer';
 import { IAM_ADVISORY_LOCK_ID } from '../../domain/constants/iam.constants';
 import { SystemRole } from '../../domain/enums/system-role.enum';
 import { AuditLogEntity } from '../entities/audit-log.entity';
@@ -73,11 +75,11 @@ export async function grantAdmin(
     code: SystemRole.ADMIN,
   });
   await manager.insert(UserRoleEntity, { userId: user.id, roleId: role.id });
-  await manager.insert(AuditLogEntity, {
-    actorType: AuditActorType.SYSTEM,
-    action: 'role.assign',
-    targetType: 'USER',
+  await new AuditLogWriter().write(manager, {
+    action: Permission.ROLE_ASSIGN,
+    targetType: AuditTargetType.USER,
     targetId: user.id,
+    before: null,
     after: { roleId: role.id, roleName: role.name.en },
   });
   return ['Admin role granted.'];

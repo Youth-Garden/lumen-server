@@ -45,6 +45,9 @@ export class DefinitionEntity extends BaseEntity {
   @Column({ type: 'jsonb', nullable: true })
   pronunciation: DefinitionPronunciation | null;
 
+  @Column({ type: 'varchar', length: 30, nullable: true })
+  reviewReason: string | null;
+
   @ManyToOne(() => WordEntity, (word) => word.definitions, {
     onDelete: 'CASCADE',
   })

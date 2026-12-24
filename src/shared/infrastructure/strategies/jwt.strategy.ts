@@ -24,14 +24,18 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: TokenPayload): Promise<RequestUser> {
-    if (!payload.sub || payload.type !== TokenType.ACCESS) {
+    if (!payload.sub || !payload.sid || payload.type !== TokenType.ACCESS) {
       throw new AppException(CommonEx.Unauthorized);
     }
-    const access = await this.accountAccessRepository.findActive(payload.sub);
+    const access = await this.accountAccessRepository.findActive(
+      payload.sub,
+      payload.sid,
+    );
     if (!access) throw new AppException(CommonEx.Unauthorized);
 
     return {
       userId: payload.sub,
+      sessionId: payload.sid,
       isAdmin: access.isAdmin,
       permissions: access.permissions,
     };

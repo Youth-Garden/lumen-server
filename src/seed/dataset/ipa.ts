@@ -65,6 +65,33 @@ interface Phone {
 }
 
 export function arpabetToIpa(arpabet: string): string {
+  return tidyStress(splitRColoredVowels(renderArpabet(arpabet)));
+}
+
+export function britfoneToIpa(transcription: string): string {
+  return tidyStress(renderBritfone(transcription));
+}
+
+// Learner dictionaries write "around" as /əˈraʊnd/, not /ɚˈaʊnd/.
+export function splitRColoredVowels(ipa: string): string {
+  return ipa.replace(/ɚ([ˈˌ]?)(?=[aeiouæɑɒɔəɜɝɚɪʊʌ])/g, 'ə$1r');
+}
+
+// The dictionaries mark stresses that learner dictionaries leave out: on a
+// short prefix right before another stress ("invite") and on a final "-ly" or
+// "-ty". In "outweigh" and "lightweight" the "t" closes the first syllable.
+function tidyStress(ipa: string): string {
+  return ipa
+    .replace(
+      /ˌ([^aeiouæɑɒɔəɜɝɚɪʊʌˈˌ]*(?:ɪ|e(?![ɪər])|riː)[^aeiouæɑɒɔəɜɝɚɪʊʌˈˌ]*)(?=[ˈˌ])/g,
+      '$1',
+    )
+    .replace(/ˌ([ltr])iː\/$/, '$1i/')
+    .replace(/(aʊ|laɪ)([ˈˌ])t(?=[wr])/g, '$1t$2')
+    .replace(/^\/əp(?=ˈ)/, '/ʌp');
+}
+
+function renderArpabet(arpabet: string): string {
   return render(
     arpabet
       .trim()
@@ -92,7 +119,7 @@ export function arpabetToIpa(arpabet: string): string {
   );
 }
 
-export function britfoneToIpa(transcription: string): string {
+function renderBritfone(transcription: string): string {
   return render(
     transcription
       .trim()

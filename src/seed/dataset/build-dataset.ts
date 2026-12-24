@@ -1,5 +1,6 @@
 import {
   TranslationStatus,
+  WordFieldSource,
   WordSources,
 } from '../../contexts/vocabulary/domain/types/word-source.type';
 import { CefrProfile, findCefrLevel } from './cefr';
@@ -10,9 +11,11 @@ import {
   DatasetWord,
   MissingData,
   PartOfSpeech,
+  SensePronunciation,
   WordListId,
 } from './dataset.types';
 import { buildFolders, WORD_LISTS } from './folders';
+import { ImageKind, imageUrl } from './images';
 import { NgslRow, termKey } from './ngsl';
 import type { Oewn } from './oewn';
 import {
@@ -22,6 +25,7 @@ import {
   pronounceUk,
   pronounceUs,
   PronunciationDictionary,
+  PronunciationOverride,
   PronunciationOverrides,
   USE_WIKTIONARY,
 } from './pronunciation';
@@ -54,6 +58,7 @@ export interface DatasetInputs {
   senses: Map<string, CuratedSense[]>;
   examples: Map<string, CuratedExample[]>;
   topicOverrides: Map<string, string>;
+  images: Map<string, string>;
   pronunciationOverrides: PronunciationOverrides;
 }
 
@@ -130,22 +135,18 @@ function buildWord(
   );
   attachExamples(term, senses, inputs);
 
-  const sources: WordSources = {};
   const partsOfSpeech = senses.map((sense) => sense.partOfSpeech);
-  const phoneticUs = resolvePronunciation(
-    'us',
-    term,
-    partsOfSpeech[0],
-    inputs,
-    sources,
-  );
-  const phoneticUk = resolvePronunciation(
-    'uk',
-    term,
-    partsOfSpeech[0],
-    inputs,
-    sources,
-  );
+  const spoken = pronounceWord(term, partsOfSpeech[0], inputs);
+  const { phoneticUs, phoneticUk } = spoken;
+  const sources: WordSources = { ...spoken.sources };
+  senses.slice(1).forEach((sense) => {
+    sense.pronunciation = pronounceSense(term, sense, inputs, {
+      ...spoken,
+      partOfSpeech: partsOfSpeech[0],
+    });
+  });
+  // A picture of a later sense would not fit the meaning learners see first.
+  const slug = inputs.images.get(senses[0].ref);
   const cefrLevel = resolveCefr(term, partsOfSpeech, inputs, sources);
   if (senses.some((s) => s.synonyms.length > 0 || s.antonyms.length > 0)) {
     sources.relations = SOURCES.oewn;
@@ -156,6 +157,7 @@ function buildWord(
     cefrLevel,
     phoneticUs,
     phoneticUk,
+    imageUrl: slug ? imageUrl(ImageKind.WORD, slug) : null,
     sources,
     topicId: resolveTopic(term, curated, senses, inputs),
     lists,
@@ -181,40 +183,84 @@ function resolveCefr(
 
 const ACCENTS = {
   us: {
-    field: 'phoneticUs',
     dictionary: 'cmudict',
     source: SOURCES.cmudict,
     pronounce: pronounceUs,
   },
   uk: {
-    field: 'phoneticUk',
     dictionary: 'britfone',
     source: SOURCES.britfone,
     pronounce: pronounceUk,
   },
 } as const;
 
-function resolvePronunciation(
-  accent: Accent,
+function pronounceWord(
   term: string,
   pos: PartOfSpeech,
   inputs: DatasetInputs,
-  sources: WordSources,
-): string | null {
-  const { field, dictionary, source, pronounce } = ACCENTS[accent];
-  const override = inputs.pronunciationOverrides[accent]?.[term];
+): SensePronunciation {
+  const { words } = inputs.pronunciationOverrides;
+  return combineAccents((accent) =>
+    pronounceAccent(accent, term, pos, words[accent]?.[term], inputs),
+  );
+}
+
+// Only senses that sound different from the word get their own pronunciation.
+function pronounceSense(
+  term: string,
+  { ref, partOfSpeech }: DatasetSense,
+  inputs: DatasetInputs,
+  word: SensePronunciation & Pick<DatasetSense, 'partOfSpeech'>,
+): SensePronunciation | null {
+  const { senses, heteronyms } = inputs.pronunciationOverrides;
+  const isListed = [senses.us, senses.uk].some((refs) => refs && ref in refs);
+  const changesWithPos =
+    heteronyms.includes(term) && partOfSpeech !== word.partOfSpeech;
+  if (!isListed && !changesWithPos) return null;
+  const own = combineAccents((accent) =>
+    pronounceAccent(accent, term, partOfSpeech, senses[accent]?.[ref], inputs),
+  );
+  const isDifferent = (['phoneticUs', 'phoneticUk'] as const).some(
+    (field) => own[field] !== null && own[field] !== word[field],
+  );
+  return isDifferent ? own : null;
+}
+
+// French vowels, as in one variant of "tranche".
+const NASAL_VOWEL = /\u0303/;
+
+type SpokenAccent = { ipa: string; source: WordFieldSource } | null;
+
+function combineAccents(
+  pronounceIn: (accent: Accent) => SpokenAccent,
+): SensePronunciation {
+  const [us, uk] = [pronounceIn('us'), pronounceIn('uk')];
+  return {
+    phoneticUs: us?.ipa ?? null,
+    phoneticUk: uk?.ipa ?? null,
+    sources: {
+      ...(us && { phoneticUs: us.source }),
+      ...(uk && { phoneticUk: uk.source }),
+    },
+  };
+}
+
+function pronounceAccent(
+  accent: Accent,
+  term: string,
+  pos: PartOfSpeech,
+  override: PronunciationOverride | undefined,
+  inputs: DatasetInputs,
+): SpokenAccent {
   if (override === null) return null;
+  const { dictionary, source, pronounce } = ACCENTS[accent];
   if (override !== USE_WIKTIONARY) {
     const ipa = pronounce(inputs[dictionary], term, pos, override);
-    if (ipa) {
-      sources[field] = source;
-      return ipa;
-    }
+    if (ipa) return { ipa, source };
   }
   const entries = inputs.wiktionary.get(termKey(term)) ?? [];
-  const fallback = pickWiktionaryIpa(entries, accent, pos);
-  if (fallback) sources[field] = SOURCES.wiktionary;
-  return fallback;
+  const ipa = pickWiktionaryIpa(entries, accent, pos);
+  return ipa ? { ipa, source: SOURCES.wiktionary } : null;
 }
 
 function pickWiktionaryIpa(
@@ -228,6 +274,7 @@ function pickWiktionaryIpa(
     ...entries.filter((entry) => !isSamePos(entry)),
   ]
     .flatMap((entry) => entry[accent])
+    .filter((ipa) => !NASAL_VOWEL.test(ipa.normalize('NFD')))
     .map(normalizeWiktionaryIpa);
   for (const ipa of candidates) {
     if (countSyllables(ipa) === 1) return ipa.replace(/[ˈˌ]/g, '');

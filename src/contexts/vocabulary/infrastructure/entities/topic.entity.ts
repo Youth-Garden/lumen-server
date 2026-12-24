@@ -26,6 +26,9 @@ export class TopicEntity extends BaseEntity {
   @Column({ type: 'int', default: 0 })
   orderIndex: number;
 
+  @Column({ type: 'int', default: 1 })
+  version: number;
+
   @ManyToOne(() => FolderEntity, (folder) => folder.topics, {
     onDelete: 'CASCADE',
   })

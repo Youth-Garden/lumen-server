@@ -60,6 +60,12 @@ export function readInputs(reader: SourceReader): DatasetInputs {
         row.topicId,
       ]),
     ),
+    images: new Map(
+      parseTsv(readText(DATASET_FILES.images)).map((row) => [
+        row.ref,
+        row.slug,
+      ]),
+    ),
     pronunciationOverrides: JSON.parse(
       readText(DATASET_FILES.pronunciation),
     ) as PronunciationOverrides,

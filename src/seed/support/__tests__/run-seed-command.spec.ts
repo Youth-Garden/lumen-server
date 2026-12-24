@@ -56,7 +56,7 @@ describe('runSeedCommand', () => {
 
     await runSeedCommand(SeedScope.CONTENT, task, () => dataSource);
 
-    expect(task).toHaveBeenCalledWith(dataSource.manager);
+    expect(task).toHaveBeenCalledWith(dataSource.manager, { dryRun: false });
     expect(process.exitCode).toBeUndefined();
     expect(destroy).toHaveBeenCalledTimes(1);
   });
@@ -68,5 +68,38 @@ describe('runSeedCommand', () => {
 
     expect(initialize).not.toHaveBeenCalled();
     expect(process.exitCode).toBe(1);
+  });
+
+  describe('with --dry-run', () => {
+    const originalArgs = process.argv;
+
+    beforeEach(() => {
+      process.argv = [...originalArgs.slice(0, 2), '--dry-run'];
+    });
+
+    afterEach(() => {
+      process.argv = originalArgs;
+    });
+
+    it('should make the transaction read-only when loading content', async () => {
+      const query = jest
+        .spyOn(dataSource.manager, 'query')
+        .mockResolvedValue(undefined);
+      const task = jest.fn().mockResolvedValue(undefined);
+
+      await runSeedCommand(SeedScope.CONTENT, task, () => dataSource);
+
+      expect(query).toHaveBeenCalledWith('SET TRANSACTION READ ONLY');
+      expect(task).toHaveBeenCalledWith(dataSource.manager, { dryRun: true });
+    });
+
+    it('should refuse when the scope would write anyway', async () => {
+      const task = jest.fn();
+
+      await runSeedCommand(SeedScope.DEMO, task, () => dataSource);
+
+      expect(task).not.toHaveBeenCalled();
+      expect(process.exitCode).toBe(1);
+    });
   });
 });

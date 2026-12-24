@@ -6,6 +6,7 @@ import { Reflector } from '@nestjs/core';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import * as path from 'path';
 import { TypedConfigService } from './shared/infrastructure/config/typed-config.service';
+import { limitBodyDepth } from './shared/presentation/body-depth';
 import { ExceptionsFilter } from './shared/presentation/filters/exception.filter';
 import { ResponseWrapperInterceptor } from './shared/presentation/interceptors/response-wrapper.interceptor';
 import {
@@ -19,6 +20,7 @@ export async function configureHttpApp(
 ): Promise<void> {
   app.setGlobalPrefix('api');
   addRequestId(app);
+  limitBodyDepth(app);
 
   const configService = app.get(TypedConfigService);
   const cookieSecret = configService.app.cookieSecret;

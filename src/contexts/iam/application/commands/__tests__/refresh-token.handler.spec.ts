@@ -1,107 +1,75 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import type { TokenService } from '../../../../../shared/application/services';
+import { User } from '../../../domain/entities/user.entity';
+import type { ISessionRepository } from '../../../domain/repositories/session.repository.interface';
+import type { IUserRepository } from '../../../domain/repositories/user.repository.interface';
+import { RefreshTokenCommand } from '../refresh-token.command';
 import { RefreshTokenHandler } from '../refresh-token.handler';
-import { USER_REPOSITORY } from '../../../domain/repositories/user.repository.interface';
-import { TokenService } from '../../../../../shared/application/services';
-import { AppException } from '../../../../../shared/domain/exceptions';
 
 describe('RefreshTokenHandler', () => {
-  let handler: RefreshTokenHandler;
-  const mockUserRepo = {
-    findSessionByRefreshToken: jest.fn(),
-    revokeSession: jest.fn(),
-    createSession: jest.fn(),
-    findById: jest.fn(),
-  };
-  const mockTokenService = {
-    generateAccessToken: jest.fn().mockReturnValue('mock-access-token'),
-    generateRefreshToken: jest.fn().mockReturnValue('mock-new-refresh-token'),
-    getRefreshTokenExpiresAt: jest
-      .fn()
-      .mockReturnValue(new Date(Date.now() + 86400000)),
-  };
+  const expiresAt = new Date('2030-01-08T00:00:00Z');
+  const user = User.create('learner@example.com');
+  const findById = jest.fn();
+  const findValid = jest.fn();
+  const rotate = jest.fn();
+  const generateAccessToken = jest.fn(() => 'new-access');
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        RefreshTokenHandler,
-        {
-          provide: USER_REPOSITORY,
-          useValue: mockUserRepo,
-        },
-        {
-          provide: TokenService,
-          useValue: mockTokenService,
-        },
-      ],
-    }).compile();
+  const handler = new RefreshTokenHandler(
+    { findById } as Partial<IUserRepository> as IUserRepository,
+    { findValid, rotate } as Partial<ISessionRepository> as ISessionRepository,
+    {
+      generateAccessToken,
+      generateRefreshToken: () => 'new-refresh',
+      getRefreshTokenExpiresAt: () => expiresAt,
+    } as Partial<TokenService> as TokenService,
+  );
+  const refresh = () =>
+    handler.execute(new RefreshTokenCommand('old-refresh', 'Jest', '10.0.0.1'));
+  const invalid = { code: 'AUTH_INVALID_CREDENTIALS', httpStatus: 401 };
 
-    handler = module.get<RefreshTokenHandler>(RefreshTokenHandler);
-    jest.clearAllMocks();
+  beforeEach(() => {
+    findById.mockReset().mockResolvedValue(user);
+    findValid
+      .mockReset()
+      .mockResolvedValue({ id: 'session-1', userId: user.id });
+    rotate.mockReset().mockResolvedValue(true);
   });
 
-  it('should throw AppException if session is not found', async () => {
-    mockUserRepo.findSessionByRefreshToken.mockResolvedValue(null);
+  it('should give new tokens and keep the session', async () => {
+    const result = await refresh();
 
-    await expect(
-      handler.execute({ refreshToken: 'invalid-token' }),
-    ).rejects.toThrow(AppException);
-  });
-
-  it('should revoke expired session and throw AppException', async () => {
-    mockUserRepo.findSessionByRefreshToken.mockResolvedValue({
-      userId: 'user-1',
-      expiresAt: new Date(Date.now() - 10000), // expired
+    expect(result).toMatchObject({
+      accessToken: 'new-access',
+      refreshToken: 'new-refresh',
+      user: { id: user.id },
     });
-    mockUserRepo.revokeSession.mockResolvedValue(undefined);
+    expect(generateAccessToken).toHaveBeenCalledWith(user.id, 'session-1');
+    expect(rotate).toHaveBeenCalledWith('old-refresh', {
+      refreshToken: 'new-refresh',
+      expiresAt,
+      userAgent: 'Jest',
+      ipAddress: '10.0.0.1',
+    });
+  });
 
-    await expect(
-      handler.execute({ refreshToken: 'expired-token' }),
-    ).rejects.toThrow(AppException);
+  it('should refuse a token without a valid session', async () => {
+    findValid.mockResolvedValue(null);
 
-    expect(mockUserRepo.revokeSession).toHaveBeenCalledWith('expired-token');
+    await expect(refresh()).rejects.toMatchObject(invalid);
   });
 
   it.each([{ isLocked: true }, { isDeleted: true }])(
-    'should refuse to refresh and keep the session when the account is %p',
+    'should refuse and keep the token when the account is %p',
     async (state) => {
-      mockUserRepo.findSessionByRefreshToken.mockResolvedValue({
-        userId: 'user-1',
-        expiresAt: new Date(Date.now() + 100000),
-      });
-      mockUserRepo.findById.mockResolvedValue({ id: 'user-1', ...state });
+      findById.mockResolvedValue({ id: user.id, ...state });
 
-      await expect(
-        handler.execute({ refreshToken: 'valid-token' }),
-      ).rejects.toMatchObject({
-        code: 'AUTH_INVALID_CREDENTIALS',
-        httpStatus: 401,
-      });
-      expect(mockUserRepo.createSession).not.toHaveBeenCalled();
+      await expect(refresh()).rejects.toMatchObject(invalid);
+      expect(rotate).not.toHaveBeenCalled();
     },
   );
 
-  it('should rotate refresh token and return new tokens and user', async () => {
-    const validSession = {
-      userId: 'user-1',
-      expiresAt: new Date(Date.now() + 100000),
-    };
-    const mockUser = { id: 'user-1', email: 'test@example.com' };
+  it('should refuse when the session ended while refreshing', async () => {
+    rotate.mockResolvedValue(false);
 
-    mockUserRepo.findSessionByRefreshToken.mockResolvedValue(validSession);
-    mockUserRepo.revokeSession.mockResolvedValue(undefined);
-    mockUserRepo.createSession.mockResolvedValue(undefined);
-    mockUserRepo.findById.mockResolvedValue(mockUser);
-
-    const result = await handler.execute({
-      refreshToken: 'valid-token',
-      userAgent: 'Jest',
-      ipAddress: '127.0.0.1',
-    });
-
-    expect(result.accessToken).toBe('mock-access-token');
-    expect(result.refreshToken).toBe('mock-new-refresh-token');
-    expect(result.user).toEqual(mockUser);
-    expect(mockUserRepo.revokeSession).toHaveBeenCalledWith('valid-token');
-    expect(mockUserRepo.createSession).toHaveBeenCalled();
+    await expect(refresh()).rejects.toMatchObject(invalid);
   });
 });

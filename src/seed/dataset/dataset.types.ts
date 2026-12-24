@@ -2,6 +2,7 @@ import type { Locale } from '../../shared/domain/types/translation.type';
 import type {
   ExampleAttribution,
   TranslationStatus,
+  WordFieldSource,
   WordSources,
 } from '../../contexts/vocabulary/domain/types/word-source.type';
 
@@ -38,9 +39,16 @@ export interface DatasetExample {
   translationStatus: TranslationStatus;
 }
 
+export interface SensePronunciation {
+  phoneticUs: string | null;
+  phoneticUk: string | null;
+  sources: { phoneticUs?: WordFieldSource; phoneticUk?: WordFieldSource };
+}
+
 export interface DatasetSense {
   ref: string;
   partOfSpeech: PartOfSpeech;
+  pronunciation: SensePronunciation | null;
   definition: BilingualText;
   source: string;
   translationSource: string;
@@ -56,6 +64,7 @@ export interface DatasetWord {
   cefrLevel: string | null;
   phoneticUs: string | null;
   phoneticUk: string | null;
+  imageUrl: string | null;
   sources: WordSources;
   topicId: string;
   lists: Partial<Record<WordListId, number | null>>;
@@ -65,6 +74,7 @@ export interface DatasetWord {
 export interface DatasetTopic {
   id: string;
   name: BilingualText;
+  imageUrl: string;
   terms: string[];
 }
 
@@ -73,6 +83,7 @@ export interface DatasetFolder {
   name: BilingualText;
   description: BilingualText;
   category: BilingualText;
+  imageUrl: string;
   topics: DatasetTopic[];
 }
 

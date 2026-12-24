@@ -11,9 +11,18 @@ export const USE_WIKTIONARY = 'wiktionary';
 // every source is wrong.
 export type PronunciationOverride = number | typeof USE_WIKTIONARY | null;
 
-export type PronunciationOverrides = Partial<
+type AccentOverrides = Partial<
   Record<Accent, Record<string, PronunciationOverride>>
 >;
+
+// "words" is keyed by term and "senses" by sense ref. "heteronyms" are the
+// words whose sound changes with the part of speech; for other words with
+// variants, the variants are free choices of the speaker.
+export interface PronunciationOverrides {
+  words: AccentOverrides;
+  senses: AccentOverrides;
+  heteronyms: string[];
+}
 
 export function parseCmudict(text: string): PronunciationDictionary {
   return parseDictionary(text, /^(\S+?)(?:\(\d+\))? ([^#]+)/);
@@ -66,7 +75,12 @@ function pronounce(
   if (parts.some((variants) => !variants)) return null;
   const spoken = parts.map((variants) => {
     const candidates = (variants ?? []).map(toIpa);
-    if (override === undefined) return selectVariant(candidates, pos);
+    if (override === undefined) {
+      const ipa = selectVariant(candidates, pos);
+      return ipa && pos === PartOfSpeech.VERB
+        ? stressVerbAfterPrefix(term, ipa)
+        : ipa;
+    }
     if (!(override in candidates)) {
       throw new Error(`"${term}" has no pronunciation variant ${override}`);
     }
@@ -116,6 +130,23 @@ export function selectVariant(
   return isVerb
     ? fullEnding[0]
     : (matching.find((ipa) => !ipa.endsWith('eɪt/')) ?? null);
+}
+
+const PREFIXED_VERB = /^(?:over|under|out)/;
+const FRONT_STRESSED_VERBS = new Set([
+  'outfit',
+  'outline',
+  'outrage',
+  'outsource',
+]);
+
+export function isPrefixedVerb(term: string): boolean {
+  return PREFIXED_VERB.test(term) && !FRONT_STRESSED_VERBS.has(term);
+}
+
+// The dictionaries often list only the noun stress of verbs like "overcharge".
+function stressVerbAfterPrefix(term: string, ipa: string): string {
+  return isPrefixedVerb(term) ? ipa.replace(/^\/ˈ([^ˈˌ]+)ˌ/, '/ˌ$1ˈ') : ipa;
 }
 
 function stressedSyllable(ipa: string): number {

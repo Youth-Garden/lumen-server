@@ -49,4 +49,56 @@ describe('Authentication (e2e)', () => {
       expect(response.statusCode).toBe(status);
     },
   );
+
+  describe('nested bodies', () => {
+    const nested = (levels: number, value = '1') =>
+      '{"a":'.repeat(levels) + value + '}'.repeat(levels);
+    const send = (method: 'POST' | 'PUT', url: string, payload: string) =>
+      test.app.inject({
+        method,
+        url: `/api/${url}`,
+        headers: {
+          'content-type': 'application/json',
+          'x-forwarded-for': randomAddress(),
+        },
+        payload,
+      });
+
+    it.each([
+      ['POST', 'iam/login'],
+      ['POST', 'iam/email-otp/send'],
+      ['POST', 'iam/refresh'],
+      ['POST', 'iam/logout'],
+      ['PUT', 'iam/profile'],
+    ] as const)(
+      'should answer 400 to a very deep body on %s %s and keep running',
+      async (method, url) => {
+        for (const payload of [
+          nested(33),
+          nested(150_000),
+          '['.repeat(200_000) + ']'.repeat(200_000),
+        ]) {
+          const response = await send(method, url, payload);
+          expect(response.statusCode).toBe(400);
+          expect(response.json()).toMatchObject({ code: 'VALIDATION_ERROR' });
+        }
+        expect((await send('POST', 'iam/logout', '{}')).statusCode).toBe(201);
+      },
+    );
+
+    it('should accept 32 levels and still find a NUL character there', async () => {
+      expect((await send('POST', 'iam/logout', nested(32))).statusCode).toBe(
+        201,
+      );
+      const response = await send(
+        'POST',
+        'iam/login',
+        nested(32, JSON.stringify('a\0b')),
+      );
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toMatchObject({
+        errors: [{ message: 'must not contain NUL characters' }],
+      });
+    });
+  });
 });

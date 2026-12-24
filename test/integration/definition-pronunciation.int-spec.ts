@@ -1,5 +1,6 @@
 import { randomUUID } from 'crypto';
 import { DataSource } from 'typeorm';
+import { AuditLogWriter } from '../../src/contexts/iam/infrastructure/audit/audit-log.writer';
 import { CreateVocabularyWordCommand } from '../../src/contexts/vocabulary/application/commands/create-vocabulary-word.command';
 import { CreateVocabularyWordHandler } from '../../src/contexts/vocabulary/application/commands/create-vocabulary-word.handler';
 import type { DefinitionInput } from '../../src/contexts/vocabulary/application/commands/definition-input';
@@ -55,6 +56,7 @@ describe('Definition pronunciation on Postgres', () => {
     words = new VocabularyWordRepository(
       dataSource.getRepository(WordEntity),
       dataSource,
+      new AuditLogWriter(),
     );
   });
 

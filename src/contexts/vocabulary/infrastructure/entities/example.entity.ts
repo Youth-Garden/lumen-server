@@ -32,6 +32,9 @@ export class ExampleEntity extends BaseEntity {
   @Column({ type: 'varchar', nullable: true })
   translationStatus: TranslationStatus | null;
 
+  @Column({ type: 'varchar', length: 30, nullable: true })
+  reviewReason: string | null;
+
   @ManyToOne(() => DefinitionEntity, (definition) => definition.examples, {
     onDelete: 'CASCADE',
   })

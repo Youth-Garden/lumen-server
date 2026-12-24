@@ -22,6 +22,7 @@ export class User extends AggregateRoot {
     private readonly _isDeleted = false,
     private readonly _timeZone = DEFAULT_TIME_ZONE,
     private readonly _timeZoneMode = TimeZoneMode.AUTO,
+    private readonly _avatarStorageKey: string | null = null,
   ) {
     super();
   }
@@ -33,6 +34,7 @@ export class User extends AggregateRoot {
     planId: string | null = null,
     fullName: string | null = null,
     avatarUrl: string | null = null,
+    avatarStorageKey: string | null = null,
   ): User {
     const user = new User(
       randomUUID(),
@@ -44,6 +46,12 @@ export class User extends AggregateRoot {
       new Date(),
       fullName,
       avatarUrl,
+      null,
+      false,
+      false,
+      DEFAULT_TIME_ZONE,
+      TimeZoneMode.AUTO,
+      avatarStorageKey,
     );
     return user;
   }
@@ -63,6 +71,7 @@ export class User extends AggregateRoot {
     isDeleted: boolean,
     timeZone: string,
     timeZoneMode: TimeZoneMode,
+    avatarStorageKey: string | null,
   ): User {
     return new User(
       id,
@@ -79,6 +88,7 @@ export class User extends AggregateRoot {
       isDeleted,
       timeZone,
       timeZoneMode,
+      avatarStorageKey,
     );
   }
 
@@ -108,6 +118,10 @@ export class User extends AggregateRoot {
   }
   get avatarUrl(): string | null {
     return this._avatarUrl;
+  }
+  /** The stored file that belongs to this account. Never send it to a client. */
+  get avatarStorageKey(): string | null {
+    return this._avatarStorageKey;
   }
   get phone(): string | null {
     return this._phone;

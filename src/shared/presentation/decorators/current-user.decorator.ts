@@ -13,6 +13,14 @@ export const CurrentUser = createParamDecorator(
   },
 );
 
+export const CurrentSession = createParamDecorator(
+  (_data: unknown, ctx: ExecutionContext): string => {
+    const { user } = ctx.switchToHttp().getRequest<FastifyRequest>();
+    if (!user) throw new AppException(CommonEx.Unauthorized);
+    return user.sessionId;
+  },
+);
+
 export const OptionalUser = createParamDecorator(
   (_data: unknown, ctx: ExecutionContext): string | undefined => {
     const request = ctx.switchToHttp().getRequest<FastifyRequest>();

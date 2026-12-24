@@ -105,7 +105,8 @@ function createInputs(overrides: Partial<DatasetInputs> = {}): DatasetInputs {
       ],
     ]),
     topicOverrides: new Map(),
-    pronunciationOverrides: {},
+    images: new Map([['big-1', 'big']]),
+    pronunciationOverrides: { words: {}, senses: {}, heteronyms: [] },
     ...overrides,
   };
 }
@@ -124,6 +125,7 @@ describe('buildDataset', () => {
       cefrLevel: 'A1',
       phoneticUs: '/bɪɡ/',
       phoneticUk: '/bɪɡ/',
+      imageUrl: '/images/vocabulary/words/big.webp',
       sources: { cefrLevel: { source: 'CEFR-J Vocabulary Profile 1.5' } },
       senses: [
         {
@@ -222,8 +224,9 @@ describe('buildDataset', () => {
       createInputs({
         wiktionary,
         pronunciationOverrides: {
-          us: { big: 'wiktionary' },
-          uk: { big: null },
+          words: { us: { big: 'wiktionary' }, uk: { big: null } },
+          senses: {},
+          heteronyms: [],
         },
       }),
     ).words;
@@ -231,5 +234,46 @@ describe('buildDataset', () => {
     expect(big.phoneticUs).toBe('/bɪɡ/');
     expect(big.sources.phoneticUs?.source).toBe('English Wiktionary');
     expect(big.phoneticUk).toBeNull();
+  });
+
+  describe('own pronunciation of a sense', () => {
+    const verb = {
+      ref: 'lumen:big:1',
+      partOfSpeech: 'verb',
+      definition: 'make larger',
+      meaning: 'làm to ra',
+    };
+    const senses = createInputs().senses;
+    senses.set('big', [...(senses.get('big') ?? []), verb]);
+    const cmudict = parseCmudict('big B IH1 G\nbig(1) B AY1 G\nwow W AW1\n');
+    const pronounce = (
+      overrides: Partial<DatasetInputs['pronunciationOverrides']>,
+    ) =>
+      buildDataset(
+        createInputs({
+          senses,
+          cmudict,
+          pronunciationOverrides: {
+            words: {},
+            senses: {},
+            heteronyms: [],
+            ...overrides,
+          },
+        }),
+      ).words[0].senses.map((sense) => sense.pronunciation?.phoneticUs);
+
+    it('should be set when the sense sounds different from the word', () => {
+      expect(pronounce({ senses: { us: { 'lumen:big:1': 1 } } })).toEqual([
+        undefined,
+        '/baɪɡ/',
+      ]);
+    });
+
+    it('should be empty when a heteronym has the same sound for both', () => {
+      expect(pronounce({ heteronyms: ['big'] })).toEqual([
+        undefined,
+        undefined,
+      ]);
+    });
   });
 });

@@ -1,16 +1,32 @@
-import { Body, Controller, Get, Header, Post, Put, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Header,
+  Param,
+  Post,
+  Put,
+  Req,
+} from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { FastifyRequest } from 'fastify';
 import { TypedConfigService } from '../../../../shared/infrastructure/config/typed-config.service';
-import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
+import {
+  CurrentSession,
+  CurrentUser,
+} from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
 import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { RefreshToken } from '../../../../shared/presentation/decorators/refresh-token.decorator';
+import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
 import { GoogleLoginCommand } from '../../application/commands/google-login.command';
 import { LogoutCommand } from '../../application/commands/logout.command';
 import { RefreshTokenCommand } from '../../application/commands/refresh-token.command';
+import { RevokeOtherSessionsCommand } from '../../application/commands/revoke-other-sessions.command';
+import { RevokeSessionCommand } from '../../application/commands/revoke-session.command';
 import { SendEmailOtpCommand } from '../../application/commands/send-email-otp.command';
 import { UpdateProfileCommand } from '../../application/commands/update-profile.command';
 import { UpdateTimeZoneCommand } from '../../application/commands/update-time-zone.command';
@@ -174,9 +190,10 @@ export class IamController {
   @ApiResponse({ status: 200, type: MyAccessResponseDto })
   async getMyAccess(
     @CurrentUser() userId: string,
+    @CurrentSession() sessionId: string,
   ): Promise<MyAccessResponseDto> {
     return this.queryBus.execute<GetMyAccessQuery, MyAccessResponseDto>(
-      new GetMyAccessQuery(userId),
+      new GetMyAccessQuery(userId, sessionId),
     );
   }
 
@@ -201,8 +218,8 @@ export class IamController {
   @Get('sessions')
   @SignedIn()
   @ApiOperation({
-    summary: 'List active sessions',
-    description: 'Get all active sessions for the current logged-in user.',
+    summary: 'List the devices that are signed in',
+    description: 'The device of the caller comes first.',
   })
   @ApiResponse({
     status: 200,
@@ -212,12 +229,40 @@ export class IamController {
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
   async getSessions(
     @CurrentUser() userId: string,
+    @CurrentSession() sessionId: string,
   ): Promise<SessionResponseDto[]> {
-    const result = await this.queryBus.execute<
-      ListSessionsQuery,
-      SessionResponseDto[]
-    >(new ListSessionsQuery(userId));
-    return result;
+    return this.queryBus.execute<ListSessionsQuery, SessionResponseDto[]>(
+      new ListSessionsQuery(userId, sessionId),
+    );
+  }
+
+  @Delete('sessions')
+  @SignedIn()
+  @ApiOperation({ summary: 'Sign out all devices except this one' })
+  @ApiResponse({ status: 200, description: 'The other devices are out.' })
+  async revokeOtherSessions(
+    @CurrentUser() userId: string,
+    @CurrentSession() sessionId: string,
+  ): Promise<void> {
+    await this.commandBus.execute<RevokeOtherSessionsCommand, void>(
+      new RevokeOtherSessionsCommand(userId, sessionId),
+    );
+  }
+
+  @Delete('sessions/:id')
+  @SignedIn()
+  @ApiOperation({ summary: 'Sign out another device' })
+  @ApiResponse({ status: 200, description: 'The device is signed out.' })
+  @ApiResponse({ status: 404, description: 'The caller has no such session.' })
+  @ApiResponse({ status: 409, description: 'This is the session in use.' })
+  async revokeSession(
+    @CurrentUser() userId: string,
+    @CurrentSession() currentSessionId: string,
+    @Param('id', createUuidParamPipe('id')) sessionId: string,
+  ): Promise<void> {
+    await this.commandBus.execute<RevokeSessionCommand, void>(
+      new RevokeSessionCommand(userId, currentSessionId, sessionId),
+    );
   }
 
   @Put('profile')

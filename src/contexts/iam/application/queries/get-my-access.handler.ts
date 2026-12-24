@@ -17,7 +17,10 @@ export class GetMyAccessHandler implements IQueryHandler<
   ) {}
 
   async execute(query: GetMyAccessQuery): Promise<MyAccessResponseDto> {
-    const access = await this.accountAccessRepository.findActive(query.userId);
+    const access = await this.accountAccessRepository.findActive(
+      query.userId,
+      query.sessionId,
+    );
     if (!access) throw new AppException(CommonEx.Unauthorized);
     return access;
   }

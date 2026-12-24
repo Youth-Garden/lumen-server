@@ -36,6 +36,7 @@ describe('UpdateProfileHandler', () => {
       false,
       'Asia/Ho_Chi_Minh',
       TimeZoneMode.AUTO,
+      null,
     );
     mockUserRepo.findById.mockResolvedValue(user);
     mockUserRepo.save.mockImplementation((saved: User) =>

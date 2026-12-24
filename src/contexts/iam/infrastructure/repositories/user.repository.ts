@@ -2,15 +2,10 @@ import { BaseRepository } from '../../../../shared/infrastructure/database/base.
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import {
-  IUserRepository,
-  Session,
-  SessionMetadata,
-} from '../../domain/repositories/user.repository.interface';
+import { IUserRepository } from '../../domain/repositories/user.repository.interface';
 import { TimeZoneMode } from '../../domain/enums/time-zone-mode.enum';
 import { User } from '../../domain/entities/user.entity';
 import { UserEntity } from '../entities/user.entity';
-import { SessionEntity } from '../entities/session.entity';
 
 @Injectable()
 export class UserRepository
@@ -20,8 +15,6 @@ export class UserRepository
   constructor(
     @InjectRepository(UserEntity)
     private readonly userRepository: Repository<UserEntity>,
-    @InjectRepository(SessionEntity)
-    private readonly sessionRepository: Repository<SessionEntity>,
   ) {
     super(userRepository);
   }
@@ -42,6 +35,7 @@ export class UserRepository
       ormEntity.isDeleted(),
       ormEntity.timeZone,
       ormEntity.timeZoneMode,
+      ormEntity.avatarStorageKey,
     );
   }
 
@@ -68,6 +62,7 @@ export class UserRepository
     ormEntity.updatedAt = user.updatedAt;
     ormEntity.fullName = user.fullName;
     ormEntity.avatarUrl = user.avatarUrl;
+    ormEntity.avatarStorageKey = user.avatarStorageKey;
     ormEntity.phone = user.phone;
 
     await this.userRepository.save(ormEntity);
@@ -80,56 +75,5 @@ export class UserRepository
     mode: TimeZoneMode,
   ): Promise<void> {
     await this.userRepository.update(userId, { timeZone, timeZoneMode: mode });
-  }
-
-  async createSession(
-    userId: string,
-    refreshToken: string,
-    expiresAt: Date,
-    userAgent?: string,
-    ipAddress?: string,
-  ): Promise<void> {
-    const session = this.sessionRepository.create({
-      userId,
-      refreshToken,
-      expiresAt,
-      userAgent,
-      ipAddress,
-    });
-    await this.sessionRepository.insert(session);
-  }
-
-  async revokeSession(refreshToken: string): Promise<void> {
-    await this.sessionRepository.delete({ refreshToken });
-  }
-
-  async listSessions(userId: string): Promise<Session[]> {
-    const sessions = await this.sessionRepository.find({
-      where: { userId },
-      order: { createdAt: 'DESC' },
-    });
-
-    return sessions.map((session) => ({
-      id: session.id,
-      userAgent: session.userAgent,
-      ipAddress: session.ipAddress,
-      createdAt: session.createdAt,
-      expiresAt: session.expiresAt,
-    }));
-  }
-
-  async findSessionByRefreshToken(
-    refreshToken: string,
-  ): Promise<SessionMetadata | null> {
-    const session = await this.sessionRepository.findOne({
-      where: { refreshToken },
-      relations: { user: true },
-    });
-    if (!session || !session.user) return null;
-    return {
-      userId: session.userId,
-      email: session.user.email,
-      expiresAt: session.expiresAt,
-    };
   }
 }

@@ -42,6 +42,9 @@ export class WordEntity extends BaseEntity {
   @Column({ type: 'jsonb', nullable: true })
   sources: WordSources | null;
 
+  @Column({ type: 'int', default: 1 })
+  version: number;
+
   @OneToMany(() => DefinitionEntity, (definition) => definition.word)
   definitions: DefinitionEntity[];
 

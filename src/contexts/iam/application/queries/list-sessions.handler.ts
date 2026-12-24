@@ -1,22 +1,27 @@
-import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { Inject } from '@nestjs/common';
+import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
+import { SESSION_REPOSITORY } from '../../domain/repositories/session.repository.interface';
+import type { ISessionRepository } from '../../domain/repositories/session.repository.interface';
+import { SessionResponseDto } from '../responses/session.response.dto';
 import { ListSessionsQuery } from './list-sessions.query';
-import {
-  USER_REPOSITORY,
-  Session,
-} from '../../domain/repositories/user.repository.interface';
-import type { IUserRepository } from '../../domain/repositories/user.repository.interface';
 
 @QueryHandler(ListSessionsQuery)
 export class ListSessionsHandler implements IQueryHandler<
   ListSessionsQuery,
-  Session[]
+  SessionResponseDto[]
 > {
   constructor(
-    @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
+    @Inject(SESSION_REPOSITORY)
+    private readonly sessionRepository: ISessionRepository,
   ) {}
 
-  async execute(query: ListSessionsQuery): Promise<Session[]> {
-    return this.userRepository.listSessions(query.userId);
+  async execute(query: ListSessionsQuery): Promise<SessionResponseDto[]> {
+    const sessions = await this.sessionRepository.listValid(query.userId);
+    return sessions
+      .map((session) => ({
+        ...session,
+        isCurrent: session.id === query.currentSessionId,
+      }))
+      .sort((a, b) => Number(b.isCurrent) - Number(a.isCurrent));
   }
 }

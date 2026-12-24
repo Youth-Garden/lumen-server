@@ -95,8 +95,8 @@ describe('Migration 0009 on Postgres', () => {
       [adminId, learnerId],
     );
     await dataSource.query(
-      `INSERT INTO "iam_sessions" ("userId", "refreshToken", "expiresAt")
-       VALUES ($1, 'a', now()), ($2, 'b', now())`,
+      `INSERT INTO "iam_sessions" ("userId", "refreshTokenHash", "lastUsedAt", "expiresAt")
+       VALUES ($1, 'a', now(), now()), ($2, 'b', now(), now())`,
       [adminId, learnerId],
     );
 

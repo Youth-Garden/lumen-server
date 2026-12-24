@@ -5,6 +5,8 @@ import { Locale } from '../../../../../shared/domain/types/translation.type';
 import { RedisService } from '../../../../../shared/infrastructure/redis/redis.service';
 import { User } from '../../../domain/entities/user.entity';
 import { AuthEx } from '../../../domain/exceptions/auth.exception';
+import { ISessionRepository } from '../../../domain/repositories/session.repository.interface';
+import { SignInService } from '../../services/sign-in.service';
 import { IUserRepository } from '../../../domain/repositories/user.repository.interface';
 import { OtpRepository } from '../../../infrastructure/repositories/otp.repository';
 import { IamEmailService } from '../../services/iam-email.service';
@@ -40,11 +42,14 @@ describe('Email OTP login', () => {
     };
     const userRepository: Partial<IUserRepository> = {
       findByEmail: () => Promise.resolve(User.create(EMAIL)),
-      createSession: () => Promise.resolve(),
+    };
+    const sessionRepository: Partial<ISessionRepository> = {
+      create: () => Promise.resolve('session-1'),
     };
     const tokenService: Partial<TokenService> = {
       generateAccessToken: () => 'access',
       generateRefreshToken: () => 'refresh',
+      getRefreshTokenExpiresAt: () => new Date(),
     };
 
     send = new SendEmailOtpHandler(hashingService, otpRepository, {
@@ -52,7 +57,10 @@ describe('Email OTP login', () => {
     } as Partial<IamEmailService> as IamEmailService);
     verify = new VerifyEmailOtpHandler(
       userRepository as IUserRepository,
-      tokenService as TokenService,
+      new SignInService(
+        sessionRepository as ISessionRepository,
+        tokenService as TokenService,
+      ),
       hashingService,
       otpRepository,
     );

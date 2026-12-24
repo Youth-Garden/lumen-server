@@ -1,10 +1,8 @@
 import { Inject, Logger } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import axios from 'axios';
-import {
-  GoogleAuthService,
-  TokenService,
-} from '../../../../shared/application/services';
+import { randomUUID } from 'crypto';
+import { GoogleAuthService } from '../../../../shared/application/services';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { describeError } from '../../../../shared/infrastructure/logging/describe-error';
 import { StorageService } from '../../../../shared/infrastructure/storage/storage.service';
@@ -15,6 +13,7 @@ import { USER_REPOSITORY } from '../../domain/repositories/user.repository.inter
 import { GoogleLoginCommand } from './google-login.command';
 
 import { User } from '../../domain/entities/user.entity';
+import { SignInService } from '../services/sign-in.service';
 import { GoogleLoginResponseDto } from '../responses/auth-tokens.response.dto';
 
 @CommandHandler(GoogleLoginCommand)
@@ -26,15 +25,14 @@ export class GoogleLoginHandler implements ICommandHandler<
 
   constructor(
     @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
-    private readonly tokenService: TokenService,
+    private readonly signInService: SignInService,
     private readonly googleAuthService: GoogleAuthService,
     private readonly storageService: StorageService,
   ) {}
 
   private async downloadAndUploadAvatar(
     googlePictureUrl: string,
-    tempId: string,
-  ): Promise<string> {
+  ): Promise<{ url: string; key: string | null }> {
     try {
       const response = await axios.get<Buffer>(googlePictureUrl, {
         responseType: 'arraybuffer',
@@ -48,20 +46,20 @@ export class GoogleLoginHandler implements ICommandHandler<
       const contentType =
         (response.headers['content-type'] as string) || 'image/jpeg';
       const ext = contentType.includes('png') ? 'png' : 'jpg';
-      const fileName = `avatars/google_${tempId}_${Date.now()}.${ext}`;
+      const key = `avatars/${randomUUID()}.${ext}`;
 
-      const uploadedUrl = await this.storageService.uploadFile(
+      const url = await this.storageService.uploadFile(
         buffer,
-        fileName,
+        key,
         contentType,
       );
-      return uploadedUrl;
+      return { url, key };
     } catch (err: unknown) {
       this.logger.error(
         'Copying the Google picture failed',
         describeError(err),
       );
-      return googlePictureUrl;
+      return { url: googlePictureUrl, key: null };
     }
   }
 
@@ -82,14 +80,9 @@ export class GoogleLoginHandler implements ICommandHandler<
 
     if (!user) {
       // Download Google profile picture & upload to our system storage (R2/S3)
-      let storedAvatarUrl = rawGooglePicture;
-      if (rawGooglePicture) {
-        const cleanSub = payload.sub || 'user';
-        storedAvatarUrl = await this.downloadAndUploadAvatar(
-          rawGooglePicture,
-          cleanSub,
-        );
-      }
+      const avatar = rawGooglePicture
+        ? await this.downloadAndUploadAvatar(rawGooglePicture)
+        : null;
 
       // Auto register with system-stored avatar and full name (first time registration only)
       const newUser = User.create(
@@ -98,25 +91,15 @@ export class GoogleLoginHandler implements ICommandHandler<
         payload.sub,
         null,
         googleName,
-        storedAvatarUrl,
+        avatar?.url,
+        avatar?.key,
       );
       user = await this.userRepository.save(newUser);
     }
-    user.assertCanSignIn();
-
-    const accessToken = this.tokenService.generateAccessToken(user.id);
-    const refreshToken = this.tokenService.generateRefreshToken(user.id);
-
-    const expiresAt = this.tokenService.getRefreshTokenExpiresAt();
-
-    await this.userRepository.createSession(
-      user.id,
-      refreshToken,
-      expiresAt,
+    return this.signInService.signIn(
+      user,
       command.userAgent,
       command.ipAddress,
     );
-
-    return new GoogleLoginResponseDto(accessToken, refreshToken, user);
   }
 }

@@ -12,6 +12,12 @@ import { GetMeHandler } from './application/queries/get-me.handler';
 import { ListSessionsHandler } from './application/queries/list-sessions.handler';
 import { UpdateProfileHandler } from './application/commands/update-profile.handler';
 import { UpdateTimeZoneHandler } from './application/commands/update-time-zone.handler';
+import { RevokeOtherSessionsHandler } from './application/commands/revoke-other-sessions.handler';
+import { RevokeSessionHandler } from './application/commands/revoke-session.handler';
+import { SignInService } from './application/services/sign-in.service';
+import { SESSION_REPOSITORY } from './domain/repositories/session.repository.interface';
+import { ExpiredSessionCleanupJob } from './infrastructure/jobs/expired-session-cleanup.job';
+import { SessionRepository } from './infrastructure/repositories/session.repository';
 import { UserRepository } from './infrastructure/repositories/user.repository';
 import { OtpRepository } from './infrastructure/repositories/otp.repository';
 import { OTP_REPOSITORY } from './domain/repositories/otp.repository.interface';
@@ -29,6 +35,24 @@ import { UserRoleEntity } from './infrastructure/entities/user-role.entity';
 import { AccountAccessRepository } from './infrastructure/repositories/account-access.repository';
 import { ACCOUNT_ACCESS_REPOSITORY } from '../../shared/application/ports/account-access.repository';
 import { GetMyAccessHandler } from './application/queries/get-my-access.handler';
+import { AuditLogController } from './presentation/http/audit-log.controller';
+import { ListAuditLogsHandler } from './application/queries/list-audit-logs.handler';
+import { AUDIT_LOG_REPOSITORY } from './application/ports/audit-log.repository';
+import { AuditLogRepository } from './infrastructure/repositories/audit-log.repository';
+import { CreateRoleHandler } from './application/commands/create-role.handler';
+import { UpdateRoleHandler } from './application/commands/update-role.handler';
+import { DeleteRoleHandler } from './application/commands/delete-role.handler';
+import { AssignRoleHandler } from './application/commands/assign-role.handler';
+import { UnassignRoleHandler } from './application/commands/unassign-role.handler';
+import { ListPermissionsHandler } from './application/queries/list-permissions.handler';
+import { ListRolesHandler } from './application/queries/list-roles.handler';
+import { ListStaffHandler } from './application/queries/list-staff.handler';
+import { ACCESS_CHANGE_REPOSITORY } from './application/ports/access-change.repository';
+import { ROLE_QUERY_REPOSITORY } from './application/ports/role-query.repository';
+import { AuditLogModule } from './infrastructure/audit/audit-log.module';
+import { AccessChangeRepository } from './infrastructure/repositories/access-change.repository';
+import { RoleQueryRepository } from './infrastructure/repositories/role-query.repository';
+import { RoleController } from './presentation/http/role.controller';
 import { SessionEntity } from './infrastructure/entities/session.entity';
 import { ConfigService } from '@nestjs/config';
 import { IamEmailService } from './application/services/iam-email.service';
@@ -41,6 +65,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
   imports: [
     CommonModule,
     StorageModule,
+    AuditLogModule,
     TypeOrmModule.forFeature([
       UserEntity,
       SessionEntity,
@@ -60,7 +85,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     }),
     EmailModule,
   ],
-  controllers: [IamController],
+  controllers: [IamController, AuditLogController, RoleController],
   providers: [
     SendEmailOtpHandler,
     VerifyEmailOtpHandler,
@@ -69,7 +94,20 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     LogoutHandler,
     GetMeHandler,
     GetMyAccessHandler,
+    ListAuditLogsHandler,
+    CreateRoleHandler,
+    UpdateRoleHandler,
+    DeleteRoleHandler,
+    AssignRoleHandler,
+    UnassignRoleHandler,
+    ListPermissionsHandler,
+    ListRolesHandler,
+    ListStaffHandler,
     ListSessionsHandler,
+    RevokeSessionHandler,
+    RevokeOtherSessionsHandler,
+    SignInService,
+    ExpiredSessionCleanupJob,
     UpdateProfileHandler,
     UpdateTimeZoneHandler,
     HashingService,
@@ -82,8 +120,24 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
       useClass: UserRepository,
     },
     {
+      provide: SESSION_REPOSITORY,
+      useClass: SessionRepository,
+    },
+    {
       provide: ACCOUNT_ACCESS_REPOSITORY,
       useClass: AccountAccessRepository,
+    },
+    {
+      provide: ACCESS_CHANGE_REPOSITORY,
+      useClass: AccessChangeRepository,
+    },
+    {
+      provide: ROLE_QUERY_REPOSITORY,
+      useClass: RoleQueryRepository,
+    },
+    {
+      provide: AUDIT_LOG_REPOSITORY,
+      useClass: AuditLogRepository,
     },
     {
       provide: OTP_REPOSITORY,

@@ -1,10 +1,15 @@
 import { TranslationStatus } from '../../contexts/vocabulary/domain/types/word-source.type';
-import type {
+import {
   DatasetExample,
   DatasetSense,
   DatasetWord,
+  PartOfSpeech,
 } from './dataset.types';
-import { countSyllables, MARK_INSIDE_SYLLABLE } from './pronunciation';
+import {
+  countSyllables,
+  isPrefixedVerb,
+  MARK_INSIDE_SYLLABLE,
+} from './pronunciation';
 import {
   containsForm,
   MAX_EXAMPLE_WORDS,
@@ -15,6 +20,15 @@ import {
 const MAX_MEANING_LENGTH = 60;
 const MAX_SENSES = 3;
 const MAX_TERM_LENGTH = 100;
+const NUMBER_WORDS = new Set(
+  (
+    'one two three four five six seven eight nine ten eleven twelve thirteen ' +
+    'fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty ' +
+    'fifty sixty seventy eighty ninety hundred thousand million'
+  ).split(' '),
+);
+const R_COLORED_BEFORE_VOWEL = /ɚ[ˈˌ]?[aeiouæɑɒɔəɜɝɚɪʊʌ]/;
+const STRESSED_SHORT_PREFIX = /ˌ[^aeiouæɑɒɔəɜɝɚɪʊʌˈˌ]*ɪ[^aeiouæɑɒɔəɜɝɚɪʊʌˈˌ]*ˈ/;
 export const EXAMPLES_PER_WORD = 2;
 
 export function findWordProblems(
@@ -38,24 +52,58 @@ function findTermProblems(term: string): string[] {
 }
 
 function findIpaProblems(word: DatasetWord): string[] {
-  return [word.phoneticUs, word.phoneticUk].flatMap((ipa) => {
-    if (ipa === null) return [];
-    const problems: string[] = [];
-    if (!/^\/[^/]+\/$/.test(ipa)) problems.push(`malformed IPA ${ipa}`);
-    for (const spoken of ipa.slice(1, -1).split(' ')) {
-      const syllables = countSyllables(spoken);
-      if (syllables === 1 && /[ˈˌ]/.test(spoken)) {
-        problems.push(`stress mark on one syllable ${ipa}`);
-      }
-      if (syllables > 1 && (spoken.match(/ˈ/g) ?? []).length !== 1) {
-        problems.push(`needs one primary stress ${ipa}`);
-      }
-      if (MARK_INSIDE_SYLLABLE.test(spoken)) {
-        problems.push(`stress mark after the onset ${ipa}`);
-      }
+  const [first, ...others] = word.senses;
+  const problems = first?.pronunciation
+    ? ['the first sense has its own pronunciation']
+    : [];
+  if (
+    first?.partOfSpeech === PartOfSpeech.VERB &&
+    isPrefixedVerb(word.term) &&
+    [word.phoneticUs, word.phoneticUk].some((ipa) => ipa?.startsWith('/ˈ'))
+  ) {
+    problems.push('verb is stressed on its prefix');
+  }
+  const own = others.flatMap((sense) => sense.pronunciation ?? []);
+  if (
+    own.some(
+      ({ phoneticUs, phoneticUk }) =>
+        phoneticUs === word.phoneticUs && phoneticUk === word.phoneticUk,
+    )
+  ) {
+    problems.push('a sense repeats the pronunciation of the word');
+  }
+  return [
+    ...problems,
+    ...[word, ...own].flatMap(({ phoneticUs, phoneticUk }) => [
+      ...checkIpa(phoneticUs),
+      ...checkIpa(phoneticUk),
+    ]),
+  ];
+}
+
+function checkIpa(ipa: string | null): string[] {
+  if (ipa === null) return [];
+  const problems: string[] = [];
+  if (R_COLORED_BEFORE_VOWEL.test(ipa)) {
+    problems.push(`/ɚ/ before a vowel ${ipa}`);
+  }
+  if (STRESSED_SHORT_PREFIX.test(ipa)) {
+    problems.push(`second stress on a short prefix ${ipa}`);
+  }
+  if (!/^\/[^/]+\/$/.test(ipa)) problems.push(`malformed IPA ${ipa}`);
+  for (const spoken of ipa.slice(1, -1).split(' ')) {
+    const syllables = countSyllables(spoken);
+    if (syllables === 1 && /[ˈˌ]/.test(spoken)) {
+      problems.push(`stress mark on one syllable ${ipa}`);
     }
-    return problems;
-  });
+    if (syllables > 1 && (spoken.match(/ˈ/g) ?? []).length !== 1) {
+      problems.push(`needs one primary stress ${ipa}`);
+    }
+    if (MARK_INSIDE_SYLLABLE.test(spoken)) {
+      problems.push(`stress mark after the onset ${ipa}`);
+    }
+  }
+  return problems;
 }
 
 function findSourceProblems(word: DatasetWord): string[] {
@@ -77,6 +125,20 @@ function findSenseProblems(word: DatasetWord): string[] {
   ) {
     problems.push('repeated sense');
   }
+  const [first] = word.senses;
+  if (
+    NUMBER_WORDS.has(word.term) &&
+    first?.partOfSpeech !== PartOfSpeech.NUMERAL
+  ) {
+    problems.push('number is not a numeral');
+  }
+  const meanings = word.senses.map((sense) => {
+    const [gloss] = sense.definition.vi.split(',');
+    return `${sense.partOfSpeech}: ${gloss}`;
+  });
+  if (new Set(meanings).size < meanings.length) {
+    problems.push('two senses start with the same meaning');
+  }
   return [...problems, ...word.senses.flatMap((s) => checkSense(word.term, s))];
 }
 
@@ -86,6 +148,7 @@ function checkSense(term: string, sense: DatasetSense): string[] {
   if (!en.trim()) problems.push(`${sense.ref} has no English definition`);
   if (!vi.trim()) problems.push(`${sense.ref} has no Vietnamese meaning`);
   if (vi.length > MAX_MEANING_LENGTH) problems.push(`long meaning "${vi}"`);
+  if (/\p{L}-\p{L}/u.test(vi)) problems.push(`hyphenated spelling "${vi}"`);
   if (isSameText(vi, en) || isSameText(vi, term)) {
     problems.push(`meaning "${vi}" repeats the English`);
   }

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "counts": {
     "words": 5693,
-    "senses": 10477,
-    "examples": 10794,
+    "senses": 10474,
+    "examples": 11041,
     "folders": 6,
     "flashcards": 8355
   },
   "files": {
-    "words.jsonl": "e5a4c58e20fd251e2a1649f0bb57f0dd86b07ad9ed04742c71ffe09b75d7a544",
-    "folders.json": "b1020c3a66336d0ae41fec8da9f2a27a0f97a89ffc126b7a7145b8f39ffc9d13",
-    "missing.json": "ed6eebb28af980278607046430dd3eddd38585a8e8961dc6ecd9b4753fa5e7d3"
+    "words.jsonl": "3d74371619648dabe1981897371c7bd7d04d248c207c647bd780404fca8946ae",
+    "folders.json": "63b26bc5e796736eeec888db8f25670e673debb76f0e58a5e75655b7375ea3d8",
+    "missing.json": "85c2bad91d115afa73b8bf70a1e7813f4ea7186ef68f13af94cc252309d76fb5"
   },
   "inputs": {
     "NGSL_12_stats.csv": "2098bab8955a120a9766c6282a51d7d578c6cb0a7d946600d2ffb73ba25a0b44",
@@ -25,6 +25,6 @@
     "britfone.main.3.0.1.csv": "59f197e98520856d1cc88e380beb54e4314d8712efc4d588b6778819c502d920",
     "english-wordnet-2025.xml.gz": "9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe",
     "wiktionary-en.jsonl": "a8b5f783aecbd06596529d3e4d7c49cdd102f55e54b9bba03166fe380e711d3d",
-    "tatoeba.jsonl": "f1d6a5a101121f98bf992d79b95bc2db7c044e73688a0e595a1fe6085c1e91d3"
+    "tatoeba.jsonl": "e22a3e9400ef3bd3c93b97b47090b01c264e3a2e09b3454d73e4a3b96d24010b"
   }
 }

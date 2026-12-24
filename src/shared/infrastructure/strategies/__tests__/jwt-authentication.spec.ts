@@ -47,7 +47,7 @@ describe('JWT authentication', () => {
   const findActive = jest.fn();
   const jwt = new JwtService({ secret: SECRET });
   const bearerFor = (sub: string) =>
-    `Bearer ${jwt.sign({ sub, type: TokenType.ACCESS })}`;
+    `Bearer ${jwt.sign({ sub, sid: 'session-1', type: TokenType.ACCESS })}`;
 
   beforeAll(async () => {
     const module = await Test.createTestingModule({
@@ -95,6 +95,7 @@ describe('JWT authentication', () => {
   it('should ignore the role in tokens signed by the old version', async () => {
     const token = jwt.sign({
       sub: 'user-a',
+      sid: 'session-1',
       role: 'ADMIN',
       type: TokenType.ACCESS,
     });
@@ -106,7 +107,7 @@ describe('JWT authentication', () => {
     });
 
     expect(response.statusCode).toBe(200);
-    expect(findActive).toHaveBeenCalledWith('user-a');
+    expect(findActive).toHaveBeenCalledWith('user-a', 'session-1');
   });
 
   describe('access token', () => {
@@ -119,6 +120,7 @@ describe('JWT authentication', () => {
         () => ({
           jwta: jwt.sign({
             sub: 'user-b',
+            sid: 'session-1',
             type: TokenType.ACCESS,
           }),
         }),
@@ -148,6 +150,7 @@ describe('JWT authentication', () => {
           cookies: {
             jwta: jwt.sign({
               sub: 'user-a',
+              sid: 'session-1',
               type: TokenType.ACCESS,
             }),
           },
@@ -161,9 +164,10 @@ describe('JWT authentication', () => {
   it.each([
     [
       'a refresh token signed with the same secret',
-      { type: TokenType.REFRESH },
+      { sid: 'session-1', type: TokenType.REFRESH },
     ],
-    ['a token without a type', {}],
+    ['a token without a type', { sid: 'session-1' }],
+    ['an access token without a session', { type: TokenType.ACCESS }],
   ])(
     'should return 401 when the Bearer token is %s',
     async (_label, claims) => {

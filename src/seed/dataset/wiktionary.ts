@@ -1,4 +1,5 @@
 import { PartOfSpeech } from './dataset.types';
+import { splitRColoredVowels } from './ipa';
 import { termKey } from './ngsl';
 
 export interface WiktionaryEntry {
@@ -82,9 +83,14 @@ function transcriptions(raw: RawEntry, tags: RegExp): string[] {
 // Syllable dots, ties and the non-syllabic mark.
 const NON_SEGMENTAL_MARKS = /\.|\u035c|\u0361|\u203f|\u032f/g;
 
+// Many entries write "i" and "u" without the length mark, which is right only
+// in an unstressed syllable.
+const SHORT_CLOSE_VOWEL =
+  /([ˈˌ][^aeiouæɑɒɔəɜɝɚɪʊʌ]*|^\/[^aeiouæɑɒɔəɜɝɚɪʊʌ]*(?=.[^aeiouæɑɒɔəɜɝɚɪʊʌ]*\/$))([iu])(?![ːə])/g;
+
 // Rewrites a Wiktionary transcription in the symbols used for the other sources.
 export function normalizeWiktionaryIpa(ipa: string): string {
-  return ipa
+  const symbols = ipa
     .normalize('NFC')
     .replace(NON_SEGMENTAL_MARKS, '')
     .replace(/ᵻ/g, 'ɪ')
@@ -96,7 +102,12 @@ export function normalizeWiktionaryIpa(ipa: string): string {
     .replace(/ɐ/g, 'ʌ')
     .replace(/g/g, 'ɡ')
     .replace(/ɫ/g, 'l')
-    .replace(/([lnm])\u0329/g, 'ə$1');
+    .replace(/([lnm])\u0329/g, 'ə$1')
+    .replace(/əː/g, 'ɜː')
+    .replace(/a(?![ɪʊ])/g, 'æ')
+    .replace(/([ɑɔɜɝ])(?![ːɪ])/g, '$1ː')
+    .replace(SHORT_CLOSE_VOWEL, '$1$2ː');
+  return splitRColoredVowels(symbols);
 }
 
 export function hasPartOfSpeech(
