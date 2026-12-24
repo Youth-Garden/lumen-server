@@ -3,10 +3,10 @@ import { LeaderboardPeriodEnum } from '../../domain/enums/progress.enum';
 
 export class GetLeaderboardQuery extends PaginatedQuery {
   constructor(
-    page?: number,
-    limit?: number,
-    public readonly period: LeaderboardPeriodEnum = LeaderboardPeriodEnum.ALL_TIME,
-    public readonly userId?: string,
+    public readonly userId: string,
+    public readonly period: LeaderboardPeriodEnum,
+    page: number,
+    limit: number,
   ) {
     super(page, limit);
   }

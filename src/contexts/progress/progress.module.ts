@@ -8,6 +8,10 @@ import { ActivityEntity } from './infrastructure/entities/activity.entity';
 import { BadgeEntity } from './infrastructure/entities/badge.entity';
 import { ActivityRepository } from './infrastructure/repositories/activity.repository';
 import { ACTIVITY_REPOSITORY } from './domain/repositories/activity.repository.interface';
+import { BadgeRepository } from './infrastructure/repositories/badge.repository';
+import { LeaderboardRepository } from './infrastructure/repositories/leaderboard.repository';
+import { BADGE_REPOSITORY } from './application/ports/badge.repository';
+import { LEADERBOARD_REPOSITORY } from './application/ports/leaderboard.repository';
 import { FlashcardsReviewedListener } from './application/event-handlers/flashcards-reviewed.listener';
 import { GetDashboardHandler } from './application/queries/get-dashboard.handler';
 import { GetRecentActivitiesHandler } from './application/queries/get-recent-activities.handler';
@@ -52,6 +56,14 @@ const CommandHandlers = [UpdateProgressSettingsHandler, BuyStreakFreezeHandler];
     {
       provide: ACTIVITY_REPOSITORY,
       useClass: ActivityRepository,
+    },
+    {
+      provide: BADGE_REPOSITORY,
+      useClass: BadgeRepository,
+    },
+    {
+      provide: LEADERBOARD_REPOSITORY,
+      useClass: LeaderboardRepository,
     },
   ],
 })

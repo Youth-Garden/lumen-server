@@ -74,6 +74,7 @@ export class LearningProfileRepository
     entity.streak = profile.currentStreak;
     entity.lastActivityDate = profile.lastActivity;
     entity.totalPoints = profile.points;
+    entity.totalXpEarned = profile.totalXpEarned;
     entity.dailyGoalMinutes = profile.dailyGoalMinutes;
     entity.unlockedBadges = profile.unlockedBadges;
     entity.streakFreezes = profile.streakFreezes;
@@ -89,6 +90,7 @@ export class LearningProfileRepository
       entity.streak,
       entity.lastActivityDate,
       entity.totalPoints,
+      entity.totalXpEarned,
       entity.dailyGoalMinutes,
       entity.streakFreezes,
       entity.frozenDates ?? [],

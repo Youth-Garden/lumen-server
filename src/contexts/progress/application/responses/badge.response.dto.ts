@@ -1,28 +1,34 @@
-import { Expose } from 'class-transformer';
+import { ApiProperty } from '@nestjs/swagger';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
+import { BadgeMetric } from '../../domain/constants/badge.constants';
+
+export class BadgeProgressDto {
+  @ApiProperty({ enum: BadgeMetric })
+  metric: BadgeMetric;
+
+  @ApiProperty()
+  current: number;
+
+  @ApiProperty()
+  target: number;
+}
 
 export class BadgeResponseDto {
-  @Expose()
+  @ApiProperty()
   code: string;
 
-  @Expose()
+  @ApiProperty({ type: Object })
   name: I18nString;
 
-  @Expose()
+  @ApiProperty({ type: Object })
   description: I18nString;
 
-  @Expose()
+  @ApiProperty()
   icon: string;
 
-  constructor(
-    code: string,
-    name: I18nString,
-    description: I18nString,
-    icon: string,
-  ) {
-    this.code = code;
-    this.name = name;
-    this.description = description;
-    this.icon = icon;
-  }
+  @ApiProperty()
+  unlocked: boolean;
+
+  @ApiProperty({ type: BadgeProgressDto })
+  progress: BadgeProgressDto;
 }

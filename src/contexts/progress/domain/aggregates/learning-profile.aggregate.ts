@@ -4,7 +4,17 @@ import {
   MAX_STREAK_FREEZES,
   STREAK_FREEZE_COST,
 } from '../constants/progress.constants';
+import {
+  BADGE_RULES,
+  BadgeMetric,
+  type BadgeRule,
+} from '../constants/badge.constants';
 import { ProgressEx } from '../exceptions/progress.exception';
+
+export interface BadgeProgress extends BadgeRule {
+  current: number;
+  unlocked: boolean;
+}
 
 export class LearningProfile {
   private constructor(
@@ -12,6 +22,7 @@ export class LearningProfile {
     private streak: number,
     private lastActivityDate: Date | null,
     private totalPoints: number,
+    private _totalXpEarned: number,
     private _dailyGoalMinutes: number,
     private _streakFreezes: number = 0,
     private _unlockedBadges: string[] = [],
@@ -19,7 +30,7 @@ export class LearningProfile {
   ) {}
 
   static create(userId: string): LearningProfile {
-    return new LearningProfile(userId, 0, null, 0, 15, 0, [], []);
+    return new LearningProfile(userId, 0, null, 0, 0, 15, 0, [], []);
   }
 
   static reconstitute(
@@ -27,6 +38,7 @@ export class LearningProfile {
     streak: number,
     lastActivityDate: Date | null,
     totalPoints: number,
+    totalXpEarned: number,
     dailyGoalMinutes: number,
     streakFreezes: number,
     frozenDates: string[] = [],
@@ -36,6 +48,7 @@ export class LearningProfile {
       streak,
       lastActivityDate,
       totalPoints,
+      totalXpEarned,
       dailyGoalMinutes,
       streakFreezes,
       [],
@@ -166,6 +179,22 @@ export class LearningProfile {
     return this.totalPoints;
   }
 
+  get totalXpEarned(): number {
+    return this._totalXpEarned;
+  }
+
+  get badgeProgress(): BadgeProgress[] {
+    return BADGE_RULES.map((rule) => {
+      const value =
+        rule.metric === BadgeMetric.XP
+          ? this._totalXpEarned
+          : this.currentStreak;
+      const unlocked =
+        this._unlockedBadges.includes(rule.code) || value >= rule.target;
+      return { ...rule, unlocked, current: unlocked ? rule.target : value };
+    });
+  }
+
   get dailyGoalMinutes(): number {
     return this._dailyGoalMinutes;
   }
@@ -193,14 +222,6 @@ export class LearningProfile {
     this._unlockedBadges = [...badges];
   }
 
-  private unlockBadge(badge: string): boolean {
-    if (!this._unlockedBadges.includes(badge)) {
-      this._unlockedBadges.push(badge);
-      return true;
-    }
-    return false;
-  }
-
   public updateSettings(dailyGoalMinutes: number): void {
     if (dailyGoalMinutes > 0) {
       this._dailyGoalMinutes = dailyGoalMinutes;
@@ -220,6 +241,7 @@ export class LearningProfile {
 
   public recordActivity(points: number, activityDate: Date = new Date()) {
     this.totalPoints += points;
+    this._totalXpEarned += points;
 
     if (!this.lastActivityDate || this.streak === 0) {
       this.streak = 1;
@@ -290,16 +312,13 @@ export class LearningProfile {
   }
 
   private checkAndUnlockBadges() {
-    // Check points badges
-    if (this.totalPoints >= 1000) this.unlockBadge('XP_1000');
-    if (this.totalPoints >= 5000) this.unlockBadge('XP_5000');
-
-    // Check streak badges
-    if (this.streak >= 3) this.unlockBadge('STREAK_3_DAYS');
-    if (this.streak >= 7) this.unlockBadge('STREAK_7_DAYS');
-    if (this.streak >= 30) this.unlockBadge('STREAK_30_DAYS');
-
-    // FIRST_BLOOD
-    if (this.totalPoints > 0) this.unlockBadge('FIRST_BLOOD');
+    this._unlockedBadges = [
+      ...new Set([
+        ...this._unlockedBadges,
+        ...this.badgeProgress
+          .filter((badge) => badge.unlocked)
+          .map((badge) => badge.code),
+      ]),
+    ];
   }
 }

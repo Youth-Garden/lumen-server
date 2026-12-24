@@ -7,6 +7,7 @@ import {
   XP_PER_REVIEWED_FLASHCARD,
 } from '../../domain/constants/progress.constants';
 import { Activity } from '../../domain/entities/activity.entity';
+import { ActivityType } from '../../domain/enums/progress.enum';
 import { LEARNING_PROFILE_REPOSITORY } from '../../domain/repositories/learning-profile.repository.interface';
 import type { ILearningProfileRepository } from '../../domain/repositories/learning-profile.repository.interface';
 
@@ -25,7 +26,7 @@ export class FlashcardsReviewedListener implements IEventHandler<FlashcardsRevie
       Activity.create(
         randomUUID(),
         userId,
-        'flashcard_reviewed',
+        ActivityType.FLASHCARD_REVIEWED,
         'Reviewed Flashcard',
         `Earned ${XP_PER_REVIEWED_FLASHCARD} XP`,
         XP_PER_REVIEWED_FLASHCARD,

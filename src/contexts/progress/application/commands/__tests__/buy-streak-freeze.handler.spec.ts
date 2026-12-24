@@ -11,6 +11,7 @@ describe('BuyStreakFreezeHandler', () => {
       1,
       new Date(),
       points,
+      points,
       15,
       freezes,
     );

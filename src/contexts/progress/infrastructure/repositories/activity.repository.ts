@@ -2,8 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
+import { PaginatedResult } from '../../../../shared/domain/interfaces/paginated-result.interface';
+import { startOfDay } from '../../../../shared/utils';
+import { ActivityType } from '../../domain/enums/progress.enum';
 import { Activity } from '../../domain/entities/activity.entity';
-import { IActivityRepository } from '../../domain/repositories/activity.repository.interface';
+import {
+  type DailyActivityTotal,
+  IActivityRepository,
+} from '../../domain/repositories/activity.repository.interface';
 import { ActivityEntity } from '../entities/activity.entity';
 
 @Injectable()
@@ -18,25 +24,39 @@ export class ActivityRepository
     super(repository);
   }
 
-  async findByUserId(
+  async findDailyTotals(
     userId: string,
     page: number,
     limit: number,
-  ): Promise<Activity[]> {
-    const offset = (page - 1) * limit;
-    const entities = await this.repository.find({
-      where: { userId },
-      order: { timestamp: 'DESC' },
-      skip: offset,
-      take: limit,
-    });
-
-    return entities.map((entity) => this.toDomain(entity));
+  ): Promise<PaginatedResult<DailyActivityTotal>> {
+    const types = Object.values(ActivityType);
+    const [items, [{ total }]] = await Promise.all([
+      this.repository.query<DailyActivityTotal[]>(
+        `SELECT
+           to_char("timestamp", 'YYYY-MM-DD') AS date,
+           type,
+           COUNT(*)::int AS count,
+           SUM("xpEarned")::int AS "xpEarned",
+           SUM("durationMinutes")::int AS "durationMinutes"
+         FROM activities
+         WHERE "userId" = $1 AND type = ANY($2)
+         GROUP BY 1, 2
+         ORDER BY 1 DESC, 2 ASC
+         LIMIT $3 OFFSET $4`,
+        [userId, types, limit, (page - 1) * limit],
+      ),
+      this.repository.query<[{ total: number }]>(
+        `SELECT COUNT(DISTINCT ("timestamp"::date, type))::int AS total
+         FROM activities
+         WHERE "userId" = $1 AND type = ANY($2)`,
+        [userId, types],
+      ),
+    ]);
+    return { items, total };
   }
 
   async findTodayActivities(userId: string): Promise<Activity[]> {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = startOfDay(new Date());
 
     const entities = await this.repository
       .createQueryBuilder('activity')

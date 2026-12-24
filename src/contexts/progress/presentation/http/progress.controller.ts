@@ -19,7 +19,7 @@ import { GetDashboardQuery } from '../../application/queries/get-dashboard.query
 import { GetHeatmapQuery } from '../../application/queries/get-heatmap.query';
 import { GetLeaderboardQuery } from '../../application/queries/get-leaderboard.query';
 import { GetRecentActivitiesQuery } from '../../application/queries/get-recent-activities.query';
-import { ActivityResponseDto } from '../../application/responses/activity.response.dto';
+import { ActivityListResponseDto } from '../../application/responses/activity.response.dto';
 import { BadgeResponseDto } from '../../application/responses/badge.response.dto';
 import { DashboardResponseDto } from '../../application/responses/dashboard.response.dto';
 import { HeatmapItemDto } from '../../application/responses/heatmap.response.dto';
@@ -50,7 +50,7 @@ export class ProgressController {
   }
 
   @Get('leaderboard')
-  @ApiOperation({ summary: 'Get global leaderboard' })
+  @ApiOperation({ summary: 'Get the leaderboard for a period' })
   @ApiResponse({
     status: 200,
     description: 'Leaderboard retrieved successfully.',
@@ -62,24 +62,24 @@ export class ProgressController {
   ): Promise<LeaderboardResponseDto> {
     return this.queryBus.execute<GetLeaderboardQuery, LeaderboardResponseDto>(
       new GetLeaderboardQuery(
+        userId,
+        queryDto.period,
         queryDto.page,
         queryDto.limit,
-        queryDto.period,
-        userId,
       ),
     );
   }
 
   @Get('badges')
-  @ApiOperation({ summary: 'Get all available badges' })
+  @ApiOperation({ summary: 'Get badges with the progress of the current user' })
   @ApiResponse({
     status: 200,
     description: 'Badges retrieved successfully.',
     type: [BadgeResponseDto],
   })
-  async getBadges(): Promise<BadgeResponseDto[]> {
+  async getBadges(@CurrentUser() userId: string): Promise<BadgeResponseDto[]> {
     return this.queryBus.execute<GetAllBadgesQuery, BadgeResponseDto[]>(
-      new GetAllBadgesQuery(),
+      new GetAllBadgesQuery(userId),
     );
   }
 
@@ -100,19 +100,19 @@ export class ProgressController {
   }
 
   @Get('activities')
-  @ApiOperation({ summary: 'Get recent activities for user' })
+  @ApiOperation({ summary: 'Get activity totals by day and type' })
   @ApiResponse({
     status: 200,
     description: 'Activities retrieved successfully.',
-    type: [ActivityResponseDto],
+    type: ActivityListResponseDto,
   })
   async getActivities(
     @CurrentUser() userId: string,
     @Query() queryDto: ListActivitiesDto,
-  ): Promise<ActivityResponseDto[]> {
+  ): Promise<ActivityListResponseDto> {
     return this.queryBus.execute<
       GetRecentActivitiesQuery,
-      ActivityResponseDto[]
+      ActivityListResponseDto
     >(new GetRecentActivitiesQuery(userId, queryDto.page, queryDto.limit));
   }
 

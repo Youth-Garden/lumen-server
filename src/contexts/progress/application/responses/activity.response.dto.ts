@@ -1,21 +1,25 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { PaginatedResponseDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
+import { ActivityType } from '../../domain/enums/progress.enum';
 
-export class ActivityResponseDto {
-  @ApiProperty()
-  id: string;
+export class DailyActivityResponseDto {
+  @ApiProperty({ example: '2026-07-16' })
+  date: string;
+
+  @ApiProperty({ enum: ActivityType })
+  type: ActivityType;
 
   @ApiProperty()
-  type: string;
-
-  @ApiProperty()
-  title: string;
-
-  @ApiProperty()
-  description: string;
+  count: number;
 
   @ApiProperty()
   xpEarned: number;
 
   @ApiProperty()
-  timestamp: Date;
+  durationMinutes: number;
+}
+
+export class ActivityListResponseDto extends PaginatedResponseDto<DailyActivityResponseDto> {
+  @ApiProperty({ type: [DailyActivityResponseDto] })
+  declare items: DailyActivityResponseDto[];
 }

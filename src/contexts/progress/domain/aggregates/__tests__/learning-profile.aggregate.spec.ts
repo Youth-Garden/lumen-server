@@ -79,6 +79,7 @@ describe('LearningProfile Aggregate', () => {
         5,
         new Date('2026-09-01T04:00:00Z'),
         300,
+        300,
         15,
         2, // 2 freezes
       );
@@ -97,6 +98,7 @@ describe('LearningProfile Aggregate', () => {
         10,
         new Date('2026-09-01T04:00:00Z'),
         300,
+        300,
         15,
         0, // 0 freezes
       );
@@ -113,6 +115,7 @@ describe('LearningProfile Aggregate', () => {
         mockUserId,
         2,
         new Date('2026-09-01T04:00:00Z'), // Tuesday
+        300,
         300,
         15,
         1, // 1 freeze
@@ -134,6 +137,7 @@ describe('LearningProfile Aggregate', () => {
         mockUserId,
         0, // streak 0
         new Date('2026-09-01T04:00:00Z'), // Tuesday
+        300,
         300,
         15,
         0, // 0 freezes available
@@ -157,6 +161,7 @@ describe('LearningProfile Aggregate', () => {
         mockUserId,
         5,
         new Date(2026, 8, 1, 1, 0),
+        300,
         300,
         15,
         1,

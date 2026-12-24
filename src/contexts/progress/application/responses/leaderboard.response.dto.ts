@@ -1,50 +1,41 @@
-import { Expose } from 'class-transformer';
+import { ApiProperty } from '@nestjs/swagger';
+import { PageMetaDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
 
-export class LeaderboardUserDto {
-  @Expose()
+export class LeaderboardItemDto {
+  @ApiProperty()
+  rank: number;
+
+  @ApiProperty()
   userId: string;
 
-  @Expose()
+  @ApiProperty({ type: String, nullable: true })
   fullName: string | null;
 
-  @Expose()
+  @ApiProperty({ type: String, nullable: true })
   avatarUrl: string | null;
 
-  @Expose()
-  totalPoints: number;
+  @ApiProperty()
+  xp: number;
 
-  @Expose()
-  streak: number;
+  @ApiProperty()
+  isCurrentUser: boolean;
+}
 
-  @Expose()
-  unlockedBadges: string[];
+export class CurrentUserRankDto {
+  @ApiProperty({ type: Number, nullable: true })
+  rank: number | null;
 
-  constructor(
-    userId: string,
-    fullName: string | null,
-    avatarUrl: string | null,
-    totalPoints: number,
-    streak: number,
-    unlockedBadges: string[],
-  ) {
-    this.userId = userId;
-    this.fullName = fullName;
-    this.avatarUrl = avatarUrl;
-    this.totalPoints = totalPoints;
-    this.streak = streak;
-    this.unlockedBadges = unlockedBadges;
-  }
+  @ApiProperty()
+  xp: number;
 }
 
 export class LeaderboardResponseDto {
-  @Expose()
-  topUsers: LeaderboardUserDto[];
+  @ApiProperty({ type: [LeaderboardItemDto] })
+  items: LeaderboardItemDto[];
 
-  @Expose()
-  currentUserRank: number | null;
+  @ApiProperty({ type: PageMetaDto })
+  meta: PageMetaDto;
 
-  constructor(topUsers: LeaderboardUserDto[], currentUserRank: number | null) {
-    this.topUsers = topUsers;
-    this.currentUserRank = currentUserRank;
-  }
+  @ApiProperty({ type: CurrentUserRankDto })
+  currentUser: CurrentUserRankDto;
 }
