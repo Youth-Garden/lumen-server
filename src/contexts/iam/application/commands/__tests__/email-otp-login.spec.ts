@@ -1,6 +1,7 @@
 import RedisMock from 'ioredis-mock';
 import { TokenService } from '../../../../../shared/application/services';
 import { AppException } from '../../../../../shared/domain/exceptions';
+import { Locale } from '../../../../../shared/domain/types/translation.type';
 import { RedisService } from '../../../../../shared/infrastructure/redis/redis.service';
 import { User } from '../../../domain/entities/user.entity';
 import { AuthEx } from '../../../domain/exceptions/auth.exception';
@@ -17,14 +18,14 @@ const EMAIL = 'learner@example.com';
 describe('Email OTP login', () => {
   const redis = new RedisMock();
   const sentCodes: string[] = [];
-  const sendOtpEmail = jest.fn<Promise<void>, [string, string, string]>();
+  const sendOtpEmail = jest.fn<Promise<void>, [string, string, Locale]>();
   let send: SendEmailOtpHandler;
   let verify: VerifyEmailOtpHandler;
 
   beforeEach(async () => {
     await redis.flushall();
     sentCodes.length = 0;
-    sendOtpEmail.mockReset().mockImplementation((_email, _name, otp) => {
+    sendOtpEmail.mockReset().mockImplementation((_email, otp) => {
       sentCodes.push(otp);
       return Promise.resolve();
     });
@@ -137,7 +138,7 @@ describe('Email OTP login', () => {
 
   it('should cancel the code when the email cannot be sent', async () => {
     let unsentCode = '';
-    sendOtpEmail.mockImplementation((_email, _name, otp) => {
+    sendOtpEmail.mockImplementation((_email, otp) => {
       unsentCode = otp;
       return Promise.reject(new AppException(AuthEx.EmailSendFailed));
     });

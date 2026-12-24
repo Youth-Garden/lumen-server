@@ -1,4 +1,5 @@
 import { Logger } from '@nestjs/common';
+import { Locale } from '../../../../../shared/domain/types/translation.type';
 import { AppConfig } from '../../../../../shared/infrastructure/config';
 import { TypedConfigService } from '../../../../../shared/infrastructure/config';
 import { EmailService } from '../../../../../shared/infrastructure/mail/email.service';
@@ -31,7 +32,7 @@ describe('IamEmailService', () => {
       } as TypedConfigService,
     );
   const sendCode = (service: IamEmailService) =>
-    service.sendOtpEmail('learner@example.com', 'learner', '123456');
+    service.sendOtpEmail('learner@example.com', '123456', Locale.VI);
 
   it.each([undefined, ''])(
     'should log the code instead of emailing it in development when the key is %p',
@@ -58,6 +59,28 @@ describe('IamEmailService', () => {
 
       expect(send).toHaveBeenCalledTimes(1);
       expect(logged.join('\n')).not.toContain('123456');
+    },
+  );
+
+  it.each([
+    [Locale.VI, 'Mã đăng nhập Lumen', 'Mã dùng được trong 5 phút'],
+    [Locale.EN, 'Your Lumen sign-in code', 'The code works for 5 minutes'],
+  ])(
+    'should write the %s email without the address or the code in the subject',
+    async (language, subject, expiry) => {
+      await create('production', 're_key').sendOtpEmail(
+        'learner@example.com',
+        '123456',
+        language,
+      );
+
+      const [{ to, ...email }] = send.mock.calls[0] as [
+        { to: string; subject: string; data: { expiry: string } },
+      ];
+      expect(to).toBe('learner@example.com');
+      expect(email.subject).toBe(subject);
+      expect(email.data.expiry).toContain(expiry);
+      expect(JSON.stringify(email)).not.toContain('learner');
     },
   );
 
