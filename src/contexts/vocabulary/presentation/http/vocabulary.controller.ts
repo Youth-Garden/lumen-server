@@ -7,6 +7,7 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import {
@@ -18,8 +19,12 @@ import {
 } from '@nestjs/swagger';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
+import { Roles } from '../../../../shared/presentation/decorators/roles.decorator';
 import { CreatedEntityResponseDto } from '../../../../shared/presentation/dtos/created-entity.response.dto';
+import { RolesGuard } from '../../../../shared/presentation/guards/roles.guard';
+import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
 import { toI18nString } from '../../../../shared/utils';
+import { Role } from '../../../iam/domain/enums/role.enum';
 import { BatchReviewFlashcardsCommand } from '../../application/commands/batch-review-flashcards.command';
 import { CreateFlashcardCommand } from '../../application/commands/create-flashcard.command';
 import { CreateFolderCommand } from '../../application/commands/create-folder.command';
@@ -72,10 +77,12 @@ export class VocabularyController {
   ) {}
 
   @Post()
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
   @ApiOperation({
     summary: 'Create a new vocabulary word',
     description:
-      'Add a new word to the vocabulary bank. Requires authentication. Includes phonetics, audio, CEFR level, definitions and example sentences.',
+      'Add a new word to the vocabulary bank. Requires the ADMIN role. Includes phonetics, audio, CEFR level, definitions and example sentences.',
   })
   @ApiBody({ type: CreateVocabularyWordDto })
   @ApiResponse({
@@ -91,6 +98,7 @@ export class VocabularyController {
     status: 401,
     description: 'Unauthorized. Missing or invalid access token.',
   })
+  @ApiResponse({ status: 403, description: 'Requires the ADMIN role.' })
   async createWord(
     @Body() dto: CreateVocabularyWordDto,
   ): Promise<CreatedEntityResponseDto> {
@@ -104,18 +112,25 @@ export class VocabularyController {
         dto.audioUrl,
         dto.cefrLevel,
         dto.definitions,
+        dto.audioUsUrl,
+        dto.audioUkUrl,
+        dto.phoneticUs,
+        dto.phoneticUk,
       ),
     );
     return new CreatedEntityResponseDto(id);
   }
 
   @Put(':id')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
   @ApiOperation({ summary: 'Update a vocabulary word' })
   @ApiParam({ name: 'id', description: 'The UUID of the word' })
   @ApiBody({ type: UpdateVocabularyWordDto })
   @ApiResponse({ status: 200, description: 'Word updated successfully.' })
+  @ApiResponse({ status: 403, description: 'Requires the ADMIN role.' })
   async updateWord(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
     @Body() dto: UpdateVocabularyWordDto,
   ): Promise<void> {
     await this.commandBus.execute(
@@ -126,15 +141,24 @@ export class VocabularyController {
         dto.audioUrl,
         dto.cefrLevel,
         dto.definitions,
+        dto.audioUsUrl,
+        dto.audioUkUrl,
+        dto.phoneticUs,
+        dto.phoneticUk,
       ),
     );
   }
 
   @Delete(':id')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
   @ApiOperation({ summary: 'Delete a vocabulary word' })
   @ApiParam({ name: 'id', description: 'The UUID of the word' })
   @ApiResponse({ status: 200, description: 'Word deleted successfully.' })
-  async deleteWord(@Param('id') id: string): Promise<void> {
+  @ApiResponse({ status: 403, description: 'Requires the ADMIN role.' })
+  async deleteWord(
+    @Param('id', createUuidParamPipe('id')) id: string,
+  ): Promise<void> {
     await this.commandBus.execute(new DeleteVocabularyWordCommand(id));
   }
 
@@ -173,7 +197,7 @@ export class VocabularyController {
   @ApiOperation({ summary: 'Get folder summary (no flashcards)' })
   @ApiResponse({ type: FolderDetailResponseDto, status: 200 })
   async getFolderById(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
     @CurrentUser() userId: string,
   ): Promise<FolderDetailResponseDto> {
     return this.queryBus.execute<GetFolderByIdQuery, FolderDetailResponseDto>(
@@ -186,7 +210,7 @@ export class VocabularyController {
   @ApiParam({ name: 'id', description: 'Folder UUID' })
   @ApiResponse({ type: [FolderTopicResponseDto], status: 200 })
   async listFolderTopics(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
     @CurrentUser() userId: string,
   ): Promise<FolderTopicResponseDto[]> {
     return this.queryBus.execute<
@@ -214,7 +238,7 @@ export class VocabularyController {
   @ApiParam({ name: 'id', description: 'Folder UUID' })
   @ApiResponse({ type: FolderFlashcardsResponseDto, status: 200 })
   async listFolderFlashcards(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
     @CurrentUser() userId: string,
     @Query() queryDto: ListFolderFlashcardsDto,
   ): Promise<FolderFlashcardsResponseDto> {
@@ -265,8 +289,10 @@ export class VocabularyController {
   @ApiParam({ name: 'id', description: 'The UUID of the folder' })
   @ApiBody({ type: UpdateFolderDto })
   @ApiResponse({ status: 200, description: 'Folder updated successfully.' })
+  @ApiResponse({ status: 403, description: 'Folder is read-only.' })
+  @ApiResponse({ status: 404, description: 'Folder not found.' })
   async updateFolder(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
     @Body() dto: UpdateFolderDto,
     @CurrentUser() userId: string,
   ): Promise<void> {
@@ -284,8 +310,10 @@ export class VocabularyController {
   @ApiOperation({ summary: 'Delete a folder' })
   @ApiParam({ name: 'id', description: 'The UUID of the folder' })
   @ApiResponse({ status: 200, description: 'Folder deleted successfully.' })
+  @ApiResponse({ status: 403, description: 'Folder is read-only.' })
+  @ApiResponse({ status: 404, description: 'Folder not found.' })
   async deleteFolder(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
     @CurrentUser() userId: string,
   ): Promise<void> {
     await this.commandBus.execute(new DeleteFolderCommand(id, userId));
@@ -306,11 +334,14 @@ export class VocabularyController {
   })
   @ApiResponse({ status: 400, description: 'Validation error.' })
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
+  @ApiResponse({ status: 403, description: 'Folder is read-only.' })
+  @ApiResponse({ status: 404, description: 'Folder or word not found.' })
   async createFlashcard(
     @Body() dto: CreateFlashcardDto,
+    @CurrentUser() userId: string,
   ): Promise<CreatedEntityResponseDto> {
     const id = await this.commandBus.execute<CreateFlashcardCommand, string>(
-      new CreateFlashcardCommand(dto.folderId, dto.wordId),
+      new CreateFlashcardCommand(dto.folderId, dto.wordId, userId),
     );
     return new CreatedEntityResponseDto(id);
   }
@@ -319,8 +350,10 @@ export class VocabularyController {
   @ApiOperation({ summary: 'Delete a flashcard' })
   @ApiParam({ name: 'id', description: 'The UUID of the flashcard' })
   @ApiResponse({ status: 200, description: 'Flashcard deleted successfully.' })
+  @ApiResponse({ status: 403, description: 'Folder is read-only.' })
+  @ApiResponse({ status: 404, description: 'Flashcard not found.' })
   async deleteFlashcard(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
     @CurrentUser() userId: string,
   ): Promise<void> {
     await this.commandBus.execute(new DeleteFlashcardCommand(id, userId));
@@ -379,7 +412,7 @@ export class VocabularyController {
   })
   @ApiResponse({ status: 404, description: 'Word not found.' })
   async getWordById(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
   ): Promise<VocabularyWordResponseDto> {
     return this.queryBus.execute<
       GetVocabularyWordByIdQuery,

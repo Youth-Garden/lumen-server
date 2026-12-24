@@ -18,10 +18,10 @@ export class UpdateFolderHandler implements ICommandHandler<
 
   async execute(command: UpdateFolderCommand): Promise<void> {
     const folder = await this.repo.findById(command.folderId);
-    if (!folder) {
+    if (!folder || !folder.isVisibleTo(command.userId)) {
       throw new AppException(VocabEx.FolderNotFound);
     }
-    if (folder.authorId !== command.userId) {
+    if (!folder.isEditableBy(command.userId)) {
       throw new AppException(VocabEx.NotFolderOwner);
     }
 

@@ -1,0 +1,161 @@
+import { CanActivate, ExecutionContext } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import {
+  FastifyAdapter,
+  NestFastifyApplication,
+} from '@nestjs/platform-fastify';
+import { Test } from '@nestjs/testing';
+import type { FastifyRequest } from 'fastify';
+import { ExceptionsFilter } from '../../../../../shared/presentation/filters/exception.filter';
+import { createValidationPipe } from '../../../../../shared/presentation/pipes/validation.pipe';
+import { Role } from '../../../../iam/domain/enums/role.enum';
+import { VocabularyController } from '../vocabulary.controller';
+
+const ID = '123e4567-e89b-42d3-a456-426614174000';
+const WORDS = '/vocabulary/words';
+
+class HeaderAuthGuard implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    const request = context.switchToHttp().getRequest<FastifyRequest>();
+    request.user = { userId: 'user-1', role: String(request.headers.role) };
+    return true;
+  }
+}
+
+describe('VocabularyController', () => {
+  let app: NestFastifyApplication;
+  const commandBus = { execute: jest.fn() };
+  const queryBus = { execute: jest.fn() };
+
+  beforeAll(async () => {
+    const module = await Test.createTestingModule({
+      controllers: [VocabularyController],
+      providers: [
+        { provide: CommandBus, useValue: commandBus },
+        { provide: QueryBus, useValue: queryBus },
+      ],
+    }).compile();
+    app = module.createNestApplication<NestFastifyApplication>(
+      new FastifyAdapter(),
+    );
+    app.useGlobalGuards(new HeaderAuthGuard());
+    app.useGlobalPipes(createValidationPipe());
+    app.useGlobalFilters(new ExceptionsFilter());
+    await app.init();
+  });
+
+  afterAll(() => app.close());
+
+  beforeEach(() => {
+    jest.resetAllMocks();
+    commandBus.execute.mockResolvedValue(ID);
+  });
+
+  const pronunciation = {
+    phoneticUs: '/us/',
+    phoneticUk: '/uk/',
+    audioUsUrl: 'https://audio.com/us.mp3',
+    audioUkUrl: 'https://audio.com/uk.mp3',
+  };
+  const wordRequests = [
+    {
+      method: 'POST' as const,
+      url: WORDS,
+      payload: { term: 'apple', definitions: [], ...pronunciation },
+    },
+    { method: 'PUT' as const, url: `${WORDS}/${ID}`, payload: pronunciation },
+    { method: 'DELETE' as const, url: `${WORDS}/${ID}` },
+  ];
+
+  it.each(wordRequests)(
+    'should reject $method word when role is USER',
+    async (request) => {
+      const response = await app.inject({
+        ...request,
+        headers: { role: Role.USER },
+      });
+
+      expect(response.statusCode).toBe(403);
+      expect(response.json()).toMatchObject({ code: 'FORBIDDEN' });
+      expect(commandBus.execute).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(wordRequests)(
+    'should run $method word when role is ADMIN',
+    async (request) => {
+      const response = await app.inject({
+        ...request,
+        headers: { role: Role.ADMIN },
+      });
+
+      expect(response.statusCode).toBeLessThan(300);
+      expect(commandBus.execute).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it.each(wordRequests.slice(0, 2))(
+    'should pass US and UK pronunciation on $method',
+    async (request) => {
+      await app.inject({ ...request, headers: { role: Role.ADMIN } });
+
+      expect(commandBus.execute).toHaveBeenCalledWith(
+        expect.objectContaining(pronunciation),
+      );
+    },
+  );
+
+  it('should reject a null term when updating a word', async () => {
+    const response = await app.inject({
+      method: 'PUT',
+      url: `${WORDS}/${ID}`,
+      payload: { term: null },
+      headers: { role: Role.ADMIN },
+    });
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  it.each([
+    ['GET', `${WORDS}/abc`],
+    ['PUT', `${WORDS}/abc`],
+    ['DELETE', `${WORDS}/abc`],
+    ['GET', `${WORDS}/folders/abc`],
+    ['GET', `${WORDS}/folders/abc/topics`],
+    ['GET', `${WORDS}/folders/abc/words`],
+    ['PUT', `${WORDS}/folders/abc`],
+    ['DELETE', `${WORDS}/folders/abc`],
+    ['DELETE', `${WORDS}/flashcards/abc`],
+  ] as const)(
+    'should return 400 for %s %s when id is not a uuid',
+    async (method, url) => {
+      const response = await app.inject({
+        method,
+        url,
+        payload: method === 'PUT' ? {} : undefined,
+        headers: { role: Role.ADMIN },
+      });
+
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toMatchObject({
+        code: 'VALIDATION_ERROR',
+        errors: [{ field: 'id' }],
+      });
+      expect(commandBus.execute).not.toHaveBeenCalled();
+      expect(queryBus.execute).not.toHaveBeenCalled();
+    },
+  );
+
+  it('should pass the current user when adding a flashcard', async () => {
+    await app.inject({
+      method: 'POST',
+      url: `${WORDS}/flashcards`,
+      payload: { folderId: ID, wordId: ID },
+      headers: { role: Role.USER },
+    });
+
+    expect(commandBus.execute).toHaveBeenCalledWith(
+      expect.objectContaining({ folderId: ID, wordId: ID, userId: 'user-1' }),
+    );
+  });
+});

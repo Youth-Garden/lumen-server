@@ -120,9 +120,7 @@ export class VocabularyQueryRepository
       description: parseI18nNullableValue(row.description),
       category: parseI18nNullableValue(row.category),
       imageUrl: row.imageUrl ?? null,
-      isSystem:
-        Boolean(row.isSystem) ||
-        (row.category !== null && row.authorId !== validUserId),
+      isSystem: Boolean(row.isSystem) || row.category !== null,
       wordCount:
         typeof row.flashcardCount === 'number'
           ? row.flashcardCount
@@ -214,9 +212,7 @@ export class VocabularyQueryRepository
       description: parseI18nNullableValue(row.description),
       category: parseI18nNullableValue(row.category),
       imageUrl: row.imageUrl ?? null,
-      isSystem:
-        Boolean(row.isSystem) ||
-        (row.category !== null && row.authorId !== validUserId),
+      isSystem: Boolean(row.isSystem) || row.category !== null,
       wordCount:
         typeof row.flashcardCount === 'number'
           ? row.flashcardCount

@@ -5,16 +5,6 @@ import { VOCABULARY_WORD_REPOSITORY } from '../../../domain/repositories/vocabul
 import { AppException } from '../../../../../shared/domain/exceptions';
 import { VocabEx } from '../../../domain/exceptions/vocabulary.exception';
 
-jest.mock('../../../infrastructure/helpers/dictionary-audio.helper', () => ({
-  fetchDictionaryPronunciations: jest.fn().mockResolvedValue({
-    audioUsUrl: 'https://audio.com/us.mp3',
-    audioUkUrl: 'https://audio.com/uk.mp3',
-    phoneticUs: '/ˈtest/',
-    phoneticUk: '/ˈtest/',
-    phoneticDefault: '/ˈtest/',
-  }),
-}));
-
 describe('CreateVocabularyWordHandler', () => {
   let handler: CreateVocabularyWordHandler;
 
@@ -59,7 +49,7 @@ describe('CreateVocabularyWordHandler', () => {
     );
   });
 
-  it('should create new word with definitions and auto-enrich pronunciation if missing', async () => {
+  it('should store null pronunciation when it is not provided', async () => {
     mockRepository.findByTerm.mockResolvedValue(null);
     mockRepository.save.mockResolvedValue(undefined);
 
@@ -91,7 +81,39 @@ describe('CreateVocabularyWordHandler', () => {
       expect.objectContaining({
         term: 'resilience',
         cefrLevel: 'C1',
+        phonetic: null,
+        phoneticUs: null,
+        phoneticUk: null,
+        audioUrl: null,
+        audioUsUrl: null,
+        audioUkUrl: null,
+      }),
+    );
+  });
+
+  it('should store US and UK pronunciation when provided', async () => {
+    mockRepository.findByTerm.mockResolvedValue(null);
+
+    await handler.execute(
+      new CreateVocabularyWordCommand(
+        'tomato',
+        null,
+        null,
+        null,
+        [],
+        'https://audio.com/us.mp3',
+        'https://audio.com/uk.mp3',
+        '/təˈmeɪtoʊ/',
+        '/təˈmɑːtəʊ/',
+      ),
+    );
+
+    expect(mockRepository.save).toHaveBeenCalledWith(
+      expect.objectContaining({
         audioUsUrl: 'https://audio.com/us.mp3',
+        audioUkUrl: 'https://audio.com/uk.mp3',
+        phoneticUs: '/təˈmeɪtoʊ/',
+        phoneticUk: '/təˈmɑːtəʊ/',
       }),
     );
   });

@@ -9,7 +9,6 @@ import { VocabularyExample } from '../../domain/entities/vocabulary-example.enti
 import { randomUUID } from 'crypto';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
-import { fetchDictionaryPronunciations } from '../../infrastructure/helpers/dictionary-audio.helper';
 
 @CommandHandler(CreateVocabularyWordCommand)
 export class CreateVocabularyWordHandler implements ICommandHandler<
@@ -43,38 +42,17 @@ export class CreateVocabularyWordHandler implements ICommandHandler<
       return def;
     });
 
-    let audioUsUrl = command.audioUsUrl || null;
-    let audioUkUrl = command.audioUkUrl || null;
-    let phoneticUs = command.phoneticUs || null;
-    let phoneticUk = command.phoneticUk || null;
-    let phonetic = command.phonetic;
-    let audioUrl = command.audioUrl;
-
-    if (!audioUsUrl && !audioUkUrl) {
-      const enrichment = await fetchDictionaryPronunciations(command.term);
-      if (enrichment.audioUsUrl) audioUsUrl = enrichment.audioUsUrl;
-      if (enrichment.audioUkUrl) audioUkUrl = enrichment.audioUkUrl;
-      if (enrichment.phoneticUs) phoneticUs = enrichment.phoneticUs;
-      if (enrichment.phoneticUk) phoneticUk = enrichment.phoneticUk;
-      if (!phonetic && enrichment.phoneticDefault) {
-        phonetic = enrichment.phoneticDefault;
-      }
-      if (!audioUrl) {
-        audioUrl = audioUsUrl || audioUkUrl;
-      }
-    }
-
     const word = VocabularyWord.create(
       command.term,
-      phonetic,
-      audioUrl,
-      command.cefrLevel,
+      command.phonetic ?? null,
+      command.audioUrl ?? null,
+      command.cefrLevel ?? null,
       definitions,
       null,
-      audioUsUrl,
-      audioUkUrl,
-      phoneticUs,
-      phoneticUk,
+      command.audioUsUrl ?? null,
+      command.audioUkUrl ?? null,
+      command.phoneticUs ?? null,
+      command.phoneticUk ?? null,
     );
 
     await this.repository.save(word);

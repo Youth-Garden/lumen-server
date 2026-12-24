@@ -26,9 +26,11 @@ export class DeleteFlashcardHandler implements ICommandHandler<
       throw new AppException(VocabEx.FlashcardNotFound);
     }
 
-    // Verify ownership via Folder
     const folder = await this.folderRepo.findById(flashcard.folderId);
-    if (!folder || folder.authorId !== command.userId) {
+    if (!folder || !folder.isVisibleTo(command.userId)) {
+      throw new AppException(VocabEx.FlashcardNotFound);
+    }
+    if (!folder.isEditableBy(command.userId)) {
       throw new AppException(VocabEx.NotFolderOwner);
     }
 

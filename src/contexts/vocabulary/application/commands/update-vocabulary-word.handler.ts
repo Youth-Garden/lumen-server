@@ -58,6 +58,11 @@ export class UpdateVocabularyWordHandler implements ICommandHandler<
       command.audioUrl,
       command.cefrLevel,
       definitions,
+      undefined,
+      command.audioUsUrl,
+      command.audioUkUrl,
+      command.phoneticUs,
+      command.phoneticUk,
     );
 
     await this.repo.save(word);

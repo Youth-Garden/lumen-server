@@ -66,6 +66,18 @@ export class Folder extends AggregateRoot {
     return this._isSystem;
   }
 
+  get isShared(): boolean {
+    return this._isSystem || this._category !== null;
+  }
+
+  isVisibleTo(userId: string): boolean {
+    return this.isShared || this._authorId === userId;
+  }
+
+  isEditableBy(userId: string): boolean {
+    return !this.isShared && this._authorId === userId;
+  }
+
   getLocalizedName(locale: string = 'en', fallback: string = 'en'): string {
     if (typeof this._name === 'string') return this._name;
     if (this._name && typeof this._name === 'object') {
