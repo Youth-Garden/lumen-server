@@ -106,7 +106,11 @@ export class User extends AggregateRoot {
     return this._phone;
   }
 
-  updateProfile(fullName?: string, avatarUrl?: string, phone?: string): void {
+  updateProfile(
+    fullName?: string,
+    avatarUrl?: string | null,
+    phone?: string | null,
+  ): void {
     if (fullName !== undefined) this._fullName = fullName;
     if (avatarUrl !== undefined) this._avatarUrl = avatarUrl;
     if (phone !== undefined) this._phone = phone;

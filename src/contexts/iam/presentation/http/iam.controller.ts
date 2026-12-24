@@ -208,6 +208,8 @@ export class IamController {
     description: 'Profile updated successfully.',
     type: UserResponseDto,
   })
+  @ApiResponse({ status: 400, description: 'Validation error.' })
+  @ApiResponse({ status: 404, description: 'User not found.' })
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
   async updateProfile(
     @CurrentUser() userId: string,
