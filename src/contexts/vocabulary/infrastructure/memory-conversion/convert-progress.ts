@@ -7,10 +7,8 @@ import {
 import { MemoryScheduler } from '../../domain/memory/memory-scheduler';
 import { MEMORY_SCHEDULER_CONFIG } from '../../domain/memory/memory-scheduler.config';
 import { MemoryConversionEntity } from '../entities/memory-conversion.entity';
-import {
-  MemoryOrigin,
-  MemoryStateEntity,
-} from '../entities/memory-state.entity';
+import { MemoryOrigin } from '../../domain/memory/word-memory';
+import { MemoryStateEntity } from '../entities/memory-state.entity';
 import { UserProgressEntity } from '../entities/user-progress.entity';
 
 export interface ConversionCounts {

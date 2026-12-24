@@ -1,10 +1,8 @@
 import { DataSource, EntityManager, In } from 'typeorm';
 import { toLegacyProgress } from '../../domain/memory/legacy-progress';
 import { FlashcardEntity } from '../entities/flashcard.entity';
-import {
-  MemoryOrigin,
-  MemoryStateEntity,
-} from '../entities/memory-state.entity';
+import { MemoryOrigin } from '../../domain/memory/word-memory';
+import { MemoryStateEntity } from '../entities/memory-state.entity';
 import { UserProgressEntity } from '../entities/user-progress.entity';
 
 export interface RestoreCounts {

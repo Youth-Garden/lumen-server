@@ -7,13 +7,9 @@ import {
   PrimaryColumn,
 } from 'typeorm';
 import { MemoryStage } from '../../domain/memory/memory-state';
+import { MemoryOrigin } from '../../domain/memory/word-memory';
 import { SchedulerConfigEntity } from './scheduler-config.entity';
 import { WordEntity } from './word.entity';
-
-export enum MemoryOrigin {
-  REVIEW = 'REVIEW',
-  LEGACY = 'LEGACY',
-}
 
 @Entity('vocab_memory_states')
 @Index('idx_memory_states_user_due', ['userId', 'dueAt'])

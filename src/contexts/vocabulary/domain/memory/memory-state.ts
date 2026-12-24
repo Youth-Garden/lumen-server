@@ -63,3 +63,12 @@ export function toMemoryLevel(
   const match = LEVEL_MIN_DAYS.find(([, minDays]) => intervalDays >= minDays);
   return match ? match[0] : 1;
 }
+
+export function isMemoryDue(
+  { dueAt, intervalDays }: MemoryState,
+  now: Date,
+  endOfDay: Date,
+): boolean {
+  if (dueAt === null) return false;
+  return intervalDays < 1 ? dueAt <= now : dueAt < endOfDay;
+}

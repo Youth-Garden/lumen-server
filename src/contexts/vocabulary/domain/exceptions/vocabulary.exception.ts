@@ -31,6 +31,16 @@ export const VocabEx = {
     message: 'Not authorized to modify this folder',
     httpStatus: 403,
   },
+  ReviewNotFound: {
+    code: 'VOCAB_REVIEW_NOT_FOUND',
+    message: 'Review not found',
+    httpStatus: 404,
+  },
+  ReviewNotUndoable: {
+    code: 'VOCAB_REVIEW_NOT_UNDOABLE',
+    message: 'Only the latest review of a word can be undone, within 24 hours',
+    httpStatus: 409,
+  },
   InvalidReviewQuality: {
     code: 'VOCAB_INVALID_REVIEW_QUALITY',
     message: 'Quality must be between 1 and 4',

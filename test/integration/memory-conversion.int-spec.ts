@@ -3,10 +3,8 @@ import { DataSource } from 'typeorm';
 import { FlashcardEntity } from '../../src/contexts/vocabulary/infrastructure/entities/flashcard.entity';
 import { FolderEntity } from '../../src/contexts/vocabulary/infrastructure/entities/folder.entity';
 import { MemoryConversionEntity } from '../../src/contexts/vocabulary/infrastructure/entities/memory-conversion.entity';
-import {
-  MemoryOrigin,
-  MemoryStateEntity,
-} from '../../src/contexts/vocabulary/infrastructure/entities/memory-state.entity';
+import { MemoryOrigin } from '../../src/contexts/vocabulary/domain/memory/word-memory';
+import { MemoryStateEntity } from '../../src/contexts/vocabulary/infrastructure/entities/memory-state.entity';
 import { UserProgressEntity } from '../../src/contexts/vocabulary/infrastructure/entities/user-progress.entity';
 import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entities/word.entity';
 import { MemoryStage } from '../../src/contexts/vocabulary/domain/memory/memory-state';

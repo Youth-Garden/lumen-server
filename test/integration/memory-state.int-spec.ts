@@ -10,10 +10,8 @@ import {
   MemoryState,
   NEW_MEMORY_STATE,
 } from '../../src/contexts/vocabulary/domain/memory/memory-state';
-import {
-  MemoryOrigin,
-  MemoryStateEntity,
-} from '../../src/contexts/vocabulary/infrastructure/entities/memory-state.entity';
+import { MemoryOrigin } from '../../src/contexts/vocabulary/domain/memory/word-memory';
+import { MemoryStateEntity } from '../../src/contexts/vocabulary/infrastructure/entities/memory-state.entity';
 import { SchedulerConfigEntity } from '../../src/contexts/vocabulary/infrastructure/entities/scheduler-config.entity';
 import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entities/word.entity';
 import { createTestDatabase, TestDatabase } from './support/test-database';
