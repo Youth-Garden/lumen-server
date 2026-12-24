@@ -33,6 +33,20 @@ import { AuditLogController } from './presentation/http/audit-log.controller';
 import { ListAuditLogsHandler } from './application/queries/list-audit-logs.handler';
 import { AUDIT_LOG_REPOSITORY } from './application/ports/audit-log.repository';
 import { AuditLogRepository } from './infrastructure/repositories/audit-log.repository';
+import { CreateRoleHandler } from './application/commands/create-role.handler';
+import { UpdateRoleHandler } from './application/commands/update-role.handler';
+import { DeleteRoleHandler } from './application/commands/delete-role.handler';
+import { AssignRoleHandler } from './application/commands/assign-role.handler';
+import { UnassignRoleHandler } from './application/commands/unassign-role.handler';
+import { ListPermissionsHandler } from './application/queries/list-permissions.handler';
+import { ListRolesHandler } from './application/queries/list-roles.handler';
+import { ListStaffHandler } from './application/queries/list-staff.handler';
+import { ACCESS_CHANGE_REPOSITORY } from './application/ports/access-change.repository';
+import { ROLE_QUERY_REPOSITORY } from './application/ports/role-query.repository';
+import { AuditLogModule } from './infrastructure/audit/audit-log.module';
+import { AccessChangeRepository } from './infrastructure/repositories/access-change.repository';
+import { RoleQueryRepository } from './infrastructure/repositories/role-query.repository';
+import { RoleController } from './presentation/http/role.controller';
 import { SessionEntity } from './infrastructure/entities/session.entity';
 import { ConfigService } from '@nestjs/config';
 import { IamEmailService } from './application/services/iam-email.service';
@@ -45,6 +59,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
   imports: [
     CommonModule,
     StorageModule,
+    AuditLogModule,
     TypeOrmModule.forFeature([
       UserEntity,
       SessionEntity,
@@ -64,7 +79,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     }),
     EmailModule,
   ],
-  controllers: [IamController, AuditLogController],
+  controllers: [IamController, AuditLogController, RoleController],
   providers: [
     SendEmailOtpHandler,
     VerifyEmailOtpHandler,
@@ -74,6 +89,14 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     GetMeHandler,
     GetMyAccessHandler,
     ListAuditLogsHandler,
+    CreateRoleHandler,
+    UpdateRoleHandler,
+    DeleteRoleHandler,
+    AssignRoleHandler,
+    UnassignRoleHandler,
+    ListPermissionsHandler,
+    ListRolesHandler,
+    ListStaffHandler,
     ListSessionsHandler,
     UpdateProfileHandler,
     UpdateTimeZoneHandler,
@@ -89,6 +112,14 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     {
       provide: ACCOUNT_ACCESS_REPOSITORY,
       useClass: AccountAccessRepository,
+    },
+    {
+      provide: ACCESS_CHANGE_REPOSITORY,
+      useClass: AccessChangeRepository,
+    },
+    {
+      provide: ROLE_QUERY_REPOSITORY,
+      useClass: RoleQueryRepository,
     },
     {
       provide: AUDIT_LOG_REPOSITORY,
