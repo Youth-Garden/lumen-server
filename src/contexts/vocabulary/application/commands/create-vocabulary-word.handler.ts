@@ -5,8 +5,10 @@ import { toDefinitions } from './definition-input';
 import type { IVocabularyWordRepository } from '../../domain/repositories/vocabulary-word.repository.interface';
 import { VOCABULARY_WORD_REPOSITORY } from '../../domain/repositories/vocabulary-word.repository.interface';
 import { VocabularyWord } from '../../domain/aggregates/vocabulary-word.aggregate';
+import { Permission } from '../../../../shared/constants/enums';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
+import { toWordAuditEntry, toWordAuditSnapshot } from './word-audit-entry';
 
 @CommandHandler(CreateVocabularyWordCommand)
 export class CreateVocabularyWordHandler implements ICommandHandler<
@@ -37,7 +39,15 @@ export class CreateVocabularyWordHandler implements ICommandHandler<
       command.phoneticUk ?? null,
     );
 
-    await this.repository.save(word);
+    await this.repository.save(
+      word,
+      toWordAuditEntry(
+        Permission.VOCABULARY_CREATE,
+        word,
+        null,
+        toWordAuditSnapshot(word),
+      ),
+    );
 
     return word.id;
   }

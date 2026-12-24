@@ -4,9 +4,14 @@ import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Not, Raw, Repository } from 'typeorm';
+import { AUDIT_LOG_WRITER } from '../../../../shared/application/ports/audit-log.writer';
+import type {
+  AuditEntry,
+  IAuditLogWriter,
+} from '../../../../shared/application/ports/audit-log.writer';
 import type {
   IVocabularyWordRepository,
   WordSortField,
@@ -32,6 +37,8 @@ export class VocabularyWordRepository
     @InjectRepository(WordEntity)
     private readonly wordRepo: Repository<WordEntity>,
     private readonly dataSource: DataSource,
+    @Inject(AUDIT_LOG_WRITER)
+    private readonly auditLog: IAuditLogWriter,
   ) {
     super(wordRepo);
   }
@@ -88,7 +95,7 @@ export class VocabularyWordRepository
     return entities.map((entity) => this.toDomain(entity));
   }
 
-  async save(word: VocabularyWord): Promise<void> {
+  async save(word: VocabularyWord, audit: AuditEntry): Promise<void> {
     const wordEntity = new WordEntity();
     wordEntity.id = word.id;
     wordEntity.term = word.term;
@@ -138,6 +145,7 @@ export class VocabularyWordRepository
         });
         await manager.save(definitions);
         await manager.save(examples);
+        await this.auditLog.write(manager, audit);
       });
     } catch (error) {
       if (isConstraintViolation(error, TERM_UNIQUE_INDEX)) {
@@ -275,7 +283,10 @@ export class VocabularyWordRepository
     return { items, total };
   }
 
-  async delete(id: string): Promise<void> {
-    await this.wordRepo.delete(id);
+  async delete(id: string, audit: AuditEntry): Promise<void> {
+    await this.dataSource.transaction(async (manager) => {
+      const { affected } = await manager.delete(WordEntity, id);
+      if (affected) await this.auditLog.write(manager, audit);
+    });
   }
 }

@@ -46,10 +46,12 @@ import { MemoryStateEntity } from './infrastructure/entities/memory-state.entity
 import { ReviewLogEntity } from './infrastructure/entities/review-log.entity';
 import { SchedulerConfigEntity } from './infrastructure/entities/scheduler-config.entity';
 import { StudySettingsEntity } from './infrastructure/entities/study-settings.entity';
+import { AuditLogModule } from '../iam/infrastructure/audit/audit-log.module';
 
 @Module({
   imports: [
     CqrsModule,
+    AuditLogModule,
     TypeOrmModule.forFeature([
       WordEntity,
       DefinitionEntity,

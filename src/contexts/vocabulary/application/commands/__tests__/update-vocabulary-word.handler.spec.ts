@@ -26,7 +26,10 @@ describe('UpdateVocabularyWordHandler', () => {
     await handler.execute(new UpdateVocabularyWordCommand(word.id, 'Apple'));
 
     expect(word.term).toBe('Apple');
-    expect(repository.save).toHaveBeenCalledWith(word);
+    expect(repository.save).toHaveBeenCalledWith(
+      word,
+      expect.objectContaining({ action: 'vocabulary.update' }),
+    );
   });
 
   it('should reject a term that belongs to another word', async () => {

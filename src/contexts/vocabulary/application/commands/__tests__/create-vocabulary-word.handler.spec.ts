@@ -88,6 +88,7 @@ describe('CreateVocabularyWordHandler', () => {
         audioUsUrl: null,
         audioUkUrl: null,
       }),
+      expect.objectContaining({ action: 'vocabulary.create', before: null }),
     );
   });
 
@@ -115,6 +116,7 @@ describe('CreateVocabularyWordHandler', () => {
         phoneticUs: '/təˈmeɪtoʊ/',
         phoneticUk: '/təˈmɑːtəʊ/',
       }),
+      expect.objectContaining({ action: 'vocabulary.create', before: null }),
     );
   });
 });
