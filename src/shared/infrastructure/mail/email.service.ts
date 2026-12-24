@@ -5,11 +5,11 @@ import { join } from 'path';
 import { Resend } from 'resend';
 import { AppException, CommonEx } from '../../domain/exceptions';
 import { TypedConfigService } from '../config';
+import { hideEmailAddresses } from '../logging/describe-error';
 import { EmailPayload, EmailTemplateName } from './email.types';
 
 const TEMPLATE_NAMES: EmailTemplateName[] = ['verify-email'];
 const SEND_TIMEOUT_MS = 10_000;
-const EMAIL_ADDRESS = /[^\s@<>()]+@[^\s@<>()]+/g;
 
 interface CompiledTemplate {
   html: HandlebarsTemplateDelegate;
@@ -95,7 +95,7 @@ export class EmailService implements OnModuleInit {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       this.logger.error(
-        `Email failed (template: ${templateName}): ${message.replace(EMAIL_ADDRESS, '[email]')}`,
+        `Email failed (template: ${templateName}): ${hideEmailAddresses(message)}`,
       );
       return { success: false };
     }

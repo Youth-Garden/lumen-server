@@ -1,4 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary';
+import { describeError } from '../../../../shared/infrastructure/logging/describe-error';
 
 export interface UploadImageToCloudinaryOptions {
   folder?: string;
@@ -57,7 +58,7 @@ export async function convertAndUploadImageToWebp(
   } catch (error) {
     console.error(
       `Failed to upload/convert image to WebP for ${options.publicId}:`,
-      error,
+      describeError(error),
     );
     return null;
   }
