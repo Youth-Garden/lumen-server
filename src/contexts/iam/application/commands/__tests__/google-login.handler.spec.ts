@@ -8,6 +8,8 @@ import {
 } from '../../../../../shared/application/services';
 import { StorageService } from '../../../../../shared/infrastructure/storage/storage.service';
 import { User } from '../../../domain/entities/user.entity';
+import { ISessionRepository } from '../../../domain/repositories/session.repository.interface';
+import { SignInService } from '../../services/sign-in.service';
 import { IUserRepository } from '../../../domain/repositories/user.repository.interface';
 import { GoogleLoginCommand } from '../google-login.command';
 import { GoogleLoginHandler } from '../google-login.handler';
@@ -16,7 +18,7 @@ const CLIENT_ID = 'lumen.apps.googleusercontent.com';
 
 describe('GoogleLoginHandler', () => {
   const users = new Map<string, User>();
-  const createSession = jest.fn(() => Promise.resolve());
+  const createSession = jest.fn(() => Promise.resolve('session-1'));
   const getUserInfo = jest.fn();
   let getTokenInfo: jest.SpyInstance<Promise<TokenInfo>>;
   let handler: GoogleLoginHandler;
@@ -35,7 +37,9 @@ describe('GoogleLoginHandler', () => {
         users.set(user.email, user);
         return Promise.resolve(user);
       },
-      createSession,
+    };
+    const sessionRepository: Partial<ISessionRepository> = {
+      create: createSession,
     };
     const tokenService: Partial<TokenService> = {
       generateAccessToken: () => 'access',
@@ -44,7 +48,10 @@ describe('GoogleLoginHandler', () => {
     };
     handler = new GoogleLoginHandler(
       userRepository as IUserRepository,
-      tokenService as TokenService,
+      new SignInService(
+        sessionRepository as ISessionRepository,
+        tokenService as TokenService,
+      ),
       new GoogleAuthService(
         {
           getOrThrow: () => CLIENT_ID,

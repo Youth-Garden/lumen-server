@@ -2,6 +2,7 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -56,6 +57,7 @@ import { RequestContextInterceptor } from './shared/presentation/interceptors/re
         };
       },
     }),
+    ScheduleModule.forRoot(),
     SharedCqrsModule,
     IamModule,
     VocabularyModule,

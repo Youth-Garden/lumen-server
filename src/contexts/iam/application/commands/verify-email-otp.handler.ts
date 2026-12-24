@@ -5,14 +5,12 @@ import type { IUserRepository } from '../../domain/repositories/user.repository.
 import { USER_REPOSITORY } from '../../domain/repositories/user.repository.interface';
 import type { IOtpRepository } from '../../domain/repositories/otp.repository.interface';
 import { OTP_REPOSITORY } from '../../domain/repositories/otp.repository.interface';
-import {
-  TokenService,
-  HashingService,
-} from '../../../../shared/application/services';
+import { HashingService } from '../../../../shared/application/services';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { AuthEx } from '../../domain/exceptions/auth.exception';
 import { User } from '../../domain/entities/user.entity';
+import { SignInService } from '../services/sign-in.service';
 import { AuthTokensResponseDto } from '../responses/auth-tokens.response.dto';
 
 @CommandHandler(VerifyEmailOtpCommand)
@@ -22,7 +20,7 @@ export class VerifyEmailOtpHandler implements ICommandHandler<
 > {
   constructor(
     @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
-    private readonly tokenService: TokenService,
+    private readonly signInService: SignInService,
     private readonly hashingService: HashingService,
     @Inject(OTP_REPOSITORY) private readonly otpRepository: IOtpRepository,
   ) {}
@@ -53,23 +51,10 @@ export class VerifyEmailOtpHandler implements ICommandHandler<
         User.create(email, AuthProvider.EMAIL),
       );
     }
-    user.assertCanSignIn();
-
-    const accessToken = this.tokenService.generateAccessToken(user.id);
-    const refreshToken = this.tokenService.generateRefreshToken(user.id);
-
-    // Expires in 7 days
-    const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + 7);
-
-    await this.userRepository.createSession(
-      user.id,
-      refreshToken,
-      expiresAt,
+    return this.signInService.signIn(
+      user,
       command.userAgent,
       command.ipAddress,
     );
-
-    return new AuthTokensResponseDto(accessToken, refreshToken, user);
   }
 }

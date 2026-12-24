@@ -5,6 +5,7 @@ export interface RequestUser extends Pick<
   'isAdmin' | 'permissions'
 > {
   userId: string;
+  sessionId: string;
 }
 
 declare module 'fastify' {

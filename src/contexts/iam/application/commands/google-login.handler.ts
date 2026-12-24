@@ -1,10 +1,7 @@
 import { Inject, Logger } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import axios from 'axios';
-import {
-  GoogleAuthService,
-  TokenService,
-} from '../../../../shared/application/services';
+import { GoogleAuthService } from '../../../../shared/application/services';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { describeError } from '../../../../shared/infrastructure/logging/describe-error';
 import { StorageService } from '../../../../shared/infrastructure/storage/storage.service';
@@ -15,6 +12,7 @@ import { USER_REPOSITORY } from '../../domain/repositories/user.repository.inter
 import { GoogleLoginCommand } from './google-login.command';
 
 import { User } from '../../domain/entities/user.entity';
+import { SignInService } from '../services/sign-in.service';
 import { GoogleLoginResponseDto } from '../responses/auth-tokens.response.dto';
 
 @CommandHandler(GoogleLoginCommand)
@@ -26,7 +24,7 @@ export class GoogleLoginHandler implements ICommandHandler<
 
   constructor(
     @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
-    private readonly tokenService: TokenService,
+    private readonly signInService: SignInService,
     private readonly googleAuthService: GoogleAuthService,
     private readonly storageService: StorageService,
   ) {}
@@ -102,21 +100,10 @@ export class GoogleLoginHandler implements ICommandHandler<
       );
       user = await this.userRepository.save(newUser);
     }
-    user.assertCanSignIn();
-
-    const accessToken = this.tokenService.generateAccessToken(user.id);
-    const refreshToken = this.tokenService.generateRefreshToken(user.id);
-
-    const expiresAt = this.tokenService.getRefreshTokenExpiresAt();
-
-    await this.userRepository.createSession(
-      user.id,
-      refreshToken,
-      expiresAt,
+    return this.signInService.signIn(
+      user,
       command.userAgent,
       command.ipAddress,
     );
-
-    return new GoogleLoginResponseDto(accessToken, refreshToken, user);
   }
 }

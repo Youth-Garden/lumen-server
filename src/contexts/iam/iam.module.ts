@@ -12,6 +12,12 @@ import { GetMeHandler } from './application/queries/get-me.handler';
 import { ListSessionsHandler } from './application/queries/list-sessions.handler';
 import { UpdateProfileHandler } from './application/commands/update-profile.handler';
 import { UpdateTimeZoneHandler } from './application/commands/update-time-zone.handler';
+import { RevokeOtherSessionsHandler } from './application/commands/revoke-other-sessions.handler';
+import { RevokeSessionHandler } from './application/commands/revoke-session.handler';
+import { SignInService } from './application/services/sign-in.service';
+import { SESSION_REPOSITORY } from './domain/repositories/session.repository.interface';
+import { ExpiredSessionCleanupJob } from './infrastructure/jobs/expired-session-cleanup.job';
+import { SessionRepository } from './infrastructure/repositories/session.repository';
 import { UserRepository } from './infrastructure/repositories/user.repository';
 import { OtpRepository } from './infrastructure/repositories/otp.repository';
 import { OTP_REPOSITORY } from './domain/repositories/otp.repository.interface';
@@ -98,6 +104,10 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     ListRolesHandler,
     ListStaffHandler,
     ListSessionsHandler,
+    RevokeSessionHandler,
+    RevokeOtherSessionsHandler,
+    SignInService,
+    ExpiredSessionCleanupJob,
     UpdateProfileHandler,
     UpdateTimeZoneHandler,
     HashingService,
@@ -108,6 +118,10 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     {
       provide: USER_REPOSITORY,
       useClass: UserRepository,
+    },
+    {
+      provide: SESSION_REPOSITORY,
+      useClass: SessionRepository,
     },
     {
       provide: ACCOUNT_ACCESS_REPOSITORY,
