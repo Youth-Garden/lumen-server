@@ -1,4 +1,8 @@
-import { ValidationPipe, ValidationError } from '@nestjs/common';
+import {
+  ArgumentMetadata,
+  ValidationError,
+  ValidationPipe,
+} from '@nestjs/common';
 import { AppException, CommonEx } from '../../domain/exceptions';
 import { ErrorItem } from '../response/error-item';
 
@@ -14,8 +18,40 @@ function toErrorItems(errors: ValidationError[], parentPath = ''): ErrorItem[] {
   });
 }
 
+// Postgres cannot store the NUL character in text or jsonb columns.
+function findNulCharacter(value: unknown, path: string): string | null {
+  if (typeof value === 'string') return value.includes('\0') ? path : null;
+  if (typeof value !== 'object' || value === null) return null;
+
+  for (const [key, child] of Object.entries(value)) {
+    if (key.includes('\0')) return path;
+    const found = findNulCharacter(child, path ? `${path}.${key}` : key);
+    if (found !== null) return found;
+  }
+  return null;
+}
+
+class RequestValidationPipe extends ValidationPipe {
+  async transform(
+    value: unknown,
+    metadata: ArgumentMetadata,
+  ): Promise<unknown> {
+    const field =
+      metadata.type === 'custom'
+        ? null
+        : findNulCharacter(value, metadata.data ?? '');
+    if (field !== null) {
+      throw new AppException({
+        ...CommonEx.ValidationError,
+        errors: [new ErrorItem('must not contain NUL characters', field)],
+      });
+    }
+    return super.transform(value, metadata) as Promise<unknown>;
+  }
+}
+
 export function createValidationPipe(): ValidationPipe {
-  return new ValidationPipe({
+  return new RequestValidationPipe({
     exceptionFactory: (errors: ValidationError[]) => {
       return new AppException({
         ...CommonEx.ValidationError,
