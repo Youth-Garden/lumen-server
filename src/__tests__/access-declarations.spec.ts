@@ -69,6 +69,7 @@ const REQUIRED_ENV = {
   GOOGLE_CLIENT_ID: 'x',
   UPSTASH_REDIS_URL: 'redis://localhost',
   RESEND_API_KEY: 'x',
+  EMAIL_FROM: 'noreply@example.com',
   R2_ACCESS_KEY: 'x',
   R2_SECRET_KEY: 'x',
   R2_BUCKET_NAME: 'x',

@@ -108,4 +108,4 @@ pnpm run start:dev  # watch mode, http://localhost:3000
 - A database that has tables but no `schema_migrations` is rejected. Recreate it when it is local and disposable. To keep its data, compare its tables with the entities, then run `pnpm db:migrate --baseline` to mark `0000` as applied.
 
 ## Configuration
-All configuration is validated by `shared/infrastructure/config/validation.schema.ts` (Joi). Required variables: `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `GOOGLE_CLIENT_ID`, `UPSTASH_REDIS_URL`, `RESEND_API_KEY`, `R2_*`, `FRONTEND_URL`. See `.env.example`.
+All configuration is validated by `shared/infrastructure/config/validation.schema.ts` (Joi). Required variables: `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `GOOGLE_CLIENT_ID`, `UPSTASH_REDIS_URL`, `RESEND_API_KEY`, `EMAIL_FROM` (the sender, needed with `RESEND_API_KEY`), `R2_*`, `FRONTEND_URL`. See `.env.example`.

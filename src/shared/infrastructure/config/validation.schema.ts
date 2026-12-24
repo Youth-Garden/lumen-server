@@ -24,6 +24,11 @@ export const validationSchema = Joi.object({
     then: Joi.string().allow('').optional(),
     otherwise: Joi.string().required(),
   }),
+  EMAIL_FROM: Joi.string().when('RESEND_API_KEY', {
+    is: Joi.string().min(1).required(),
+    then: Joi.string().email().required(),
+    otherwise: Joi.string().allow('').optional(),
+  }),
 
   R2_ACCESS_KEY: Joi.string().required(),
   R2_SECRET_KEY: Joi.string().required(),

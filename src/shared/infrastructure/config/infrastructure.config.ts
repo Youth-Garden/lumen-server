@@ -2,7 +2,7 @@ import { registerAs } from '@nestjs/config';
 
 export interface InfrastructureConfig {
   redis: { url?: string };
-  resend: { apiKey?: string };
+  resend: { apiKey?: string; from?: string };
   r2: {
     accessKey?: string;
     secretKey?: string;
@@ -24,6 +24,7 @@ export default registerAs('infrastructure', (): InfrastructureConfig => ({
   },
   resend: {
     apiKey: process.env.RESEND_API_KEY,
+    from: process.env.EMAIL_FROM,
   },
   r2: {
     accessKey: process.env.R2_ACCESS_KEY,
