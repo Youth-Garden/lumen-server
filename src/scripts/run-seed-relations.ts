@@ -1,16 +1,7 @@
-import { NestFactory } from '@nestjs/core';
-import { DataSource } from 'typeorm';
-import { AppModule } from '../app.module';
+import { runSeedCommand } from '../seed/support/run-seed-command';
+import { SeedScope } from '../seed/support/seed-environment';
 import { seedWordRelations } from './seed-word-relations';
 
-async function run() {
-  const app = await NestFactory.createApplicationContext(AppModule);
-  const dataSource = app.get(DataSource);
-  await seedWordRelations(dataSource);
-  await app.close();
-}
-
-run().catch((err) => {
-  console.error('Failed to run relations seeder:', err);
-  process.exit(1);
+void runSeedCommand(SeedScope.CONTENT, async (manager) => {
+  await seedWordRelations(manager);
 });

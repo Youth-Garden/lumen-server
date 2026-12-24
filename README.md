@@ -82,7 +82,8 @@ src/
 pnpm install
 cp .env.example .env
 pnpm run db:up      # local Postgres/Redis via Docker (if applicable)
-pnpm run seed       # seed vocabulary words, folders, and demo users
+pnpm run seed       # add or update system content, never deletes user data
+pnpm run seed:demo  # optional demo users and progress (development only)
 pnpm run start:dev  # watch mode, http://localhost:3000
 ```
 
@@ -90,7 +91,9 @@ pnpm run start:dev  # watch mode, http://localhost:3000
 - `pnpm run build` - compile with `nest build`.
 - `pnpm run start:dev` - development server with watch mode.
 - `pnpm run start:prod` - run the compiled `dist/main`.
-- `pnpm run seed` - populate the database with mock vocabulary data (`src/seed.ts`).
+- `pnpm run seed` - add or update system content (`src/seed.ts`). Local databases only; safe to run again.
+- `pnpm run seed:demo` - add demo users, materials and progress when missing. Development only.
+- `pnpm run seed:reset --confirm-reset=<database>` - **delete every user, all progress and all content**. Development only.
 - `pnpm run lint` - ESLint with `--fix`.
 - `pnpm run format` - Prettier formatting.
 - `pnpm run test` - Jest unit tests across CQRS commands, event listeners, domain aggregates, and DTOs (located in `__tests__/` subfolders).

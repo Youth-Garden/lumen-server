@@ -1,4 +1,4 @@
-import { DataSource } from 'typeorm';
+import type { EntityManager } from 'typeorm';
 import { WordRelationType } from '../contexts/vocabulary/infrastructure/entities/word-relation.entity';
 import { relinkWordRelations } from './relink-word-relations';
 
@@ -7,7 +7,13 @@ const CURATED_RELATIONS: Record<
   { synonyms?: string[]; antonyms?: string[]; related?: string[] }
 > = {
   calculation: {
-    synonyms: ['computation', 'reckoning', 'estimation', 'assessment', 'forecast'],
+    synonyms: [
+      'computation',
+      'reckoning',
+      'estimation',
+      'assessment',
+      'forecast',
+    ],
     antonyms: ['guesswork', 'conjecture'],
     related: ['calculate', 'formula', 'math', 'figure'],
   },
@@ -143,14 +149,16 @@ const CURATED_RELATIONS: Record<
   },
 };
 
-export async function seedWordRelations(dataSource: DataSource): Promise<number> {
+export async function seedWordRelations(
+  manager: EntityManager,
+): Promise<number> {
   console.log('--- Starting Lexical Relations Seeding ---');
 
   const rows: Array<{
     wordId: string;
     term: string;
     defId: string | null;
-  }> = await dataSource.query(`
+  }> = await manager.query(`
     SELECT w.id AS "wordId", LOWER(w.term) AS term, d.id AS "defId"
     FROM vocab_words w
     LEFT JOIN vocab_definitions d ON d."wordId" = w.id
@@ -166,17 +174,11 @@ export async function seedWordRelations(dataSource: DataSource): Promise<number>
     if (rels.synonyms && rels.synonyms.length > 0 && row.defId) {
       for (let i = 0; i < rels.synonyms.length; i++) {
         const targetTerm = rels.synonyms[i];
-        await dataSource.query(
+        await manager.query(
           `INSERT INTO vocab_word_relations (id, "sourceWordId", "definitionId", "targetTerm", "relationType", "displayOrder", created_at, updated_at)
            VALUES (gen_random_uuid(), $1::uuid, $2::uuid, $3, $4, $5, NOW(), NOW())
            ON CONFLICT DO NOTHING;`,
-          [
-            row.wordId,
-            row.defId,
-            targetTerm,
-            WordRelationType.SYNONYM,
-            i,
-          ],
+          [row.wordId, row.defId, targetTerm, WordRelationType.SYNONYM, i],
         );
         count++;
       }
@@ -186,17 +188,11 @@ export async function seedWordRelations(dataSource: DataSource): Promise<number>
     if (rels.antonyms && rels.antonyms.length > 0 && row.defId) {
       for (let i = 0; i < rels.antonyms.length; i++) {
         const targetTerm = rels.antonyms[i];
-        await dataSource.query(
+        await manager.query(
           `INSERT INTO vocab_word_relations (id, "sourceWordId", "definitionId", "targetTerm", "relationType", "displayOrder", created_at, updated_at)
            VALUES (gen_random_uuid(), $1::uuid, $2::uuid, $3, $4, $5, NOW(), NOW())
            ON CONFLICT DO NOTHING;`,
-          [
-            row.wordId,
-            row.defId,
-            targetTerm,
-            WordRelationType.ANTONYM,
-            i,
-          ],
+          [row.wordId, row.defId, targetTerm, WordRelationType.ANTONYM, i],
         );
         count++;
       }
@@ -206,16 +202,11 @@ export async function seedWordRelations(dataSource: DataSource): Promise<number>
     if (rels.related && rels.related.length > 0) {
       for (let i = 0; i < rels.related.length; i++) {
         const targetTerm = rels.related[i];
-        await dataSource.query(
+        await manager.query(
           `INSERT INTO vocab_word_relations (id, "sourceWordId", "definitionId", "targetTerm", "relationType", "displayOrder", created_at, updated_at)
            VALUES (gen_random_uuid(), $1::uuid, NULL, $2, $3, $4, NOW(), NOW())
            ON CONFLICT DO NOTHING;`,
-          [
-            row.wordId,
-            targetTerm,
-            WordRelationType.RELATED,
-            i,
-          ],
+          [row.wordId, targetTerm, WordRelationType.RELATED, i],
         );
         count++;
       }
@@ -223,7 +214,7 @@ export async function seedWordRelations(dataSource: DataSource): Promise<number>
   }
 
   // Relink targetWordId for matching terms in DB
-  const relinkedCount = await relinkWordRelations(dataSource);
+  const relinkedCount = await relinkWordRelations(manager);
   console.log(
     `✅ Seeded ${count} word relations and relinked ${relinkedCount} target word IDs.`,
   );
