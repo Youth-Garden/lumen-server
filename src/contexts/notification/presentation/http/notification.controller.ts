@@ -6,10 +6,15 @@ import {
   Param,
   Body,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
+import { Roles } from '../../../../shared/presentation/decorators/roles.decorator';
+import { RolesGuard } from '../../../../shared/presentation/guards/roles.guard';
+import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
+import { Role } from '../../../iam/domain/enums/role.enum';
 import { GetNotificationsQuery } from '../../application/queries/get-notifications.query';
 import { MarkNotificationReadCommand } from '../../application/commands/mark-notification-read.command';
 import { MarkAllNotificationsReadCommand } from '../../application/commands/mark-all-notifications-read.command';
@@ -45,8 +50,9 @@ export class NotificationController {
   @ApiOperation({ summary: 'Mark a single notification as read' })
   @ApiParam({ name: 'id', description: 'Notification UUID' })
   @ApiResponse({ status: 200, description: 'Notification marked as read.' })
+  @ApiResponse({ status: 400, description: 'The id is not a UUID.' })
   async markAsRead(
-    @Param('id') id: string,
+    @Param('id', createUuidParamPipe('id')) id: string,
     @CurrentUser() userId: string,
   ): Promise<void> {
     await this.commandBus.execute<MarkNotificationReadCommand, void>(
@@ -67,10 +73,13 @@ export class NotificationController {
   }
 
   @Post('debug')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
   @ApiOperation({
     summary: '[DEBUG] Create a test notification for the current user',
   })
   @ApiResponse({ status: 201, description: 'Notification created.' })
+  @ApiResponse({ status: 403, description: 'Forbidden. Admin only.' })
   async createDebugNotification(
     @Body() dto: CreateNotificationDto,
     @CurrentUser() userId: string,

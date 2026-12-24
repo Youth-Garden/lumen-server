@@ -1,17 +1,20 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { readFileSync } from 'fs';
 import * as Handlebars from 'handlebars';
 import { join } from 'path';
 import { Resend } from 'resend';
 import { AppException, CommonEx } from '../../domain/exceptions';
+import { TypedConfigService } from '../config';
 import { EmailPayload, EmailTemplateName } from './email.types';
 import { registerHandlebarsHelpers } from './handlebars.helper';
+
+const SEND_TIMEOUT_MS = 10_000;
+const EMAIL_ADDRESS = /[^\s@<>()]+@[^\s@<>()]+/g;
 
 @Injectable()
 export class EmailService implements OnModuleInit {
   private readonly logger = new Logger(EmailService.name);
-  private resend: Resend;
+  private resend?: Resend;
   private compiledTemplates = new Map<
     EmailTemplateName,
     HandlebarsTemplateDelegate
@@ -20,42 +23,12 @@ export class EmailService implements OnModuleInit {
 
   private readonly TEMPLATE_CONFIG: Record<
     EmailTemplateName,
-    { from: string; retryAttempts: number; retryDelayMs: number }
+    { from: string }
   > = {
-    'reset-password': {
-      from: 'noreply@lumen.app',
-      retryAttempts: 3,
-      retryDelayMs: 1000,
-    },
-    'verify-email': {
-      from: 'noreply@lumen.app',
-      retryAttempts: 3,
-      retryDelayMs: 1000,
-    },
-    welcome: { from: 'welcome@lumen.app', retryAttempts: 2, retryDelayMs: 500 },
-    'progress-milestone': {
-      from: 'achievements@lumen.app',
-      retryAttempts: 1,
-      retryDelayMs: 0,
-    },
-    'quiz-results': {
-      from: 'results@lumen.app',
-      retryAttempts: 1,
-      retryDelayMs: 0,
-    },
-    'achievement-unlocked': {
-      from: 'achievements@lumen.app',
-      retryAttempts: 1,
-      retryDelayMs: 0,
-    },
+    'verify-email': { from: 'noreply@lumen.app' },
   };
 
-  constructor(private readonly configService: ConfigService) {
-    const apiKey = this.configService.get<string>(
-      'infrastructure.resend.apiKey',
-    )!;
-    this.resend = new Resend(apiKey);
-  }
+  constructor(private readonly configService: TypedConfigService) {}
 
   onModuleInit(): void {
     this.logger.debug('Precompiling Handlebars email templates...');
@@ -69,26 +42,12 @@ export class EmailService implements OnModuleInit {
       this.TEMPLATE_CONFIG,
     ) as EmailTemplateName[];
 
-    // Load global CSS
-    try {
-      const cssPath = join(__dirname, 'templates', 'styles.css');
-      this.globalCss = readFileSync(cssPath, 'utf-8');
-    } catch {
-      this.logger.warn('Failed to load global styles.css');
-    }
+    const templatesPath = join(__dirname, 'templates');
+    this.globalCss = readFileSync(join(templatesPath, 'styles.css'), 'utf-8');
 
     for (const name of templateNames) {
-      try {
-        const templatePath = join(__dirname, 'templates', `${name}.html`);
-        const source = readFileSync(templatePath, 'utf-8');
-        const compiled = Handlebars.compile(source);
-        this.compiledTemplates.set(name, compiled);
-      } catch {
-        // We only log a warning here because some templates might not be implemented yet.
-        this.logger.warn(
-          `Failed to precompile template: ${name} (File not found or invalid)`,
-        );
-      }
+      const source = readFileSync(join(templatesPath, `${name}.html`), 'utf-8');
+      this.compiledTemplates.set(name, Handlebars.compile(source));
     }
   }
 
@@ -118,35 +77,48 @@ export class EmailService implements OnModuleInit {
 
   async send<T extends Record<string, unknown>>(
     payload: EmailPayload<T>,
-  ): Promise<{ success: boolean; messageId?: string; error?: string }> {
+  ): Promise<{ success: boolean }> {
     const { to, templateName, subject, data, cc, bcc } = payload;
 
     try {
-      const html = this.renderTemplate(templateName, data);
-      const config = this.TEMPLATE_CONFIG[templateName];
-
-      const result = await this.resend.emails.send({
-        from: config.from, // TODO: Replace with verified domain when going to production
-        to,
-        cc,
-        bcc,
-        subject,
-        html,
-      });
-
-      if (result.error) {
-        this.logger.error(`Email send failed for ${to}`, result.error.message);
-        return { success: false, error: result.error.message };
-      }
-
-      this.logger.log(`✓ Email sent to ${to} (template: ${templateName})`);
-      return { success: true, messageId: result.data?.id };
-    } catch (error) {
-      this.logger.error(
-        `Email service error for ${to}`,
-        (error as Error).message,
+      const result = await withTimeout(
+        this.getClient().emails.send({
+          from: this.TEMPLATE_CONFIG[templateName].from, // TODO: Replace with verified domain when going to production
+          to,
+          cc,
+          bcc,
+          subject,
+          html: this.renderTemplate(templateName, data),
+        }),
+        SEND_TIMEOUT_MS,
       );
-      return { success: false, error: (error as Error).message };
+      if (result.error) throw new Error(result.error.message);
+
+      this.logger.log(`Email sent (template: ${templateName})`);
+      return { success: true };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.error(
+        `Email failed (template: ${templateName}): ${message.replace(EMAIL_ADDRESS, '[email]')}`,
+      );
+      return { success: false };
     }
+  }
+
+  private getClient(): Resend {
+    this.resend ??= new Resend(this.configService.infrastructure.resend.apiKey);
+    return this.resend;
+  }
+}
+
+async function withTimeout<T>(task: Promise<T>, ms: number): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(`No reply in ${ms} ms`)), ms);
+  });
+  try {
+    return await Promise.race([task, timeout]);
+  } finally {
+    clearTimeout(timer);
   }
 }

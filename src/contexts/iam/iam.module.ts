@@ -12,6 +12,8 @@ import { GetMeHandler } from './application/queries/get-me.handler';
 import { ListSessionsHandler } from './application/queries/list-sessions.handler';
 import { UpdateProfileHandler } from './application/commands/update-profile.handler';
 import { UserRepository } from './infrastructure/repositories/user.repository';
+import { OtpRepository } from './infrastructure/repositories/otp.repository';
+import { OTP_REPOSITORY } from './domain/repositories/otp.repository.interface';
 import { USER_REPOSITORY } from './domain/repositories/user.repository.interface';
 import {
   HashingService,
@@ -63,6 +65,10 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     {
       provide: USER_REPOSITORY,
       useClass: UserRepository,
+    },
+    {
+      provide: OTP_REPOSITORY,
+      useClass: OtpRepository,
     },
     TypedConfigService,
   ],

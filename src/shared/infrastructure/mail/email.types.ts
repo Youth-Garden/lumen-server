@@ -1,10 +1,4 @@
-export type EmailTemplateName =
-  | 'reset-password'
-  | 'verify-email'
-  | 'welcome'
-  | 'progress-milestone'
-  | 'quiz-results'
-  | 'achievement-unlocked';
+export type EmailTemplateName = 'verify-email';
 
 export interface EmailPayload<T = Record<string, unknown>> {
   to: string;
@@ -13,16 +7,4 @@ export interface EmailPayload<T = Record<string, unknown>> {
   data: T;
   cc?: string[];
   bcc?: string[];
-}
-
-export interface ResetPasswordData {
-  name: string;
-  resetLink: string;
-  expiresInMinutes: number;
-}
-
-export interface VerifyEmailData {
-  name: string;
-  verificationLink: string;
-  expiresInMinutes: number;
 }

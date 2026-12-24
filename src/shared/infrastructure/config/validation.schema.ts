@@ -3,7 +3,7 @@ import * as Joi from 'joi';
 export const validationSchema = Joi.object({
   NODE_ENV: Joi.string()
     .valid('development', 'staging', 'production', 'test')
-    .default('development'),
+    .required(),
   PORT: Joi.number().default(3000),
   COOKIE_SECRET: Joi.string().required(),
   FRONTEND_URL: Joi.string().uri().required(),
@@ -19,7 +19,11 @@ export const validationSchema = Joi.object({
   GOOGLE_CLIENT_ID: Joi.string().required(),
 
   UPSTASH_REDIS_URL: Joi.string().uri().required(),
-  RESEND_API_KEY: Joi.string().required(),
+  RESEND_API_KEY: Joi.string().when('NODE_ENV', {
+    is: 'development',
+    then: Joi.string().allow('').optional(),
+    otherwise: Joi.string().required(),
+  }),
 
   R2_ACCESS_KEY: Joi.string().required(),
   R2_SECRET_KEY: Joi.string().required(),
