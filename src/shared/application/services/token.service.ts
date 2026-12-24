@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { randomUUID } from 'crypto';
 
 import { TokenType } from '../../constants/enums';
 import { AppException, CommonEx } from '../../domain/exceptions';
@@ -13,13 +14,13 @@ export class TokenService {
     private readonly configService: ConfigService,
   ) {}
 
-  generateAccessToken(userId: string): string {
-    const payload = { sub: userId, type: TokenType.ACCESS };
+  generateAccessToken(userId: string, sessionId: string): string {
+    const payload = { sub: userId, sid: sessionId, type: TokenType.ACCESS };
     return this.jwtService.sign(payload);
   }
 
   generateRefreshToken(userId: string): string {
-    const payload = { sub: userId, type: TokenType.REFRESH };
+    const payload = { sub: userId, type: TokenType.REFRESH, jti: randomUUID() };
     const refreshSecret =
       this.configService.getOrThrow<string>('jwt.refreshSecret');
     const refreshExpiresIn = this.configService.getOrThrow<number>(

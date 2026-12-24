@@ -3,6 +3,7 @@ import { BaseEntity } from '../../../../shared/infrastructure/database/base.enti
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
 import { DEFAULT_TIME_ZONE } from '../../../../shared/constants/time-zone.constants';
 import { TimeZoneMode } from '../../domain/enums/time-zone-mode.enum';
+import { SessionEntity } from './session.entity';
 import { UserRoleEntity } from './user-role.entity';
 
 @Entity('iam_users')
@@ -42,4 +43,7 @@ export class UserEntity extends BaseEntity {
 
   @OneToMany(() => UserRoleEntity, (assignment) => assignment.user)
   roleAssignments: UserRoleEntity[];
+
+  @OneToMany(() => SessionEntity, (session) => session.user)
+  sessions: SessionEntity[];
 }

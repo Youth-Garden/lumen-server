@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { IsNull, Repository } from 'typeorm';
+import { IsNull, MoreThan, Repository } from 'typeorm';
 import type {
   AccountAccess,
   IAccountAccessRepository,
@@ -18,7 +18,10 @@ export class AccountAccessRepository implements IAccountAccessRepository {
     private readonly userRepository: Repository<UserEntity>,
   ) {}
 
-  async findActive(userId: string): Promise<AccountAccess | null> {
+  async findActive(
+    userId: string,
+    sessionId: string,
+  ): Promise<AccountAccess | null> {
     // findOne would add a query, because it limits rows before joining.
     const [user] = await this.userRepository.find({
       select: {
@@ -28,7 +31,12 @@ export class AccountAccessRepository implements IAccountAccessRepository {
           role: { id: true, code: true, name: true, permissions: true },
         },
       },
-      where: { id: userId, lockedAt: IsNull(), deletedAt: IsNull() },
+      where: {
+        id: userId,
+        lockedAt: IsNull(),
+        deletedAt: IsNull(),
+        sessions: { id: sessionId, expiresAt: MoreThan(new Date()) },
+      },
       relations: { roleAssignments: { role: true } },
       relationLoadStrategy: 'join',
     });

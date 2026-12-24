@@ -26,6 +26,7 @@ class HeaderAuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<FastifyRequest>();
     request.user = {
       userId: 'user-1',
+      sessionId: 'session-1',
       isAdmin: false,
       permissions: request.headers.staff === 'true' ? WORD_PERMISSIONS : [],
     };

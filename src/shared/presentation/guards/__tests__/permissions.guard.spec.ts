@@ -36,7 +36,16 @@ describe('PermissionsGuard', () => {
   const call = (handler: () => void, permissions: Permission[] = []) =>
     guard.canActivate(
       new ExecutionContextHost(
-        [{ user: { userId: 'user-1', isAdmin: false, permissions } }],
+        [
+          {
+            user: {
+              userId: 'user-1',
+              sessionId: 'session-1',
+              isAdmin: false,
+              permissions,
+            },
+          },
+        ],
         ProbeController,
         handler,
       ),

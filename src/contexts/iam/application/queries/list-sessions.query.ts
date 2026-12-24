@@ -1,3 +1,6 @@
 export class ListSessionsQuery {
-  constructor(public readonly userId: string) {}
+  constructor(
+    public readonly userId: string,
+    public readonly currentSessionId: string,
+  ) {}
 }

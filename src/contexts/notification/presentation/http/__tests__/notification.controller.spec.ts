@@ -23,7 +23,12 @@ describe('NotificationController', () => {
   const signedInGuard: CanActivate = {
     canActivate: (context: ExecutionContext) => {
       const request = context.switchToHttp().getRequest<FastifyRequest>();
-      request.user = { userId: 'user-1', isAdmin: false, permissions };
+      request.user = {
+        userId: 'user-1',
+        sessionId: 'session-1',
+        isAdmin: false,
+        permissions,
+      };
       return true;
     },
   };
