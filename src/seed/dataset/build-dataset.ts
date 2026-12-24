@@ -226,6 +226,9 @@ function pronounceSense(
   return isDifferent ? own : null;
 }
 
+// French vowels, as in one variant of "tranche".
+const NASAL_VOWEL = /\u0303/;
+
 type SpokenAccent = { ipa: string; source: WordFieldSource } | null;
 
 function combineAccents(
@@ -271,6 +274,7 @@ function pickWiktionaryIpa(
     ...entries.filter((entry) => !isSamePos(entry)),
   ]
     .flatMap((entry) => entry[accent])
+    .filter((ipa) => !NASAL_VOWEL.test(ipa.normalize('NFD')))
     .map(normalizeWiktionaryIpa);
   for (const ipa of candidates) {
     if (countSyllables(ipa) === 1) return ipa.replace(/[ˈˌ]/g, '');
