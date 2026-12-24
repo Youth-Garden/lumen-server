@@ -94,7 +94,7 @@ pnpm run start:dev  # watch mode, http://localhost:3000
 - `pnpm run start:prod` - run the compiled `dist/main`.
 - `pnpm run db:up` - start Postgres and Redis from `docker-compose.yml`.
 - `pnpm db:migrate` - apply new files from `migrations/`. The app never changes tables by itself.
-- `pnpm run seed` - add or update system content (`src/seed.ts`). Local databases only; safe to run again.
+- `pnpm run seed` - add or update system content (`src/seed.ts`). Local databases only; safe to run again. Add `--dry-run` to see the counts without writing. The rules are in `docs/plans/lumen-complete/seed-plan.md` of the main repository.
 - `pnpm run seed:demo` - add demo users, materials and progress when missing. Development only.
 - `pnpm run seed:reset --confirm-reset=<database>` - **delete every user, all progress and all content**. Development only.
 - `pnpm run lint` - ESLint with `--fix`.
