@@ -22,7 +22,7 @@ export const RefreshToken = createParamDecorator(
     const bodyToken =
       typeof body?.refreshToken === 'string' ? body.refreshToken : undefined;
 
-    const token = bodyToken || headerToken || request.cookies?.jwtr || '';
+    const token = bodyToken || headerToken;
 
     if (!token && isRequired) {
       throw new AppException(AuthEx.MissingRefreshToken);

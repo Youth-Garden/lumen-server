@@ -22,7 +22,7 @@ Endpoints under `/api/iam`:
 | GET  | `/sessions` | Active sessions |
 | PUT  | `/profile` | Update profile (fullName, avatarUrl, phone) |
 
-Access + refresh tokens are set as HTTP-only cookies. `AuthProvider` is `GOOGLE` | `EMAIL`.
+Access + refresh tokens are returned in the response body. Clients send the access token as `Authorization: Bearer` and the refresh token in the body or the `x-refresh-token` header; cookies are never read. `AuthProvider` is `GOOGLE` | `EMAIL`.
 
 ## Architecture Principles
 

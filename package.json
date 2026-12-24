@@ -104,8 +104,24 @@
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
+      "[/\\\\]node_modules[/\\\\]cookie[/\\\\].+\\.js$": [
+        "ts-jest",
+        {
+          "diagnostics": false,
+          "tsconfig": {
+            "allowJs": true,
+            "module": "commonjs",
+            "moduleResolution": "node10",
+            "isolatedModules": true,
+            "target": "ES2023"
+          }
+        }
+      ],
       "^.+\\.(t|j)s$": "ts-jest"
     },
+    "transformIgnorePatterns": [
+      "[/\\\\]node_modules[/\\\\](?!\\.pnpm|cookie[/\\\\])"
+    ],
     "collectCoverageFrom": [
       "**/*.(t|j)s"
     ],
