@@ -30,6 +30,9 @@ export class MaterialEntity extends BaseEntity {
   @Column({ type: 'int', nullable: true, comment: 'Duration in seconds' })
   duration?: number;
 
+  @Column({ type: 'int', default: 1 })
+  version: number;
+
   @OneToMany(() => TranscriptEntity, (transcript) => transcript.material)
   transcripts: TranscriptEntity[];
 
