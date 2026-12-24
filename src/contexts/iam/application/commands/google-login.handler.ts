@@ -70,11 +70,14 @@ export class GoogleLoginHandler implements ICommandHandler<
     if (!payload.email) {
       throw new AppException(AuthEx.InvalidCredentials);
     }
-    const email = payload.email;
+    const email = payload.email.toLowerCase();
     const googleName = payload.name || null;
     const rawGooglePicture = payload.picture || null;
 
-    let user = await this.userRepository.findByEmail(email);
+    // Accounts created before emails were lower-cased may keep capital letters.
+    let user =
+      (await this.userRepository.findByEmail(email)) ??
+      (await this.userRepository.findByEmail(payload.email));
 
     if (!user) {
       // Download Google profile picture & upload to our system storage (R2/S3)

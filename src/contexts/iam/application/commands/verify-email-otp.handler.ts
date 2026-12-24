@@ -3,11 +3,12 @@ import { Inject } from '@nestjs/common';
 import { VerifyEmailOtpCommand } from './verify-email-otp.command';
 import type { IUserRepository } from '../../domain/repositories/user.repository.interface';
 import { USER_REPOSITORY } from '../../domain/repositories/user.repository.interface';
+import type { IOtpRepository } from '../../domain/repositories/otp.repository.interface';
+import { OTP_REPOSITORY } from '../../domain/repositories/otp.repository.interface';
 import {
   TokenService,
   HashingService,
 } from '../../../../shared/application/services';
-import { RedisService } from '../../../../shared/infrastructure/redis/redis.service';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
 import { Role } from '../../domain/enums/role.enum';
 import { AppException } from '../../../../shared/domain/exceptions';
@@ -24,16 +25,15 @@ export class VerifyEmailOtpHandler implements ICommandHandler<
     @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
     private readonly tokenService: TokenService,
     private readonly hashingService: HashingService,
-    private readonly redisService: RedisService,
+    @Inject(OTP_REPOSITORY) private readonly otpRepository: IOtpRepository,
   ) {}
 
   async execute(
     command: VerifyEmailOtpCommand,
   ): Promise<AuthTokensResponseDto> {
     const email = command.email.toLowerCase();
-    const redis = this.redisService.getClient();
 
-    const otpHash = await redis.get(`otp:${email}`);
+    const otpHash = await this.otpRepository.consumeAttempt(email);
     if (!otpHash) {
       throw new AppException(AuthEx.InvalidCredentials);
     }
@@ -43,8 +43,10 @@ export class VerifyEmailOtpHandler implements ICommandHandler<
       throw new AppException(AuthEx.InvalidCredentials);
     }
 
-    // Single-use: delete OTP immediately after a successful match
-    await redis.del(`otp:${email}`);
+    // Only one of several parallel requests with the right code may log in.
+    if (!(await this.otpRepository.revoke(email, otpHash))) {
+      throw new AppException(AuthEx.InvalidCredentials);
+    }
 
     let user = await this.userRepository.findByEmail(email);
     if (!user) {

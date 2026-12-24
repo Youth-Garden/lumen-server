@@ -47,6 +47,7 @@ export class IamController {
   })
   @ApiBody({ type: SendEmailOtpDto })
   @ApiResponse({ status: 201, description: 'OTP sent to the email address.' })
+  @ApiResponse({ status: 503, description: 'The email could not be sent.' })
   async sendEmailOtp(@Body() dto: SendEmailOtpDto): Promise<void> {
     await this.commandBus.execute<SendEmailOtpCommand, void>(
       new SendEmailOtpCommand(dto.email),

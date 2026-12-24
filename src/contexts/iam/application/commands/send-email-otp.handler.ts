@@ -1,10 +1,11 @@
+import { Inject } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { SendEmailOtpCommand } from './send-email-otp.command';
+import { randomInt } from 'crypto';
 import { HashingService } from '../../../../shared/application/services';
-import { RedisService } from '../../../../shared/infrastructure/redis/redis.service';
+import { OTP_REPOSITORY } from '../../domain/repositories/otp.repository.interface';
+import type { IOtpRepository } from '../../domain/repositories/otp.repository.interface';
 import { IamEmailService } from '../services/iam-email.service';
-
-const OTP_TTL_SECONDS = 300; // 5 minutes
+import { SendEmailOtpCommand } from './send-email-otp.command';
 
 @CommandHandler(SendEmailOtpCommand)
 export class SendEmailOtpHandler implements ICommandHandler<
@@ -13,26 +14,23 @@ export class SendEmailOtpHandler implements ICommandHandler<
 > {
   constructor(
     private readonly hashingService: HashingService,
-    private readonly redisService: RedisService,
+    @Inject(OTP_REPOSITORY) private readonly otpRepository: IOtpRepository,
     private readonly iamEmailService: IamEmailService,
   ) {}
 
   async execute(command: SendEmailOtpCommand): Promise<void> {
     const email = command.email.toLowerCase();
 
-    const otp = this.generateOtp();
+    const otp = randomInt(100_000, 1_000_000).toString();
     const otpHash = await this.hashingService.hash(otp);
-
-    await this.redisService
-      .getClient()
-      .set(`otp:${email}`, otpHash, 'EX', OTP_TTL_SECONDS);
+    await this.otpRepository.save(email, otpHash);
 
     const name = email.split('@')[0] || email;
-    await this.iamEmailService.sendOtpEmail(email, name, otp);
-  }
-
-  private generateOtp(): string {
-    // 6-digit numeric code
-    return Math.floor(100000 + Math.random() * 900000).toString();
+    try {
+      await this.iamEmailService.sendOtpEmail(email, name, otp);
+    } catch (error) {
+      await this.otpRepository.revoke(email, otpHash);
+      throw error;
+    }
   }
 }

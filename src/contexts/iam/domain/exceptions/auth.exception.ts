@@ -21,4 +21,9 @@ export const AuthEx = {
     message: 'Refresh token is missing',
     httpStatus: 401,
   },
+  EmailSendFailed: {
+    code: 'AUTH_EMAIL_SEND_FAILED',
+    message: 'Could not send the login code. Please try again.',
+    httpStatus: 503,
+  },
 } satisfies ExceptionMap;
