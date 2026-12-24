@@ -1,5 +1,6 @@
-import { ExecutionContext, Logger } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { ExecutionContextHost } from '@nestjs/core/helpers/execution-context-host';
 import { Permission, PERMISSION_CATALOG } from '../../../constants/enums';
 import { Public } from '../../decorators/public.decorator';
 import { RequirePermissions } from '../../decorators/require-permissions.decorator';
@@ -33,15 +34,13 @@ describe('PermissionsGuard', () => {
   afterEach(() => jest.restoreAllMocks());
 
   const call = (handler: () => void, permissions: Permission[] = []) =>
-    guard.canActivate({
-      getHandler: () => handler,
-      getClass: () => ProbeController,
-      switchToHttp: () => ({
-        getRequest: () => ({
-          user: { userId: 'user-1', isAdmin: false, permissions },
-        }),
-      }),
-    } as Partial<ExecutionContext> as ExecutionContext);
+    guard.canActivate(
+      new ExecutionContextHost(
+        [{ user: { userId: 'user-1', isAdmin: false, permissions } }],
+        ProbeController,
+        handler,
+      ),
+    );
 
   it.each([
     ['Public', probe.open],
