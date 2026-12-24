@@ -1,4 +1,4 @@
--- Migration 0005: Keep the XP a user has ever earned apart from the XP left to
+-- Migration 0006: Keep the XP a user has ever earned apart from the XP left to
 -- spend, and index the columns used by the leaderboard.
 
 ALTER TABLE "learning_profiles" ADD COLUMN "totalXpEarned" integer NOT NULL DEFAULT 0;
