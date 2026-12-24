@@ -7,7 +7,6 @@ import {
   Post,
   Put,
   Query,
-  UseGuards,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import {
@@ -18,13 +17,13 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { Locale } from '../../../../shared/domain/types/translation.type';
+import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
-import { Roles } from '../../../../shared/presentation/decorators/roles.decorator';
+import { RequirePermissions } from '../../../../shared/presentation/decorators/require-permissions.decorator';
+import { Permission } from '../../../../shared/constants/enums';
 import { CreatedEntityResponseDto } from '../../../../shared/presentation/dtos/created-entity.response.dto';
-import { RolesGuard } from '../../../../shared/presentation/guards/roles.guard';
 import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
-import { Role } from '../../../iam/domain/enums/role.enum';
 import { BatchReviewFlashcardsCommand } from '../../application/commands/batch-review-flashcards.command';
 import { CreateFlashcardCommand } from '../../application/commands/create-flashcard.command';
 import { CreateFolderCommand } from '../../application/commands/create-folder.command';
@@ -77,12 +76,11 @@ export class VocabularyController {
   ) {}
 
   @Post()
-  @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN)
+  @RequirePermissions(Permission.VOCABULARY_CREATE)
   @ApiOperation({
     summary: 'Create a new vocabulary word',
     description:
-      'Add a new word to the vocabulary bank. Requires the ADMIN role. Includes phonetics, audio, CEFR level, definitions and example sentences.',
+      'Add a new word to the vocabulary bank. Includes phonetics, audio, CEFR level, definitions and example sentences.',
   })
   @ApiBody({ type: CreateVocabularyWordDto })
   @ApiResponse({
@@ -98,7 +96,6 @@ export class VocabularyController {
     status: 401,
     description: 'Unauthorized. Missing or invalid access token.',
   })
-  @ApiResponse({ status: 403, description: 'Requires the ADMIN role.' })
   async createWord(
     @Body() dto: CreateVocabularyWordDto,
   ): Promise<CreatedEntityResponseDto> {
@@ -122,13 +119,11 @@ export class VocabularyController {
   }
 
   @Put(':id')
-  @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN)
+  @RequirePermissions(Permission.VOCABULARY_UPDATE)
   @ApiOperation({ summary: 'Update a vocabulary word' })
   @ApiParam({ name: 'id', description: 'The UUID of the word' })
   @ApiBody({ type: UpdateVocabularyWordDto })
   @ApiResponse({ status: 200, description: 'Word updated successfully.' })
-  @ApiResponse({ status: 403, description: 'Requires the ADMIN role.' })
   async updateWord(
     @Param('id', createUuidParamPipe('id')) id: string,
     @Body() dto: UpdateVocabularyWordDto,
@@ -150,12 +145,10 @@ export class VocabularyController {
   }
 
   @Delete(':id')
-  @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN)
+  @RequirePermissions(Permission.VOCABULARY_DELETE)
   @ApiOperation({ summary: 'Delete a vocabulary word' })
   @ApiParam({ name: 'id', description: 'The UUID of the word' })
   @ApiResponse({ status: 200, description: 'Word deleted successfully.' })
-  @ApiResponse({ status: 403, description: 'Requires the ADMIN role.' })
   async deleteWord(
     @Param('id', createUuidParamPipe('id')) id: string,
   ): Promise<void> {
@@ -183,6 +176,7 @@ export class VocabularyController {
   }
 
   @Get('folders')
+  @SignedIn()
   @ApiOperation({ summary: 'List folders' })
   @ApiResponse({ type: [FolderResponseDto], status: 200 })
   async listFolders(
@@ -194,6 +188,7 @@ export class VocabularyController {
   }
 
   @Get('folders/:id')
+  @SignedIn()
   @ApiOperation({ summary: 'Get folder summary (no flashcards)' })
   @ApiResponse({ type: FolderDetailResponseDto, status: 200 })
   async getFolderById(
@@ -206,6 +201,7 @@ export class VocabularyController {
   }
 
   @Get('folders/:id/topics')
+  @SignedIn()
   @ApiOperation({ summary: 'List topics in a folder with aggregate stats' })
   @ApiParam({ name: 'id', description: 'Folder UUID' })
   @ApiResponse({ type: [FolderTopicResponseDto], status: 200 })
@@ -220,6 +216,7 @@ export class VocabularyController {
   }
 
   @Get('topics')
+  @SignedIn()
   @ApiOperation({
     summary: 'List all topics across folders or search topics with pagination',
   })
@@ -239,6 +236,7 @@ export class VocabularyController {
   }
 
   @Get('folders/:id/words')
+  @SignedIn()
   @ApiOperation({ summary: 'List flashcards in a folder, filtered by topic' })
   @ApiParam({ name: 'id', description: 'Folder UUID' })
   @ApiResponse({ type: FolderFlashcardsResponseDto, status: 200 })
@@ -262,6 +260,7 @@ export class VocabularyController {
   }
 
   @Post('folders')
+  @SignedIn()
   @ApiOperation({
     summary: 'Create a flashcard folder',
     description:
@@ -290,6 +289,7 @@ export class VocabularyController {
   }
 
   @Put('folders/:id')
+  @SignedIn()
   @ApiOperation({ summary: 'Update a folder' })
   @ApiParam({ name: 'id', description: 'The UUID of the folder' })
   @ApiBody({ type: UpdateFolderDto })
@@ -314,6 +314,7 @@ export class VocabularyController {
   }
 
   @Delete('folders/:id')
+  @SignedIn()
   @ApiOperation({ summary: 'Delete a folder' })
   @ApiParam({ name: 'id', description: 'The UUID of the folder' })
   @ApiResponse({ status: 200, description: 'Folder deleted successfully.' })
@@ -327,6 +328,7 @@ export class VocabularyController {
   }
 
   @Post('flashcards')
+  @SignedIn()
   @ApiOperation({
     summary: 'Add a flashcard to a folder',
     description:
@@ -354,6 +356,7 @@ export class VocabularyController {
   }
 
   @Delete('flashcards/:id')
+  @SignedIn()
   @ApiOperation({ summary: 'Delete a flashcard' })
   @ApiParam({ name: 'id', description: 'The UUID of the flashcard' })
   @ApiResponse({ status: 200, description: 'Flashcard deleted successfully.' })
@@ -367,6 +370,7 @@ export class VocabularyController {
   }
 
   @Get('due')
+  @SignedIn()
   @ApiOperation({ summary: 'List due words for today' })
   @ApiResponse({ type: [DueWordResponseDto], status: 200 })
   async listDueWords(
@@ -386,6 +390,7 @@ export class VocabularyController {
   }
 
   @Get('overview')
+  @SignedIn()
   @ApiOperation({ summary: 'Get vocabulary overview statistics' })
   @ApiResponse({
     status: 200,
@@ -428,6 +433,7 @@ export class VocabularyController {
   }
 
   @Post('flashcards/review')
+  @SignedIn()
   @ApiOperation({
     summary: 'Submit a flashcard review (SM-2 spaced repetition)',
     description:
@@ -461,6 +467,7 @@ export class VocabularyController {
   }
 
   @Post('flashcards/review-batch')
+  @SignedIn()
   @ApiOperation({
     summary: 'Submit multiple flashcard reviews in a single batch',
     description:

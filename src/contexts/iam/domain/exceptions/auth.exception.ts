@@ -21,6 +21,11 @@ export const AuthEx = {
     message: 'Refresh token is missing',
     httpStatus: 401,
   },
+  AccountLocked: {
+    code: 'AUTH_ACCOUNT_LOCKED',
+    message: 'This account is locked',
+    httpStatus: 403,
+  },
   EmailSendFailed: {
     code: 'AUTH_EMAIL_SEND_FAILED',
     message: 'Could not send the login code. Please try again.',

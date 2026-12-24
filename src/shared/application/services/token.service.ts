@@ -13,8 +13,8 @@ export class TokenService {
     private readonly configService: ConfigService,
   ) {}
 
-  generateAccessToken(userId: string, role: string): string {
-    const payload = { sub: userId, role, type: TokenType.ACCESS };
+  generateAccessToken(userId: string): string {
+    const payload = { sub: userId, type: TokenType.ACCESS };
     return this.jwtService.sign(payload);
   }
 

@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
 import { SubmitDictationCommand } from '../../application/commands/submit-dictation.command';
@@ -49,6 +50,7 @@ export class MaterialController {
   }
 
   @Post('dictation')
+  @SignedIn()
   @ApiOperation({ summary: 'Submit a dictation answer' })
   @ApiBody({ type: SubmitDictationDto })
   @ApiResponse({ status: 201, type: DictationResultDto })

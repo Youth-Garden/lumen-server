@@ -1,5 +1,6 @@
 import { AuthProvider } from '../enums/auth-provider.enum';
-import { Role } from '../enums/role.enum';
+import { AppException } from '../../../../shared/domain/exceptions';
+import { AuthEx } from '../exceptions/auth.exception';
 import { AggregateRoot } from '@nestjs/cqrs';
 import { randomUUID } from 'crypto';
 
@@ -9,13 +10,14 @@ export class User extends AggregateRoot {
     private readonly _email: string,
     private readonly _authProvider: AuthProvider,
     private readonly _providerId: string | null,
-    private readonly _role: Role,
     private readonly _planId: string | null,
     private readonly _createdAt: Date,
     private readonly _updatedAt: Date,
     private _fullName: string | null = null,
     private _avatarUrl: string | null = null,
     private _phone: string | null = null,
+    private readonly _isLocked = false,
+    private readonly _isDeleted = false,
   ) {
     super();
   }
@@ -24,7 +26,6 @@ export class User extends AggregateRoot {
     email: string,
     authProvider: AuthProvider = AuthProvider.EMAIL,
     providerId: string | null = null,
-    role: Role = Role.USER,
     planId: string | null = null,
     fullName: string | null = null,
     avatarUrl: string | null = null,
@@ -34,7 +35,6 @@ export class User extends AggregateRoot {
       email,
       authProvider,
       providerId,
-      role,
       planId,
       new Date(),
       new Date(),
@@ -49,26 +49,28 @@ export class User extends AggregateRoot {
     email: string,
     authProvider: AuthProvider,
     providerId: string | null,
-    role: Role,
     planId: string | null,
     createdAt: Date,
     updatedAt: Date,
     fullName: string | null,
     avatarUrl: string | null,
     phone: string | null,
+    isLocked: boolean,
+    isDeleted: boolean,
   ): User {
     return new User(
       id,
       email,
       authProvider,
       providerId,
-      role,
       planId,
       createdAt,
       updatedAt,
       fullName,
       avatarUrl,
       phone,
+      isLocked,
+      isDeleted,
     );
   }
 
@@ -83,9 +85,6 @@ export class User extends AggregateRoot {
   }
   get providerId(): string | null {
     return this._providerId;
-  }
-  get role(): Role {
-    return this._role;
   }
   get planId(): string | null {
     return this._planId;
@@ -104,6 +103,17 @@ export class User extends AggregateRoot {
   }
   get phone(): string | null {
     return this._phone;
+  }
+  get isLocked(): boolean {
+    return this._isLocked;
+  }
+  get isDeleted(): boolean {
+    return this._isDeleted;
+  }
+
+  assertCanSignIn(): void {
+    if (this._isDeleted) throw new AppException(AuthEx.InvalidCredentials);
+    if (this._isLocked) throw new AppException(AuthEx.AccountLocked);
   }
 
   updateProfile(

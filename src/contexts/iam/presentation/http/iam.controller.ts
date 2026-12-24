@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Put, Req } from '@nestjs/common';
+import { Body, Controller, Get, Header, Post, Put, Req } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
@@ -6,6 +6,7 @@ import type { FastifyRequest } from 'fastify';
 import { TypedConfigService } from '../../../../shared/infrastructure/config/typed-config.service';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
+import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { RefreshToken } from '../../../../shared/presentation/decorators/refresh-token.decorator';
 import { GoogleLoginCommand } from '../../application/commands/google-login.command';
 import { LogoutCommand } from '../../application/commands/logout.command';
@@ -20,11 +21,13 @@ import {
 import { GoogleLoginDto } from '../../application/dtos/google-login.dto';
 import { UpdateProfileDto } from '../../application/dtos/update-profile.dto';
 import { GetMeQuery } from '../../application/queries/get-me.query';
+import { GetMyAccessQuery } from '../../application/queries/get-my-access.query';
 import { ListSessionsQuery } from '../../application/queries/list-sessions.query';
 import {
   AuthTokensResponseDto,
   GoogleLoginResponseDto,
 } from '../../application/responses/auth-tokens.response.dto';
+import { MyAccessResponseDto } from '../../application/responses/my-access.response.dto';
 import { SessionResponseDto } from '../../application/responses/session.response.dto';
 import { UserResponseDto } from '../../application/responses/user.response.dto';
 
@@ -69,6 +72,7 @@ export class IamController {
     type: AuthTokensResponseDto,
   })
   @ApiResponse({ status: 401, description: 'Invalid email or OTP.' })
+  @ApiResponse({ status: 403, description: 'The account is locked.' })
   async login(
     @Body() dto: VerifyEmailOtpDto,
     @Req() req: FastifyRequest,
@@ -138,6 +142,7 @@ export class IamController {
   }
 
   @Get('me')
+  @SignedIn()
   @ApiOperation({
     summary: 'Get current logged-in user',
     description:
@@ -159,6 +164,19 @@ export class IamController {
     return result;
   }
 
+  @Get('me/access')
+  @SignedIn()
+  @Header('Cache-Control', 'no-store')
+  @ApiOperation({ summary: 'Get the roles and permissions of the caller' })
+  @ApiResponse({ status: 200, type: MyAccessResponseDto })
+  async getMyAccess(
+    @CurrentUser() userId: string,
+  ): Promise<MyAccessResponseDto> {
+    return this.queryBus.execute<GetMyAccessQuery, MyAccessResponseDto>(
+      new GetMyAccessQuery(userId),
+    );
+  }
+
   @Public()
   @Post('logout')
   @ApiOperation({
@@ -178,6 +196,7 @@ export class IamController {
   }
 
   @Get('sessions')
+  @SignedIn()
   @ApiOperation({
     summary: 'List active sessions',
     description: 'Get all active sessions for the current logged-in user.',
@@ -199,6 +218,7 @@ export class IamController {
   }
 
   @Put('profile')
+  @SignedIn()
   @ApiOperation({
     summary: 'Update user profile',
     description: 'Update the profile details of the current logged-in user.',

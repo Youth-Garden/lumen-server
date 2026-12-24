@@ -1,0 +1,143 @@
+import { RequestMethod, Type } from '@nestjs/common';
+import {
+  METHOD_METADATA,
+  MODULE_METADATA,
+  PATH_METADATA,
+} from '@nestjs/common/constants';
+import { IS_PUBLIC_KEY } from '../shared/presentation/decorators/public.decorator';
+import { REQUIRED_PERMISSIONS_KEY } from '../shared/presentation/decorators/require-permissions.decorator';
+import { IS_SIGNED_IN_KEY } from '../shared/presentation/decorators/signed-in.decorator';
+
+const PUBLIC = 'Public';
+const SIGNED_IN = 'SignedIn';
+const WORDS = '/vocabulary/words';
+
+/** Access table of docs/plans/lumen-complete/spec-rbac.md. */
+const EXPECTED_ACCESS: Record<string, string> = {
+  'GET /': PUBLIC,
+  'POST /iam/email-otp/send': PUBLIC,
+  'POST /iam/login': PUBLIC,
+  'POST /iam/google-login': PUBLIC,
+  'POST /iam/refresh': PUBLIC,
+  'POST /iam/logout': PUBLIC,
+  'GET /iam/me': SIGNED_IN,
+  'GET /iam/me/access': SIGNED_IN,
+  'GET /iam/sessions': SIGNED_IN,
+  'PUT /iam/profile': SIGNED_IN,
+  [`GET ${WORDS}`]: PUBLIC,
+  [`GET ${WORDS}/:id`]: PUBLIC,
+  [`POST ${WORDS}`]: 'vocabulary.create',
+  [`PUT ${WORDS}/:id`]: 'vocabulary.update',
+  [`DELETE ${WORDS}/:id`]: 'vocabulary.delete',
+  [`GET ${WORDS}/folders`]: SIGNED_IN,
+  [`GET ${WORDS}/folders/:id`]: SIGNED_IN,
+  [`GET ${WORDS}/folders/:id/topics`]: SIGNED_IN,
+  [`GET ${WORDS}/folders/:id/words`]: SIGNED_IN,
+  [`GET ${WORDS}/topics`]: SIGNED_IN,
+  [`POST ${WORDS}/folders`]: SIGNED_IN,
+  [`PUT ${WORDS}/folders/:id`]: SIGNED_IN,
+  [`DELETE ${WORDS}/folders/:id`]: SIGNED_IN,
+  [`POST ${WORDS}/flashcards`]: SIGNED_IN,
+  [`DELETE ${WORDS}/flashcards/:id`]: SIGNED_IN,
+  [`GET ${WORDS}/due`]: SIGNED_IN,
+  [`GET ${WORDS}/overview`]: SIGNED_IN,
+  [`POST ${WORDS}/flashcards/review`]: SIGNED_IN,
+  [`POST ${WORDS}/flashcards/review-batch`]: SIGNED_IN,
+  'GET /progress/dashboard': SIGNED_IN,
+  'GET /progress/leaderboard': SIGNED_IN,
+  'GET /progress/badges': SIGNED_IN,
+  'GET /progress/heatmap': SIGNED_IN,
+  'GET /progress/activities': SIGNED_IN,
+  'PUT /progress/settings': SIGNED_IN,
+  'POST /progress/streak-freeze': SIGNED_IN,
+  'GET /materials': PUBLIC,
+  'GET /materials/:id': PUBLIC,
+  'POST /materials/dictation': SIGNED_IN,
+  'GET /notifications': SIGNED_IN,
+  'PATCH /notifications/:id/read': SIGNED_IN,
+  'PATCH /notifications/read-all': SIGNED_IN,
+  'POST /notifications/debug': 'notification.send',
+};
+
+const REQUIRED_ENV = {
+  NODE_ENV: 'test',
+  COOKIE_SECRET: 'x',
+  FRONTEND_URL: 'http://localhost:3000',
+  JWT_SECRET: 'x'.repeat(32),
+  JWT_REFRESH_SECRET: 'y'.repeat(32),
+  DATABASE_URL: 'postgresql://localhost/none',
+  GOOGLE_CLIENT_ID: 'x',
+  UPSTASH_REDIS_URL: 'redis://localhost',
+  RESEND_API_KEY: 'x',
+  R2_ACCESS_KEY: 'x',
+  R2_SECRET_KEY: 'x',
+  R2_BUCKET_NAME: 'x',
+  R2_ENDPOINT: 'http://localhost',
+  R2_PUBLIC_URL: 'http://localhost',
+};
+
+type ModuleRef = Type | { module: Type; imports?: ModuleRef[] };
+
+async function findControllers(
+  ref: ModuleRef | Promise<ModuleRef>,
+  seen: Set<unknown>,
+): Promise<Type[]> {
+  const resolved = await ref;
+  if (seen.has(resolved)) return [];
+  seen.add(resolved);
+
+  const module = 'module' in resolved ? resolved.module : resolved;
+  const read = <T>(key: string) =>
+    (Reflect.getMetadata(key, module) as T[] | undefined) ?? [];
+  const imports = [
+    ...read<ModuleRef>(MODULE_METADATA.IMPORTS),
+    ...('module' in resolved ? (resolved.imports ?? []) : []),
+  ];
+  const nested = await Promise.all(
+    imports.map((item) => findControllers(item, seen)),
+  );
+  return [...read<Type>(MODULE_METADATA.CONTROLLERS), ...nested.flat()];
+}
+
+function readRoutes(controller: Type): [string, string][] {
+  const prefix = Reflect.getMetadata(PATH_METADATA, controller) as string;
+  const prototype = controller.prototype as Record<string, unknown>;
+
+  return Object.getOwnPropertyNames(prototype)
+    .map((name) => prototype[name] as object)
+    .filter((handler) => Reflect.hasMetadata(METHOD_METADATA, handler))
+    .map((handler) => {
+      const read = <T>(key: string) => Reflect.getMetadata(key, handler) as T;
+      const path = [prefix, read<string>(PATH_METADATA)]
+        .map((part) => part.replace(/^\/|\/$/g, ''))
+        .filter(Boolean)
+        .join('/');
+      const declarations = [
+        read(IS_PUBLIC_KEY) ? PUBLIC : null,
+        read(IS_SIGNED_IN_KEY) ? SIGNED_IN : null,
+        read<string[] | undefined>(REQUIRED_PERMISSIONS_KEY)?.join(', '),
+      ].filter(Boolean);
+      const method = RequestMethod[read<RequestMethod>(METHOD_METADATA)];
+      return [`${method} /${path}`, declarations.join(' + ') || 'NONE'];
+    });
+}
+
+describe('Access declarations', () => {
+  const originalEnv = { ...process.env };
+
+  afterAll(() => {
+    process.env = originalEnv;
+  });
+
+  it('should give every endpoint exactly the access in the spec', async () => {
+    Object.assign(process.env, REQUIRED_ENV);
+    const { AppModule } =
+      jest.requireActual<typeof import('../app.module')>('../app.module');
+
+    const controllers = await findControllers(AppModule, new Set());
+    const routes = [...new Set(controllers)].flatMap(readRoutes);
+
+    expect(Object.fromEntries(routes)).toEqual(EXPECTED_ACCESS);
+    expect(routes).toHaveLength(Object.keys(EXPECTED_ACCESS).length);
+  });
+});

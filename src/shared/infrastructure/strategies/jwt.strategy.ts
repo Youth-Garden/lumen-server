@@ -1,7 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
+import { ACCOUNT_ACCESS_REPOSITORY } from '../../application/ports/account-access.repository';
+import type { IAccountAccessRepository } from '../../application/ports/account-access.repository';
 import { TokenType } from '../../constants/enums';
 import { AppException, CommonEx } from '../../domain/exceptions';
 import type { TokenPayload } from '../../domain/interfaces';
@@ -9,7 +11,11 @@ import { RequestUser } from '../../types/fastify';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private readonly configService: ConfigService) {
+  constructor(
+    configService: ConfigService,
+    @Inject(ACCOUNT_ACCESS_REPOSITORY)
+    private readonly accountAccessRepository: IAccountAccessRepository,
+  ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
@@ -17,10 +23,17 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  validate(payload: TokenPayload & { role: string }): RequestUser {
+  async validate(payload: TokenPayload): Promise<RequestUser> {
     if (!payload.sub || payload.type !== TokenType.ACCESS) {
       throw new AppException(CommonEx.Unauthorized);
     }
-    return { userId: payload.sub, role: payload.role };
+    const access = await this.accountAccessRepository.findActive(payload.sub);
+    if (!access) throw new AppException(CommonEx.Unauthorized);
+
+    return {
+      userId: payload.sub,
+      isAdmin: access.isAdmin,
+      permissions: access.permissions,
+    };
   }
 }

@@ -61,10 +61,28 @@ describe('RefreshTokenHandler', () => {
     expect(mockUserRepo.revokeSession).toHaveBeenCalledWith('expired-token');
   });
 
+  it.each([{ isLocked: true }, { isDeleted: true }])(
+    'should refuse to refresh and keep the session when the account is %p',
+    async (state) => {
+      mockUserRepo.findSessionByRefreshToken.mockResolvedValue({
+        userId: 'user-1',
+        expiresAt: new Date(Date.now() + 100000),
+      });
+      mockUserRepo.findById.mockResolvedValue({ id: 'user-1', ...state });
+
+      await expect(
+        handler.execute({ refreshToken: 'valid-token' }),
+      ).rejects.toMatchObject({
+        code: 'AUTH_INVALID_CREDENTIALS',
+        httpStatus: 401,
+      });
+      expect(mockUserRepo.createSession).not.toHaveBeenCalled();
+    },
+  );
+
   it('should rotate refresh token and return new tokens and user', async () => {
     const validSession = {
       userId: 'user-1',
-      role: 'USER',
       expiresAt: new Date(Date.now() + 100000),
     };
     const mockUser = { id: 'user-1', email: 'test@example.com' };

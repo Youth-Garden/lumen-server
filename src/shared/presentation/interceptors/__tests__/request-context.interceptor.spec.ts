@@ -19,7 +19,9 @@ class HeaderUserGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<FastifyRequest>();
     const userId = request.headers['x-user'];
-    if (typeof userId === 'string') request.user = { userId, role: 'USER' };
+    if (typeof userId === 'string') {
+      request.user = { userId, isAdmin: false, permissions: [] };
+    }
     return true;
   }
 }

@@ -8,7 +8,6 @@ import {
 import { AppException } from '../../../../shared/domain/exceptions';
 import { StorageService } from '../../../../shared/infrastructure/storage/storage.service';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
-import { Role } from '../../domain/enums/role.enum';
 import { AuthEx } from '../../domain/exceptions/auth.exception';
 import type { IUserRepository } from '../../domain/repositories/user.repository.interface';
 import { USER_REPOSITORY } from '../../domain/repositories/user.repository.interface';
@@ -95,18 +94,15 @@ export class GoogleLoginHandler implements ICommandHandler<
         email,
         AuthProvider.GOOGLE,
         payload.sub,
-        Role.USER,
         null,
         googleName,
         storedAvatarUrl,
       );
       user = await this.userRepository.save(newUser);
     }
+    user.assertCanSignIn();
 
-    const accessToken = this.tokenService.generateAccessToken(
-      user.id,
-      user.role,
-    );
+    const accessToken = this.tokenService.generateAccessToken(user.id);
     const refreshToken = this.tokenService.generateRefreshToken(user.id);
 
     const expiresAt = this.tokenService.getRefreshTokenExpiresAt();

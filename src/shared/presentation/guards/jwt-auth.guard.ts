@@ -1,6 +1,7 @@
 import { Injectable, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { AuthGuard } from '@nestjs/passport';
+import type { RequestUser } from '../../types/fastify';
 import { AppException, CommonEx } from '../../domain/exceptions';
 
 @Injectable()
@@ -20,9 +21,9 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     return super.canActivate(context);
   }
 
-  handleRequest<TUser = { userId: string; role: string }>(
+  handleRequest<TUser = RequestUser>(
     err: Error | null,
-    user: { userId: string; role: string } | false,
+    user: RequestUser | false,
   ): TUser {
     if (err || !user) {
       if (err instanceof Error) {

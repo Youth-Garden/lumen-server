@@ -1,4 +1,5 @@
 import { CanActivate, ExecutionContext } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import {
   FastifyAdapter,
@@ -6,18 +7,28 @@ import {
 } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
 import type { FastifyRequest } from 'fastify';
+import { Permission } from '../../../../../shared/constants/enums';
 import { ExceptionsFilter } from '../../../../../shared/presentation/filters/exception.filter';
+import { PermissionsGuard } from '../../../../../shared/presentation/guards/permissions.guard';
 import { createValidationPipe } from '../../../../../shared/presentation/pipes/validation.pipe';
-import { Role } from '../../../../iam/domain/enums/role.enum';
 import { VocabularyController } from '../vocabulary.controller';
 
 const ID = '123e4567-e89b-42d3-a456-426614174000';
 const WORDS = '/vocabulary/words';
+const WORD_PERMISSIONS = [
+  Permission.VOCABULARY_CREATE,
+  Permission.VOCABULARY_UPDATE,
+  Permission.VOCABULARY_DELETE,
+];
 
 class HeaderAuthGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<FastifyRequest>();
-    request.user = { userId: 'user-1', role: String(request.headers.role) };
+    request.user = {
+      userId: 'user-1',
+      isAdmin: false,
+      permissions: request.headers.staff === 'true' ? WORD_PERMISSIONS : [],
+    };
     return true;
   }
 }
@@ -38,7 +49,10 @@ describe('VocabularyController', () => {
     app = module.createNestApplication<NestFastifyApplication>(
       new FastifyAdapter(),
     );
-    app.useGlobalGuards(new HeaderAuthGuard());
+    app.useGlobalGuards(
+      new HeaderAuthGuard(),
+      new PermissionsGuard(new Reflector()),
+    );
     app.useGlobalPipes(createValidationPipe());
     app.useGlobalFilters(new ExceptionsFilter());
     await app.init();
@@ -68,11 +82,11 @@ describe('VocabularyController', () => {
   ];
 
   it.each(wordRequests)(
-    'should reject $method word when role is USER',
+    'should reject $method word without the permission',
     async (request) => {
       const response = await app.inject({
         ...request,
-        headers: { role: Role.USER },
+        headers: { staff: 'false' },
       });
 
       expect(response.statusCode).toBe(403);
@@ -82,11 +96,11 @@ describe('VocabularyController', () => {
   );
 
   it.each(wordRequests)(
-    'should run $method word when role is ADMIN',
+    'should run $method word with the permission',
     async (request) => {
       const response = await app.inject({
         ...request,
-        headers: { role: Role.ADMIN },
+        headers: { staff: 'true' },
       });
 
       expect(response.statusCode).toBeLessThan(300);
@@ -97,7 +111,7 @@ describe('VocabularyController', () => {
   it.each(wordRequests.slice(0, 2))(
     'should pass US and UK pronunciation on $method',
     async (request) => {
-      await app.inject({ ...request, headers: { role: Role.ADMIN } });
+      await app.inject({ ...request, headers: { staff: 'true' } });
 
       expect(commandBus.execute).toHaveBeenCalledWith(
         expect.objectContaining(pronunciation),
@@ -110,7 +124,7 @@ describe('VocabularyController', () => {
       app.inject({
         ...request,
         payload: { ...request.payload, term },
-        headers: { role: Role.ADMIN },
+        headers: { staff: 'true' },
       });
 
     it.each(['', '   ', '\t\n', 'a'.repeat(101), 5, null])(
@@ -158,7 +172,7 @@ describe('VocabularyController', () => {
         method,
         url,
         payload: method === 'PUT' ? {} : undefined,
-        headers: { role: Role.ADMIN },
+        headers: { staff: 'true' },
       });
 
       expect(response.statusCode).toBe(400);
@@ -191,7 +205,7 @@ describe('VocabularyController', () => {
         method: 'POST',
         url: `${WORDS}/flashcards/review-batch`,
         payload: { reviews },
-        headers: { role: Role.USER },
+        headers: { staff: 'false' },
       });
 
       expect(response.statusCode).toBe(400);
@@ -223,7 +237,7 @@ describe('VocabularyController', () => {
         path === '' || path.startsWith('?')
           ? `${WORDS}${path}`
           : `${WORDS}/${path}`,
-      headers: { role: Role.USER },
+      headers: { staff: 'false' },
     });
 
     expect(response.statusCode).toBe(status);
@@ -236,7 +250,7 @@ describe('VocabularyController', () => {
 
   describe.each(folderRequests)('$method folder', (request) => {
     const send = (payload: object) =>
-      app.inject({ ...request, payload, headers: { role: Role.USER } });
+      app.inject({ ...request, payload, headers: { staff: 'false' } });
 
     it.each([
       ['name', { name: '' }],
@@ -298,7 +312,7 @@ describe('VocabularyController', () => {
       method: 'PUT',
       url: `${WORDS}/folders/${ID}`,
       payload: {},
-      headers: { role: Role.USER },
+      headers: { staff: 'false' },
     });
 
     expect(response.statusCode).toBe(200);
@@ -312,7 +326,7 @@ describe('VocabularyController', () => {
       method: 'POST',
       url: `${WORDS}/flashcards`,
       payload: { folderId: ID, wordId: ID },
-      headers: { role: Role.USER },
+      headers: { staff: 'false' },
     });
 
     expect(commandBus.execute).toHaveBeenCalledWith(

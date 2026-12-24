@@ -9,6 +9,7 @@ import {
 } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
 import { AuthEx } from '../../../../contexts/iam/domain/exceptions/auth.exception';
+import { ACCOUNT_ACCESS_REPOSITORY } from '../../../application/ports/account-access.repository';
 import { TokenType } from '../../../constants/enums';
 import { CurrentUser } from '../../../presentation/decorators/current-user.decorator';
 import { Public } from '../../../presentation/decorators/public.decorator';
@@ -43,15 +44,20 @@ class ProbeController {
 
 describe('JWT authentication', () => {
   let app: NestFastifyApplication;
+  const findActive = jest.fn();
   const jwt = new JwtService({ secret: SECRET });
   const bearerFor = (sub: string) =>
-    `Bearer ${jwt.sign({ sub, role: 'USER', type: TokenType.ACCESS })}`;
+    `Bearer ${jwt.sign({ sub, type: TokenType.ACCESS })}`;
 
   beforeAll(async () => {
     const module = await Test.createTestingModule({
       controllers: [ProbeController],
       providers: [
         JwtStrategy,
+        {
+          provide: ACCOUNT_ACCESS_REPOSITORY,
+          useValue: { findActive },
+        },
         { provide: ConfigService, useValue: { getOrThrow: () => SECRET } },
         { provide: APP_GUARD, useClass: JwtAuthGuard },
       ],
@@ -65,7 +71,43 @@ describe('JWT authentication', () => {
     await app.init();
   });
 
+  beforeEach(() => {
+    findActive
+      .mockReset()
+      .mockResolvedValue({ isAdmin: false, roles: [], permissions: [] });
+  });
+
   afterAll(() => app.close());
+
+  it('should return 401 when the account is locked, deleted or gone', async () => {
+    findActive.mockResolvedValue(null);
+
+    const response = await app.inject({
+      method: 'GET',
+      url: '/me',
+      headers: { authorization: bearerFor('user-a') },
+    });
+
+    expect(response.statusCode).toBe(401);
+    expect(response.json()).toMatchObject({ code: 'UNAUTHORIZED' });
+  });
+
+  it('should ignore the role in tokens signed by the old version', async () => {
+    const token = jwt.sign({
+      sub: 'user-a',
+      role: 'ADMIN',
+      type: TokenType.ACCESS,
+    });
+
+    const response = await app.inject({
+      method: 'GET',
+      url: '/me',
+      headers: { authorization: `Bearer ${token}` },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(findActive).toHaveBeenCalledWith('user-a');
+  });
 
   describe('access token', () => {
     it.each([
@@ -77,7 +119,6 @@ describe('JWT authentication', () => {
         () => ({
           jwta: jwt.sign({
             sub: 'user-b',
-            role: 'ADMIN',
             type: TokenType.ACCESS,
           }),
         }),
@@ -107,7 +148,6 @@ describe('JWT authentication', () => {
           cookies: {
             jwta: jwt.sign({
               sub: 'user-a',
-              role: 'USER',
               type: TokenType.ACCESS,
             }),
           },
@@ -127,7 +167,7 @@ describe('JWT authentication', () => {
   ])(
     'should return 401 when the Bearer token is %s',
     async (_label, claims) => {
-      const token = jwt.sign({ sub: 'user-a', role: 'USER', ...claims });
+      const token = jwt.sign({ sub: 'user-a', ...claims });
 
       const response = await app.inject({
         method: 'GET',

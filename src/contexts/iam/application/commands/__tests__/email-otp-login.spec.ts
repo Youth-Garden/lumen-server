@@ -1,8 +1,5 @@
 import RedisMock from 'ioredis-mock';
-import {
-  HashingService,
-  TokenService,
-} from '../../../../../shared/application/services';
+import { TokenService } from '../../../../../shared/application/services';
 import { AppException } from '../../../../../shared/domain/exceptions';
 import { RedisService } from '../../../../../shared/infrastructure/redis/redis.service';
 import { User } from '../../../domain/entities/user.entity';

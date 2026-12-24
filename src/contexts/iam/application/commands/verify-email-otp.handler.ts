@@ -10,7 +10,6 @@ import {
   HashingService,
 } from '../../../../shared/application/services';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
-import { Role } from '../../domain/enums/role.enum';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { AuthEx } from '../../domain/exceptions/auth.exception';
 import { User } from '../../domain/entities/user.entity';
@@ -51,14 +50,12 @@ export class VerifyEmailOtpHandler implements ICommandHandler<
     let user = await this.userRepository.findByEmail(email);
     if (!user) {
       user = await this.userRepository.save(
-        User.create(email, AuthProvider.EMAIL, null, Role.USER, null),
+        User.create(email, AuthProvider.EMAIL),
       );
     }
+    user.assertCanSignIn();
 
-    const accessToken = this.tokenService.generateAccessToken(
-      user.id,
-      user.role,
-    );
+    const accessToken = this.tokenService.generateAccessToken(user.id);
     const refreshToken = this.tokenService.generateRefreshToken(user.id);
 
     // Expires in 7 days

@@ -22,6 +22,12 @@ import {
 } from '../../shared/application/services';
 import { JwtStrategy } from '../../shared/infrastructure/strategies/jwt.strategy';
 import { UserEntity } from './infrastructure/entities/user.entity';
+import { AuditLogEntity } from './infrastructure/entities/audit-log.entity';
+import { RoleEntity } from './infrastructure/entities/role.entity';
+import { UserRoleEntity } from './infrastructure/entities/user-role.entity';
+import { AccountAccessRepository } from './infrastructure/repositories/account-access.repository';
+import { ACCOUNT_ACCESS_REPOSITORY } from '../../shared/application/ports/account-access.repository';
+import { GetMyAccessHandler } from './application/queries/get-my-access.handler';
 import { SessionEntity } from './infrastructure/entities/session.entity';
 import { ConfigService } from '@nestjs/config';
 import { IamEmailService } from './application/services/iam-email.service';
@@ -34,7 +40,13 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
   imports: [
     CommonModule,
     StorageModule,
-    TypeOrmModule.forFeature([UserEntity, SessionEntity]),
+    TypeOrmModule.forFeature([
+      UserEntity,
+      SessionEntity,
+      RoleEntity,
+      UserRoleEntity,
+      AuditLogEntity,
+    ]),
     CqrsModule,
     JwtModule.registerAsync({
       inject: [ConfigService],
@@ -55,6 +67,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     GoogleLoginHandler,
     LogoutHandler,
     GetMeHandler,
+    GetMyAccessHandler,
     ListSessionsHandler,
     UpdateProfileHandler,
     HashingService,
@@ -65,6 +78,10 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     {
       provide: USER_REPOSITORY,
       useClass: UserRepository,
+    },
+    {
+      provide: ACCOUNT_ACCESS_REPOSITORY,
+      useClass: AccountAccessRepository,
     },
     {
       provide: OTP_REPOSITORY,

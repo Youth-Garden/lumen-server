@@ -1,4 +1,6 @@
 import { DataSource } from 'typeorm';
+import { RoleEntity } from '../../contexts/iam/infrastructure/entities/role.entity';
+import { UserRoleEntity } from '../../contexts/iam/infrastructure/entities/user-role.entity';
 import { UserEntity } from '../../contexts/iam/infrastructure/entities/user.entity';
 import { MaterialEntity } from '../../contexts/material/infrastructure/entities/material.entity';
 import { TranscriptEntity } from '../../contexts/material/infrastructure/entities/transcript.entity';
@@ -23,6 +25,8 @@ export function createSeedDataSource(target: SeedTarget): DataSource {
     synchronize: false,
     entities: [
       UserEntity,
+      RoleEntity,
+      UserRoleEntity,
       MaterialEntity,
       TranscriptEntity,
       ActivityEntity,
