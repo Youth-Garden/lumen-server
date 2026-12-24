@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { DataSource, EntityManager } from 'typeorm';
 import { TranslationStatus } from '../../src/shared/constants/enums';
+import { SeedExclusionKind } from '../../src/contexts/vocabulary/infrastructure/entities/seed-exclusion.entity';
 import {
   type DatasetSense,
   type DatasetWord,
@@ -34,6 +35,7 @@ const CONTENT_TABLES = [
   'vocab_topics',
   'vocab_flashcards',
   'vocab_seed_versions',
+  'vocab_seed_exclusions',
 ];
 
 function createSense(
@@ -138,9 +140,15 @@ describe('Vocabulary seed on Postgres', () => {
     );
     return id;
   };
+  const exclude = (kind: SeedExclusionKind, key: string) =>
+    query('INSERT INTO vocab_seed_exclusions (kind, key) VALUES ($1, $2)', [
+      kind,
+      key,
+    ]);
   const findWord = async (term: string) => {
     const [word] = await query<{
       id: string;
+      version: number;
       cefrLevel: string | null;
       phoneticUs: string | null;
       sources: Record<string, unknown> | null;
@@ -153,6 +161,7 @@ describe('Vocabulary seed on Postgres', () => {
       wordId: string;
       definition: { en: string; vi: string };
       translationStatus: string;
+      reviewReason: string | null;
       pronunciation: { phoneticUs: string | null } | null;
     }>('SELECT * FROM vocab_definitions WHERE "sourceRef" = $1', [ref]);
     return definition;
@@ -340,6 +349,102 @@ describe('Vocabulary seed on Postgres', () => {
       expect((await findDefinition('record-2')).definition.vi).toBe(
         'nghĩa mới 2',
       );
+    });
+
+    it('should send a rejected translation back to review only when the text is new', async () => {
+      const reject = `"translationStatus" = 'AI_REJECTED', "reviewReason" = 'WRONG_MEANING'`;
+      await query(`UPDATE vocab_definitions SET ${reject}`);
+      await query(`UPDATE vocab_examples SET ${reject}`);
+
+      await load(newer);
+
+      expect(await findDefinition('record-1')).toMatchObject({
+        definition: { vi: 'nghĩa mới' },
+        translationStatus: TranslationStatus.AI_UNREVIEWED,
+        reviewReason: null,
+      });
+      expect(await findDefinition('cafe-1')).toMatchObject({
+        translationStatus: TranslationStatus.AI_REJECTED,
+        reviewReason: 'WRONG_MEANING',
+      });
+      expect(
+        await query(
+          'SELECT DISTINCT "translationStatus" AS status FROM vocab_examples',
+        ),
+      ).toEqual([{ status: TranslationStatus.AI_REJECTED }]);
+    });
+
+    it('should raise the version only of the words it changes', async () => {
+      await load(newer);
+
+      expect((await findWord('record')).version).toBe(2);
+      expect((await findWord('café')).version).toBe(1);
+    });
+
+    it('should not bring back a deleted word when it is excluded', async () => {
+      await query(`DELETE FROM vocab_words WHERE term = 'record'`);
+      await exclude(SeedExclusionKind.WORD, 'record');
+
+      await load(newer);
+
+      expect(await findWord('record')).toBeUndefined();
+      expect(await query('SELECT id FROM vocab_flashcards')).toHaveLength(1);
+    });
+
+    it('should not bring back a deleted card when it is excluded', async () => {
+      await query('DELETE FROM vocab_flashcards WHERE "wordId" = $1', [
+        (await findWord('café')).id,
+      ]);
+      await exclude(SeedExclusionKind.CARD, `${FOLDER}:café`);
+
+      await load(newer);
+
+      expect(await query('SELECT id FROM vocab_flashcards')).toHaveLength(1);
+    });
+
+    it('should keep the cards of a deleted topic without a topic', async () => {
+      const [topic] = await query<{ id: string }>(
+        'SELECT id FROM vocab_topics',
+      );
+      await query('DELETE FROM vocab_topics');
+      await exclude(SeedExclusionKind.TOPIC, topic.id);
+
+      await load(newer);
+
+      expect(await query('SELECT id FROM vocab_topics')).toEqual([]);
+      expect(await query('SELECT "topicId" FROM vocab_flashcards')).toEqual([
+        { topicId: null },
+        { topicId: null },
+      ]);
+    });
+
+    it('should not bring back a deleted folder when it is excluded', async () => {
+      await query('DELETE FROM vocab_folders');
+      await exclude(SeedExclusionKind.FOLDER, FOLDER);
+
+      await load(newer);
+
+      expect(await query('SELECT id FROM vocab_folders')).toEqual([]);
+      expect(await findWord('record')).toBeDefined();
+    });
+
+    it('should add no content when an admin deleted some of the word', async () => {
+      await query(
+        `DELETE FROM vocab_definitions WHERE "sourceRef" = 'record-2'`,
+      );
+      await query('DELETE FROM vocab_examples');
+      await exclude(SeedExclusionKind.CONTENT, 'record');
+
+      await load(newer);
+
+      expect(await findDefinition('record-2')).toBeUndefined();
+      const { id, definition } = await findDefinition('record-1');
+      expect(definition.vi).toBe('nghĩa mới');
+      expect(
+        await query('SELECT id FROM vocab_examples WHERE "definitionId" = $1', [
+          id,
+        ]),
+      ).toEqual([]);
     });
 
     it('should not bring back a pronunciation when it was removed', async () => {

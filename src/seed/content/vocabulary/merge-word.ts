@@ -34,13 +34,21 @@ export type DefinitionFields = Pick<
   | 'sourceRef'
   | 'translationSource'
   | 'translationStatus'
+  | 'reviewReason'
   | 'pronunciation'
 >;
 
 export type ExampleFields = Pick<
   ExampleEntity,
-  'sentence' | 'source' | 'sourceRef' | 'attribution' | 'translationStatus'
+  | 'sentence'
+  | 'source'
+  | 'sourceRef'
+  | 'attribution'
+  | 'translationStatus'
+  | 'reviewReason'
 >;
+
+type ReviewedItem = Pick<DefinitionEntity, 'translationStatus'>;
 
 const PRONUNCIATION_FIELDS = [
   'phoneticUs',
@@ -113,6 +121,7 @@ export function mergeDefinition(
     sourceRef: sense.ref,
     translationSource: sense.translationSource,
     translationStatus: sense.translationStatus,
+    reviewReason: null,
     pronunciation: definition
       ? mergePronunciation(definition.pronunciation, sense.pronunciation)
       : sense.pronunciation && { ...NO_AUDIO, ...sense.pronunciation },
@@ -147,11 +156,23 @@ export function toExampleFields(example: DatasetExample): ExampleFields {
     sourceRef: example.ref,
     attribution: example.attribution,
     translationStatus: example.translationStatus,
+    reviewReason: null,
   };
 }
 
-export function isReviewed(item: {
-  translationStatus: TranslationStatus | null;
-}): boolean {
+export function isReviewed(item: ReviewedItem): boolean {
   return item.translationStatus === TranslationStatus.HUMAN_REVIEWED;
+}
+
+// A rejected translation stays rejected until the data set has another one.
+export function isSettled(
+  item: ReviewedItem,
+  translation: string | undefined,
+  meaning: string | undefined,
+): boolean {
+  return (
+    isReviewed(item) ||
+    (item.translationStatus === TranslationStatus.AI_REJECTED &&
+      translation === meaning)
+  );
 }

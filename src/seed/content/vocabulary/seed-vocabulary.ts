@@ -9,6 +9,7 @@ import { DefinitionEntity } from '../../../contexts/vocabulary/infrastructure/en
 import { ExampleEntity } from '../../../contexts/vocabulary/infrastructure/entities/example.entity';
 import { FlashcardEntity } from '../../../contexts/vocabulary/infrastructure/entities/flashcard.entity';
 import { FolderEntity } from '../../../contexts/vocabulary/infrastructure/entities/folder.entity';
+import { SeedExclusionEntity } from '../../../contexts/vocabulary/infrastructure/entities/seed-exclusion.entity';
 import { SeedVersionEntity } from '../../../contexts/vocabulary/infrastructure/entities/seed-version.entity';
 import { TopicEntity } from '../../../contexts/vocabulary/infrastructure/entities/topic.entity';
 import { WordRelationEntity } from '../../../contexts/vocabulary/infrastructure/entities/word-relation.entity';
@@ -23,6 +24,7 @@ import {
 } from './plan-folders';
 import { planWords, WordPlan } from './plan-words';
 import type { RowChanges } from './row-changes';
+import { SeedExclusions } from './seed-exclusions';
 import { folderSeedId } from './stable-id';
 
 const SEED_NAME = 'Lumen vocabulary';
@@ -38,11 +40,15 @@ export async function seedVocabulary(
   await manager.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
     SEED_LOCK,
   ]);
-  const words = planWords(await readWords(manager), dataset.words);
+  const exclusions = new SeedExclusions(
+    await manager.getRepository(SeedExclusionEntity).find(),
+  );
+  const words = planWords(await readWords(manager), dataset.words, exclusions);
   const folders = planFolders(
     await readFolders(manager, dataset),
     dataset.folders,
     words.wordIds,
+    exclusions,
     new Date(),
   );
   if (!dryRun) {
@@ -107,6 +113,7 @@ async function writeWords(
   await write(manager, DefinitionEntity, plan.definitions);
   await write(manager, ExampleEntity, plan.examples);
   await write(manager, WordRelationEntity, plan.relations);
+  await raiseVersion(manager, WordEntity, [...plan.changedWordIds]);
 }
 
 // Cards move out of the old folders before those are removed.
@@ -119,6 +126,25 @@ async function writeFolders(
   await write(manager, FlashcardEntity, cards);
   await remove(manager, TopicEntity, topics.removed);
   await remove(manager, FolderEntity, folders.removed);
+  await raiseVersion(manager, FolderEntity, idsOf(folders.changed));
+  await raiseVersion(manager, TopicEntity, idsOf(topics.changed));
+}
+
+// An editor opened before the load must not overwrite what it changed.
+async function raiseVersion(
+  manager: EntityManager,
+  entity: EntityTarget<WordEntity | FolderEntity | TopicEntity>,
+  ids: string[],
+): Promise<void> {
+  if (ids.length > 0) {
+    await manager
+      .getRepository(entity)
+      .increment({ id: In(ids) }, 'version', 1);
+  }
+}
+
+function idsOf(rows: { id: string }[]): string[] {
+  return rows.map((row) => row.id);
 }
 
 async function write<Entity extends ObjectLiteral>(

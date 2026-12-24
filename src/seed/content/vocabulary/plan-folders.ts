@@ -4,6 +4,7 @@ import type { TopicEntity } from '../../../contexts/vocabulary/infrastructure/en
 import type { DatasetFolder } from '../../dataset/dataset.types';
 import { termKey } from '../../dataset/ngsl';
 import { RowChanges } from './row-changes';
+import type { SeedExclusions } from './seed-exclusions';
 import { folderSeedId, topicSeedId } from './stable-id';
 
 type FolderFields = Pick<
@@ -58,6 +59,7 @@ export function planFolders(
   stored: StoredFolders,
   dataset: DatasetFolder[],
   wordIds: Map<string, string>,
+  exclusions: SeedExclusions,
   now: Date,
 ): FolderPlan {
   const plan = new FolderPlan();
@@ -74,6 +76,7 @@ export function planFolders(
   dataset.forEach((data, index) => {
     const folderId = folderSeedId(data.id);
     const folder = folders.get(folderId);
+    if (!folder && exclusions.hasFolder(folderId)) return;
     if (folder?.updatedBy) plan.folders.kept++;
     else {
       const fields = {
@@ -96,7 +99,8 @@ export function planFolders(
       const topicId = topicSeedId(data.id, id);
       const topic = topics.get(topicId);
       topics.delete(topicId);
-      if (topic?.updatedBy) plan.topics.kept++;
+      const isRemoved = !topic && exclusions.hasTopic(topicId);
+      if (isRemoved || topic?.updatedBy) plan.topics.kept++;
       else {
         plan.topics.put(
           topic,
@@ -106,12 +110,22 @@ export function planFolders(
       }
       for (const term of terms) {
         const wordId = wordIds.get(termKey(term));
-        if (!wordId) throw new Error(`"${term}" is in a topic but not a word`);
+        if (!wordId) {
+          if (exclusions.hasWord(term)) continue;
+          throw new Error(`"${term}" is in a topic but not a word`);
+        }
         const key = `${folderId}:${wordId}`;
         const card = cards.get(key);
         cards.delete(key);
+        if (!card && exclusions.hasCard(folderId, term)) continue;
         if (card?.updatedBy && card.folderId === folderId) plan.cards.kept++;
-        else plan.cards.put(card, { folderId, wordId, topicId });
+        else {
+          plan.cards.put(card, {
+            folderId,
+            wordId,
+            topicId: isRemoved ? null : topicId,
+          });
+        }
       }
     });
   });
