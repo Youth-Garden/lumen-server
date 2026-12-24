@@ -12,6 +12,7 @@ import { FlashcardEntity } from '../entities/flashcard.entity';
 import { MemoryStateEntity } from '../entities/memory-state.entity';
 import { ReviewLogEntity } from '../entities/review-log.entity';
 import { WordEntity } from '../entities/word.entity';
+import { toChunks } from '../chunks';
 import { visibleFolderCondition } from './folder-visibility';
 
 @Injectable()
@@ -162,8 +163,8 @@ export class WordMemoryRepository implements IWordMemoryRepository {
     if (cleared.length > 0) {
       await manager.delete(MemoryStateEntity, { userId, wordId: In(cleared) });
     }
-    if (logs.length > 0) {
-      await manager.upsert(ReviewLogEntity, logs, ['userId', 'id']);
+    for (const rows of toChunks(logs)) {
+      await manager.upsert(ReviewLogEntity, rows, ['userId', 'id']);
     }
   }
 }

@@ -1,6 +1,5 @@
 import { DataSource, EntityManager, In } from 'typeorm';
 import { toLegacyProgress } from '../../domain/memory/legacy-progress';
-import { FlashcardEntity } from '../entities/flashcard.entity';
 import { MemoryOrigin } from '../../domain/memory/word-memory';
 import { MemoryStateEntity } from '../entities/memory-state.entity';
 import { UserProgressEntity } from '../entities/user-progress.entity';
@@ -26,8 +25,9 @@ export async function restoreLegacyProgress(
       const states = await changedStates(manager)
         .andWhere('state.userId = :userId', { userId })
         .getMany();
+      const rowsByWord = await findOldRows(manager, userId);
       for (const state of states) {
-        const rows = await findOldRows(manager, state);
+        const rows = rowsByWord.get(state.wordId) ?? [];
         counts.words++;
         counts.rows += rows.length;
         if (rows.length === 0) counts.wordsWithoutOldRow++;
@@ -51,14 +51,18 @@ function changedStates(manager: EntityManager) {
     });
 }
 
-function findOldRows(
+async function findOldRows(
   manager: EntityManager,
-  { userId, wordId }: MemoryStateEntity,
-): Promise<UserProgressEntity[]> {
-  return manager
-    .createQueryBuilder(UserProgressEntity, 'progress')
-    .innerJoin(FlashcardEntity, 'card', 'card.id = progress.flashcardId')
-    .where('progress.userId = :userId', { userId })
-    .andWhere('card.wordId = :wordId', { wordId })
-    .getMany();
+  userId: string,
+): Promise<Map<string, UserProgressEntity[]>> {
+  const rows = await manager.find(UserProgressEntity, {
+    where: { userId },
+    relations: { flashcard: true },
+  });
+  const rowsByWord = new Map<string, UserProgressEntity[]>();
+  for (const row of rows) {
+    const { wordId } = row.flashcard;
+    rowsByWord.set(wordId, [...(rowsByWord.get(wordId) ?? []), row]);
+  }
+  return rowsByWord;
 }
