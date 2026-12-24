@@ -8,7 +8,7 @@ import { ActivityEntity } from './infrastructure/entities/activity.entity';
 import { BadgeEntity } from './infrastructure/entities/badge.entity';
 import { ActivityRepository } from './infrastructure/repositories/activity.repository';
 import { ACTIVITY_REPOSITORY } from './domain/repositories/activity.repository.interface';
-import { FlashcardReviewedListener } from './application/event-handlers/flashcard-reviewed.listener';
+import { FlashcardsReviewedListener } from './application/event-handlers/flashcards-reviewed.listener';
 import { GetDashboardHandler } from './application/queries/get-dashboard.handler';
 import { GetRecentActivitiesHandler } from './application/queries/get-recent-activities.handler';
 import { GetLeaderboardHandler } from './application/queries/get-leaderboard.handler';
@@ -20,7 +20,7 @@ import { ProgressController } from './presentation/http/progress.controller';
 
 import { DailyGoalHistoryEntity } from './infrastructure/entities/daily-goal-history.entity';
 
-const EventHandlers = [FlashcardReviewedListener];
+const EventHandlers = [FlashcardsReviewedListener];
 const QueryHandlers = [
   GetDashboardHandler,
   GetRecentActivitiesHandler,

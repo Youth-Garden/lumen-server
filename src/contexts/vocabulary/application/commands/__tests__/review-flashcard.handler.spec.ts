@@ -5,6 +5,7 @@ import { ReviewFlashcardCommand } from '../review-flashcard.command';
 import { USER_PROGRESS_REPOSITORY } from '../../../domain/repositories/user-progress.repository.interface';
 import { FLASHCARD_REPOSITORY } from '../../../domain/repositories/flashcard.repository.interface';
 import { UserProgress } from '../../../domain/aggregates/user-progress.aggregate';
+import { FlashcardsReviewedEvent } from '../../../../../shared/domain/events/flashcards-reviewed.event';
 import { AppException } from '../../../../../shared/domain/exceptions';
 import { VocabEx } from '../../../domain/exceptions/vocabulary.exception';
 
@@ -16,8 +17,7 @@ describe('ReviewFlashcardHandler', () => {
   };
 
   const mockProgressRepo = {
-    findByUserAndFlashcard: jest.fn(),
-    save: jest.fn(),
+    updateMany: jest.fn(),
   };
 
   const mockEventBus = {
@@ -64,36 +64,39 @@ describe('ReviewFlashcardHandler', () => {
     );
   });
 
-  it('should create new progress, apply correct review, and publish domain event', async () => {
+  const reviewWith = async (progress: UserProgress, isReset: boolean) => {
     mockFlashcardRepo.findVisibleByIds.mockResolvedValue(
       new Map([['card-1', { id: 'card-1' }]]),
     );
-    mockProgressRepo.findByUserAndFlashcard.mockResolvedValue(null);
-    mockProgressRepo.save.mockResolvedValue(undefined);
-
-    const command = new ReviewFlashcardCommand(
-      'card-1',
-      true,
-      false,
-      false,
-      false,
-      'user-123',
+    mockProgressRepo.updateMany.mockImplementation(
+      (_userId, _ids, change: (item: UserProgress) => void) =>
+        Promise.resolve(change(progress)),
     );
+    await handler.execute(
+      new ReviewFlashcardCommand(
+        'card-1',
+        !isReset,
+        false,
+        false,
+        isReset,
+        'user-123',
+      ),
+    );
+  };
 
-    await handler.execute(command);
+  it('should apply a correct review and publish the event', async () => {
+    const progress = UserProgress.create('user-123', 'card-1');
 
-    expect(mockProgressRepo.save).toHaveBeenCalledTimes(1);
-    expect(mockEventBus.publish).toHaveBeenCalledTimes(1);
-    expect(mockProgressRepo.save).toHaveBeenCalledWith(
-      expect.objectContaining({
-        userId: 'user-123',
-        flashcardId: 'card-1',
-      }),
+    await reviewWith(progress, false);
+
+    expect(progress.learningStep).toBe(1);
+    expect(mockEventBus.publish).toHaveBeenCalledWith(
+      new FlashcardsReviewedEvent('user-123', ['card-1']),
     );
   });
 
-  it('should reset progress when isResetToUnlearned is true', async () => {
-    const existingProgress = UserProgress.restore(
+  it('should reset progress without publishing an event', async () => {
+    const progress = UserProgress.restore(
       'prog-1',
       'user-123',
       'card-1',
@@ -107,25 +110,9 @@ describe('ReviewFlashcardHandler', () => {
       new Date(),
     );
 
-    mockFlashcardRepo.findVisibleByIds.mockResolvedValue(
-      new Map([['card-1', { id: 'card-1' }]]),
-    );
-    mockProgressRepo.findByUserAndFlashcard.mockResolvedValue(existingProgress);
-    mockProgressRepo.save.mockResolvedValue(undefined);
+    await reviewWith(progress, true);
 
-    const command = new ReviewFlashcardCommand(
-      'card-1',
-      false,
-      false,
-      false,
-      true,
-      'user-123',
-    );
-
-    await handler.execute(command);
-
-    expect(existingProgress.level).toBe(0);
-    expect(existingProgress.masteryScore).toBe(0);
-    expect(mockProgressRepo.save).toHaveBeenCalledWith(existingProgress);
+    expect([progress.level, progress.masteryScore]).toEqual([0, 0]);
+    expect(mockEventBus.publish).not.toHaveBeenCalled();
   });
 });

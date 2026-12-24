@@ -5,6 +5,13 @@ import {
   SRS_CONFIG,
 } from '../constants/user-progress.constants';
 
+export interface ReviewOutcome {
+  isCorrect: boolean;
+  isFastTrackKnown?: boolean;
+  isFastTrackTempMemory?: boolean;
+  isResetToUnlearned?: boolean;
+}
+
 export class UserProgress extends AggregateRoot {
   private constructor(
     private readonly _id: string,
@@ -111,6 +118,17 @@ export class UserProgress extends AggregateRoot {
   checkAndSetWilted(): void {
     if (this._nextReviewAt && new Date() >= this._nextReviewAt) {
       this._isWilted = true;
+    }
+  }
+
+  applyReview(outcome: ReviewOutcome): void {
+    const { isCorrect, isFastTrackKnown, isFastTrackTempMemory } = outcome;
+    if (outcome.isResetToUnlearned) {
+      this.resetToUnlearned();
+    } else if (isCorrect || isFastTrackKnown || isFastTrackTempMemory) {
+      this.reviewCorrect(isFastTrackKnown, isFastTrackTempMemory);
+    } else {
+      this.reviewWrong();
     }
   }
 

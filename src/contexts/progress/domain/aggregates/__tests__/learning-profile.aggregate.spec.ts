@@ -151,39 +151,21 @@ describe('LearningProfile Aggregate', () => {
     });
   });
 
-  describe('buyStreakFreeze & Points Badges', () => {
-    it('should deduct points when purchasing streak freeze with sufficient points', () => {
+  describe('frozen dates & points badges', () => {
+    it('should record the frozen day in local time', () => {
       const profile = LearningProfile.reconstitute(
         mockUserId,
-        2,
-        new Date('2026-09-01T04:00:00Z'),
-        1200,
-        15,
-        0,
-      );
-
-      const success = profile.buyStreakFreeze(500);
-
-      expect(success).toBe(true);
-      expect(profile.points).toBe(700);
-      expect(profile.streakFreezes).toBe(1);
-    });
-
-    it('should reject purchase when points are insufficient', () => {
-      const profile = LearningProfile.reconstitute(
-        mockUserId,
-        2,
-        new Date('2026-09-01T04:00:00Z'),
+        5,
+        new Date(2026, 8, 1, 1, 0),
         300,
         15,
-        0,
+        1,
       );
 
-      const success = profile.buyStreakFreeze(500);
+      jest.setSystemTime(new Date(2026, 8, 3, 1, 0));
+      profile.recordActivity(1, new Date(2026, 8, 3, 1, 0));
 
-      expect(success).toBe(false);
-      expect(profile.points).toBe(300);
-      expect(profile.streakFreezes).toBe(0);
+      expect(profile.frozenDates).toEqual(['2026-09-02']);
     });
 
     it('should unlock XP badges upon reaching point thresholds', () => {

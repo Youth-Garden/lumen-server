@@ -55,8 +55,8 @@ export class ActivityRepository
   ): Promise<{ date: string; count: number }[]> {
     const qb = this.repository
       .createQueryBuilder('activity')
-      .select('DATE(activity.timestamp)', 'date')
-      .addSelect('COUNT(activity.id)', 'count')
+      .select("to_char(activity.timestamp, 'YYYY-MM-DD')", 'date')
+      .addSelect('COUNT(activity.id)::int', 'count')
       .where('activity.userId = :userId', { userId })
       .andWhere('activity.timestamp >= :startDate', { startDate });
 
@@ -64,72 +64,10 @@ export class ActivityRepository
       qb.andWhere('activity.timestamp <= :endDate', { endDate });
     }
 
-    const raw = await qb
-      .groupBy('DATE(activity.timestamp)')
-      .orderBy('date', 'ASC')
-      .getRawMany<{ date: string | Date; count: string | number }>();
-
-    const resultMap = new Map<string, number>();
-
-    raw.forEach((row) => {
-      const dateStr =
-        row.date instanceof Date
-          ? row.date.toISOString().split('T')[0]
-          : String(row.date);
-      const count =
-        typeof row.count === 'string'
-          ? parseInt(row.count, 10)
-          : Number(row.count);
-      resultMap.set(dateStr, count);
-    });
-
-    try {
-      const progressQuery = endDate
-        ? `SELECT DATE(COALESCE("lastReviewedAt", "updatedAt", "createdAt")) as date, COUNT(id) as count
-           FROM vocab_user_progress
-           WHERE "userId" = $1 
-             AND COALESCE("lastReviewedAt", "updatedAt", "createdAt") >= $2
-             AND COALESCE("lastReviewedAt", "updatedAt", "createdAt") <= $3
-           GROUP BY DATE(COALESCE("lastReviewedAt", "updatedAt", "createdAt"))`
-        : `SELECT DATE(COALESCE("lastReviewedAt", "updatedAt", "createdAt")) as date, COUNT(id) as count
-           FROM vocab_user_progress
-           WHERE "userId" = $1 
-             AND COALESCE("lastReviewedAt", "updatedAt", "createdAt") >= $2
-           GROUP BY DATE(COALESCE("lastReviewedAt", "updatedAt", "createdAt"))`;
-
-      const queryParams = endDate
-        ? [userId, startDate, endDate]
-        : [userId, startDate];
-
-      const progressRaw: { date: string | Date; count: string | number }[] =
-        await this.repository.query(progressQuery, queryParams);
-
-      progressRaw.forEach((row) => {
-        const dateStr =
-          row.date instanceof Date
-            ? row.date.toISOString().split('T')[0]
-            : String(row.date);
-        const count =
-          typeof row.count === 'string'
-            ? parseInt(row.count, 10)
-            : Number(row.count);
-        const existing = resultMap.get(dateStr) || 0;
-        resultMap.set(dateStr, Math.max(existing, count));
-      });
-    } catch {
-      // Fallback if raw query is not supported
-    }
-
-    return Array.from(resultMap.entries())
-      .map(([date, count]) => ({ date, count }))
-      .sort((firstItem, secondItem) =>
-        firstItem.date.localeCompare(secondItem.date),
-      );
-  }
-
-  async save(activity: Activity): Promise<void> {
-    const entity = this.toPersistence(activity);
-    await this.repository.save(entity);
+    return qb
+      .groupBy('1')
+      .orderBy('1', 'ASC')
+      .getRawMany<{ date: string; count: number }>();
   }
 
   private toDomain(entity: ActivityEntity): Activity {
@@ -143,18 +81,5 @@ export class ActivityRepository
       entity.durationMinutes,
       entity.timestamp,
     );
-  }
-
-  private toPersistence(domain: Activity): ActivityEntity {
-    const entity = new ActivityEntity();
-    entity.id = domain.id;
-    entity.userId = domain.userId;
-    entity.type = domain.type;
-    entity.title = domain.title;
-    entity.description = domain.description;
-    entity.xpEarned = domain.xpEarned;
-    entity.durationMinutes = domain.durationMinutes;
-    entity.timestamp = domain.timestamp;
-    return entity;
   }
 }

@@ -14,5 +14,4 @@ export interface IActivityRepository {
     startDate: Date,
     endDate?: Date,
   ): Promise<{ date: string; count: number }[]>;
-  save(activity: Activity): Promise<void>;
 }

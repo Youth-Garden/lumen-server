@@ -29,7 +29,6 @@ export class GetDashboardHandler implements IQueryHandler<
   ) {}
 
   async execute(query: GetDashboardQuery): Promise<DashboardResponseDto> {
-    const profile = await this.profileRepo.findByUserId(query.userId);
     const todayActivities = await this.activityRepo.findTodayActivities(
       query.userId,
     );
@@ -38,8 +37,10 @@ export class GetDashboardHandler implements IQueryHandler<
       0,
     );
 
-    const hasTodayActivities =
-      todayActivities.length > 0 || todayStudyMinutes > 0;
+    const profile = await this.loadProfile(
+      query.userId,
+      todayActivities.length > 0,
+    );
 
     let rawHistories = await this.goalHistoryRepo.find({
       where: { userId: query.userId },
@@ -47,10 +48,9 @@ export class GetDashboardHandler implements IQueryHandler<
     });
 
     if (rawHistories.length === 0) {
-      const initialGoal = profile ? profile.dailyGoalMinutes : 15;
       const initialHistory = this.goalHistoryRepo.create({
         userId: query.userId,
-        targetMinutes: initialGoal,
+        targetMinutes: profile.dailyGoalMinutes,
         effectiveFrom: new Date(2020, 0, 1),
         effectiveTo: null,
       });
@@ -66,29 +66,6 @@ export class GetDashboardHandler implements IQueryHandler<
       }),
     );
 
-    if (!profile) {
-      const newProfile = LearningProfile.create(query.userId);
-      if (hasTodayActivities) {
-        newProfile.recordActivity(0);
-      }
-      await this.profileRepo.save(newProfile);
-      return new DashboardResponseDto(
-        newProfile.currentStreak,
-        newProfile.lastActivity,
-        newProfile.points,
-        newProfile.dailyGoalMinutes,
-        todayStudyMinutes,
-        newProfile.unlockedBadges,
-        newProfile.streakFreezes,
-        mappedHistories,
-        newProfile.frozenDates,
-      );
-    }
-
-    if (profile.syncStreak(new Date(), hasTodayActivities)) {
-      await this.profileRepo.save(profile);
-    }
-
     return new DashboardResponseDto(
       profile.currentStreak,
       profile.lastActivity,
@@ -100,5 +77,20 @@ export class GetDashboardHandler implements IQueryHandler<
       mappedHistories,
       profile.frozenDates,
     );
+  }
+
+  private async loadProfile(
+    userId: string,
+    hasActivityToday: boolean,
+  ): Promise<LearningProfile> {
+    const profile = await this.profileRepo.findByUserId(userId);
+    if (profile && !profile.syncStreak(new Date(), hasActivityToday)) {
+      return profile;
+    }
+
+    return this.profileRepo.update(userId, (current) => {
+      current.syncStreak(new Date(), hasActivityToday);
+      return current;
+    });
   }
 }

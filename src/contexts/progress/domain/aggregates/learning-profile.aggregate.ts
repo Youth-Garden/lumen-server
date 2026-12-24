@@ -1,3 +1,11 @@
+import { AppException } from '../../../../shared/domain/exceptions/app.exception';
+import { toLocalDateString } from '../../../../shared/utils';
+import {
+  MAX_STREAK_FREEZES,
+  STREAK_FREEZE_COST,
+} from '../constants/progress.constants';
+import { ProgressEx } from '../exceptions/progress.exception';
+
 export class LearningProfile {
   private constructor(
     private readonly userId: string,
@@ -175,7 +183,7 @@ export class LearningProfile {
   }
 
   private recordFrozenDate(date: Date) {
-    const dStr = date.toISOString().slice(0, 10);
+    const dStr = toLocalDateString(date);
     if (!this._frozenDates.includes(dStr)) {
       this._frozenDates.push(dStr);
     }
@@ -199,18 +207,19 @@ export class LearningProfile {
     }
   }
 
-  public buyStreakFreeze(cost: number = 500): boolean {
-    if (this.totalPoints < cost) {
-      return false;
+  public buyStreakFreeze(): void {
+    if (this._streakFreezes >= MAX_STREAK_FREEZES) {
+      throw new AppException(ProgressEx.StreakFreezeLimitReached);
     }
-    this.totalPoints -= cost;
+    if (this.totalPoints < STREAK_FREEZE_COST) {
+      throw new AppException(ProgressEx.InsufficientPoints);
+    }
+    this.totalPoints -= STREAK_FREEZE_COST;
     this._streakFreezes += 1;
-    return true;
   }
 
   public recordActivity(points: number, activityDate: Date = new Date()) {
     this.totalPoints += points;
-    const MAX_STREAK_FREEZES = 5;
 
     if (!this.lastActivityDate || this.streak === 0) {
       this.streak = 1;

@@ -18,39 +18,34 @@ export class UserProgressRepository
     super(repo);
   }
 
-  async findByUserAndFlashcard(
-    userId: string,
-    flashcardId: string,
-  ): Promise<UserProgress | null> {
-    const entity = await this.repo.findOne({ where: { userId, flashcardId } });
-    if (!entity) return null;
-    return this.toAggregate(entity);
-  }
-
-  async findManyByUserAndFlashcards(
+  async updateMany(
     userId: string,
     flashcardIds: string[],
-  ): Promise<Map<string, UserProgress>> {
-    if (flashcardIds.length === 0) return new Map();
-    const entities = await this.repo.find({
-      where: { userId, flashcardId: In(flashcardIds) },
+    change: (progress: UserProgress) => void,
+  ): Promise<void> {
+    await this.repo.manager.transaction(async (manager) => {
+      await manager.query(
+        'SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
+        [`vocab_user_progress:${userId}`],
+      );
+      const entities = await manager.findBy(UserProgressEntity, {
+        userId,
+        flashcardId: In(flashcardIds),
+      });
+      const existing = new Map(
+        entities.map((entity) => [
+          entity.flashcardId,
+          this.toAggregate(entity),
+        ]),
+      );
+
+      const progresses = flashcardIds.map(
+        (flashcardId) =>
+          existing.get(flashcardId) ?? UserProgress.create(userId, flashcardId),
+      );
+      progresses.forEach(change);
+      await manager.save(progresses.map((item) => this.toEntity(item)));
     });
-    const result = new Map<string, UserProgress>();
-    for (const entity of entities) {
-      result.set(entity.flashcardId, this.toAggregate(entity));
-    }
-    return result;
-  }
-
-  async save(progress: UserProgress): Promise<void> {
-    await this.repo.save(this.toEntity(progress));
-  }
-
-  async saveAll(progresses: UserProgress[]): Promise<void> {
-    await this.repo.save(
-      progresses.map((progress) => this.toEntity(progress)),
-      { transaction: true },
-    );
   }
 
   private toEntity(progress: UserProgress): UserProgressEntity {
