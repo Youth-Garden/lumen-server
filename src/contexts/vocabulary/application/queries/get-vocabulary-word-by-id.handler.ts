@@ -6,6 +6,10 @@ import { VOCABULARY_WORD_REPOSITORY } from '../../domain/repositories/vocabulary
 import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 import { VocabularyWordResponseDto } from '../../application/responses/vocabulary-word.response.dto';
+import {
+  sortByOrderIndex,
+  toWordDefinition,
+} from '../responses/word-definition.response.dto';
 
 @QueryHandler(GetVocabularyWordByIdQuery)
 export class GetVocabularyWordByIdHandler implements IQueryHandler<
@@ -36,14 +40,9 @@ export class GetVocabularyWordByIdHandler implements IQueryHandler<
       audioUkUrl: word.audioUkUrl,
       cefrLevel: word.cefrLevel,
       imageUrl: word.imageUrl,
-      definitions: word.definitions.map((def) => ({
-        id: def.id,
-        partOfSpeech: def.partOfSpeech,
-        definition: def.definition,
-        examples: def.examples.map((ex) => ({
-          id: ex.id,
-          sentence: ex.sentence,
-        })),
+      cefrLevelEstimated: word.cefrLevelEstimated,
+      definitions: sortByOrderIndex(word.definitions).map((def) => ({
+        ...toWordDefinition(def),
         relations: (def.relations || []).map((rel) => ({
           id: rel.id,
           sourceWordId: rel.sourceWordId,

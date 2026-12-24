@@ -15,6 +15,11 @@ import {
   MemoryStageDto,
   VocabularyOverviewResponseDto,
 } from '../../application/responses/vocabulary-overview.response.dto';
+import {
+  sortByOrderIndex,
+  toWordDefinition,
+} from '../../application/responses/word-definition.response.dto';
+import { isCefrLevelEstimated } from '../../domain/types/word-source.type';
 import { FlashcardEntity } from '../entities/flashcard.entity';
 import { visibleFolderCondition } from './folder-visibility';
 import { FolderEntity } from '../entities/folder.entity';
@@ -446,20 +451,15 @@ export class VocabularyQueryRepository
       audioUsUrl: flashcard.word.audioUsUrl,
       audioUkUrl: flashcard.word.audioUkUrl,
       cefrLevel: flashcard.word.cefrLevel,
+      cefrLevelEstimated: isCefrLevelEstimated(flashcard.word.sources),
       imageUrl: flashcard.word.imageUrl,
       level: flashcard.progresses?.[0]?.level ?? 0,
       learningStep: flashcard.progresses?.[0]?.learningStep ?? 0,
       masteryScore: flashcard.progresses?.[0]?.masteryScore ?? 0,
       isWilted: flashcard.progresses?.[0]?.isWilted ?? false,
-      definitions: (flashcard.word.definitions || []).map((def) => ({
-        id: def.id,
-        partOfSpeech: def.partOfSpeech,
-        definition: (def.definition as unknown as Record<string, string>) || {},
-        examples: (def.examples || []).map((ex) => ({
-          id: ex.id,
-          sentence: (ex.sentence as unknown as Record<string, string>) || {},
-        })),
-      })),
+      definitions: sortByOrderIndex(flashcard.word.definitions).map(
+        toWordDefinition,
+      ),
     }));
 
     return new PaginatedResponseDto(items, total, page, limit);
@@ -484,6 +484,7 @@ export class VocabularyQueryRepository
       .createQueryBuilder('flashcard')
       .innerJoinAndSelect('flashcard.word', 'word')
       .leftJoinAndSelect('word.definitions', 'definition')
+      .leftJoinAndSelect('definition.examples', 'example')
       .innerJoinAndSelect('flashcard.folder', 'folder')
       .leftJoinAndSelect(
         'flashcard.progresses',
@@ -546,12 +547,12 @@ export class VocabularyQueryRepository
         audioUrl: fc.word.audioUrl,
         audioUsUrl: fc.word.audioUsUrl,
         audioUkUrl: fc.word.audioUkUrl,
+        cefrLevel: fc.word.cefrLevel,
+        cefrLevelEstimated: isCefrLevelEstimated(fc.word.sources),
         imageUrl: fc.word.imageUrl,
-        definitions: (fc.word.definitions || []).map((def) => ({
-          id: def.id,
-          partOfSpeech: def.partOfSpeech,
-          definition: parseI18nValue(def.definition),
-        })),
+        definitions: sortByOrderIndex(fc.word.definitions).map(
+          toWordDefinition,
+        ),
       };
     });
   }
@@ -632,7 +633,7 @@ export class VocabularyQueryRepository
       .innerJoin('progress.flashcard', 'flashcard')
       .innerJoin('flashcard.folder', 'folder')
       .innerJoin('flashcard.word', 'word')
-      .leftJoin('word.definitions', 'definition')
+      .leftJoin('word.definitions', 'definition', 'definition.orderIndex = 0')
       .where('progress.userId = :userId', { userId: validUserId })
       .andWhere(visibleFolderCondition('folder'))
       .andWhere('(progress.isWilted = true OR progress.masteryScore < 60)')

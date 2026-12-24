@@ -27,25 +27,27 @@ export class UpdateVocabularyWordHandler implements ICommandHandler<
 
     if (command.term && command.term !== word.term) {
       const existing = await this.repo.findByTerm(command.term);
-      if (existing) {
+      if (existing && existing.id !== word.id) {
         throw new AppException(VocabEx.WordAlreadyExists);
       }
     }
 
     let definitions: VocabularyDefinition[] | undefined = undefined;
     if (command.definitions) {
-      definitions = command.definitions.map((def) => {
+      definitions = command.definitions.map((def, defIndex) => {
         const definition = new VocabularyDefinition(
           randomUUID(),
           def.partOfSpeech,
           { en: def.definitionEn, vi: def.translationVi },
+          defIndex,
         );
-        def.examples.forEach((ex) => {
+        def.examples.forEach((ex, exIndex) => {
           definition.addExample(
-            new VocabularyExample(randomUUID(), {
-              en: ex.sentenceEn,
-              vi: ex.translationVi,
-            }),
+            new VocabularyExample(
+              randomUUID(),
+              { en: ex.sentenceEn, vi: ex.translationVi },
+              exIndex,
+            ),
           );
         });
         return definition;

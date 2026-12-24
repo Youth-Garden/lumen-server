@@ -7,6 +7,7 @@ import {
   OneToMany,
 } from 'typeorm';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
+import type { TranslationStatus } from '../../domain/types/word-source.type';
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
 import { ExampleEntity } from './example.entity';
 import { WordEntity } from './word.entity';
@@ -23,6 +24,22 @@ export class DefinitionEntity extends BaseEntity {
   @Column({ type: 'jsonb', default: '{}' })
   @Index('idx_definition_jsonb')
   definition: I18nString;
+
+  @Column({ type: 'int', default: 0 })
+  orderIndex: number;
+
+  @Column({ type: 'varchar', nullable: true })
+  source: string | null;
+
+  @Column({ type: 'varchar', nullable: true })
+  @Index('idx_definition_source_ref')
+  sourceRef: string | null;
+
+  @Column({ type: 'varchar', nullable: true })
+  translationSource: string | null;
+
+  @Column({ type: 'varchar', nullable: true })
+  translationStatus: TranslationStatus | null;
 
   @ManyToOne(() => WordEntity, (word) => word.definitions, {
     onDelete: 'CASCADE',

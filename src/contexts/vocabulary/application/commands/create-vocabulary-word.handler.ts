@@ -26,17 +26,20 @@ export class CreateVocabularyWordHandler implements ICommandHandler<
       throw new AppException(VocabEx.WordAlreadyExists);
     }
 
-    const definitions = command.definitions.map((defDto) => {
-      const def = new VocabularyDefinition(randomUUID(), defDto.partOfSpeech, {
-        en: defDto.definitionEn,
-        vi: defDto.translationVi,
-      });
-      defDto.examples.forEach((exDto) => {
+    const definitions = command.definitions.map((defDto, defIndex) => {
+      const def = new VocabularyDefinition(
+        randomUUID(),
+        defDto.partOfSpeech,
+        { en: defDto.definitionEn, vi: defDto.translationVi },
+        defIndex,
+      );
+      defDto.examples.forEach((exDto, exIndex) => {
         def.addExample(
-          new VocabularyExample(randomUUID(), {
-            en: exDto.sentenceEn,
-            vi: exDto.translationVi,
-          }),
+          new VocabularyExample(
+            randomUUID(),
+            { en: exDto.sentenceEn, vi: exDto.translationVi },
+            exIndex,
+          ),
         );
       });
       return def;

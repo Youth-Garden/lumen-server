@@ -1,9 +1,12 @@
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
+import { isUniqueViolation } from '../../../../shared/infrastructure/database/unique-violation';
+import { AppException } from '../../../../shared/domain/exceptions';
+import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, In, Not, Repository } from 'typeorm';
+import { DataSource, In, Not, Raw, Repository } from 'typeorm';
 import type { IVocabularyWordRepository } from '../../domain/repositories/vocabulary-word.repository.interface';
 import { PaginatedResult } from '../../../../shared/domain/interfaces/paginated-result.interface';
 import { VocabularyWord } from '../../domain/aggregates/vocabulary-word.aggregate';
@@ -14,6 +17,8 @@ import { DefinitionEntity } from '../entities/definition.entity';
 import { ExampleEntity } from '../entities/example.entity';
 
 import { VocabularyWordRelation } from '../../domain/entities/vocabulary-word-relation.entity';
+
+const TERM_UNIQUE_INDEX = 'uq_words_term_lower';
 
 @Injectable()
 export class VocabularyWordRepository
@@ -42,7 +47,9 @@ export class VocabularyWordRepository
 
   async findByTerm(term: string): Promise<VocabularyWord | null> {
     const entity = await this.wordRepo.findOne({
-      where: { term },
+      where: {
+        term: Raw((column) => `lower(${column}) = lower(:term)`, { term }),
+      },
       relations: {
         definitions: { examples: true, relations: true },
         relations: true,
@@ -90,6 +97,7 @@ export class VocabularyWordRepository
     wordEntity.audioUkUrl = word.audioUkUrl;
     wordEntity.cefrLevel = word.cefrLevel;
     wordEntity.imageUrl = word.imageUrl;
+    wordEntity.sources = word.sources;
 
     const definitions = word.definitions.map((def) => {
       const defEntity = new DefinitionEntity();
@@ -97,6 +105,8 @@ export class VocabularyWordRepository
       defEntity.wordId = word.id;
       defEntity.partOfSpeech = def.partOfSpeech;
       defEntity.definition = def.definition;
+      defEntity.orderIndex = def.orderIndex;
+      defEntity.translationStatus = def.translationStatus;
       return defEntity;
     });
 
@@ -106,19 +116,31 @@ export class VocabularyWordRepository
         exEntity.id = ex.id;
         exEntity.definitionId = def.id;
         exEntity.sentence = ex.sentence;
+        exEntity.orderIndex = ex.orderIndex;
+        exEntity.translationStatus = ex.translationStatus;
+        exEntity.source = ex.source;
+        exEntity.sourceRef = ex.sourceRef;
+        exEntity.attribution = ex.attribution;
         return exEntity;
       }),
     );
 
-    await this.dataSource.transaction(async (manager) => {
-      await manager.save(wordEntity);
-      await manager.delete(DefinitionEntity, {
-        wordId: word.id,
-        id: Not(In(definitions.map((def) => def.id))),
+    try {
+      await this.dataSource.transaction(async (manager) => {
+        await manager.save(wordEntity);
+        await manager.delete(DefinitionEntity, {
+          wordId: word.id,
+          id: Not(In(definitions.map((def) => def.id))),
+        });
+        await manager.save(definitions);
+        await manager.save(examples);
       });
-      await manager.save(definitions);
-      await manager.save(examples);
-    });
+    } catch (error) {
+      if (isUniqueViolation(error, TERM_UNIQUE_INDEX)) {
+        throw new AppException(VocabEx.WordAlreadyExists);
+      }
+      throw error;
+    }
   }
 
   private toDomain(entity: WordEntity): VocabularyWord {
@@ -128,9 +150,21 @@ export class VocabularyWordRepository
           defEntity.id,
           defEntity.partOfSpeech,
           defEntity.definition,
+          defEntity.orderIndex,
+          defEntity.translationStatus,
         );
         defEntity.examples?.forEach((exEntity) => {
-          def.addExample(new VocabularyExample(exEntity.id, exEntity.sentence));
+          def.addExample(
+            new VocabularyExample(
+              exEntity.id,
+              exEntity.sentence,
+              exEntity.orderIndex,
+              exEntity.translationStatus,
+              exEntity.source,
+              exEntity.sourceRef,
+              exEntity.attribution,
+            ),
+          );
         });
         defEntity.relations?.forEach((relEntity) => {
           def.addRelation(
@@ -177,6 +211,7 @@ export class VocabularyWordRepository
       entity.phoneticUs,
       entity.phoneticUk,
       wordRelations,
+      entity.sources,
     );
   }
 

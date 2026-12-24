@@ -1,7 +1,8 @@
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
+import { isUniqueViolation } from '../../../../shared/infrastructure/database/unique-violation';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, QueryFailedError, Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 import type { IFlashcardRepository } from '../../domain/repositories/flashcard.repository.interface';
@@ -10,16 +11,6 @@ import { visibleFolderCondition } from './folder-visibility';
 import { FlashcardEntity } from '../entities/flashcard.entity';
 
 const FOLDER_WORD_UNIQUE_INDEX = 'idx_flashcards_folder_word';
-
-function isDuplicateFolderWord(error: unknown): boolean {
-  if (!(error instanceof QueryFailedError)) return false;
-  const driverError: unknown = error.driverError;
-  return (
-    driverError instanceof Error &&
-    'constraint' in driverError &&
-    driverError.constraint === FOLDER_WORD_UNIQUE_INDEX
-  );
-}
 
 @Injectable()
 export class FlashcardRepository
@@ -78,7 +69,7 @@ export class FlashcardRepository
     try {
       await this.repo.save(entity);
     } catch (error) {
-      if (isDuplicateFolderWord(error)) {
+      if (isUniqueViolation(error, FOLDER_WORD_UNIQUE_INDEX)) {
         throw new AppException(VocabEx.FlashcardAlreadyExists);
       }
       throw error;

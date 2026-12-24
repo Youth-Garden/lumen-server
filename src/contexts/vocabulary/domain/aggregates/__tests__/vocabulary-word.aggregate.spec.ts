@@ -2,10 +2,12 @@ import { VocabularyWord } from '../vocabulary-word.aggregate';
 import { VocabularyDefinition } from '../../entities/vocabulary-definition.entity';
 
 describe('VocabularyWord Aggregate', () => {
-  const mockDefinition = new VocabularyDefinition('def-1', 'noun', {
-    en: 'A fruit',
-    vi: 'Một loại quả',
-  });
+  const mockDefinition = new VocabularyDefinition(
+    'def-1',
+    'noun',
+    { en: 'A fruit', vi: 'Một loại quả' },
+    0,
+  );
 
   describe('create & restore', () => {
     it('should create a new vocabulary word aggregate with all properties', () => {
@@ -60,6 +62,33 @@ describe('VocabularyWord Aggregate', () => {
       expect(word.phonetic).toBe('/ˈɒr.ɪndʒ/');
       expect(word.cefrLevel).toBe('A2');
       expect(word.definitions).toHaveLength(1);
+    });
+
+    it('should drop the source of a field only when its value changes', () => {
+      const cefrLevel = { source: 'Lumen', license: 'MIT', estimated: true };
+      const phoneticUs = { source: 'CMUdict', license: 'BSD' };
+      const word = VocabularyWord.restore(
+        'word-1',
+        'apple',
+        null,
+        null,
+        'B1',
+        [],
+        null,
+        null,
+        null,
+        '/us/',
+        null,
+        [],
+        { cefrLevel, phoneticUs },
+      );
+
+      word.update(undefined, undefined, undefined, 'B1');
+      expect(word.cefrLevelEstimated).toBe(true);
+
+      word.update(undefined, undefined, undefined, 'A1');
+      expect(word.cefrLevelEstimated).toBe(false);
+      expect(word.sources).toEqual({ phoneticUs });
     });
   });
 });

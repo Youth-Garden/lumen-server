@@ -1,12 +1,4 @@
-export class DueWordDefinitionDto {
-  id: string;
-  partOfSpeech: string;
-  definition: Record<string, string>;
-  examples?: Array<{
-    id: string;
-    sentence: Record<string, string>;
-  }>;
-}
+import { WordDefinitionResponseDto } from './word-definition.response.dto';
 
 export class DueWordResponseDto {
   flashcardId: string;
@@ -29,6 +21,8 @@ export class DueWordResponseDto {
   audioUrl?: string | null;
   audioUsUrl?: string | null;
   audioUkUrl?: string | null;
+  cefrLevel: string | null;
+  cefrLevelEstimated: boolean;
   imageUrl?: string | null;
-  definitions?: DueWordDefinitionDto[];
+  definitions: WordDefinitionResponseDto[];
 }

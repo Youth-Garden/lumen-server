@@ -3,11 +3,11 @@ import { Inject } from '@nestjs/common';
 import { ListWordsQuery } from './list-words.query';
 import { VOCABULARY_WORD_REPOSITORY } from '../../domain/repositories/vocabulary-word.repository.interface';
 import type { IVocabularyWordRepository } from '../../domain/repositories/vocabulary-word.repository.interface';
+import { VocabularyWordResponseDto } from '../responses/vocabulary-word.response.dto';
 import {
-  VocabularyWordResponseDto,
-  VocabularyDefinitionResponseDto,
-  VocabularyExampleResponseDto,
-} from '../responses/vocabulary-word.response.dto';
+  sortByOrderIndex,
+  toWordDefinition,
+} from '../responses/word-definition.response.dto';
 import { WordListResponseDto } from '../responses/word-list.response.dto';
 
 @QueryHandler(ListWordsQuery)
@@ -44,21 +44,11 @@ export class ListWordsHandler implements IQueryHandler<
           audioUkUrl: word.audioUkUrl,
           cefrLevel: word.cefrLevel,
           imageUrl: word.imageUrl,
-          definitions: word.definitions.map(
-            (def) =>
-              new VocabularyDefinitionResponseDto({
-                id: def.id,
-                partOfSpeech: def.partOfSpeech,
-                definition: def.definition,
-                examples: def.examples.map(
-                  (ex) =>
-                    new VocabularyExampleResponseDto({
-                      id: ex.id,
-                      sentence: ex.sentence,
-                    }),
-                ),
-              }),
-          ),
+          cefrLevelEstimated: word.cefrLevelEstimated,
+          definitions: sortByOrderIndex(word.definitions).map((def) => ({
+            ...toWordDefinition(def),
+            relations: [],
+          })),
         }),
     );
 

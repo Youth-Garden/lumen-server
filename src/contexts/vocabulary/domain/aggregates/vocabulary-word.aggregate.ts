@@ -2,6 +2,11 @@ import { AggregateRoot } from '@nestjs/cqrs';
 import { randomUUID } from 'crypto';
 import { VocabularyDefinition } from '../entities/vocabulary-definition.entity';
 import { VocabularyWordRelation } from '../entities/vocabulary-word-relation.entity';
+import {
+  isCefrLevelEstimated,
+  type SourcedWordField,
+  type WordSources,
+} from '../types/word-source.type';
 
 export class VocabularyWord extends AggregateRoot {
   private constructor(
@@ -17,6 +22,7 @@ export class VocabularyWord extends AggregateRoot {
     private _phoneticUs: string | null = null,
     private _phoneticUk: string | null = null,
     private _relations: VocabularyWordRelation[] = [],
+    private _sources: WordSources | null = null,
   ) {
     super();
   }
@@ -63,6 +69,7 @@ export class VocabularyWord extends AggregateRoot {
     phoneticUs: string | null = null,
     phoneticUk: string | null = null,
     relations: VocabularyWordRelation[] = [],
+    sources: WordSources | null = null,
   ): VocabularyWord {
     return new VocabularyWord(
       id,
@@ -77,6 +84,7 @@ export class VocabularyWord extends AggregateRoot {
       phoneticUs,
       phoneticUk,
       relations,
+      sources,
     );
   }
 
@@ -128,6 +136,14 @@ export class VocabularyWord extends AggregateRoot {
     return this._relations;
   }
 
+  get sources(): WordSources | null {
+    return this._sources;
+  }
+
+  get cefrLevelEstimated(): boolean {
+    return isCefrLevelEstimated(this._sources);
+  }
+
   update(
     term?: string,
     phonetic?: string | null,
@@ -141,6 +157,13 @@ export class VocabularyWord extends AggregateRoot {
     phoneticUk?: string | null,
     relations?: VocabularyWordRelation[],
   ): void {
+    this.dropReplacedSources([
+      ['cefrLevel', this._cefrLevel, cefrLevel],
+      ['phoneticUs', this._phoneticUs, phoneticUs],
+      ['phoneticUk', this._phoneticUk, phoneticUk],
+      ['audioUsUrl', this._audioUsUrl, audioUsUrl],
+      ['audioUkUrl', this._audioUkUrl, audioUkUrl],
+    ]);
     if (term !== undefined) this._term = term;
     if (phonetic !== undefined) this._phonetic = phonetic;
     if (audioUrl !== undefined) this._audioUrl = audioUrl;
@@ -152,5 +175,18 @@ export class VocabularyWord extends AggregateRoot {
     if (phoneticUs !== undefined) this._phoneticUs = phoneticUs;
     if (phoneticUk !== undefined) this._phoneticUk = phoneticUk;
     if (relations !== undefined) this._relations = relations;
+  }
+
+  private dropReplacedSources(
+    changes: Array<
+      [SourcedWordField, string | null, string | null | undefined]
+    >,
+  ): void {
+    if (!this._sources) return;
+    const sources = { ...this._sources };
+    for (const [field, current, next] of changes) {
+      if (next !== undefined && next !== current) delete sources[field];
+    }
+    this._sources = sources;
   }
 }
