@@ -103,6 +103,8 @@ export function normalizeWiktionaryIpa(ipa: string): string {
     .replace(/g/g, 'ɡ')
     .replace(/ɫ/g, 'l')
     .replace(/([lnm])\u0329/g, 'ə$1')
+    .replace(/əː/g, 'ɜː')
+    .replace(/a(?![ɪʊ])/g, 'æ')
     .replace(/([ɑɔɜɝ])(?![ːɪ])/g, '$1ː')
     .replace(SHORT_CLOSE_VOWEL, '$1$2ː');
   return splitRColoredVowels(symbols);

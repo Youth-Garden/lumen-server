@@ -43,6 +43,9 @@ export class MaterialEntity extends BaseEntity {
   @Column({ type: 'varchar', nullable: true })
   translationStatus: TranslationStatus | null;
 
+  @Column({ type: 'int', default: 1 })
+  version: number;
+
   @OneToMany(() => TranscriptEntity, (transcript) => transcript.material)
   transcripts: TranscriptEntity[];
 

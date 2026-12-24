@@ -48,4 +48,9 @@ describe('normalizeWiktionaryIpa', () => {
   ])('should add missing length marks when reading %s', (raw, ipa) => {
     expect(normalizeWiktionaryIpa(raw)).toBe(ipa);
   });
+
+  it('should use the symbols of learner dictionaries when an entry has older ones', () => {
+    expect(normalizeWiktionaryIpa('/ɪnˈsəːdʒənt/')).toBe('/ɪnˈsɜːdʒənt/');
+    expect(normalizeWiktionaryIpa('/kaˈʃɪə/')).toBe('/kæˈʃɪə/');
+  });
 });

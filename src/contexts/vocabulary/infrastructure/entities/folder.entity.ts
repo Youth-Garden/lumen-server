@@ -25,6 +25,9 @@ export class FolderEntity extends BaseEntity {
   @Column({ type: 'text', nullable: true })
   imageUrl: string | null;
 
+  @Column({ type: 'int', default: 1 })
+  version: number;
+
   @OneToMany(() => FlashcardEntity, (flashcard) => flashcard.folder)
   flashcards: FlashcardEntity[];
 
