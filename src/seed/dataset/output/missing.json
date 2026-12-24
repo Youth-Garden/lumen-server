@@ -1434,6 +1434,7 @@
     "unreal",
     "distractor",
     "photocopy",
+    "renovate",
     "briefcase",
     "commuter",
     "weekday",
@@ -1545,6 +1546,10 @@
     },
     {
       "term": "to",
+      "found": 1
+    },
+    {
+      "term": "have",
       "found": 1
     },
     {

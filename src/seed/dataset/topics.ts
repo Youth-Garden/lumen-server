@@ -22,7 +22,13 @@ export const TOPIC_RULES: TopicRule[] = [
     'Nghề nghiệp & Người đi làm',
     'worker/noun.person professional/noun.person leader/noun.person employment/noun.act occupation/noun.act employee/noun.person official/noun.person skilled worker/noun.person',
   ),
-  t('people', 'People & Roles', 'Con người & Vai trò', '', 'noun.person'),
+  t(
+    'people',
+    'People & Roles',
+    'Con người & Vai trò',
+    'people/noun.group gathering/noun.group',
+    'noun.person',
+  ),
   t(
     'health',
     'Health & Medicine',
@@ -34,7 +40,7 @@ export const TOPIC_RULES: TopicRule[] = [
     'Body & Physical Actions',
     'Cơ thể & Hoạt động cơ thể',
     '',
-    'noun.body verb.body',
+    'noun.body verb.body verb.perception',
   ),
   t(
     'food',
@@ -94,8 +100,7 @@ export const TOPIC_RULES: TopicRule[] = [
     'law',
     'Law, Government & Society',
     'Pháp luật, Chính quyền & Xã hội',
-    'law/noun.group law/noun.communication legal document/noun.communication government/noun.group crime/noun.act legal action/noun.act political orientation/noun.cognition',
-    'noun.group',
+    'law/noun.group law/noun.communication legal document/noun.communication government/noun.group crime/noun.act legal action/noun.act political orientation/noun.cognition force/noun.group armed service/noun.group political unit/noun.group',
   ),
   t(
     'money',
@@ -162,7 +167,7 @@ export const TOPIC_RULES: TopicRule[] = [
     'Thinking & Ideas',
     'Suy nghĩ & Ý tưởng',
     '',
-    'noun.cognition verb.cognition verb.perception',
+    'noun.cognition verb.cognition',
   ),
   t(
     'movement',
