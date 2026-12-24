@@ -1,6 +1,7 @@
-import { DataSource, EntityManager, In } from 'typeorm';
+import { DataSource, EntityManager } from 'typeorm';
 import { toLegacyProgress } from '../../domain/memory/legacy-progress';
 import { MemoryOrigin } from '../../domain/memory/word-memory';
+import { toChunks } from '../chunks';
 import { MemoryStateEntity } from '../entities/memory-state.entity';
 import { UserProgressEntity } from '../entities/user-progress.entity';
 
@@ -26,17 +27,21 @@ export async function restoreLegacyProgress(
         .andWhere('state.userId = :userId', { userId })
         .getMany();
       const rowsByWord = await findOldRows(manager, userId);
-      for (const state of states) {
+      const restored = states.flatMap((state) => {
         const rows = rowsByWord.get(state.wordId) ?? [];
-        counts.words++;
-        counts.rows += rows.length;
         if (rows.length === 0) counts.wordsWithoutOldRow++;
-        if (isDryRun || rows.length === 0) continue;
-        await manager.update(
-          UserProgressEntity,
-          { id: In(rows.map(({ id }) => id)) },
-          toLegacyProgress(state),
-        );
+        return rows.map(({ id, flashcardId }) => ({
+          id,
+          userId,
+          flashcardId,
+          ...toLegacyProgress(state),
+        }));
+      });
+      counts.words += states.length;
+      counts.rows += restored.length;
+      if (isDryRun) return;
+      for (const rows of toChunks(restored)) {
+        await manager.upsert(UserProgressEntity, rows, ['id']);
       }
     });
   }

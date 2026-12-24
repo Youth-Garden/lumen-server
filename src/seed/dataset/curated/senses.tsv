@@ -1,8 +1,8 @@
 term	ref	partOfSpeech	definition	meaning
-the	lumen:the:1	determiner	used before a noun to show which person or thing you mean	(người, vật) đó
-be	oewn-be__2.42.03..			thì, là
-be	oewn-be__2.42.06..			là
-be	oewn-be__2.42.05..			ở
+the	lumen:the:1	determiner	used before a noun to show which person or thing you mean	(chỉ người, vật đã xác định)
+be	oewn-be__2.42.03..		used before a word that describes someone or something	thì, là
+be	oewn-be__2.42.06..		used to say who or what someone or something is	là
+be	oewn-be__2.42.05..		used to say where someone or something is	ở
 and	lumen:and:1	conjunction	used to join words or parts of sentences	và
 of	lumen:of:1	preposition	belonging to or connected with someone or something	của
 of	lumen:of:2	preposition	made from or containing something	bằng, gồm có
@@ -13,9 +13,9 @@ a	lumen:a:1	determiner	used before a noun when it is not known which one is mean
 in	lumen:in:1	preposition	inside or within a place, area or container	trong, ở trong
 in	lumen:in:2	preposition	during a period of time	vào, trong
 in	oewn-in__4.02.01..			vào trong
-have	oewn-have__2.40.00..			có, sở hữu
-have	oewn-have__2.42.00..			có (đặc điểm)
-have	oewn-have__2.39.06..			trải qua
+have	oewn-have__2.40.00..		own something, or hold it as a quality or part	có, sở hữu
+have	lumen:have:1	verb	used with another verb to show that something is finished	đã, rồi (thì hoàn thành)
+have	lumen:have:2	verb	(have to) need to do something	(have to) phải
 it	lumen:it:1	pronoun	the thing, animal or situation already mentioned	nó
 you	lumen:you:1	pronoun	the person or people being spoken to	bạn, các bạn
 he	lumen:he:1	pronoun	the man, boy or male animal already mentioned	anh ấy, ông ấy
@@ -37,9 +37,10 @@ this	lumen:this:1	determiner	used to point to a person or thing that is near	nà
 this	lumen:this:2	pronoun	the thing or person that is near or being mentioned	cái này, điều này
 I	lumen:i:1	pronoun	the person who is speaking or writing	tôi
 do	oewn-do__2.41.01..			làm
+do	lumen:do:1	verb	used with another verb to make questions and negatives	(trợ động từ trong câu hỏi, phủ định)
 do	oewn-do__2.36.01..			thực hiện
+as	lumen:as:2	preposition	in the role or function of someone or something	như, với tư cách
 as	lumen:as:1	conjunction	while or when something else happens	khi, trong khi
-as	lumen:as:2	preposition	in the role or function of someone or something	như là, với tư cách
 as	oewn-as__4.02.00..			bằng, như
 at	lumen:at:1	preposition	used to show an exact place	ở, tại
 at	lumen:at:2	preposition	used to show an exact time	vào lúc
@@ -56,17 +57,19 @@ will	oewn-will__1.09.00..			ý chí
 will	oewn-will__1.10.00..			di chúc
 or	lumen:or:1	conjunction	used to connect different possibilities	hoặc, hay
 say	oewn-say__2.32.00..			nói
-go	oewn-go__2.38.00..			đi
+go	oewn-go__2.38.00..		move or travel from one place to another	đi
+go	lumen:go:1	verb	(be going to) used to talk about a plan or the future	(be going to) sắp, định
+go	lumen:go:2	verb	become different, usually worse	trở nên, hóa ra
 so	oewn-so__4.02.02..			rất, đến mức
 so	lumen:so:1	conjunction	used to show the result of something	vì vậy, nên
 all	oewn-all__3.00.00..			tất cả
 all	oewn-all__4.02.00..			hoàn toàn
 if	lumen:if:1	conjunction	used to say that one thing depends on another	nếu
 if	lumen:if:2	conjunction	used to introduce an indirect question	liệu, có ... không
-one	oewn-one__1.23.00..			số một
-one	oewn-one__5.00.00.cardinal.00			một
+one	oewn-one__1.23.00..	numeral		số một
+one	oewn-one__5.00.00.cardinal.00	numeral		một
 one	lumen:one:1	pronoun	a person or thing already mentioned	cái, người (đã nhắc)
-would	lumen:would:1	verb	used to talk about an imagined situation or a polite wish	sẽ (giả định), muốn
+would	lumen:would:1	verb	used to talk about an imagined situation or a polite wish	muốn, sẽ (giả định)
 would	lumen:would:2	verb	used as the past form of "will"	sẽ (trong quá khứ)
 about	lumen:about:1	preposition	on the subject of someone or something	về
 about	oewn-about__4.02.00..			khoảng, chừng
@@ -77,11 +80,11 @@ which	lumen:which:2	pronoun	used to add information about the thing mentioned	c�
 there	oewn-there__4.02.00..			ở đó, đằng kia
 know	oewn-know__2.31.01..			biết
 know	oewn-know__2.31.00..			quen biết
-more	oewn-more__4.02.00..			hơn
-more	oewn-more__3.00.01..			nhiều hơn
+more	oewn-more__4.02.00..		used before an adjective or adverb to make a comparison	hơn
+more	oewn-more__3.00.01..		a larger number or amount of	nhiều hơn
 get	oewn-get__2.40.00..			nhận được, lấy được
 get	oewn-get__2.30.00..			trở nên
-get	oewn-get__2.30.02..			làm cho
+get	oewn-get__2.30.02..			đưa, chuyển (vào vị trí)
 who	lumen:who:1	pronoun	used to ask about a person's name or identity	ai
 who	lumen:who:2	pronoun	used to add information about the person mentioned	người mà
 like	oewn-like__2.37.05..			thích
@@ -93,7 +96,7 @@ think	oewn-think__2.31.01..			nghĩ, cho rằng
 think	oewn-think__2.31.00..			suy nghĩ
 make	lumen:make:1	verb	to create or produce something	làm, chế tạo
 make	oewn-make__2.36.00..			làm cho, khiến
-time	oewn-time__1.28.05..			thời gian
+time	oewn-time__1.28.05..		what is measured in minutes, hours, days and years	thời gian
 time	oewn-time__1.11.00..			lần
 see	oewn-see__2.39.00..			nhìn thấy
 see	oewn-see__2.31.01..			hiểu ra
@@ -110,11 +113,11 @@ people	oewn-people__1.14.00..			người, mọi người
 people	oewn-people__1.14.01..			nhân dân
 year	oewn-year__1.28.01..			năm
 take	lumen:take:1	verb	to get hold of something or carry it with you	lấy, cầm, mang theo
-take	oewn-take__2.38.09..			đưa đi
+take	oewn-take__2.38.09..		go with someone to another place	đưa đi
 take	oewn-take__2.40.06..			mất, cần (thời gian)
 no	oewn-no__3.00.00..			không có, không một
 no	oewn-no__4.02.01..			không
-well	oewn-well__4.02.00..			tốt, giỏi
+well	oewn-well__4.02.00..		in a good or satisfactory way	tốt, giỏi
 well	oewn-well__3.00.01..			khỏe mạnh
 well	oewn-well__1.06.00..			cái giếng
 because	lumen:because:1	conjunction	for the reason that	bởi vì, vì
@@ -141,11 +144,11 @@ also	oewn-also__4.02.00..			cũng
 into	lumen:into:1	preposition	to the inside of a place or thing	vào, vào trong
 into	lumen:into:2	preposition	used to show a change of state	thành
 only	oewn-only__4.02.02..			chỉ
-only	oewn-only__5.00.00.single.05			duy nhất
-look	oewn-look__2.39.00..			nhìn
+only	oewn-only__5.00.00.single.05		with no others of the same kind	duy nhất
+look	oewn-look__2.39.00..		turn your eyes towards something to see it	nhìn
 look	oewn-look__2.39.01..			trông có vẻ
 look	oewn-look__1.07.01..			vẻ mặt, ánh nhìn
-want	oewn-want__2.37.00..			muốn
+want	oewn-want__2.37.00..		wish to have or do something	muốn
 give	oewn-give__2.40.00..			cho, tặng
 give	oewn-give__2.40.03..			đem lại, mang lại
 first	oewn-first__3.00.00..			đầu tiên, thứ nhất
@@ -153,7 +156,7 @@ first	oewn-first__4.02.00..			trước hết
 new	oewn-new__3.00.00..			mới
 way	oewn-way__1.07.01..			cách
 way	oewn-way__1.15.00..			đường đi, lối đi
-find	oewn-find__2.40.00..			tìm thấy
+find	oewn-find__2.40.00..		discover something that you were looking for	tìm thấy
 find	oewn-find__2.39.02..			nhận ra, phát hiện
 over	lumen:over:1	preposition	above or across something	trên, qua
 over	oewn-over__5.00.01.finished.01			kết thúc, xong
@@ -182,14 +185,13 @@ how	lumen:how:2	adverb	used to ask about amount or degree	bao nhiêu, đến m�
 back	oewn-back__1.08.00..			lưng
 back	oewn-back__4.02.04..			trở lại
 back	oewn-back__1.06.00..			mặt sau
-mean	oewn-mean__2.32.01..			có nghĩa là, muốn nói
+mean	oewn-mean__2.32.01..		have a particular meaning, or want to say something	có nghĩa là, muốn nói
 mean	oewn-mean__5.00.00.nasty.00			xấu tính
 mean	oewn-mean__1.09.00..			số trung bình
 even	oewn-even__4.02.00..			thậm chí, ngay cả
 even	oewn-even__3.00.02..			chẵn
 even	lumen:even:1	adjective	flat or level	bằng phẳng
 may	lumen:may:1	verb	used to say that something is possible or allowed	có thể, được phép
-may	oewn-may__1.28.00..			tháng Năm
 here	oewn-here__4.02.00..			ở đây
 many	oewn-many__3.00.00..			nhiều
 such	oewn-such__5.00.00.much.00			như vậy, đến thế
@@ -224,7 +226,7 @@ change	oewn-change__2.30.01..			thay đổi, làm thay đổi
 change	oewn-change__1.11.00..			sự thay đổi
 change	lumen:change:1	noun	coins of low value	tiền lẻ
 place	oewn-place__1.15.04..			nơi, chỗ, địa điểm
-place	oewn-place__2.35.00..			đặt, để
+place	oewn-place__2.35.00..		put something carefully in a position	đặt, để
 long	oewn-long__3.00.01..			dài
 long	oewn-long__3.00.02..			lâu
 long	oewn-long__2.37.02..			khao khát
@@ -240,7 +242,7 @@ problem	oewn-problem__1.10.00..			bài toán
 write	oewn-write__2.32.00..			viết
 write	oewn-write__2.32.08..			viết thư
 write	oewn-write__2.36.00..			sáng tác
-same	oewn-same__3.00.02..			cùng, như nhau
+same	oewn-same__3.00.02..		not different; exactly like another one	cùng, như nhau
 same	oewn-same__3.00.00..			giống nhau
 lot	oewn-lot__1.23.00..			nhiều, số lượng lớn
 lot	oewn-lot__1.15.00..			lô đất
@@ -250,7 +252,7 @@ great	oewn-great__5.00.01.important.00			vĩ đại, quan trọng
 try	oewn-try__2.41.00..			cố gắng
 try	oewn-try__2.41.01..			thử
 leave	oewn-leave__2.38.01..			rời đi
-leave	oewn-leave__2.31.05..			để lại
+leave	oewn-leave__2.31.05..		go away without taking something with you	để lại
 leave	oewn-leave__1.28.00..			kỳ nghỉ phép
 number	oewn-number__1.07.00..			số lượng
 number	oewn-number__1.23.00..			con số
@@ -265,19 +267,20 @@ point	oewn-point__2.32.00..			chỉ vào
 little	oewn-little__3.00.01..			nhỏ, bé
 little	oewn-little__3.00.03..			ít
 little	oewn-little__4.02.00..			không nhiều, hơi
-help	oewn-help__2.41.00..			giúp đỡ
+help	oewn-help__2.41.00..		make it easier for someone to do something	giúp đỡ
 help	oewn-help__1.04.00..			sự giúp đỡ
 ask	oewn-ask__2.32.02..			hỏi
 ask	oewn-ask__2.32.01..			yêu cầu, nhờ
 meet	oewn-meet__2.41.01..			gặp, gặp gỡ
 meet	oewn-meet__2.38.01..			gặp nhau
 start	oewn-start__2.30.00..			bắt đầu
-start	oewn-start__2.30.01..			khởi động
+start	oewn-start__2.30.01..		make a machine or an activity begin	khởi động
 start	oewn-start__1.11.00..			sự bắt đầu
-talk	oewn-talk__2.32.01..			nói chuyện, trò chuyện
+talk	oewn-talk__2.32.01..		say things to someone in a conversation	nói chuyện, trò chuyện
 talk	oewn-talk__1.10.00..			cuộc nói chuyện
 something	lumen:something:1	pronoun	a thing that is not known or named	điều gì đó, cái gì đó
-put	oewn-put__2.35.00..			đặt, để
+put	oewn-put__2.35.00..		move something into a particular place or position	đặt, để
+put	lumen:put:1	verb	write or express something in a particular way	viết, diễn đạt
 another	oewn-another__5.00.00.other.00			khác, một cái khác
 another	lumen:another:1	determiner	one more person or thing	thêm một, nữa
 become	oewn-become__2.30.00..			trở nên, trở thành
@@ -294,7 +297,7 @@ school	oewn-school__1.14.00..			nhà trường
 late	oewn-late__5.00.00.unpunctual.00			muộn, trễ
 late	oewn-late__4.02.01..			muộn, khuya
 late	oewn-late__3.00.00..			cuối (giai đoạn)
-high	oewn-high__3.00.01..			cao
+high	oewn-high__3.00.01..		far above the ground, or measuring a lot from bottom to top	cao
 high	oewn-high__3.00.02..			cao (mức độ)
 high	oewn-high__4.02.00..			ở trên cao
 different	oewn-different__3.00.00..			khác nhau, khác
@@ -304,11 +307,11 @@ off	oewn-off__3.00.00..			tắt, không hoạt động
 next	oewn-next__5.00.00.succeeding.00			tiếp theo, kế tiếp
 next	oewn-next__4.02.00..			sau đó, tiếp đến
 next	oewn-next__5.00.00.close.01			bên cạnh
-end	oewn-end__1.28.00..			sự kết thúc, cuối
+end	oewn-end__1.28.00..		the last part or the final moment of something	sự kết thúc, cuối
 end	oewn-end__1.15.00..			đầu mút, phần cuối
-end	oewn-end__2.30.01..			kết thúc, chấm dứt
+end	oewn-end__2.30.01..		stop, or make something stop	kết thúc, chấm dứt
 live	oewn-live__2.42.08..			sống, ở
-live	oewn-live__2.42.06..			sống (cuộc đời)
+live	oewn-live__2.42.06..		spend your life in a particular way	sống (cuộc đời)
 live	oewn-live__3.00.02..			trực tiếp
 why	lumen:why:1	adverb	for what reason	tại sao, vì sao
 while	lumen:while:1	conjunction	during the time that something is happening	trong khi
@@ -317,14 +320,14 @@ world	lumen:world:1	noun	the earth with all its countries and people	thế giớ
 world	oewn-world__5.00.00.international.00			(thuộc) toàn thế giới
 week	oewn-week__1.28.00..			tuần
 play	oewn-play__2.33.00..			chơi
-play	oewn-play__2.36.12..			chơi (nhạc cụ)
+play	oewn-play__2.36.12..		make music with an instrument	chơi (nhạc cụ)
 play	oewn-play__1.10.01..			vở kịch
 might	lumen:might:1	verb	used to say that something is possible	có thể, có lẽ
 might	oewn-might__1.07.00..			sức mạnh
 must	lumen:must:1	verb	used to say that something is necessary or very likely	phải, chắc hẳn là
 must	oewn-must__1.17.00..			điều cần thiết
 home	oewn-home__1.15.04..			nhà, tổ ấm
-home	oewn-home__4.02.01..			về nhà, ở nhà
+home	oewn-home__4.02.01..		to or at the place where you live	về nhà, ở nhà
 never	oewn-never__4.02.00..			không bao giờ
 include	oewn-include__2.42.00..			bao gồm
 include	oewn-include__2.30.00..			đưa vào, thêm vào
@@ -336,7 +339,7 @@ report	oewn-report__1.10.03..			bản báo cáo
 report	oewn-report__2.32.00..			báo cáo, tường thuật
 report	oewn-report__1.10.00..			bản tin
 group	oewn-group__1.03.00..			nhóm
-group	oewn-group__2.31.00..			xếp thành nhóm
+group	oewn-group__2.31.00..		put people or things together because they are similar	xếp thành nhóm
 case	oewn-case__1.11.00..			trường hợp
 case	oewn-case__1.04.00..			vụ kiện
 case	lumen:case:1	noun	a container for keeping or protecting something	hộp, vỏ, bao
@@ -350,6 +353,7 @@ family	oewn-family__1.14.00..			gia đình
 family	lumen:family:1	noun	all the people related to you	họ hàng, gia tộc
 seem	oewn-seem__2.39.00..			dường như, có vẻ
 let	oewn-let__2.32.02..			để cho, cho phép
+let	lumen:let:1	verb	used with "us" to suggest doing something together	(let's) hãy, chúng ta hãy
 again	oewn-again__4.02.00..			lại, lần nữa
 kind	oewn-kind__1.09.00..			loại
 kind	oewn-kind__3.00.00..			tốt bụng
@@ -371,7 +375,7 @@ set	oewn-set__2.35.00..			đặt, để
 set	oewn-set__2.31.04..			ấn định
 set	oewn-set__1.14.00..			bộ
 small	oewn-small__3.00.00..			nhỏ, bé
-study	oewn-study__2.31.03..			học, học tập
+study	oewn-study__2.31.03..		spend time learning about a subject	học, học tập
 study	oewn-study__2.31.02..			nghiên cứu
 study	oewn-study__1.04.00..			công trình nghiên cứu
 follow	oewn-follow__2.38.00..			đi theo
@@ -384,7 +388,7 @@ since	lumen:since:2	conjunction	for the reason that	vì, bởi vì
 run	oewn-run__2.38.00..			chạy
 run	lumen:run:1	verb	to be in charge of a business or activity	điều hành, quản lý
 under	lumen:under:1	preposition	in or to a position below something	dưới, ở dưới
-under	lumen:under:2	preposition	less than an amount or age	dưới, ít hơn
+under	lumen:under:2	preposition	less than an amount or age	ít hơn, chưa đến
 turn	oewn-turn__2.38.00..			quay, rẽ
 turn	lumen:turn:1	noun	the time when it is right for you to do something	lượt, phiên
 turn	oewn-turn__2.42.00..			chuyển thành, trở nên
@@ -394,12 +398,12 @@ bring	oewn-bring__2.36.00..			gây ra, đem lại
 early	oewn-early__3.00.00..			sớm
 early	oewn-early__4.02.00..			sớm hơn dự kiến
 hand	oewn-hand__1.08.00..			bàn tay
-hand	oewn-hand__2.40.00..			đưa, trao
+hand	oewn-hand__2.40.00..		pass something to someone	đưa, trao
 state	oewn-state__1.03.00..			tình trạng, trạng thái
 state	oewn-state__1.15.01..			bang
 state	oewn-state__2.32.00..			phát biểu, tuyên bố
-move	oewn-move__2.38.03..			di chuyển
-move	oewn-move__2.38.01..			dời, chuyển
+move	oewn-move__2.38.03..		go from one place or position to another	di chuyển
+move	oewn-move__2.38.01..		change the place or position of something	dời, chuyển
 move	oewn-move__1.04.01..			việc chuyển nhà
 money	oewn-money__1.21.00..			tiền
 fact	oewn-fact__1.09.01..			sự thật, thực tế
@@ -409,7 +413,7 @@ area	oewn-area__1.15.01..			khu vực, vùng
 area	oewn-area__1.09.00..			lĩnh vực
 provide	oewn-provide__2.40.00..			cung cấp
 name	oewn-name__1.10.00..			tên
-name	oewn-name__2.32.03..			đặt tên
+name	oewn-name__2.32.03..		choose what someone or something will be called	đặt tên
 name	oewn-name__1.26.00..			danh tiếng
 read	oewn-read__2.31.00..			đọc
 read	oewn-read__2.31.01..			đọc to
@@ -421,7 +425,7 @@ business	oewn-business__1.14.00..			doanh nghiệp
 without	lumen:without:1	preposition	not having or not using something	không có, mà không
 information	oewn-information__1.10.00..			thông tin
 open	oewn-open__3.00.01..			mở
-open	oewn-open__2.35.00..			mở ra
+open	oewn-open__2.35.00..		change something from its closed position	mở ra
 open	oewn-open__2.41.00..			khai trương, bắt đầu
 order	lumen:order:1	noun	the way in which things are arranged	thứ tự
 order	oewn-order__2.32.00..			gọi món, đặt hàng
@@ -432,7 +436,7 @@ word	oewn-word__1.10.00..			từ
 word	oewn-word__1.10.03..			lời nói
 issue	oewn-issue__1.09.01..			vấn đề
 issue	oewn-issue__1.10.00..			số (báo, tạp chí)
-issue	oewn-issue__2.32.00..			phát hành
+issue	oewn-issue__2.32.00..		officially give out or sell something new	phát hành
 market	oewn-market__1.06.00..			chợ
 market	oewn-market__1.04.00..			thị trường
 market	oewn-market__2.40.00..			tiếp thị, đưa ra thị trường
@@ -440,8 +444,8 @@ pay	oewn-pay__2.40.00..			trả tiền
 pay	oewn-pay__1.21.01..			tiền lương
 pay	oewn-pay__2.40.04..			thanh toán (nợ)
 build	oewn-build__2.36.00..			xây, xây dựng
-build	oewn-build__2.36.09..			gây dựng, tạo dựng
-hold	oewn-hold__2.35.00..			cầm, giữ
+build	oewn-build__2.36.09..		create or develop something over time	gây dựng, tạo dựng
+hold	oewn-hold__2.35.00..		have something in your hands or arms	cầm, giữ
 hold	lumen:hold:1	verb	to organize an event	tổ chức
 hold	oewn-hold__1.04.00..			sự nắm giữ
 service	oewn-service__1.04.08..			dịch vụ
@@ -466,7 +470,7 @@ job	oewn-job__1.04.00..			việc làm, nghề nghiệp
 job	oewn-job__1.04.01..			việc, nhiệm vụ
 plan	oewn-plan__1.09.00..			kế hoạch
 plan	oewn-plan__2.31.01..			dự định
-plan	oewn-plan__2.31.00..			lập kế hoạch
+plan	oewn-plan__2.31.00..		decide in detail what you are going to do	lập kế hoạch
 result	oewn-result__1.19.00..			kết quả, hậu quả
 result	oewn-result__2.42.02..			dẫn đến
 away	oewn-away__4.02.00..			đi xa, rời khỏi
@@ -477,7 +481,7 @@ happen	oewn-happen__2.30.00..			xảy ra
 happen	oewn-happen__2.41.00..			tình cờ, ngẫu nhiên
 offer	oewn-offer__2.40.00..			mời, đề nghị
 offer	oewn-offer__2.40.02..			cung cấp
-offer	oewn-offer__1.10.00..			lời đề nghị
+offer	oewn-offer__1.10.00..		a statement that you are willing to give or do something	lời đề nghị
 young	oewn-young__3.00.00..			trẻ, nhỏ tuổi
 close	oewn-close__2.35.00..			đóng, khép
 close	oewn-close__3.00.01..			gần
@@ -510,7 +514,7 @@ idea	oewn-idea__1.09.03..			ý kiến, quan niệm
 cost	oewn-cost__1.21.00..			chi phí
 cost	oewn-cost__2.42.00..			có giá là
 cost	oewn-cost__2.42.01..			làm mất, đòi hỏi
-less	oewn-less__4.02.00..			ít hơn, kém hơn
+less	oewn-less__4.02.00..		to a smaller degree; not so much	ít hơn, kém hơn
 less	oewn-less__3.00.00..			ít hơn
 room	oewn-room__1.06.00..			căn phòng
 room	oewn-room__1.23.00..			chỗ trống, không gian
@@ -531,7 +535,7 @@ car	oewn-car__1.06.00..			ô tô, xe hơi
 car	oewn-car__1.06.01..			toa tàu
 learn	oewn-learn__2.31.00..			học
 learn	oewn-learn__2.31.01..			biết được, hay tin
-learn	oewn-learn__2.31.03..			học thuộc
+learn	oewn-learn__2.31.03..		study something until you can remember it exactly	học thuộc
 level	oewn-level__1.07.00..			mức, mức độ
 level	oewn-level__1.26.01..			cấp độ, trình độ
 level	oewn-level__5.00.01.even.01			bằng phẳng
@@ -557,16 +561,16 @@ whether	lumen:whether:1	conjunction	used to talk about a choice between possibil
 whether	lumen:whether:2	conjunction	used to say that something is true in either case	dù ... hay
 line	oewn-line__1.10.01..			đường kẻ, vạch
 line	oewn-line__1.14.01..			hàng, dãy
-present	oewn-present__1.28.00..			hiện tại
+present	oewn-present__3.00.02..		happening now, or being in a particular place	hiện tại, có mặt
 present	oewn-present__1.21.00..			món quà
-present	oewn-present__3.00.02..			có mặt
+present	lumen:present:1	verb	show or explain something to a group of people	trình bày, giới thiệu
 side	oewn-side__1.15.02..			bên, phía
 side	oewn-side__1.14.00..			phe, đội
 quite	oewn-quite__4.02.02..			khá
 quite	oewn-quite__4.02.01..			hoàn toàn
 although	lumen:although:1	conjunction	despite the fact that	mặc dù
 sure	oewn-sure__3.00.00..			chắc chắn
-sure	oewn-sure__4.02.00..			tất nhiên, chắc chắn rồi
+sure	oewn-sure__4.02.00..		(informal) certainly; yes	tất nhiên, chắc chắn rồi
 term	oewn-term__1.10.00..			thuật ngữ
 term	oewn-term__1.28.00..			kỳ hạn, học kỳ
 term	oewn-term__1.10.02..			điều khoản
@@ -589,8 +593,8 @@ public	oewn-public__5.00.00.common.02			(thuộc) công chúng
 public	oewn-public__1.14.00..			công chúng
 often	oewn-often__4.02.00..			thường, hay
 train	oewn-train__1.06.00..			xe lửa, tàu hỏa
-train	oewn-train__2.31.01..			đào tạo, huấn luyện
-train	oewn-train__2.31.00..			tập luyện
+train	oewn-train__2.31.01..		teach someone the skills for a job or an activity	đào tạo, huấn luyện
+train	oewn-train__2.31.00..		practise and prepare for a sport or a job	tập luyện
 possible	oewn-possible__3.00.00..			có thể, khả thi
 actually	oewn-actually__4.02.01..			thực ra, thật sự
 rather	oewn-rather__4.02.04..			khá, hơi
@@ -603,7 +607,7 @@ together	oewn-together__4.02.02..			lại với nhau
 consider	oewn-consider__2.39.00..			cân nhắc, xem xét
 consider	oewn-consider__2.31.00..			coi là, cho là
 price	oewn-price__1.21.00..			giá, giá cả
-price	oewn-price__2.40.00..			định giá
+price	oewn-price__2.40.00..		decide how much something will cost	định giá
 parent	oewn-parent__1.18.00..			cha mẹ, phụ huynh
 hard	oewn-hard__3.00.06..			khó, vất vả
 hard	oewn-hard__3.00.01..			cứng
@@ -628,19 +632,20 @@ story	oewn-story__1.10.00..			câu chuyện, truyện
 story	oewn-story__1.06.00..			tầng nhà
 almost	oewn-almost__4.02.00..			gần như, suýt
 continue	oewn-continue__2.42.01..			tiếp tục
-stand	oewn-stand__2.35.00..			đứng
+stand	oewn-stand__2.35.00..		be on your feet	đứng
 stand	oewn-stand__1.06.00..			giá đỡ, bệ
 stand	lumen:stand:1	noun	a table or small shop where things are sold or shown	quầy, gian hàng
 whole	oewn-whole__3.00.00..			toàn bộ, cả
 whole	oewn-whole__1.09.00..			toàn thể
 yet	oewn-yet__4.02.02..			chưa, còn
+yet	lumen:yet:1	conjunction	in spite of what was just said; but	nhưng, tuy vậy
 yet	oewn-yet__4.02.03..			còn ... hơn nữa
 rate	oewn-rate__1.28.00..			tỷ lệ
 rate	oewn-rate__1.07.00..			tốc độ
 rate	oewn-rate__2.31.00..			đánh giá, xếp hạng
 care	oewn-care__1.04.01..			sự chăm sóc
 care	oewn-care__2.37.02..			quan tâm
-care	oewn-care__2.41.13..			chăm sóc
+care	oewn-care__2.41.13..		look after someone who is young, old or ill	chăm sóc
 expect	oewn-expect__2.31.00..			mong đợi, dự đoán
 expect	oewn-expect__2.32.00..			yêu cầu, trông đợi
 effect	oewn-effect__1.19.00..			tác động, ảnh hưởng
@@ -649,23 +654,23 @@ sort	oewn-sort__1.09.00..			loại, kiểu
 sort	oewn-sort__2.31.00..			phân loại, sắp xếp
 ever	oewn-ever__4.02.04..			từng, bao giờ
 anything	lumen:anything:1	pronoun	any thing at all, no matter what	bất cứ điều gì, bất cứ thứ gì
-cause	oewn-cause__2.36.00..			gây ra
+cause	oewn-cause__2.36.00..		make something happen	gây ra
 cause	oewn-cause__1.11.00..			nguyên nhân
-fall	oewn-fall__2.38.03..			rơi, ngã
-fall	oewn-fall__1.28.00..			mùa thu
+fall	oewn-fall__2.38.03..		come down quickly towards the ground	rơi, ngã
+fall	oewn-fall__1.28.00..		(American) the season between summer and winter	mùa thu
 fall	oewn-fall__1.04.01..			cú ngã
 deal	oewn-deal__1.10.00..			thỏa thuận
 deal	oewn-deal__1.04.02..			cuộc mua bán, giao dịch
 deal	lumen:deal:1	verb	to take action about a problem	giải quyết, xử lý
 water	oewn-water__1.27.00..			nước
-water	oewn-water__2.30.00..			tưới nước
+water	oewn-water__2.30.00..		pour water on plants to help them grow	tưới nước
 send	oewn-send__2.35.00..			gửi
 send	oewn-send__2.38.01..			cử đi
 allow	oewn-allow__2.32.00..			cho phép
 soon	oewn-soon__4.02.00..			sớm, chẳng bao lâu nữa
 watch	oewn-watch__2.39.00..			xem, quan sát
 watch	oewn-watch__1.06.00..			đồng hồ đeo tay
-watch	oewn-watch__2.39.05..			xem (phim, trận đấu)
+watch	oewn-watch__2.39.05..		look at a film, a match or a programme	xem (phim, trận đấu)
 base	oewn-base__1.06.01..			chân đế, nền
 base	oewn-base__2.31.00..			dựa trên
 base	oewn-base__1.06.04..			căn cứ
@@ -677,10 +682,10 @@ past	oewn-past__3.00.00..			đã qua
 past	oewn-past__4.02.00..			qua, ngang qua
 power	oewn-power__1.07.00..			quyền lực
 power	oewn-power__1.09.01..			năng lực, sức mạnh
-power	oewn-power__2.34.00..			cung cấp năng lượng
+power	oewn-power__2.34.00..		supply the energy that makes a machine work	cung cấp năng lượng
 test	oewn-test__1.10.00..			bài kiểm tra
 test	oewn-test__1.09.02..			sự thử nghiệm
-test	oewn-test__2.41.00..			thử, kiểm tra
+test	oewn-test__2.41.00..		use something to find out whether it works or how good it is	thử, kiểm tra
 visit	oewn-visit__2.41.02..			thăm, tham quan
 visit	oewn-visit__1.04.02..			chuyến thăm
 center	oewn-center__1.15.01..			trung tâm, chính giữa
@@ -707,16 +712,16 @@ value	oewn-value__2.40.00..			coi trọng, quý
 value	oewn-value__1.09.00..			trị số
 office	oewn-office__1.06.00..			văn phòng
 office	oewn-office__1.04.01..			chức vụ
-record	oewn-record__2.32.00..			ghi lại, ghi chép
+record	oewn-record__2.32.00..		write something down or store it so that it can be used later	ghi lại, ghi chép
 record	oewn-record__2.32.01..			ghi âm, ghi hình
-record	oewn-record__1.10.03..			hồ sơ, bản ghi
+record	oewn-record__1.10.03..		information about past events that is written down or stored	hồ sơ, bản ghi
 stay	oewn-stay__2.38.00..			ở lại
-stay	oewn-stay__2.30.00..			giữ nguyên, vẫn
+stay	oewn-stay__2.30.00..		continue to be in the same state	giữ nguyên, vẫn
 stay	oewn-stay__1.04.00..			thời gian lưu lại
 force	oewn-force__1.07.00..			sức mạnh, vũ lực
 force	oewn-force__2.41.00..			ép buộc
 force	oewn-force__1.19.00..			lực
-stop	oewn-stop__2.38.00..			dừng lại
+stop	oewn-stop__2.38.00..		no longer move	dừng lại
 stop	oewn-stop__2.42.00..			chấm dứt, ngăn chặn
 stop	oewn-stop__1.04.02..			sự dừng chân
 several	oewn-several__5.00.00.some.00			một vài, nhiều
@@ -740,7 +745,7 @@ answer	oewn-answer__1.10.02..			đáp án
 sit	oewn-sit__2.35.00..			ngồi
 sit	oewn-sit__2.38.00..			ngồi xuống
 figure	oewn-figure__1.23.00..			con số, chữ số
-figure	oewn-figure__1.10.00..			hình vẽ minh họa
+figure	lumen:figure:1	noun	a person of a particular kind, or the shape of a body	nhân vật, vóc dáng
 figure	oewn-figure__2.31.01..			cho rằng, đoán
 letter	oewn-letter__1.10.00..			lá thư
 letter	oewn-letter__1.10.01..			chữ cái
@@ -756,7 +761,7 @@ development	oewn-development__1.04.01..			sự phát triển, cải thiện
 development	oewn-development__1.22.02..			quá trình phát triển
 town	oewn-town__1.15.00..			thị trấn
 half	oewn-half__1.23.00..			một nửa
-half	oewn-half__4.02.00..			một nửa, nửa chừng
+half	oewn-half__4.02.00..		not completely; to the amount of 50 per cent	một nửa, nửa chừng
 minute	oewn-minute__1.28.00..			phút
 minute	oewn-minute__1.28.01..			lát, chốc lát
 minute	oewn-minute__5.00.00.small.00			cực nhỏ
@@ -777,18 +782,18 @@ remain	oewn-remain__2.30.00..			vẫn, vẫn còn
 remain	oewn-remain__2.42.03..			ở lại
 remain	oewn-remain__2.42.05..			còn lại
 top	oewn-top__1.15.00..			mặt trên, đỉnh
-top	oewn-top__3.00.00..			trên cùng, hàng đầu
+top	oewn-top__3.00.00..		in the highest position	trên cùng, hàng đầu
 top	oewn-top__2.42.00..			vượt, đứng đầu
 among	lumen:among:1	preposition	in the middle of or included in a group	trong số, giữa
 win	oewn-win__2.33.00..			thắng, chiến thắng
-win	oewn-win__2.40.00..			giành được
+win	oewn-win__2.40.00..		get a prize or something good through effort	giành được
 win	oewn-win__1.11.00..			chiến thắng
 color	oewn-color__1.07.00..			màu, màu sắc
-color	oewn-color__2.30.00..			tô màu
+color	oewn-color__2.30.00..		use paint or pencils to make a picture red, blue and so on	tô màu
 involve	oewn-involve__2.42.00..			đòi hỏi, bao gồm
 involve	oewn-involve__2.42.04..			liên quan, tham gia
-reach	oewn-reach__2.38.01..			đến, tới
-reach	oewn-reach__2.38.00..			đạt tới
+reach	oewn-reach__2.38.01..		arrive at a place	đến, tới
+reach	oewn-reach__2.38.00..		get to a particular level or point in time	đạt tới
 reach	oewn-reach__2.35.00..			với tới
 social	oewn-social__3.01.00..			(thuộc) xã hội
 social	oewn-social__3.00.00..			thích giao du, hòa đồng
@@ -809,7 +814,7 @@ drive	lumen:drive:1	noun	a journey in a car	chuyến đi bằng xe
 along	oewn-along__4.02.01..			về phía trước, dọc theo
 along	oewn-along__4.02.00..			cùng, theo cùng
 type	oewn-type__1.09.00..			loại, kiểu
-type	oewn-type__2.32.00..			đánh máy, gõ
+type	oewn-type__2.32.00..		write with a keyboard	đánh máy, gõ
 sound	oewn-sound__1.07.00..			âm thanh, tiếng
 sound	oewn-sound__2.39.06..			nghe có vẻ
 sound	oewn-sound__3.00.00..			vững chắc, lành mạnh
@@ -821,7 +826,7 @@ game	oewn-game__1.04.00..			trận đấu
 political	oewn-political__3.00.00..			(thuộc) chính trị
 free	oewn-free__3.00.00..			tự do
 free	lumen:free:1	adjective	costing no money	miễn phí
-free	oewn-free__2.41.00..			giải phóng, thả
+free	oewn-free__2.41.00..		let a person or an animal leave a place where they are kept	giải phóng, thả
 receive	oewn-receive__2.40.00..			nhận, nhận được
 moment	oewn-moment__1.28.01..			chốc lát, khoảnh khắc
 moment	oewn-moment__1.28.00..			thời điểm
@@ -850,7 +855,7 @@ easy	oewn-easy__3.00.02..			thoải mái
 individual	oewn-individual__3.00.00..			riêng lẻ, cá nhân
 individual	oewn-individual__1.03.00..			cá nhân
 full	oewn-full__3.00.00..			đầy
-full	oewn-full__5.00.01.whole.00			đầy đủ, trọn vẹn
+full	oewn-full__5.00.01.whole.00		complete; with nothing missing	đầy đủ, trọn vẹn
 black	oewn-black__3.00.01..			đen
 black	oewn-black__1.07.00..			màu đen
 sense	oewn-sense__1.09.02..			giác quan
@@ -874,14 +879,14 @@ short	oewn-short__3.00.01..			ngắn
 short	oewn-short__3.00.02..			ngắn (thời gian)
 short	lumen:short:1	adjective	not tall	thấp, lùn
 agree	oewn-agree__2.32.00..			đồng ý
-agree	oewn-agree__2.32.01..			chấp thuận
+agree	oewn-agree__2.32.01..		say yes to a request or a plan	chấp thuận
 law	oewn-law__1.14.00..			pháp luật
 law	oewn-law__1.10.00..			đạo luật
 everything	lumen:everything:1	pronoun	all things	mọi thứ, tất cả
 research	oewn-research__1.04.00..			sự nghiên cứu
 research	oewn-research__2.32.00..			nghiên cứu
-cover	oewn-cover__2.35.00..			che, phủ
-cover	oewn-cover__1.06.02..			tấm phủ, nắp
+cover	oewn-cover__2.35.00..		put something over a thing to protect or hide it	che, phủ
+cover	oewn-cover__1.06.02..		something that is put over a thing to protect it	tấm phủ, nắp
 cover	lumen:cover:1	noun	the outside of a book or magazine	bìa sách
 paper	oewn-paper__1.27.00..			giấy
 paper	oewn-paper__1.10.03..			tờ báo
@@ -890,7 +895,7 @@ position	oewn-position__1.15.00..			vị trí
 position	oewn-position__1.09.00..			quan điểm, lập trường
 position	lumen:position:1	noun	a job at a company or organization	chức vụ
 near	oewn-near__3.00.00..			gần
-near	oewn-near__4.02.01..			ở gần
+near	oewn-near__4.02.01..		not far away in distance or time	ở gần
 near	oewn-near__2.38.00..			đến gần
 human	oewn-human__3.01.01..			(thuộc) con người
 human	oewn-human__1.05.00..			con người
@@ -901,7 +906,7 @@ staff	oewn-staff__1.14.01..			nhân viên
 staff	oewn-staff__1.06.00..			cây gậy
 activity	oewn-activity__1.04.00..			hoạt động
 film	oewn-film__1.10.01..			bộ phim
-film	oewn-film__2.36.00..			quay phim
+film	oewn-film__2.36.00..		make a video of something with a camera	quay phim
 film	oewn-film__1.06.01..			cuộn phim
 morning	oewn-morning__1.28.00..			buổi sáng
 war	oewn-war__1.04.00..			chiến tranh
@@ -934,14 +939,14 @@ table	oewn-table__1.06.01..			cái bàn
 table	oewn-table__1.14.00..			bảng (số liệu)
 certain	oewn-certain__3.00.02..			chắc chắn
 certain	oewn-certain__5.00.00.definite.00			nào đó, nhất định
-forward	oewn-forward__4.02.00..			về phía trước
+forward	oewn-forward__4.02.00..		towards the place that is in front of you	về phía trước
 forward	oewn-forward__2.38.00..			chuyển tiếp
 main	oewn-main__5.00.00.important.00			chính, chủ yếu
 die	oewn-die__2.30.00..			chết, qua đời
 bear	oewn-bear__1.05.00..			con gấu
 bear	lumen:bear:1	verb	to accept something unpleasant	chịu đựng
 cut	oewn-cut__2.35.00..			cắt
-cut	oewn-cut__2.30.06..			cắt giảm
+cut	oewn-cut__2.30.06..		make an amount smaller	cắt giảm
 describe	oewn-describe__2.32.00..			mô tả, miêu tả
 himself	lumen:himself:1	pronoun	used when a man or boy is affected by his own action	chính anh ấy, bản thân anh ấy
 available	oewn-available__3.00.00..			có sẵn
@@ -961,11 +966,11 @@ particular	oewn-particular__5.00.00.uncommon.00			đặc biệt
 role	oewn-role__1.04.00..			vai trò
 role	oewn-role__1.09.00..			vai diễn
 join	oewn-join__2.41.00..			tham gia, gia nhập
-join	oewn-join__2.35.01..			nối, ghép
+join	oewn-join__2.35.01..		connect two things together	nối, ghép
 difficult	oewn-difficult__3.00.00..			khó, khó khăn
 difficult	oewn-difficult__3.00.01..			khó tính
 please	oewn-please__4.02.00..			làm ơn, xin vui lòng
-please	oewn-please__2.37.00..			làm hài lòng
+please	oewn-please__2.37.00..		make someone happy	làm hài lòng
 detail	oewn-detail__1.09.00..			chi tiết
 detail	oewn-detail__2.32.00..			trình bày chi tiết
 difference	oewn-difference__1.07.00..			sự khác biệt
@@ -974,10 +979,10 @@ action	oewn-action__1.04.02..			hành động
 action	oewn-action__1.04.03..			cuộc chiến đấu
 health	oewn-health__1.26.01..			sức khỏe
 eat	oewn-eat__2.34.00..			ăn
-eat	oewn-eat__2.34.01..			ăn cơm, dùng bữa
-step	oewn-step__1.23.00..			bước chân
+eat	oewn-eat__2.34.01..		have breakfast, lunch or dinner	ăn cơm, dùng bữa
+step	oewn-step__1.23.00..		the movement of one foot in front of the other	bước chân
 step	oewn-step__1.04.02..			bước, biện pháp
-step	oewn-step__2.38.00..			bước đi
+step	oewn-step__2.38.00..		lift your foot and put it down in another place	bước đi
 true	oewn-true__3.00.00..			đúng, thật
 phone	oewn-phone__1.06.00..			điện thoại
 phone	oewn-phone__2.32.00..			gọi điện
@@ -989,19 +994,19 @@ white	oewn-white__3.00.01..			trắng
 white	oewn-white__1.07.00..			màu trắng
 date	oewn-date__1.28.00..			ngày, ngày tháng
 date	oewn-date__1.14.00..			cuộc hẹn hò
-date	oewn-date__2.41.00..			hẹn hò với
+date	oewn-date__2.41.00..		have a romantic relationship with someone	hẹn hò với
 practice	oewn-practice__1.04.02..			sự luyện tập
 practice	oewn-practice__2.31.00..			luyện tập
 practice	oewn-practice__1.04.00..			thông lệ, thói quen
 model	oewn-model__1.09.03..			kiểu, mẫu mã
 model	oewn-model__1.09.00..			mô hình
 model	lumen:model:1	noun	a person whose job is to wear and show clothes	người mẫu
-raise	oewn-raise__2.38.00..			nâng lên, giơ lên
-raise	oewn-raise__2.30.01..			tăng (mức)
+raise	oewn-raise__2.38.00..		lift something to a higher position	nâng lên, giơ lên
+raise	oewn-raise__2.30.01..		increase an amount or a level	tăng (mức)
 raise	lumen:raise:1	verb	to take care of children until they are adults	nuôi dạy
 customer	oewn-customer__1.18.00..			khách hàng
 front	oewn-front__1.15.00..			mặt trước, phía trước
-front	oewn-front__3.00.00..			ở phía trước
+front	oewn-front__3.00.00..		in the part that faces forward	ở phía trước
 front	oewn-front__1.15.01..			mặt trận
 explain	oewn-explain__2.32.00..			giải thích
 door	oewn-door__1.06.00..			cánh cửa, cửa
@@ -1021,8 +1026,8 @@ teacher	oewn-teacher__1.18.00..			giáo viên
 land	oewn-land__1.17.01..			đất
 land	oewn-land__2.38.00..			hạ cánh, đáp xuống
 charge	oewn-charge__2.40.03..			tính phí
+charge	lumen:charge:1	verb	put electricity into a battery	sạc (pin)
 charge	oewn-charge__2.32.02..			buộc tội
-charge	lumen:charge:1	noun	an amount of money that you have to pay	phí, tiền phải trả
 finally	oewn-finally__4.02.02..			cuối cùng, sau cùng
 finally	oewn-finally__4.02.03..			cuối cùng là
 sign	oewn-sign__1.10.05..			dấu hiệu
@@ -1074,8 +1079,8 @@ road	oewn-road__1.06.00..			con đường
 accord	oewn-accord__1.10.01..			hiệp định
 accord	oewn-accord__1.26.00..			sự đồng thuận
 list	oewn-list__1.10.00..			danh sách
-list	oewn-list__2.32.00..			liệt kê
-wish	oewn-wish__2.32.02..			ước
+list	oewn-list__2.32.00..		write or say things one after another	liệt kê
+wish	oewn-wish__2.32.02..		silently ask for something you want to come true	ước
 wish	oewn-wish__1.12.00..			điều ước, mong muốn
 wish	oewn-wish__1.10.01..			lời chúc
 therefore	oewn-therefore__4.02.00..			vì vậy, do đó
@@ -1087,9 +1092,8 @@ fund	lumen:fund:1	verb	to provide money for something	cấp vốn, tài trợ
 rest	oewn-rest__1.24.00..			phần còn lại
 rest	oewn-rest__2.32.00..			nghỉ ngơi
 rest	oewn-rest__1.04.00..			sự nghỉ ngơi
-kid	oewn-kid__1.18.00..			đứa trẻ
+kid	oewn-kid__1.18.00..		a child, or a son or daughter of any age	đứa trẻ, con cái
 kid	oewn-kid__2.32.00..			nói đùa, trêu
-kid	oewn-kid__1.18.01..			con, con cái
 industry	oewn-industry__1.04.00..			công nghiệp
 industry	oewn-industry__1.14.00..			ngành
 education	oewn-education__1.04.00..			giáo dục
@@ -1098,8 +1102,8 @@ measure	oewn-measure__2.31.00..			đo
 measure	oewn-measure__1.04.01..			biện pháp
 kill	oewn-kill__2.35.00..			giết, giết chết
 serve	lumen:serve:1	verb	to give food or drink to someone	phục vụ, dọn (đồ ăn)
-serve	oewn-serve__2.42.03..			dùng làm, có tác dụng
-serve	oewn-serve__2.33.00..			phục vụ, công tác
+serve	oewn-serve__2.42.03..		be useful for a particular purpose	dùng làm, có tác dụng
+serve	oewn-serve__2.33.00..		work for a country, an organization or the army	công tác, phục vụ (quân đội)
 likely	oewn-likely__3.00.00..			có khả năng, có thể
 likely	oewn-likely__4.02.00..			rất có thể
 certainly	oewn-certainly__4.02.00..			chắc chắn
@@ -1113,20 +1117,20 @@ security	oewn-security__1.26.00..			an ninh, sự an toàn
 security	oewn-security__1.21.01..			sự bảo đảm
 air	oewn-air__1.27.00..			không khí
 air	oewn-air__1.15.00..			không trung
-air	oewn-air__2.39.00..			làm thoáng khí
+air	oewn-air__2.39.00..		let fresh wind into a room or onto clothes	làm thoáng khí
 benefit	oewn-benefit__1.07.00..			lợi ích
 benefit	oewn-benefit__1.21.00..			trợ cấp
 benefit	oewn-benefit__2.40.00..			được lợi
 trade	oewn-trade__1.04.05..			thương mại, buôn bán
 trade	oewn-trade__1.04.00..			nghề (thủ công)
-trade	oewn-trade__2.40.01..			buôn bán, giao dịch
+trade	oewn-trade__2.40.01..		buy and sell goods	buôn bán, giao dịch
 risk	oewn-risk__1.26.00..			rủi ro, nguy cơ
-risk	oewn-risk__2.41.01..			liều, mạo hiểm
+risk	oewn-risk__2.41.01..		do something although you know it may end badly	liều, mạo hiểm
 news	oewn-news__1.10.00..			tin tức
 news	oewn-news__1.10.02..			bản tin thời sự
 standard	oewn-standard__1.09.00..			tiêu chuẩn
 standard	oewn-standard__5.00.00.common.01			tiêu chuẩn, thông dụng
-vote	oewn-vote__2.41.10..			bỏ phiếu
+vote	oewn-vote__2.41.10..		show your choice in an election	bỏ phiếu
 vote	oewn-vote__1.04.00..			cuộc bỏ phiếu, lá phiếu
 percent	oewn-percent__1.24.00..			phần trăm
 focus	oewn-focus__2.31.00..			tập trung
@@ -1145,7 +1149,7 @@ single	oewn-single__3.00.00..			đơn, duy nhất
 single	lumen:single:1	adjective	not married	độc thân
 address	oewn-address__1.15.00..			địa chỉ
 address	oewn-address__2.32.02..			phát biểu trước
-address	oewn-address__1.10.00..			bài diễn văn
+address	lumen:address:1	verb	think about a problem and try to deal with it	giải quyết (vấn đề)
 performance	oewn-performance__1.10.00..			buổi biểu diễn
 performance	oewn-performance__1.04.00..			sự thực hiện
 performance	lumen:performance:1	noun	how well someone or something works	hiệu suất, thành tích
@@ -1160,7 +1164,7 @@ mention	oewn-mention__2.32.00..			đề cập, nhắc đến
 mention	oewn-mention__1.10.01..			sự đề cập
 choice	oewn-choice__1.09.00..			sự lựa chọn
 choice	oewn-choice__1.09.02..			lựa chọn, phương án
-save	oewn-save__2.41.01..			cứu
+save	oewn-save__2.41.01..		keep someone or something from death or harm	cứu
 save	oewn-save__2.40.00..			tiết kiệm, để dành
 common	oewn-common__3.00.01..			phổ biến, thông thường
 common	oewn-common__5.00.00.shared.00			chung
@@ -1176,7 +1180,7 @@ material	oewn-material__1.27.00..			vật liệu, chất liệu
 material	oewn-material__1.10.00..			tài liệu, tư liệu
 material	oewn-material__1.06.00..			vải
 limit	oewn-limit__1.07.00..			giới hạn
-limit	oewn-limit__2.30.01..			hạn chế
+limit	oewn-limit__2.30.01..		keep something below a certain amount	hạn chế
 listen	oewn-listen__2.39.00..			nghe, lắng nghe
 listen	oewn-listen__2.41.11..			nghe theo, chú ý lời
 due	oewn-due__5.00.00.expected.00			dự kiến (đến, xảy ra)
@@ -1222,13 +1226,13 @@ evidence	oewn-evidence__1.10.01..			dấu hiệu
 exist	oewn-exist__2.42.00..			tồn tại
 exist	oewn-exist__2.42.01..			sống được, tồn tại nhờ
 similar	oewn-similar__3.00.00..			giống nhau, tương tự
-fight	oewn-fight__2.33.00..			chiến đấu, đánh nhau
-fight	oewn-fight__2.33.01..			đấu tranh chống lại
-fight	oewn-fight__1.04.02..			cuộc chiến, trận đánh
+fight	oewn-fight__2.33.00..		use weapons or your hands against an enemy	chiến đấu, đánh nhau
+fight	oewn-fight__2.33.01..		try very hard to stop something bad	đấu tranh chống lại
+fight	oewn-fight__1.04.02..		a situation in which people try to hurt or defeat each other	cuộc chiến, trận đánh
 leader	oewn-leader__1.18.00..			người lãnh đạo, lãnh tụ
 fine	oewn-fine__5.00.00.satisfactory.00			ổn, tốt
 fine	oewn-fine__1.21.00..			tiền phạt
-fine	oewn-fine__5.00.00.precise.00			mịn, tinh tế
+fine	oewn-fine__5.00.00.precise.00		made of very small pieces, or very thin	mịn, mảnh
 street	oewn-street__1.06.00..			đường phố, phố
 former	oewn-former__5.00.01.past.00			trước đây, cũ
 former	oewn-former__1.24.00..			cái trước, người trước
@@ -1244,7 +1248,7 @@ discuss	oewn-discuss__2.32.00..			thảo luận, bàn bạc
 response	oewn-response__1.10.01..			câu trả lời, lời đáp
 response	oewn-response__1.19.00..			phản ứng
 voice	oewn-voice__1.10.00..			giọng nói
-voice	oewn-voice__2.32.00..			bày tỏ, nói lên
+voice	oewn-voice__2.32.00..		say what you think or feel	bày tỏ, nói lên
 piece	oewn-piece__1.06.00..			mảnh, miếng
 piece	oewn-piece__1.06.05..			món, cái
 finish	oewn-finish__2.30.02..			hoàn thành, làm xong
@@ -1274,10 +1278,10 @@ poor	oewn-poor__5.00.00.unfortunate.00			tội nghiệp, đáng thương
 poor	lumen:poor:1	adjective	of low quality	kém, tồi
 knowledge	oewn-knowledge__1.03.00..			kiến thức, sự hiểu biết
 laugh	oewn-laugh__2.29.00..			cười
-laugh	oewn-laugh__1.10.00..			tiếng cười
+laugh	oewn-laugh__1.10.00..		the sound you make when something is funny	tiếng cười
 arm	oewn-arm__1.08.00..			cánh tay
 arm	oewn-arm__1.06.01..			vũ khí
-arm	oewn-arm__2.40.00..			vũ trang, trang bị vũ khí
+arm	oewn-arm__2.40.00..		give weapons to someone	vũ trang, trang bị vũ khí
 heart	oewn-heart__1.08.00..			tim
 heart	oewn-heart__1.09.00..			trái tim, tấm lòng
 heart	lumen:heart:1	noun	the central or most important part	trung tâm, cốt lõi
@@ -1292,7 +1296,7 @@ bank	oewn-bank__1.14.00..			ngân hàng
 bank	oewn-bank__1.17.01..			bờ (sông, hồ)
 firm	oewn-firm__1.14.00..			công ty, hãng
 firm	oewn-firm__5.00.00.hard.01			chắc, rắn
-firm	oewn-firm__5.00.00.resolute.00			kiên quyết
+firm	oewn-firm__5.00.00.resolute.00		not likely to change your decision	kiên quyết
 cell	oewn-cell__1.03.00..			tế bào
 cell	oewn-cell__1.06.03..			buồng, phòng giam
 cell	oewn-cell__1.06.00..			pin
@@ -1309,7 +1313,7 @@ foreign	oewn-foreign__3.00.01..			(thuộc) nước ngoài
 foreign	oewn-foreign__3.00.02..			đối ngoại
 surprise	oewn-surprise__1.12.00..			sự ngạc nhiên
 surprise	oewn-surprise__1.11.00..			điều bất ngờ
-surprise	oewn-surprise__2.31.00..			làm ngạc nhiên
+surprise	oewn-surprise__2.31.00..		make someone feel that something is unexpected	làm ngạc nhiên
 feature	oewn-feature__1.09.00..			đặc điểm, nét nổi bật
 feature	oewn-feature__1.08.00..			nét mặt
 feature	oewn-feature__2.42.00..			có, có đặc điểm là
@@ -1321,7 +1325,7 @@ recently	oewn-recently__4.02.00..			gần đây, mới đây
 affect	oewn-affect__2.30.00..			ảnh hưởng, tác động đến
 drop	oewn-drop__2.38.01..			làm rơi, thả xuống
 drop	oewn-drop__2.30.00..			giảm, sụt
-drop	oewn-drop__1.25.00..			giọt
+drop	oewn-drop__1.25.00..		a very small amount of liquid that falls or forms a round shape	giọt
 recent	oewn-recent__5.00.00.past.00			gần đây, mới đây
 relate	oewn-relate__2.31.00..			liên hệ, liên kết
 relate	oewn-relate__2.32.00..			kể lại, thuật lại
@@ -1332,7 +1336,7 @@ miss	oewn-miss__2.37.00..			nhớ (ai, điều gì)
 miss	oewn-miss__2.42.01..			bỏ lỡ, vắng mặt
 miss	oewn-miss__1.10.00..			cô (danh xưng)
 art	oewn-art__1.04.00..			nghệ thuật
-art	oewn-art__1.06.00..			tác phẩm nghệ thuật
+art	oewn-art__1.06.00..		paintings, drawings and other things that people make to be beautiful	tác phẩm nghệ thuật
 art	oewn-art__1.09.00..			kỹ năng, tài khéo
 campaign	oewn-campaign__1.04.02..			chiến dịch, cuộc vận động
 campaign	oewn-campaign__1.11.00..			cuộc vận động tranh cử
@@ -1353,12 +1357,12 @@ worry	oewn-worry__1.12.00..			sự lo lắng
 worry	oewn-worry__1.09.00..			mối lo
 summer	oewn-summer__1.28.00..			mùa hè
 drink	oewn-drink__2.34.00..			uống
-drink	oewn-drink__1.13.00..			đồ uống, thức uống
+drink	oewn-drink__1.13.00..		a liquid that you take into your mouth and swallow	đồ uống, thức uống
 drink	oewn-drink__2.34.01..			uống rượu
 opinion	oewn-opinion__1.09.00..			ý kiến, quan điểm
 opinion	oewn-opinion__1.09.01..			dư luận
 park	oewn-park__1.15.01..			công viên
-park	oewn-park__2.38.00..			đỗ xe, đậu xe
+park	oewn-park__2.38.00..		leave a car somewhere for a time	đỗ xe, đậu xe
 represent	lumen:represent:1	verb	to act or speak officially for someone	đại diện
 represent	oewn-represent__2.42.02..			tượng trưng, biểu thị
 represent	oewn-represent__2.41.02..			tiêu biểu cho
@@ -1376,7 +1380,7 @@ contain	oewn-contain__2.42.00..			bao gồm, có
 contain	oewn-contain__2.41.00..			kiềm chế, ngăn chặn
 notice	oewn-notice__2.39.00..			nhận thấy, để ý thấy
 notice	oewn-notice__1.10.01..			thông báo
-notice	oewn-notice__1.09.00..			sự chú ý
+notice	oewn-notice__1.09.00..		attention that you give to something	sự chú ý
 wonder	oewn-wonder__2.31.00..			tự hỏi, muốn biết
 wonder	oewn-wonder__1.12.00..			sự kinh ngạc
 wonder	oewn-wonder__1.11.00..			kỳ quan, điều kỳ diệu
@@ -1392,9 +1396,9 @@ exactly	oewn-exactly__4.02.01..			chính xác, đúng
 exactly	oewn-exactly__4.02.04..			đúng là, hệt như
 plant	oewn-plant__1.03.00..			cây, thực vật
 plant	oewn-plant__1.06.01..			nhà máy
-plant	oewn-plant__2.35.00..			trồng
-paint	oewn-paint__2.35.00..			sơn
-paint	oewn-paint__2.36.01..			vẽ (bằng màu)
+plant	oewn-plant__2.35.00..		put a seed or a young tree into the ground to grow	trồng
+paint	oewn-paint__2.35.00..		cover a surface with a colour	sơn
+paint	oewn-paint__2.36.01..		make a picture with colours	vẽ (bằng màu)
 paint	oewn-paint__1.06.00..			sơn, màu vẽ
 worker	oewn-worker__1.18.00..			người lao động, công nhân
 press	oewn-press__2.35.00..			ấn, nhấn
@@ -1404,7 +1408,6 @@ whatever	lumen:whatever:1	pronoun	anything or everything that	bất cứ cái g�
 whatever	oewn-whatever__5.00.00.some.00			bất kỳ, dù thế nào
 necessary	oewn-necessary__3.00.00..			cần thiết
 region	oewn-region__1.15.01..			vùng, khu vực
-region	oewn-region__1.08.00..			vùng (cơ thể)
 growth	oewn-growth__1.22.02..			sự tăng trưởng
 growth	oewn-growth__1.22.00..			sự phát triển, lớn lên
 evening	oewn-evening__1.28.00..			buổi tối
@@ -1415,7 +1418,7 @@ respect	oewn-respect__2.41.00..			tôn trọng
 respect	oewn-respect__1.09.00..			phương diện, khía cạnh
 various	oewn-various__5.00.02.different.00			khác nhau, đa dạng
 catch	lumen:catch:1	verb	to take hold of something, especially something moving	bắt, chộp lấy
-catch	oewn-catch__2.31.01..			bắt gặp, bắt quả tang
+catch	oewn-catch__2.31.01..		see someone doing something wrong	bắt gặp, bắt quả tang
 catch	lumen:catch:2	verb	to get an illness	mắc, nhiễm (bệnh)
 thus	oewn-thus__4.02.00..			do đó, vì vậy
 thus	oewn-thus__4.02.01..			như vậy, theo cách này
@@ -1424,7 +1427,7 @@ attempt	oewn-attempt__2.41.00..			cố gắng, thử
 attempt	oewn-attempt__1.04.00..			sự cố gắng, nỗ lực
 son	oewn-son__1.18.00..			con trai
 simple	oewn-simple__5.00.00.easy.01			đơn giản, dễ
-simple	oewn-simple__3.00.02..			đơn giản, không cầu kỳ
+simple	oewn-simple__3.00.02..			không cầu kỳ, giản dị
 medium	oewn-medium__5.00.00.moderate.00			trung bình, cỡ vừa
 medium	oewn-medium__1.10.01..			phương tiện (truyền đạt)
 medium	oewn-medium__1.10.00..			môi trường (truyền dẫn)
@@ -1443,17 +1446,17 @@ bed	oewn-bed__1.06.00..			giường
 bed	oewn-bed__1.17.00..			đáy (sông, biển)
 bed	oewn-bed__1.06.01..			luống (hoa)
 hit	oewn-hit__2.35.00..			đánh, đập
-hit	oewn-hit__2.35.01..			va vào, đâm vào
+hit	oewn-hit__2.35.01..		touch something suddenly and with force	va vào, đâm vào
 hit	lumen:hit:1	noun	a very successful song, film or book	bài hát, phim ăn khách
 establish	oewn-establish__2.41.00..			thành lập, thiết lập
 establish	oewn-establish__2.31.00..			xác minh, chứng minh
 indeed	oewn-indeed__4.02.03..			quả thật, thực sự
 final	oewn-final__5.00.00.closing.00			cuối cùng
 final	oewn-final__5.00.00.unalterable.00			dứt khoát, không đổi
-final	oewn-final__1.11.00..			trận chung kết
+final	oewn-final__1.11.00..		the last match of a competition, which decides the winner	trận chung kết
 economy	oewn-economy__1.14.00..			nền kinh tế
 economy	oewn-economy__1.09.01..			sự tiết kiệm
-fit	oewn-fit__2.42.02..			vừa (kích cỡ)
+fit	oewn-fit__2.42.02..		be the right size and shape for someone	vừa (kích cỡ)
 fit	oewn-fit__2.42.05..			phù hợp
 fit	lumen:fit:1	adjective	healthy and strong	khỏe mạnh, cân đối
 guy	oewn-guy__1.18.00..			anh chàng, gã
@@ -1478,7 +1481,7 @@ station	lumen:station:1	noun	a place where trains or buses stop	nhà ga, bến
 population	oewn-population__1.14.00..			dân số, dân cư
 population	oewn-population__1.14.01..			quần thể
 fail	oewn-fail__2.41.00..			thất bại, trượt
-fail	oewn-fail__2.41.02..			không làm (được)
+fail	oewn-fail__2.41.02..		not do something that you should do	không làm (được)
 environment	oewn-environment__1.26.00..			môi trường
 environment	oewn-environment__1.15.00..			môi trường (tự nhiên)
 production	oewn-production__1.04.00..			sự sản xuất
@@ -1500,7 +1503,7 @@ alone	oewn-alone__5.00.00.unsocial.00			đơn độc, cô lập
 significant	oewn-significant__3.00.00..			quan trọng, có ý nghĩa
 significant	oewn-significant__5.00.00.considerable.00			đáng kể
 drug	oewn-drug__1.06.00..			thuốc, ma túy
-drug	oewn-drug__2.29.00..			đánh thuốc mê
+drug	oewn-drug__2.29.00..		give someone a drug, often secretly	cho uống thuốc, đánh thuốc
 wall	oewn-wall__1.06.00..			bức tường
 wall	oewn-wall__1.08.00..			thành, vách
 series	oewn-series__1.14.00..			chuỗi, loạt
@@ -1524,8 +1527,8 @@ review	oewn-review__2.31.00..			xem lại, ôn lại
 depend	oewn-depend__2.42.00..			phụ thuộc, tùy thuộc
 depend	oewn-depend__2.31.00..			tin cậy, trông cậy
 race	oewn-race__1.11.00..			cuộc đua
-race	oewn-race__1.14.00..			chủng tộc
-race	oewn-race__2.33.00..			đua, chạy đua
+race	oewn-race__1.14.00..		a group of people who share physical features such as skin colour	chủng tộc
+race	oewn-race__2.33.00..		try to be faster than others	đua, chạy đua
 recognize	lumen:recognize:1	verb	to know who or what someone or something is because of having seen them before	nhận ra
 recognize	oewn-recognize__2.31.02..			công nhận, thừa nhận
 window	oewn-window__1.06.00..			cửa sổ
@@ -1540,16 +1543,16 @@ gain	oewn-gain__2.40.02..			được lợi
 tree	oewn-tree__1.20.00..			cây (thân gỗ)
 tree	oewn-tree__1.25.00..			sơ đồ cây
 college	oewn-college__1.14.01..			trường cao đẳng, đại học
-argue	oewn-argue__2.32.00..			tranh cãi
-argue	oewn-argue__2.32.02..			lập luận, lý lẽ
+argue	oewn-argue__2.32.00..		speak angrily to someone because you disagree	tranh cãi
+argue	oewn-argue__2.32.02..			lập luận, đưa ra lý lẽ
 board	oewn-board__1.06.00..			tấm bảng
 board	oewn-board__1.14.00..			hội đồng, ban
-board	oewn-board__2.38.00..			lên (tàu, xe, máy bay)
+board	oewn-board__2.38.00..		get on a train, a ship or a plane	lên (tàu, xe, máy bay)
 holiday	oewn-holiday__1.28.00..			kỳ nghỉ
 holiday	oewn-holiday__1.28.01..			ngày lễ
 mark	oewn-mark__1.10.02..			dấu, ký hiệu
 mark	oewn-mark__1.09.01..			điểm số
-mark	oewn-mark__2.32.02..			đánh dấu
+mark	oewn-mark__2.32.02..		put a sign on something	đánh dấu
 church	oewn-church__1.06.00..			nhà thờ
 church	oewn-church__1.14.00..			giáo hội
 machine	oewn-machine__1.06.00..			máy, máy móc
@@ -1596,7 +1599,7 @@ nation	oewn-nation__1.14.01..			dân tộc
 nearly	oewn-nearly__4.02.00..			gần như, suýt
 statement	oewn-statement__1.10.00..			lời tuyên bố, phát biểu
 statement	lumen:statement:1	noun	a printed record of money paid into and out of an account	bản sao kê
-link	oewn-link__1.24.00..			mối liên kết
+link	oewn-link__1.24.00..		a connection between two people, things or ideas	mối liên kết
 link	oewn-link__2.35.00..			nối, liên kết
 link	lumen:link:1	noun	a word or image on a web page that takes you to another page	đường dẫn, liên kết
 despite	lumen:despite:1	preposition	without being affected by something	mặc dù, bất chấp
@@ -1610,7 +1613,7 @@ marry	oewn-marry__2.41.00..			kết hôn, lấy (vợ, chồng)
 marry	oewn-marry__2.41.01..			làm lễ cưới cho
 strike	oewn-strike__2.35.00..			đánh, đập
 strike	oewn-strike__1.04.00..			cuộc đình công
-strike	oewn-strike__2.37.00..			gây ấn tượng cho
+strike	lumen:strike:1	verb	stop working as a protest	đình công
 mile	oewn-mile__1.23.01..			dặm (1.609 m)
 seek	oewn-seek__2.35.00..			tìm kiếm
 seek	oewn-seek__2.41.00..			cố gắng, tìm cách
@@ -1618,7 +1621,7 @@ ability	oewn-ability__1.07.00..			khả năng, năng lực
 unit	oewn-unit__1.23.00..			đơn vị đo lường
 unit	oewn-unit__1.24.00..			đơn vị
 card	oewn-card__1.10.00..			thiệp, bưu thiếp
-card	oewn-card__1.10.01..			thẻ
+card	oewn-card__1.10.01..		a small piece of plastic or paper that shows who you are or lets you pay	thẻ
 card	oewn-card__1.06.00..			lá bài
 hospital	oewn-hospital__1.06.00..			bệnh viện
 quickly	oewn-quickly__4.02.00..			nhanh, một cách nhanh chóng
@@ -1630,7 +1633,7 @@ release	oewn-release__2.41.00..			thả, phóng thích
 release	lumen:release:1	verb	to make a film, record or product available to the public	phát hành
 release	oewn-release__1.04.01..			sự thả, giải phóng
 tax	oewn-tax__1.21.00..			thuế
-tax	oewn-tax__2.40.00..			đánh thuế
+tax	oewn-tax__2.40.00..		make people pay money to the government	đánh thuế
 solution	oewn-solution__1.09.00..			giải pháp
 solution	oewn-solution__1.10.00..			lời giải, đáp án
 solution	oewn-solution__1.27.00..			dung dịch
@@ -1658,10 +1661,10 @@ target	oewn-target__2.33.00..			nhắm vào
 degree	oewn-degree__1.07.00..			mức độ
 degree	oewn-degree__1.10.00..			bằng cấp, học vị
 degree	lumen:degree:1	noun	a unit for measuring temperature or angles	độ
-pull	oewn-pull__2.35.00..			kéo
-pull	oewn-pull__1.04.00..			sự kéo
+pull	oewn-pull__2.35.00..		move something towards you	kéo
+pull	oewn-pull__1.04.00..		the act of moving something towards you with force	sự kéo
 red	oewn-red__5.00.01.chromatic.00			đỏ
-red	oewn-red__1.07.00..			màu đỏ
+red	oewn-red__1.07.00..		the colour of blood	màu đỏ
 husband	oewn-husband__1.18.00..			chồng
 access	oewn-access__1.07.01..			quyền sử dụng, truy cập
 access	oewn-access__1.06.00..			lối vào
@@ -1719,8 +1722,8 @@ beyond	lumen:beyond:1	preposition	on or to the further side of something	bên ki
 sleep	oewn-sleep__2.29.00..			ngủ
 sleep	oewn-sleep__1.26.00..			giấc ngủ
 fish	oewn-fish__1.05.00..			con cá
-fish	oewn-fish__1.13.00..			thịt cá
-fish	oewn-fish__2.33.00..			câu cá, đánh cá
+fish	oewn-fish__1.13.00..		the meat of an animal that lives in water	thịt cá
+fish	oewn-fish__2.33.00..		try to catch animals that live in water	câu cá, đánh cá
 promise	oewn-promise__2.32.00..			hứa
 promise	oewn-promise__1.10.00..			lời hứa
 promise	oewn-promise__1.09.00..			triển vọng
@@ -1749,12 +1752,12 @@ suffer	oewn-suffer__2.39.01..			chịu, trải qua
 suffer	lumen:suffer:1	verb	to feel pain or be ill	đau đớn, mắc (bệnh)
 strategy	oewn-strategy__1.09.00..			chiến lược
 deep	lumen:deep:1	adjective	going far down from the top	sâu
-deep	oewn-deep__3.00.02..			sâu sắc
+deep	oewn-deep__3.00.02..		very strong or serious	sâu sắc
 deep	oewn-deep__4.02.00..			sâu, vào sâu
 except	lumen:except:1	preposition	not including	trừ, ngoại trừ
 except	oewn-except__2.31.00..			loại ra, miễn trừ
-clean	oewn-clean__3.00.01..			sạch, sạch sẽ
-clean	oewn-clean__2.35.00..			lau chùi, làm sạch
+clean	oewn-clean__3.00.01..		not dirty	sạch, sạch sẽ
+clean	oewn-clean__2.35.00..		remove the dirt from something	lau chùi, làm sạch
 tend	oewn-tend__2.42.01..			có xu hướng, thường
 tend	oewn-tend__2.41.00..			chăm sóc
 advance	oewn-advance__1.11.00..			sự tiến lên
@@ -1764,8 +1767,8 @@ fill	oewn-fill__2.30.01..			làm đầy, đổ đầy
 fill	oewn-fill__2.30.00..			trở nên đầy
 fill	oewn-fill__2.42.00..			chiếm chỗ, lấp kín
 star	oewn-star__1.17.00..			ngôi sao
-star	lumen:star:1	noun	a famous actor, singer or player	ngôi sao, người nổi tiếng
-star	oewn-star__2.36.00..			đóng vai chính
+star	lumen:star:1	noun	a famous actor, singer or player	người nổi tiếng, ngôi sao
+star	oewn-star__2.36.00..		have the main part in a film or play	đóng vai chính
 network	oewn-network__1.14.00..			mạng lưới
 network	oewn-network__1.06.01..			mạng truyền thông, hệ thống đài
 network	oewn-network__2.32.00..			giao lưu, tạo quan hệ
@@ -1781,19 +1784,19 @@ avoid	oewn-avoid__2.32.00..			tránh, tránh xa
 avoid	oewn-avoid__2.41.01..			ngăn ngừa, tránh được
 seat	oewn-seat__1.15.01..			chỗ ngồi
 seat	oewn-seat__1.06.01..			ghế
-seat	oewn-seat__2.35.00..			xếp chỗ ngồi
+seat	oewn-seat__2.35.00..		give someone a place to sit	xếp chỗ ngồi
 throw	oewn-throw__2.35.00..			ném, quăng
-throw	oewn-throw__1.04.00..			cú ném
+throw	oewn-throw__1.04.00..		the act of sending something through the air with your hand	cú ném
 task	oewn-task__1.04.00..			nhiệm vụ, công việc
 normal	oewn-normal__3.00.01..			bình thường
 goal	oewn-goal__1.09.00..			mục tiêu, mục đích
 goal	oewn-goal__1.06.00..			khung thành
-goal	lumen:goal:1	noun	a point scored by putting the ball into the goal	bàn thắng
+goal	lumen:goal:1	noun	a point scored in football or hockey	bàn thắng
 associate	oewn-associate__2.31.00..			liên tưởng, gắn liền
 associate	oewn-associate__2.41.02..			giao du, kết giao
 associate	oewn-associate__1.18.00..			cộng sự, đồng nghiệp
 blue	oewn-blue__5.00.00.chromatic.00			xanh lam, xanh dương
-blue	oewn-blue__1.07.00..			màu xanh lam
+blue	oewn-blue__1.07.00..		the colour of a clear sky	màu xanh lam
 blue	lumen:blue:1	adjective	feeling sad	buồn
 positive	lumen:positive:1	adjective	hopeful and confident	tích cực, lạc quan
 positive	oewn-positive__5.00.00.advantageous.00			tốt, có lợi
@@ -1813,7 +1816,7 @@ style	oewn-style__1.09.01..			kiểu dáng
 refer	oewn-refer__2.32.01..			nói đến, nhắc đến
 refer	oewn-refer__2.42.00..			liên quan đến
 refer	lumen:refer:1	verb	to send someone to another person or place for help	giới thiệu, chuyển đến
-cold	oewn-cold__3.00.01..			lạnh
+cold	oewn-cold__3.00.01..		having a low temperature	lạnh
 cold	oewn-cold__3.00.02..			lạnh lùng, lạnh nhạt
 cold	oewn-cold__1.26.00..			bệnh cảm lạnh
 push	oewn-push__2.38.00..			đẩy
@@ -1826,7 +1829,7 @@ assume	oewn-assume__2.31.00..			cho rằng, giả định
 assume	oewn-assume__2.41.00..			đảm nhận, gánh vác
 baby	oewn-baby__1.18.00..			em bé, trẻ sơ sinh
 successful	oewn-successful__3.00.00..			thành công
-sing	oewn-sing__2.36.01..			hát
+sing	oewn-sing__2.36.01..		make music with your voice	hát
 sing	oewn-sing__2.32.08..			hót
 doubt	oewn-doubt__1.09.00..			sự nghi ngờ
 doubt	oewn-doubt__2.31.00..			nghi ngờ, không tin
@@ -1878,10 +1881,10 @@ speech	oewn-speech__1.10.00..			lời nói
 dog	oewn-dog__1.05.00..			con chó
 officer	oewn-officer__1.18.03..			sĩ quan
 officer	oewn-officer__1.18.01..			cảnh sát
-officer	oewn-officer__1.18.02..			viên chức
+officer	oewn-officer__1.18.02..		a person with an important position in the government or a company	viên chức
 throughout	oewn-throughout__4.02.00..			suốt, từ đầu đến cuối
 throughout	lumen:throughout:1	preposition	in every part of a place or during the whole of a period	khắp, trong suốt
-oil	oewn-oil__1.27.01..			dầu mỏ
+oil	oewn-oil__1.27.01..		a thick dark liquid from under the ground, used to make petrol	dầu mỏ
 oil	oewn-oil__1.27.00..			dầu, dầu ăn
 dress	oewn-dress__1.06.00..			váy liền, đầm
 dress	oewn-dress__1.06.01..			trang phục
@@ -1901,7 +1904,7 @@ disease	oewn-disease__1.26.00..			bệnh, căn bệnh
 balance	oewn-balance__1.26.00..			sự cân bằng
 balance	oewn-balance__1.21.00..			số dư
 balance	oewn-balance__2.42.00..			giữ thăng bằng, cân bằng
-damage	oewn-damage__1.04.00..			sự hư hại, thiệt hại
+damage	oewn-damage__1.04.00..		harm that makes something less good or less useful	sự hư hại, thiệt hại
 damage	oewn-damage__2.30.00..			làm hỏng, gây hại
 basis	oewn-basis__1.09.00..			cơ sở, nền tảng
 basis	oewn-basis__1.24.00..			căn cứ
@@ -1931,13 +1934,13 @@ property	oewn-property__1.15.00..			nhà đất, bất động sản
 property	oewn-property__1.07.00..			đặc tính, tính chất
 previous	oewn-previous__5.00.00.preceding.00			trước, trước đó
 dark	oewn-dark__3.00.01..			tối
-dark	oewn-dark__3.00.02..			sẫm, đậm (màu)
+dark	oewn-dark__3.00.02..		closer to black than to white	sẫm, đậm (màu)
 dark	oewn-dark__1.26.00..			bóng tối
 imagine	oewn-imagine__2.36.00..			tưởng tượng, hình dung
 imagine	oewn-imagine__2.31.01..			nghĩ, cho rằng
 okay	oewn-okay__5.00.00.satisfactory.00			ổn, được
 okay	lumen:okay:1	interjection	used to agree or to check that someone agrees	được, đồng ý
-earn	oewn-earn__2.40.01..			kiếm (tiền)
+earn	oewn-earn__2.40.01..		get money for work that you do	kiếm (tiền)
 earn	oewn-earn__2.40.03..			giành được, xứng đáng được
 daughter	oewn-daughter__1.18.00..			con gái
 post	oewn-post__1.04.00..			chức vụ, vị trí
@@ -1966,8 +1969,8 @@ memory	oewn-memory__1.09.00..			trí nhớ
 memory	oewn-memory__1.09.02..			ký ức, kỷ niệm
 memory	lumen:memory:1	noun	the part of a computer where information is stored	bộ nhớ
 green	oewn-green__5.00.00.chromatic.00			xanh lá cây, xanh lục
-green	oewn-green__3.01.00..			thân thiện với môi trường
-green	oewn-green__1.07.00..			màu xanh lá cây
+green	oewn-green__3.01.00..		good for the environment	thân thiện với môi trường
+green	oewn-green__1.07.00..		the colour of grass	màu xanh lá cây
 song	oewn-song__1.10.00..			bài hát
 object	oewn-object__1.03.00..			đồ vật, vật thể
 object	oewn-object__1.09.00..			mục đích, mục tiêu
@@ -1986,8 +1989,8 @@ dead	oewn-dead__3.00.01..			chết, đã chết
 dead	oewn-dead__1.14.00..			những người đã chết
 afternoon	oewn-afternoon__1.28.00..			buổi chiều
 prefer	oewn-prefer__2.37.00..			thích hơn
-extend	oewn-extend__2.30.01..			mở rộng, kéo dài
-extend	oewn-extend__2.42.03..			trải dài
+extend	oewn-extend__2.30.01..		make something longer or larger	mở rộng, kéo dài
+extend	oewn-extend__2.42.03..		continue over a distance or a period of time	trải dài
 possibility	oewn-possibility__1.09.03..			khả năng, triển vọng
 possibility	oewn-possibility__1.26.00..			khả năng xảy ra
 direction	oewn-direction__1.24.00..			hướng, phương hướng
@@ -2006,7 +2009,7 @@ screen	oewn-screen__2.41.01..			kiểm tra, sàng lọc
 track	oewn-track__1.17.00..			đường mòn, lối đi
 track	lumen:track:1	noun	a circular course used for racing	đường đua
 track	oewn-track__2.39.00..			theo dõi, lần theo
-dance	oewn-dance__2.36.00..			nhảy, khiêu vũ
+dance	oewn-dance__2.36.00..		move your body to music	nhảy, khiêu vũ
 dance	oewn-dance__1.04.00..			điệu nhảy, điệu múa
 dance	oewn-dance__1.14.00..			buổi khiêu vũ
 completely	oewn-completely__4.02.04..			hoàn toàn
@@ -2056,12 +2059,12 @@ version	oewn-version__1.10.01..			cách kể, cách hiểu
 conversation	oewn-conversation__1.10.00..			cuộc trò chuyện
 somebody	oewn-somebody__1.03.00..			ai đó, người nào đó
 pound	oewn-pound__1.23.01..			bảng Anh
-pound	oewn-pound__1.23.09..			pao (0,454 kg)
+pound	oewn-pound__1.23.09..			pound (0,454 kg)
 pound	oewn-pound__2.35.00..			đập mạnh, nện
 magazine	oewn-magazine__1.10.00..			tạp chí
 shape	oewn-shape__1.07.00..			hình dạng, hình dáng
 shape	oewn-shape__2.36.00..			tạo hình, nặn
-shape	oewn-shape__2.31.00..			định hình, ảnh hưởng
+shape	oewn-shape__2.31.00..		influence the way something develops	định hình, ảnh hưởng
 sea	oewn-sea__1.17.00..			biển
 immediately	oewn-immediately__4.02.00..			ngay lập tức
 immediately	oewn-immediately__4.02.03..			ngay gần, sát
@@ -2098,7 +2101,7 @@ shoot	oewn-shoot__2.33.01..			bắn, bắn trúng
 shoot	oewn-shoot__1.20.00..			chồi non
 shoot	lumen:shoot:1	verb	to film or photograph something	quay phim, chụp ảnh
 announce	oewn-announce__2.32.02..			thông báo, công bố
-unless	lumen:unless:1	conjunction	except if	trừ khi, nếu không
+unless	lumen:unless:1	conjunction	except if	trừ khi
 independent	oewn-independent__3.00.00..			độc lập
 independent	lumen:independent:1	adjective	not needing help or money from other people	tự lập
 recommend	oewn-recommend__2.32.00..			giới thiệu, tiến cử
@@ -2148,7 +2151,7 @@ prevent	oewn-prevent__2.41.01..			ngăn ngừa, phòng tránh
 prevent	oewn-prevent__2.41.00..			ngăn cản
 safe	oewn-safe__3.00.01..			an toàn
 safe	oewn-safe__1.06.00..			két sắt
-invite	oewn-invite__2.41.00..			mời
+invite	oewn-invite__2.41.00..		ask someone to come to an event or place	mời
 mix	oewn-mix__2.30.00..			trộn, pha
 mix	lumen:mix:1	noun	a combination of different things	sự pha trộn, hỗn hợp
 element	oewn-element__1.09.00..			yếu tố
@@ -2267,8 +2270,8 @@ farm	oewn-farm__2.41.00..			làm ruộng, làm nông
 collection	oewn-collection__1.14.00..			bộ sưu tập
 collection	oewn-collection__1.10.00..			tuyển tập
 collection	lumen:collection:1	noun	the act of gathering things together	sự thu thập, thu gom
-hang	oewn-hang__2.35.00..			treo
-hang	oewn-hang__2.35.03..			treo, lơ lửng
+hang	oewn-hang__2.35.00..		attach something at the top so that the lower part is free	treo
+hang	oewn-hang__2.35.03..			lơ lửng, buông xuống
 hang	oewn-hang__2.41.00..			treo cổ
 negative	oewn-negative__5.00.00.bad.00			tiêu cực, xấu
 negative	oewn-negative__3.00.02..			phủ định
@@ -2408,7 +2411,6 @@ feed	oewn-feed__1.13.00..			thức ăn gia súc
 pain	oewn-pain__1.09.00..			cơn đau
 pain	oewn-pain__1.12.00..			nỗi đau (tinh thần)
 sector	oewn-sector__1.09.00..			lĩnh vực, khu vực (kinh tế)
-sector	oewn-sector__1.25.00..			hình quạt
 mistake	oewn-mistake__1.04.00..			lỗi, sai lầm
 mistake	oewn-mistake__2.31.02..			nhầm, nhầm lẫn
 ensure	oewn-ensure__2.32.00..			đảm bảo, bảo đảm
@@ -2675,7 +2677,7 @@ trend	oewn-trend__1.09.00..			xu hướng
 trend	oewn-trend__1.15.02..			chiều hướng
 initial	oewn-initial__5.00.00.first.00			ban đầu
 initial	oewn-initial__1.10.00..			chữ cái đầu
-pleasure	oewn-pleasure__1.12.00..			niềm vui, sự thích thú
+pleasure	oewn-pleasure__1.12.00..		a feeling of being happy or enjoying something	niềm vui, sự thích thú
 pleasure	oewn-pleasure__1.09.00..			điều thú vị
 suggestion	oewn-suggestion__1.10.00..			lời đề nghị, gợi ý
 suggestion	oewn-suggestion__1.23.00..			dấu vết, vẻ thoáng qua
@@ -2890,7 +2892,7 @@ shock	oewn-shock__1.12.01..			cú sốc
 shock	oewn-shock__1.04.00..			sự điện giật
 shock	oewn-shock__2.37.01..			làm sốc, gây choáng
 comfortable	oewn-comfortable__3.00.00..			thoải mái, dễ chịu
-comfortable	oewn-comfortable__3.00.01..			thoải mái, tự tin
+comfortable	oewn-comfortable__3.00.01..			tự tin, yên tâm
 usual	oewn-usual__3.00.00..			thông thường, thường lệ
 carefully	oewn-carefully__4.02.00..			cẩn thận
 pack	oewn-pack__2.35.00..			đóng gói, xếp (đồ)
@@ -3161,7 +3163,6 @@ secure	oewn-secure__3.00.03..			chắc chắn, vững
 secure	oewn-secure__2.40.00..			giành được, đạt được
 amaze	oewn-amaze__2.31.00..			làm kinh ngạc
 device	oewn-device__1.06.00..			thiết bị, dụng cụ
-device	oewn-device__1.04.00..			mưu mẹo, phương kế
 birth	oewn-birth__1.11.00..			sự ra đời
 birth	oewn-birth__1.22.00..			sự sinh nở
 forest	oewn-forest__1.14.00..			rừng
@@ -3206,7 +3207,7 @@ strongly	oewn-strongly__4.02.01..			mạnh mẽ, mãnh liệt
 bridge	oewn-bridge__1.06.00..			cây cầu
 bridge	oewn-bridge__2.42.00..			thu hẹp khoảng cách
 bridge	oewn-bridge__1.24.00..			cầu nối
-consist	oewn-consist__2.42.04..			bao gồm, gồm có
+consist	oewn-consist__2.42.04..		be made of particular parts or things	bao gồm, gồm có
 graduate	oewn-graduate__2.40.00..			tốt nghiệp
 graduate	oewn-graduate__1.18.00..			người tốt nghiệp đại học
 brand	oewn-brand__1.10.00..			nhãn hiệu, thương hiệu
@@ -3546,7 +3547,7 @@ column	oewn-column__1.14.01..			cột (số liệu)
 column	lumen:column:1	noun	a tall solid post that supports a building	cột, trụ
 column	lumen:column:2	noun	a regular article in a newspaper or magazine	chuyên mục
 electronic	oewn-electronic__3.01.00..			điện tử
-impose	oewn-impose__2.40.00..			áp đặt, đánh (thuế)
+impose	oewn-impose__2.40.00..		officially make people pay a tax or follow a rule	đánh (thuế), áp (lệnh)
 impose	oewn-impose__2.41.00..			áp đặt, bắt theo
 criminal	oewn-criminal__1.18.00..			tội phạm
 criminal	oewn-criminal__5.00.00.guilty.00			phạm tội
@@ -3812,8 +3813,8 @@ mechanism	lumen:mechanism:1	noun	a set of moving parts in a machine	bộ máy, c
 coat	oewn-coat__1.06.00..			áo khoác
 coat	oewn-coat__1.06.01..			lớp phủ
 coat	oewn-coat__2.35.00..			phủ, tráng
-democracy	oewn-democracy__1.14.00..			nền dân chủ
-democracy	oewn-democracy__1.09.00..			chế độ dân chủ
+democracy	oewn-democracy__1.14.00..			chế độ dân chủ, nền dân chủ
+democracy	oewn-democracy__1.09.00..			tư tưởng dân chủ
 pocket	oewn-pocket__1.06.00..			túi (quần áo)
 pocket	oewn-pocket__2.40.00..			bỏ túi
 lucky	oewn-lucky__3.00.00..			may mắn
@@ -3826,7 +3827,7 @@ observation	oewn-observation__1.10.00..			lời nhận xét
 meat	oewn-meat__1.13.01..			thịt
 concentration	lumen:concentration:1	noun	the ability to give all your attention to something	sự tập trung
 concentration	oewn-concentration__1.07.02..			nồng độ
-concentration	oewn-concentration__1.07.03..			sự tập trung, mật độ
+concentration	oewn-concentration__1.07.03..			mật độ, sự dày đặc
 implication	oewn-implication__1.09.01..			hệ quả, tác động có thể có
 implication	oewn-implication__1.09.00..			ngụ ý, hàm ý
 deserve	oewn-deserve__2.42.00..			xứng đáng, đáng được
@@ -4003,7 +4004,7 @@ revolution	oewn-revolution__1.04.00..			cách mạng
 revolution	oewn-revolution__1.11.01..			cuộc cách mạng, thay đổi lớn
 revolution	oewn-revolution__1.11.00..			vòng quay
 delight	oewn-delight__1.12.00..			niềm vui sướng
-delight	oewn-delight__2.37.00..			làm vui thích
+delight	oewn-delight__2.37.00..			làm vui sướng, làm thích thú
 spell	oewn-spell__2.32.00..			đánh vần, viết chính tả
 spell	oewn-spell__1.26.00..			bùa mê
 spell	oewn-spell__1.28.01..			một đợt, một thời gian
@@ -4134,8 +4135,8 @@ wire	oewn-wire__1.06.00..			dây kim loại
 wire	oewn-wire__1.06.01..			dây điện
 wire	oewn-wire__2.40.00..			mắc điện
 unlikely	oewn-unlikely__3.00.04..			khó xảy ra, không chắc
-gay	oewn-gay__1.18.00..			người đồng tính
 gay	lumen:gay:1	adjective	sexually attracted to people of the same sex	đồng tính
+gay	oewn-gay__1.18.00..			người đồng tính (dễ gây khó chịu)
 publication	oewn-publication__1.10.00..			ấn phẩm
 publication	oewn-publication__1.04.01..			sự xuất bản
 publication	oewn-publication__1.04.02..			sự công bố
@@ -4338,7 +4339,7 @@ sweep	oewn-sweep__2.38.00..			lướt nhanh
 sweep	oewn-sweep__2.38.01..			quét qua, càn qua
 obligation	oewn-obligation__1.04.00..			nghĩa vụ, bổn phận
 sir	oewn-sir__1.18.00..			ngài, thưa ông
-sir	oewn-sir__1.18.01..			ngài, tước sĩ
+sir	oewn-sir__1.18.01..			tước sĩ (trước tên)
 evaluate	oewn-evaluate__2.31.00..			đánh giá
 anger	oewn-anger__1.12.00..			sự tức giận
 anger	oewn-anger__2.37.00..			làm tức giận
@@ -4491,7 +4492,7 @@ confident	oewn-confident__3.00.00..			tự tin
 confident	oewn-confident__5.00.00.certain.02			tin chắc
 planet	oewn-planet__1.17.01..			hành tinh
 curve	oewn-curve__1.25.00..			đường cong
-curve	oewn-curve__2.38.00..			uốn cong, cong
+curve	oewn-curve__2.38.00..		form or move in the shape of a curve	uốn cong, lượn cong
 knee	oewn-knee__1.08.00..			đầu gối
 overcome	oewn-overcome__2.33.01..			vượt qua, khắc phục
 overcome	oewn-overcome__2.33.03..			đánh bại
@@ -4581,6 +4582,7 @@ blind	lumen:blind:1	noun	a cover for a window that rolls down	mành che, rèm cu
 pure	oewn-pure__3.00.02..			tinh khiết, thuần khiết
 pure	oewn-pure__5.00.00.unmitigated.00			hoàn toàn, thuần túy
 bloody	oewn-bloody__3.00.00..			đẫm máu, dính máu
+bloody	lumen:bloody:1	adverb	(informal, British) used to make what you say stronger	quá, chết tiệt (thân mật)
 ally	oewn-ally__1.14.00..			nước đồng minh
 ally	oewn-ally__1.18.00..			đồng minh, người ủng hộ
 ally	oewn-ally__2.41.00..			liên minh, liên kết
@@ -4743,8 +4745,8 @@ chicken	oewn-chicken__1.05.01..			con gà
 chicken	oewn-chicken__1.13.00..			thịt gà
 anxiety	oewn-anxiety__1.12.00..			sự lo âu, lo lắng
 anxiety	oewn-anxiety__1.26.00..			chứng lo âu
-virus	oewn-virus__1.05.00..			vi-rút
-virus	oewn-virus__1.10.00..			vi-rút (máy tính)
+virus	oewn-virus__1.05.00..		a very small living thing that causes disease in people, animals and plants	virus, siêu vi trùng
+virus	oewn-virus__1.10.00..			virus (máy tính)
 precisely	oewn-precisely__4.02.00..			chính xác, đúng
 precisely	oewn-precisely__4.02.01..			một cách chính xác
 rival	oewn-rival__1.18.00..			đối thủ
@@ -4825,7 +4827,7 @@ rescue	oewn-rescue__1.04.00..			sự cứu hộ
 mess	oewn-mess__1.26.00..			sự bừa bộn, lộn xộn
 mess	oewn-mess__1.26.02..			tình thế rối ren
 mess	oewn-mess__2.30.00..			làm bừa bộn
-preference	oewn-preference__1.12.00..			sự ưa thích hơn
+preference	oewn-preference__1.12.00..			sở thích, sự ưa thích
 preference	oewn-preference__1.09.01..			sự ưu tiên, thiên vị
 comprehensive	oewn-comprehensive__3.00.00..			toàn diện, đầy đủ
 incentive	oewn-incentive__1.16.00..			động cơ, sự khuyến khích
@@ -4962,7 +4964,6 @@ province	oewn-province__1.15.00..			tỉnh
 province	oewn-province__1.26.00..			phạm vi, lĩnh vực
 march	oewn-march__1.04.00..			cuộc diễu hành, tuần hành
 march	oewn-march__2.38.01..			diễu hành, hành quân
-march	oewn-march__1.28.00..			tháng ba
 evaluation	oewn-evaluation__1.09.00..			sự đánh giá
 compromise	oewn-compromise__1.10.00..			sự thỏa hiệp
 compromise	oewn-compromise__2.32.01..			thỏa hiệp, nhượng bộ
@@ -5199,7 +5200,7 @@ shelter	oewn-shelter__1.06.00..			nơi trú ẩn
 shelter	oewn-shelter__2.42.00..			che chở, cho trú ẩn
 shelter	oewn-shelter__1.26.00..			sự che chở
 mere	oewn-mere__5.00.00.specified.00			chỉ là
-carbon	oewn-carbon__1.27.00..			các-bon
+carbon	oewn-carbon__1.27.00..			cacbon
 regulate	oewn-regulate__2.41.01..			quản lý, đưa vào quy định
 regulate	oewn-regulate__2.30.00..			điều chỉnh, điều tiết
 cheese	oewn-cheese__1.13.00..			phô mai
@@ -5209,7 +5210,7 @@ trigger	oewn-trigger__1.04.00..			nguyên nhân kích hoạt
 pipe	oewn-pipe__1.06.00..			ống dẫn
 pipe	oewn-pipe__1.06.01..			tẩu thuốc
 destruction	oewn-destruction__1.04.00..			sự phá hủy
-guitar	oewn-guitar__1.06.00..			đàn ghi-ta
+guitar	oewn-guitar__1.06.00..			đàn guitar
 flag	oewn-flag__1.06.00..			lá cờ
 flag	oewn-flag__2.32.00..			ra hiệu
 piano	oewn-piano__1.06.00..			đàn dương cầm, piano
@@ -5229,7 +5230,7 @@ menu	oewn-menu__1.10.00..			thực đơn
 menu	oewn-menu__1.10.01..			trình đơn (máy tính)
 species	oewn-species__1.14.00..			loài
 moon	lumen:moon:1	noun	the round object that moves around the earth	mặt trăng
-moon	oewn-moon__1.17.02..			mặt trăng, vệ tinh
+moon	oewn-moon__1.17.02..			vệ tinh (của hành tinh)
 presumably	oewn-presumably__4.02.00..			có lẽ, chắc là
 bless	oewn-bless__2.32.00..			ban phước, làm phép
 bless	oewn-bless__2.40.00..			phù hộ
@@ -5267,8 +5268,8 @@ trick	oewn-trick__1.04.04..			trò chơi khăm
 paragraph	oewn-paragraph__1.10.00..			đoạn văn
 maker	oewn-maker__1.14.00..			nhà sản xuất, hãng chế tạo
 maker	oewn-maker__1.18.00..			người làm, người chế tạo
-chocolate	oewn-chocolate__1.13.00..			sô-cô-la
-chocolate	oewn-chocolate__1.13.02..			sô-cô-la nóng
+chocolate	oewn-chocolate__1.13.00..			sôcôla
+chocolate	oewn-chocolate__1.13.02..			sôcôla nóng
 stimulate	oewn-stimulate__2.30.00..			kích thích
 stimulate	oewn-stimulate__2.32.01..			khuyến khích, thúc đẩy
 belt	oewn-belt__1.06.00..			thắt lưng
@@ -5315,7 +5316,7 @@ surprisingly	oewn-surprisingly__4.02.00..			đáng ngạc nhiên, thật bất n
 extract	oewn-extract__2.35.04..			nhổ, lấy ra, chiết xuất
 extract	oewn-extract__1.10.00..			đoạn trích
 extract	oewn-extract__1.27.00..			chất chiết xuất
-implementation	oewn-implementation__1.04.00..			sự thực hiện, thi hành
+implementation	oewn-implementation__1.04.00..			sự triển khai, sự thực hiện
 bias	oewn-bias__1.09.00..			sự thiên vị, định kiến
 bias	oewn-bias__2.33.00..			làm cho thiên lệch
 differently	oewn-differently__4.02.00..			một cách khác
@@ -5398,7 +5399,7 @@ hint	oewn-hint__1.23.00..			chút ít, thoáng
 hook	lumen:hook:1	noun	a curved piece of metal or plastic for hanging or catching things	cái móc, lưỡi câu
 hook	oewn-hook__2.35.00..			móc, cài
 bell	oewn-bell__1.06.00..			chuông
-liquid	oewn-liquid__1.27.04..			chất lỏng
+liquid	oewn-liquid__1.27.04..		a substance that flows, such as water	chất lỏng
 liquid	oewn-liquid__3.00.00..			lỏng
 panic	oewn-panic__1.12.00..			sự hoảng loạn
 panic	oewn-panic__2.37.00..			hoảng loạn, hốt hoảng
@@ -5568,7 +5569,7 @@ density	oewn-density__1.07.00..			khối lượng riêng
 ugly	oewn-ugly__3.00.00..			xấu xí
 ugly	oewn-ugly__5.00.00.evil.00			xấu xa, đáng ghê tởm
 module	lumen:module:1	noun	one of the parts of a course of study	học phần
-module	lumen:module:2	noun	a separate part that can be joined to others	mô-đun
+module	lumen:module:2	noun	a separate part that can be joined to others	môđun
 faithfully	oewn-faithfully__4.02.00..			một cách trung thành
 autumn	oewn-autumn__1.28.00..			mùa thu
 cheek	oewn-cheek__1.08.00..			má
@@ -5581,7 +5582,7 @@ holder	oewn-holder__1.06.00..			giá đỡ, vật để giữ
 solar	oewn-solar__3.01.00..			(thuộc) mặt trời
 grin	oewn-grin__2.29.00..			cười toe toét
 grin	oewn-grin__1.10.00..			nụ cười toe toét
-rose	oewn-rose__1.20.00..			hoa hồng
+rose	oewn-rose__1.20.00..		a garden flower with a sweet smell and thorns on its stem	hoa hồng
 rose	oewn-rose__1.07.00..			màu hồng
 noun	oewn-noun__1.10.00..			danh từ
 fortunate	oewn-fortunate__3.00.00..			may mắn
@@ -5596,37 +5597,37 @@ hunger	oewn-hunger__1.07.00..			sự khao khát
 insure	oewn-insure__2.32.00..			mua bảo hiểm
 insure	oewn-insure__2.32.04..			đảm bảo
 ashamed	oewn-ashamed__3.00.00..			xấu hổ, hổ thẹn
-found	oewn-found__2.41.00..			thành lập, sáng lập
-found	oewn-found__2.31.00..			dựa trên, đặt nền tảng
+found	oewn-found__2.41.00..		start an organization, a company or a city	thành lập, sáng lập
+found	oewn-found__2.31.00..		use something as the reason or support for an idea	dựa trên, đặt nền tảng
 blog	oewn-blog__1.10.00..			nhật ký mạng, blog
 blog	oewn-blog__2.32.00..			viết blog
 thirst	oewn-thirst__1.26.00..			cơn khát
 thirst	oewn-thirst__1.07.00..			sự khao khát
-two	oewn-two__1.23.00..			hai
-three	oewn-three__1.23.00..			ba
-five	oewn-five__1.23.00..			năm
-four	oewn-four__1.23.00..			bốn
+two	oewn-two__1.23.00..	numeral		hai
+three	oewn-three__1.23.00..	numeral		ba
+five	oewn-five__1.23.00..	numeral		năm
+four	oewn-four__1.23.00..	numeral		bốn
 hundred	lumen:hundred:1	numeral	the number 100	một trăm
-six	oewn-six__1.23.00..			sáu
-twenty	oewn-twenty__1.23.00..			hai mươi
-eight	oewn-eight__1.23.00..			tám
-ten	oewn-ten__1.23.00..			mười
-seven	oewn-seven__1.23.00..			bảy
-thousand	oewn-thousand__1.23.00..			một nghìn
-nine	oewn-nine__1.23.00..			chín
-thirty	oewn-thirty__1.23.00..			ba mươi
-fifty	oewn-fifty__1.23.00..			năm mươi
-forty	oewn-forty__1.23.00..			bốn mươi
-nineteen	oewn-nineteen__1.23.00..			mười chín
-twelve	oewn-twelve__1.23.00..			mười hai
-ninety	oewn-ninety__1.23.00..			chín mươi
-eighty	oewn-eighty__1.23.00..			tám mươi
-sixty	oewn-sixty__1.23.00..			sáu mươi
-fifteen	oewn-fifteen__1.23.00..			mười lăm
-million	oewn-million__1.23.00..			một triệu
+six	oewn-six__1.23.00..	numeral		sáu
+twenty	oewn-twenty__1.23.00..	numeral		hai mươi
+eight	oewn-eight__1.23.00..	numeral		tám
+ten	oewn-ten__1.23.00..	numeral		mười
+seven	oewn-seven__1.23.00..	numeral		bảy
+thousand	oewn-thousand__1.23.00..	numeral		một nghìn
+nine	oewn-nine__1.23.00..	numeral		chín
+thirty	oewn-thirty__1.23.00..	numeral		ba mươi
+fifty	oewn-fifty__1.23.00..	numeral		năm mươi
+forty	oewn-forty__1.23.00..	numeral		bốn mươi
+nineteen	oewn-nineteen__1.23.00..	numeral		mười chín
+twelve	oewn-twelve__1.23.00..	numeral		mười hai
+ninety	oewn-ninety__1.23.00..	numeral		chín mươi
+eighty	oewn-eighty__1.23.00..	numeral		tám mươi
+sixty	oewn-sixty__1.23.00..	numeral		sáu mươi
+fifteen	oewn-fifteen__1.23.00..	numeral		mười lăm
+million	oewn-million__1.23.00..	numeral		một triệu
 million	oewn-million__1.23.01..			hàng triệu, vô số
-seventy	oewn-seventy__1.23.00..			bảy mươi
-eleven	oewn-eleven__1.23.00..			mười một
+seventy	oewn-seventy__1.23.00..	numeral		bảy mươi
+eleven	oewn-eleven__1.23.00..	numeral		mười một
 mister	oewn-mister__1.10.00..			ông, ngài
 cookie	oewn-cookie__1.13.00..			bánh quy
 cookie	oewn-cookie__1.10.00..			cookie (dữ liệu trang web)
@@ -5728,7 +5729,7 @@ pant	lumen:pant:1	noun	a piece of clothing that covers the legs (usually plural)
 juice	oewn-juice__1.13.00..			nước ép
 pizza	oewn-pizza__1.13.00..			bánh pizza
 teddy	oewn-teddy__1.06.01..			gấu bông
-robot	oewn-robot__1.06.00..			người máy, rô-bốt
+robot	oewn-robot__1.06.00..			người máy
 hurrah	oewn-hurrah__1.10.00..			tiếng hoan hô
 hurrah	lumen:hurrah:1	interjection	used to show joy or approval	hoan hô
 Saturday	oewn-saturday__1.28.00..			thứ bảy
@@ -5762,11 +5763,12 @@ parameter	oewn-parameter__1.11.00..			thông số, giới hạn
 aspect	oewn-aspect__1.09.00..			khía cạnh, mặt
 aspect	oewn-aspect__1.07.02..			phương diện
 dynamic	oewn-dynamic__3.00.00..			năng động, sôi nổi
+dynamic	lumen:dynamic:1	noun	a force that causes change or movement	động lực
 dynamic	oewn-dynamic__3.01.02..			(thuộc) động lực học
 impact	oewn-impact__1.19.00..			tác động, ảnh hưởng mạnh
 impact	oewn-impact__1.11.00..			sự va chạm
 domain	oewn-domain__1.26.00..			lĩnh vực
-domain	oewn-domain__1.15.00..			lãnh địa
+domain	lumen:domain:1	noun	the name of a website on the internet	tên miền
 domain	oewn-domain__1.14.01..			miền xác định
 publish	oewn-publish__2.32.00..			xuất bản
 publish	oewn-publish__2.36.01..			đăng, công bố
@@ -5800,7 +5802,7 @@ discourse	oewn-discourse__1.10.01..			diễn ngôn
 discourse	oewn-discourse__1.10.00..			bài nghị luận, bài diễn thuyết
 finite	oewn-finite__3.00.00..			hữu hạn, có hạn
 stimulus	oewn-stimulus__1.09.00..			tác nhân kích thích
-vector	oewn-vector__1.09.00..			véc-tơ
+vector	oewn-vector__1.09.00..			véctơ
 vector	oewn-vector__1.17.00..			vật trung gian truyền bệnh
 electron	oewn-electron__1.17.00..			electron, điện tử
 receptor	oewn-receptor__1.08.01..			thụ thể
@@ -5823,7 +5825,7 @@ translation	oewn-translation__1.10.00..			bản dịch, sự dịch
 translation	oewn-translation__1.11.00..			phép tịnh tiến
 membrane	oewn-membrane__1.08.00..			màng (sinh học)
 membrane	oewn-membrane__1.06.00..			màng mỏng
-neuron	oewn-neuron__1.08.00..			nơ-ron, tế bào thần kinh
+neuron	oewn-neuron__1.08.00..			tế bào thần kinh, nơron
 simulation	oewn-simulation__1.09.00..			sự mô phỏng
 simulation	oewn-simulation__1.04.01..			sự giả lập, bắt chước
 lexical	oewn-lexical__3.01.00..			(thuộc) từ vựng
@@ -5858,7 +5860,6 @@ mortality	oewn-mortality__1.28.00..			tỷ lệ tử vong
 mortality	oewn-mortality__1.07.00..			sự hữu tử, tính phải chết
 antibody	oewn-antibody__1.27.00..			kháng thể
 temporal	oewn-temporal__3.01.01..			(thuộc) thời gian
-temporal	oewn-temporal__3.01.00..			(thuộc) thái dương
 particle	oewn-particle__1.27.01..			hạt nhỏ, mẩu nhỏ
 particle	oewn-particle__1.17.00..			hạt (vật lý)
 particle	oewn-particle__1.10.00..			tiểu từ
@@ -6175,7 +6176,7 @@ injection	oewn-injection__1.04.01..			sự tiêm, mũi tiêm
 injection	oewn-injection__1.27.00..			thuốc tiêm
 effectiveness	oewn-effectiveness__1.07.00..			tính hiệu quả
 insect	oewn-insect__1.05.00..			côn trùng
-logical	oewn-logical__3.00.00..			hợp lý, lô-gic
+logical	oewn-logical__3.00.00..			hợp lý, có lý
 calculus	oewn-calculus__1.09.00..			giải tích (toán học)
 usage	oewn-usage__1.04.00..			cách dùng, sự sử dụng
 usage	oewn-usage__1.10.00..			cách dùng từ
@@ -6209,7 +6210,7 @@ implicit	oewn-implicit__3.00.00..			ngầm, ngụ ý
 implicit	oewn-implicit__5.00.00.absolute.00			tuyệt đối, hoàn toàn
 span	oewn-span__1.28.00..			khoảng thời gian
 span	oewn-span__2.42.00..			kéo dài, trải qua
-oxygen	oewn-oxygen__1.27.00..			khí ô-xy
+oxygen	oewn-oxygen__1.27.00..			khí oxi
 formulation	oewn-formulation__1.04.00..			sự hình thành, xây dựng (ý tưởng)
 formulation	oewn-formulation__1.27.00..			công thức, chế phẩm
 formulation	oewn-formulation__1.10.00..			cách diễn đạt
@@ -6404,7 +6405,7 @@ problematic	oewn-problematic__5.00.00.questionable.00			gây nghi vấn
 correction	oewn-correction__1.10.01..			chỗ sửa
 correction	oewn-correction__1.04.00..			sự sửa chữa
 linguistics	oewn-linguistics__1.09.00..			ngôn ngữ học
-hormone	oewn-hormone__1.08.00..			hoóc-môn, nội tiết tố
+hormone	oewn-hormone__1.08.00..			nội tiết tố, hoócmôn
 primitive	oewn-primitive__5.00.02.early.02			nguyên thủy
 primitive	lumen:primitive:1	adjective	very simple and not comfortable	thô sơ
 ethics	oewn-ethics__1.16.00..			đạo đức, đạo lý
@@ -6477,7 +6478,7 @@ necessity	oewn-necessity__1.17.00..			thứ cần thiết
 metaphor	oewn-metaphor__1.10.00..			phép ẩn dụ
 tract	oewn-tract__1.15.00..			vùng đất rộng
 tract	oewn-tract__1.08.01..			đường, ống (trong cơ thể)
-liver	oewn-liver__1.08.00..			gan
+liver	oewn-liver__1.08.00..		a large organ in the body that cleans the blood	gan
 liver	oewn-liver__1.13.00..			gan (thực phẩm)
 subjective	oewn-subjective__3.00.00..			chủ quan
 accumulate	oewn-accumulate__2.40.00..			tích lũy
@@ -6519,7 +6520,7 @@ nationalism	oewn-nationalism__1.07.00..			lòng yêu nước
 analogy	oewn-analogy__1.04.00..			phép loại suy, sự so sánh tương đồng
 adverse	oewn-adverse__5.00.00.unfavorable.02			bất lợi, có hại
 plausible	oewn-plausible__3.00.00..			hợp lý, có vẻ đúng
-nitrogen	oewn-nitrogen__1.27.00..			ni-tơ
+nitrogen	oewn-nitrogen__1.27.00..			khí nitơ
 vein	oewn-vein__1.08.00..			tĩnh mạch
 vein	oewn-vein__1.20.00..			gân (lá)
 controversy	oewn-controversy__1.10.00..			cuộc tranh cãi, tranh luận
@@ -6699,8 +6700,8 @@ metabolism	oewn-metabolism__1.22.00..			sự trao đổi chất
 revolutionary	oewn-revolutionary__5.00.00.new.00			mang tính cách mạng, đột phá
 revolutionary	oewn-revolutionary__3.01.00..			(thuộc) cách mạng
 revolutionary	oewn-revolutionary__1.18.00..			nhà cách mạng
-merge	oewn-merge__2.30.00..			hợp nhất, sáp nhập
-merge	oewn-merge__2.30.02..			gộp lại, kết hợp
+merge	oewn-merge__2.30.00..		join together to become one company or group	sáp nhập
+merge	oewn-merge__2.30.02..		combine two or more things into one	gộp lại, hợp nhất
 dilemma	oewn-dilemma__1.09.00..			tình thế tiến thoái lưỡng nan
 motif	oewn-motif__1.09.00..			mô típ, chủ đề lặp lại
 motif	oewn-motif__1.06.00..			họa tiết lặp lại
@@ -6709,7 +6710,7 @@ subtle	oewn-subtle__5.00.00.impalpable.00			tinh tế, khó nhận ra
 subtle	oewn-subtle__5.00.00.perceptive.00			tinh ý, tế nhị
 clinic	oewn-clinic__1.14.00..			phòng khám
 allocate	oewn-allocate__2.40.00..			phân bổ, cấp phát
-hydrogen	oewn-hydrogen__1.27.00..			hi-đrô
+hydrogen	oewn-hydrogen__1.27.00..			khí hiđro
 dissertation	oewn-dissertation__1.10.00..			luận văn, luận án
 susceptible	oewn-susceptible__3.00.00..			dễ bị ảnh hưởng, dễ mắc
 architect	oewn-architect__1.18.00..			kiến trúc sư
@@ -6798,12 +6799,12 @@ whereby	lumen:whereby:1	adverb	by which way or method	nhờ đó, theo đó
 ancestor	oewn-ancestor__1.18.00..			tổ tiên
 genetics	oewn-genetics__1.09.00..			di truyền học
 proton	oewn-proton__1.17.00..			proton (hạt mang điện dương)
-phosphate	oewn-phosphate__1.27.00..			muối phốt-phát
+phosphate	oewn-phosphate__1.27.00..			muối phốtphat
 gravity	oewn-gravity__1.19.00..			trọng lực, lực hấp dẫn
 gravity	lumen:gravity:1	noun	the seriousness of a situation	sự nghiêm trọng
 pole	oewn-pole__1.06.00..			cây sào, cột
 pole	lumen:pole:1	noun	the most northern or southern point of a planet	cực, địa cực
-pole	oewn-pole__1.09.00..			cực, thái cực
+pole	oewn-pole__1.09.00..			thái cực
 puzzle	oewn-puzzle__1.06.00..			trò chơi giải đố
 puzzle	oewn-puzzle__1.10.00..			câu đố, điều khó hiểu
 puzzle	oewn-puzzle__2.31.00..			làm bối rối
@@ -7022,7 +7023,7 @@ undergraduate	oewn-undergraduate__1.18.00..			sinh viên (chưa tốt nghiệp)
 soluble	oewn-soluble__3.00.01..			tan được, hòa tan được
 soluble	oewn-soluble__3.00.02..			giải quyết được
 innate	oewn-innate__3.00.02..			bẩm sinh
-dioxide	oewn-dioxide__1.27.00..			đi-ô-xít
+dioxide	oewn-dioxide__1.27.00..			điôxít
 emit	oewn-emit__2.43.00..			phát ra, tỏa ra
 emit	oewn-emit__2.29.00..			thải ra
 emit	oewn-emit__2.32.00..			thốt ra
@@ -7036,7 +7037,7 @@ layout	oewn-layout__1.09.00..			cách bố trí, trình bày
 fabric	oewn-fabric__1.06.00..			vải
 fabric	oewn-fabric__1.07.00..			cơ cấu, kết cấu
 container	oewn-container__1.06.00..			thùng, hộp, đồ đựng
-container	lumen:container:1	noun	a very large metal box for transporting goods	công-ten-nơ
+container	lumen:container:1	noun	a very large metal box for transporting goods	thùng container
 fungus	oewn-fungus__1.20.00..			nấm
 reservoir	oewn-reservoir__1.06.01..			hồ chứa nước
 reservoir	oewn-reservoir__1.23.00..			nguồn dự trữ lớn
@@ -7100,7 +7101,7 @@ planner	oewn-planner__1.18.00..			người lập kế hoạch
 planner	oewn-planner__1.06.00..			sổ kế hoạch
 supposedly	oewn-supposedly__4.02.00..			được cho là
 gut	oewn-gut__1.08.00..			ruột
-gut	lumen:gut:1	noun	the courage to do something difficult (plural)	can đảm
+gut	lumen:gut:1	noun	the courage to do something difficult (plural)	sự can đảm
 gut	oewn-gut__2.35.01..			phá rụi bên trong
 swell	oewn-swell__2.30.00..			sưng, phồng lên
 swell	oewn-swell__2.30.02..			tăng lên, căng ra
@@ -7183,7 +7184,7 @@ junior	oewn-junior__3.00.00..			cấp dưới, ít tuổi hơn
 junior	oewn-junior__5.00.00.intermediate.00			(thuộc) sinh viên năm thứ ba (Mỹ)
 solvent	oewn-solvent__1.27.00..			dung môi
 solvent	oewn-solvent__3.00.00..			có khả năng trả nợ
-kilometer	oewn-kilometer__1.23.00..			ki-lô-mét
+kilometer	oewn-kilometer__1.23.00..			kilômét, cây số
 slab	oewn-slab__1.06.00..			phiến, tấm dày
 hedge	oewn-hedge__1.06.00..			hàng rào cây
 hedge	oewn-hedge__2.32.00..			nói nước đôi, né tránh
@@ -7246,8 +7247,8 @@ quiz	oewn-quiz__2.32.00..			hỏi, kiểm tra kiến thức
 watershed	oewn-watershed__1.11.00..			bước ngoặt
 watershed	oewn-watershed__1.15.00..			đường phân thủy
 liter	oewn-liter__1.23.00..			lít
-oxidize	oewn-oxidize__2.30.01..			bị ô-xy hóa
-oxidize	oewn-oxidize__2.30.00..			ô-xy hóa
+oxidize	oewn-oxidize__2.30.01..			bị oxi hóa
+oxidize	oewn-oxidize__2.30.00..			oxi hóa
 mercury	oewn-mercury__1.27.00..			thủy ngân
 noisy	oewn-noisy__3.00.00..			ồn ào
 headquarters	oewn-headquarters__1.06.01..			trụ sở chính
@@ -7297,7 +7298,7 @@ missile	oewn-missile__1.06.01..			tên lửa
 missile	oewn-missile__1.06.00..			vật phóng, vật ném
 rub	oewn-rub__2.35.00..			chà xát, xoa
 rub	oewn-rub__2.39.00..			gãi, dụi
-radar	oewn-radar__1.06.00..			ra-đa
+radar	oewn-radar__1.06.00..			hệ thống rađa
 memorize	oewn-memorize__2.31.00..			ghi nhớ, học thuộc lòng
 scripture	oewn-scripture__1.10.00..			Kinh Thánh
 scripture	oewn-scripture__1.10.01..			kinh sách, thánh thư
@@ -7314,7 +7315,7 @@ artwork	oewn-artwork__1.10.00..			phần hình ảnh, minh họa
 pardon	oewn-pardon__1.04.00..			sự tha thứ
 pardon	oewn-pardon__1.10.00..			lệnh ân xá
 pardon	oewn-pardon__2.32.01..			tha thứ
-millimeter	oewn-millimeter__1.23.00..			mi-li-mét
+millimeter	oewn-millimeter__1.23.00..			milimét
 incredible	oewn-incredible__3.00.00..			khó tin
 incredible	lumen:incredible:1	adjective	extremely good	tuyệt vời
 halfway	oewn-halfway__4.02.00..			giữa chừng, nửa đường
@@ -7426,7 +7427,7 @@ internet	oewn-internet__1.06.00..			mạng internet
 parliament	oewn-parliament__1.14.00..			quốc hội, nghị viện
 coalition	oewn-coalition__1.14.00..			liên minh
 beta	oewn-beta__5.00.00.exploratory.00			(phiên bản) thử nghiệm
-beta	oewn-beta__1.10.00..			chữ bê-ta
+beta	oewn-beta__1.10.00..			chữ bêta
 lender	oewn-lender__1.18.00..			người (tổ chức) cho vay
 liquidity	oewn-liquidity__1.07.01..			tính thanh khoản
 stockholder	oewn-stockholder__1.18.00..			cổ đông
@@ -7878,7 +7879,6 @@ demographic	oewn-demographic__3.01.00..			(thuộc) nhân khẩu học
 demographic	lumen:demographic:1	noun	a group of people of a similar age or type	nhóm nhân khẩu
 prospective	oewn-prospective__3.00.00..			tương lai, triển vọng
 conglomerate	oewn-conglomerate__1.14.00..			tập đoàn đa ngành
-conglomerate	oewn-conglomerate__1.27.00..			cuội kết
 senator	oewn-senator__1.18.00..			thượng nghị sĩ
 adoption	oewn-adoption__1.04.00..			sự chấp nhận, thông qua
 adoption	oewn-adoption__1.04.02..			việc nhận con nuôi
@@ -8043,7 +8043,7 @@ unchanged	oewn-unchanged__3.00.00..			không thay đổi
 queue	oewn-queue__1.14.00..			hàng người (xe) chờ
 queue	oewn-queue__2.38.00..			xếp hàng
 bidder	oewn-bidder__1.18.00..			người đấu giá, người dự thầu
-respective	oewn-respective__5.00.00.individual.00			tương ứng, riêng của từng cái
+respective	oewn-respective__5.00.00.individual.00			tương ứng, của từng người (cái)
 deliverable	oewn-deliverable__1.06.00..			sản phẩm bàn giao
 deliverable	oewn-deliverable__3.01.00..			có thể giao được
 odds	oewn-odds__1.07.00..			khả năng xảy ra
@@ -8131,7 +8131,7 @@ theft	oewn-theft__1.04.00..			sự trộm cắp
 quit	oewn-quit__2.41.00..			bỏ việc, thôi việc
 quit	oewn-quit__2.42.04..			ngừng, bỏ
 quit	oewn-quit__2.38.00..			rời đi
-gallon	oewn-gallon__1.23.01..			ga-lông (đơn vị đo)
+gallon	oewn-gallon__1.23.01..			galông (khoảng 3,8 lít)
 considerably	oewn-considerably__4.02.01..			đáng kể, nhiều
 halt	oewn-halt__2.38.05..			làm dừng lại
 halt	oewn-halt__2.38.01..			dừng lại
@@ -8252,7 +8252,7 @@ textile	oewn-textile__1.06.00..			vải dệt
 textile	oewn-textile__3.01.00..			(thuộc) ngành dệt
 dislike	oewn-dislike__2.37.00..			không thích, ghét
 dislike	oewn-dislike__1.12.00..			sự không thích, ác cảm
-alpha	oewn-alpha__1.10.00..			chữ an-pha
+alpha	oewn-alpha__1.10.00..			chữ anpha
 alpha	oewn-alpha__5.00.00.important.00			đứng đầu, quan trọng nhất
 refine	oewn-refine__2.30.01..			cải tiến, trau chuốt
 refine	oewn-refine__2.30.02..			tinh chế, lọc
@@ -8297,7 +8297,7 @@ handset	oewn-handset__1.06.00..			ống nghe điện thoại
 handset	lumen:handset:1	noun	the part of a mobile phone you hold, or the phone itself	máy điện thoại cầm tay
 sentiment	oewn-sentiment__1.12.00..			tình cảm, cảm xúc
 sentiment	lumen:sentiment:1	noun	a view or attitude shared by people	quan điểm, tâm lý chung
-vest	oewn-vest__1.06.01..			áo gi-lê
+vest	oewn-vest__1.06.01..			áo gi lê
 vest	oewn-vest__1.06.00..			áo lót (nam)
 vest	oewn-vest__2.41.00..			trao, ban (quyền)
 beef	oewn-beef__1.13.00..			thịt bò
@@ -8361,7 +8361,7 @@ overlook	oewn-overlook__2.42.01..			nhìn ra, trông xuống
 overlook	lumen:overlook:1	verb	to forgive or ignore a fault	bỏ qua, tha thứ
 logistics	oewn-logistics__1.04.00..			hậu cần
 scarce	oewn-scarce__3.00.00..			khan hiếm
-fleet	oewn-fleet__1.14.01..			hạm đội, đội tàu
+fleet	oewn-fleet__1.14.01..			đội tàu
 fleet	oewn-fleet__1.14.02..			đội xe
 restraint	oewn-restraint__1.07.00..			sự kiềm chế
 restraint	oewn-restraint__1.04.00..			sự hạn chế
@@ -8380,7 +8380,7 @@ receiver	oewn-receiver__1.06.01..			ống nghe
 receiver	oewn-receiver__1.06.00..			máy thu
 receiver	oewn-receiver__1.18.01..			người quản lý tài sản phá sản
 collaboration	oewn-collaboration__1.04.01..			sự cộng tác, hợp tác
-logo	oewn-logo__1.10.00..			biểu trưng, lô-gô
+logo	oewn-logo__1.10.00..			biểu trưng
 resume	oewn-resume__2.30.00..			tiếp tục lại
 resume	oewn-resume__1.10.00..			sơ yếu lý lịch, bản tóm tắt
 encyclopedia	oewn-encyclopedia__1.10.00..			bách khoa toàn thư
@@ -8612,7 +8612,7 @@ browser	oewn-browser__1.10.00..			trình duyệt
 browser	oewn-browser__1.18.00..			người xem lướt
 cyclical	oewn-cyclical__3.00.00..			theo chu kỳ
 exaggerate	oewn-exaggerate__2.32.00..			phóng đại, thổi phồng
-cartel	oewn-cartel__1.14.00..			các-ten, liên minh độc quyền
+cartel	oewn-cartel__1.14.00..			liên minh độc quyền
 triumph	oewn-triumph__1.11.00..			thắng lợi, chiến thắng
 triumph	oewn-triumph__1.12.00..			niềm hân hoan chiến thắng
 triumph	oewn-triumph__2.33.00..			chiến thắng
@@ -8725,7 +8725,7 @@ slack	oewn-slack__2.41.00..			lười biếng, chểnh mảng
 slack	oewn-slack__1.22.00..			sự đình trệ
 celebrity	oewn-celebrity__1.18.00..			người nổi tiếng
 celebrity	oewn-celebrity__1.26.00..			danh tiếng
-vaccine	oewn-vaccine__1.06.00..			vắc-xin
+vaccine	oewn-vaccine__1.06.00..			vắcxin
 insufficient	oewn-insufficient__3.00.00..			không đủ
 flavor	oewn-flavor__1.09.00..			hương vị
 flavor	oewn-flavor__2.39.00..			nêm gia vị
@@ -8838,7 +8838,7 @@ bilateral	oewn-bilateral__5.00.00.symmetrical.00			hai bên, đối xứng
 visa	oewn-visa__1.10.00..			thị thực
 disagreement	oewn-disagreement__1.26.00..			sự bất đồng
 disagreement	oewn-disagreement__1.07.00..			sự không thống nhất, khác biệt
-cotton	oewn-cotton__1.06.00..			vải cô-tông, vải bông
+cotton	oewn-cotton__1.06.00..			vải bông, vải cotton
 cotton	oewn-cotton__1.27.01..			bông
 cotton	oewn-cotton__1.20.00..			cây bông
 routinely	oewn-routinely__4.02.00..			thường lệ, đều đặn
@@ -8940,7 +8940,7 @@ pill	oewn-pill__1.06.00..			viên thuốc
 nomination	oewn-nomination__1.04.00..			sự đề cử, bổ nhiệm
 enlarge	oewn-enlarge__2.30.03..			mở rộng, phóng to
 enlarge	oewn-enlarge__2.30.00..			to ra, lớn lên
-ethanol	oewn-ethanol__1.27.00..			cồn etylic, ê-ta-nôn
+ethanol	oewn-ethanol__1.27.00..			cồn etylic, etanol
 fairness	oewn-fairness__1.09.00..			sự công bằng
 fairness	oewn-fairness__1.07.00..			sự hợp lệ, đúng luật
 dependency	oewn-dependency__1.26.00..			sự phụ thuộc
@@ -9059,7 +9059,7 @@ tactical	oewn-tactical__3.01.00..			(thuộc) chiến thuật
 reap	oewn-reap__2.40.00..			thu được, hưởng
 reap	oewn-reap__2.35.00..			gặt hái
 disposable	oewn-disposable__3.00.01..			dùng một lần
-disposable	oewn-disposable__3.00.02..			có sẵn để dùng (thu nhập)
+disposable	oewn-disposable__3.00.02..			khả dụng (thu nhập)
 arbitration	oewn-arbitration__1.10.00..			sự phân xử, trọng tài
 furnish	oewn-furnish__2.40.01..			trang bị nội thất
 furnish	oewn-furnish__2.40.00..			cung cấp
@@ -9073,7 +9073,7 @@ consecutive	oewn-consecutive__5.00.00.succeeding.00			liên tiếp
 disastrous	oewn-disastrous__5.00.00.unfortunate.00			thảm khốc, tai hại
 dissident	oewn-dissident__1.18.00..			người bất đồng chính kiến
 dissident	oewn-dissident__5.00.00.unorthodox.00			bất đồng chính kiến
-prototype	oewn-prototype__1.09.00..			nguyên mẫu, mẫu đầu tiên
+prototype	oewn-prototype__1.09.00..		the first model of something, made to test it	nguyên mẫu, mẫu đầu tiên
 defensive	oewn-defensive__3.00.00..			phòng thủ
 defensive	oewn-defensive__5.00.00.apologetic.00			có thái độ chống chế
 defensive	oewn-defensive__1.09.00..			thế phòng thủ
@@ -9127,7 +9127,7 @@ imbalance	oewn-imbalance__1.26.00..			sự mất cân bằng
 bolster	oewn-bolster__2.30.01..			củng cố, tăng cường
 bolster	oewn-bolster__1.06.00..			gối dài
 constructive	oewn-constructive__5.00.00.positive.01			mang tính xây dựng
-laser	oewn-laser__1.06.00..			la-de
+laser	oewn-laser__1.06.00..			tia laser, máy laser
 smuggle	oewn-smuggle__2.40.00..			buôn lậu
 proclaim	oewn-proclaim__2.32.02..			tuyên bố, công bố
 vacation	oewn-vacation__1.28.00..			kỳ nghỉ
@@ -9239,8 +9239,8 @@ pit	oewn-pit__1.20.00..			hột (quả)
 intrigue	oewn-intrigue__2.42.00..			gợi tò mò, hấp dẫn
 intrigue	oewn-intrigue__1.09.00..			mưu đồ, âm mưu
 patch	oewn-patch__1.06.00..			miếng vá
-patch	oewn-patch__1.15.00..			mảnh đất nhỏ
 patch	oewn-patch__1.07.00..			mảng, vệt
+patch	lumen:patch:1	noun	a small piece of code that corrects a computer program	bản vá (phần mềm)
 brave	oewn-brave__3.00.00..			dũng cảm
 brave	oewn-brave__2.42.00..			đương đầu, bất chấp
 pending	oewn-pending__5.00.00.unfinished.01			chưa giải quyết, đang chờ
@@ -9260,7 +9260,6 @@ offensive	oewn-offensive__3.00.03..			tấn công
 offensive	oewn-offensive__1.04.00..			cuộc tấn công
 rape	oewn-rape__1.04.00..			tội hiếp dâm
 rape	oewn-rape__2.41.00..			hiếp dâm
-rape	oewn-rape__1.20.00..			cây cải dầu
 embody	oewn-embody__2.42.02..			thể hiện, là hiện thân của
 embody	oewn-embody__2.42.01..			hiện thân hóa
 deployment	oewn-deployment__1.04.00..			sự triển khai
@@ -9280,7 +9279,7 @@ charitable	oewn-charitable__5.00.00.kind.00			khoan dung, độ lượng
 assertion	oewn-assertion__1.10.00..			lời khẳng định
 dictatorship	oewn-dictatorship__1.14.00..			chế độ độc tài
 fraudulent	oewn-fraudulent__5.00.00.dishonest.00			gian lận, lừa đảo
-constituent	oewn-constituent__1.06.00..			thành phần cấu thành
+constituent	oewn-constituent__1.06.00..		one of the parts that something is made of	thành phần
 constituent	oewn-constituent__1.18.00..			cử tri
 constituent	oewn-constituent__5.00.00.essential.00			cấu thành
 compatible	oewn-compatible__3.00.02..			tương thích
@@ -9297,7 +9296,7 @@ rebound	oewn-rebound__1.11.00..			sự bật lại
 beverage	oewn-beverage__1.13.00..			đồ uống
 scorecard	oewn-scorecard__1.10.00..			thẻ ghi điểm
 scorecard	lumen:scorecard:1	noun	a method used to measure how well a company is doing	bảng điểm đánh giá
-ounce	oewn-ounce__1.23.01..			ao-xơ (28,35 g)
+ounce	oewn-ounce__1.23.01..			aoxơ (28,35 g)
 tunnel	oewn-tunnel__1.06.00..			đường hầm
 tunnel	oewn-tunnel__2.38.00..			đào hầm, chui qua
 referral	oewn-referral__1.04.00..			sự giới thiệu, chuyển tiếp
@@ -9390,7 +9389,7 @@ empowerment	oewn-empowerment__1.04.00..			sự trao quyền
 revival	oewn-revival__1.04.01..			sự hồi sinh, phục hưng
 revival	oewn-revival__1.14.00..			buổi thức tỉnh tôn giáo
 nationalize	oewn-nationalize__2.30.00..			quốc hữu hóa
-swiftly	oewn-swiftly__4.02.00..			nhanh chóng
+swiftly	oewn-swiftly__4.02.00..		quickly	nhanh chóng
 trainee	oewn-trainee__1.18.00..			thực tập sinh, người học nghề
 void	oewn-void__1.26.00..			khoảng trống
 void	oewn-void__5.00.00.invalid.00			vô hiệu
@@ -9700,7 +9699,7 @@ occupancy	oewn-occupancy__1.04.01..			sự chiếm giữ, sử dụng (chỗ)
 proficiency	oewn-proficiency__1.07.00..			sự thành thạo
 basketball	oewn-basketball__1.04.00..			môn bóng rổ
 basketball	oewn-basketball__1.06.00..			quả bóng rổ
-illogical	oewn-illogical__3.00.00..			phi lý, không hợp lô-gíc
+illogical	oewn-illogical__3.00.00..			phi lý, không hợp lý
 cabin	oewn-cabin__1.06.02..			nhà gỗ nhỏ
 cabin	oewn-cabin__1.06.01..			buồng ngủ (trên tàu)
 cabin	oewn-cabin__1.06.00..			khoang (máy bay)
@@ -9739,8 +9738,9 @@ organizer	oewn-organizer__1.06.00..			sổ tay điện tử
 overdue	oewn-overdue__5.00.00.due.00			quá hạn
 booklet	oewn-booklet__1.10.00..			cuốn sách nhỏ
 conditioner	oewn-conditioner__1.06.00..			dầu xả, nước xả (vải)
+conditioner	lumen:conditioner:1	noun	(air conditioner) a machine that keeps the air in a room cool	máy điều hòa
 enroll	oewn-enroll__2.41.00..			ghi danh, đăng ký học
-garment	oewn-garment__1.06.00..			quần áo
+garment	oewn-garment__1.06.00..			món đồ may mặc
 plumber	oewn-plumber__1.18.00..			thợ sửa ống nước
 decorate	oewn-decorate__2.36.00..			trang trí
 decorate	oewn-decorate__2.41.00..			tặng huân chương
@@ -9762,7 +9762,7 @@ ferry	oewn-ferry__1.06.00..			phà
 ferry	oewn-ferry__2.38.02..			chuyên chở qua lại
 finalize	oewn-finalize__2.30.00..			hoàn tất, chốt lại
 luncheon	oewn-luncheon__1.13.00..			tiệc trưa
-microphone	oewn-microphone__1.06.00..			mi-crô
+microphone	oewn-microphone__1.06.00..			micrô
 projector	oewn-projector__1.06.00..			máy chiếu
 spacious	oewn-spacious__5.00.00.commodious.00			rộng rãi
 accustom	oewn-accustom__2.30.00..			làm cho quen
@@ -9916,7 +9916,6 @@ parade	lumen:parade:1	verb	to walk in a formal group to celebrate something	di�
 parade	oewn-parade__1.04.00..			sự phô trương
 polish	oewn-polish__2.35.00..			đánh bóng
 polish	oewn-polish__2.30.01..			trau chuốt
-polish	oewn-polish__3.01.00..			(thuộc) Ba Lan
 postage	oewn-postage__1.21.00..			bưu phí
 recreational	oewn-recreational__3.01.00..			(thuộc) giải trí
 rehearse	oewn-rehearse__2.36.00..			diễn tập, tập dượt
@@ -9928,8 +9927,8 @@ culinary	oewn-culinary__3.01.00..			(thuộc) nấu nướng, ẩm thực
 documentary	oewn-documentary__1.10.00..			phim tài liệu
 documentary	oewn-documentary__3.01.00..			(thuộc) tài liệu, bằng văn bản
 elegant	oewn-elegant__3.00.00..			thanh lịch, tao nhã
-massage	oewn-massage__1.04.00..			sự xoa bóp, mát-xa
-massage	oewn-massage__2.29.00..			xoa bóp, mát-xa
+massage	oewn-massage__1.04.00..			sự xoa bóp
+massage	oewn-massage__2.29.00..			xoa bóp
 pie	oewn-pie__1.13.00..			bánh nướng có nhân
 referee	oewn-referee__1.18.00..			trọng tài
 referee	oewn-referee__2.33.00..			làm trọng tài
@@ -9937,7 +9936,6 @@ referee	oewn-referee__1.18.01..			người phản biện (bài báo)
 renown	oewn-renown__1.26.00..			danh tiếng
 runner	oewn-runner__1.18.03..			người chạy
 runner	oewn-runner__1.18.04..			người chạy việc
-runner	oewn-runner__1.18.01..			kẻ buôn lậu
 spam	oewn-spam__1.10.00..			thư rác
 spam	oewn-spam__2.32.00..			gửi thư rác
 surf	oewn-surf__2.38.00..			lướt sóng
@@ -10020,13 +10018,12 @@ tablet	lumen:tablet:1	noun	a small flat computer with a touch screen	máy tính 
 tablet	oewn-tablet__1.06.02..			tấm, phiến (đá, gỗ)
 vend	oewn-vend__2.40.00..			bán (rong, qua máy)
 yoga	oewn-yoga__1.04.00..			yoga (môn tập)
-yoga	oewn-yoga__1.09.00..			yoga (hệ triết lý Ấn Độ)
 asleep	oewn-asleep__3.00.00..			đang ngủ
 asleep	oewn-asleep__5.00.00.insensible.00			bị tê (tay, chân)
 authentic	oewn-authentic__5.00.00.genuine.00			thật, đích thực
 authentic	oewn-authentic__5.00.00.trustworthy.00			xác thực, đáng tin
 bakery	oewn-bakery__1.06.00..			tiệm bánh, lò bánh
-carton	oewn-carton__1.06.00..			hộp các-tông
+carton	oewn-carton__1.06.00..			hộp giấy, hộp bìa cứng
 carton	oewn-carton__1.23.00..			hộp, thùng (lượng chứa)
 compartment	oewn-compartment__1.06.00..			khoang (tàu, xe)
 compartment	oewn-compartment__1.06.01..			ngăn
@@ -10169,7 +10166,7 @@ flextime	lumen:flextime:1	noun	a system that lets workers choose when they start
 fortunately	oewn-fortunately__4.02.00..			may mắn thay
 freighter	oewn-freighter__1.06.00..			tàu chở hàng
 hallway	oewn-hallway__1.06.00..			hành lang
-hamburger	oewn-hamburger__1.13.01..			bánh hăm-bơ-gơ
+hamburger	oewn-hamburger__1.13.01..			bánh hamburger, bánh kẹp thịt
 hamburger	oewn-hamburger__1.13.00..			thịt bò xay
 imperative	oewn-imperative__3.00.00..			cấp bách, hết sức cần thiết
 imperative	oewn-imperative__1.24.00..			thức mệnh lệnh
@@ -10192,7 +10189,7 @@ refresh	lumen:refresh:1	verb	to make a web page show the newest information	làm
 refundable	lumen:refundable:1	adjective	able to be paid back to you	có thể hoàn tiền
 reimbursement	oewn-reimbursement__1.21.00..			khoản bồi hoàn, sự hoàn tiền
 sewer	oewn-sewer__1.06.00..			cống thoát nước
-skate	oewn-skate__2.38.00..			trượt băng, trượt pa-tanh
+skate	oewn-skate__2.38.00..			trượt băng, trượt patin
 skate	oewn-skate__1.06.00..			giày trượt
 skate	oewn-skate__1.05.00..			cá đuối
 skateboard	oewn-skateboard__1.06.00..			ván trượt
@@ -10243,7 +10240,7 @@ pastry	oewn-pastry__1.13.00..			bánh ngọt nướng
 pastry	oewn-pastry__1.13.02..			bột nhào làm bánh
 personalize	oewn-personalize__2.30.00..			cá nhân hóa
 prestigious	oewn-prestigious__5.00.00.reputable.00			có uy tín, danh giá
-purser	oewn-purser__1.18.00..			tiếp viên trưởng (tàu, máy bay)
+purser	oewn-purser__1.18.00..			người quản lý tài vụ trên tàu
 reunion	oewn-reunion__1.14.00..			buổi họp mặt
 reunion	oewn-reunion__1.04.00..			sự đoàn tụ
 revolutionize	oewn-revolutionize__2.30.00..			cách mạng hóa, thay đổi triệt để
@@ -10263,7 +10260,7 @@ advisable	oewn-advisable__3.00.00..			nên làm, khôn ngoan
 attire	oewn-attire__1.06.00..			trang phục
 butter	oewn-butter__1.13.00..			bơ
 butter	oewn-butter__2.35.00..			phết bơ
-centimeter	oewn-centimeter__1.23.00..			xăng-ti-mét
+centimeter	oewn-centimeter__1.23.00..			xentimét, phân
 comb	oewn-comb__1.06.00..			cái lược
 comb	oewn-comb__2.35.01..			chải (tóc)
 comb	oewn-comb__2.35.00..			lùng sục
@@ -10289,7 +10286,7 @@ housekeep	oewn-housekeep__2.42.00..			quản lý việc nhà
 hurricane	oewn-hurricane__1.19.00..			bão lớn, cuồng phong
 hygiene	oewn-hygiene__1.26.00..			vệ sinh
 hygiene	oewn-hygiene__1.09.00..			vệ sinh học
-kilogram	oewn-kilogram__1.23.00..			ki-lô-gam
+kilogram	oewn-kilogram__1.23.00..			kilôgam, cân
 layoff	oewn-layoff__1.04.00..			sự sa thải, cho nghỉ việc
 lightweight	oewn-lightweight__5.00.00.light.01			nhẹ
 lightweight	oewn-lightweight__1.18.00..			võ sĩ hạng nhẹ
@@ -10337,7 +10334,7 @@ backpack	oewn-backpack__1.06.00..			ba lô
 backpack	oewn-backpack__2.38.00..			du lịch ba lô
 ballroom	oewn-ballroom__1.06.00..			phòng khiêu vũ
 broom	oewn-broom__1.06.00..			cái chổi
-cheeseburger	oewn-cheeseburger__1.13.00..			bánh hăm-bơ-gơ phô mai
+cheeseburger	oewn-cheeseburger__1.13.00..			bánh hamburger phô mai
 chilly	oewn-chilly__5.00.00.cold.01			lạnh, se lạnh
 chilly	oewn-chilly__5.00.00.unfriendly.01			lạnh nhạt
 circus	oewn-circus__1.04.00..			buổi diễn xiếc
@@ -10377,7 +10374,7 @@ journalism	oewn-journalism__1.04.00..			nghề làm báo
 journalism	oewn-journalism__1.10.00..			báo chí
 letterhead	oewn-letterhead__1.10.00..			giấy có tiêu đề
 lifeguard	oewn-lifeguard__1.18.00..			nhân viên cứu hộ (bể bơi, bãi biển)
-modem	oewn-modem__1.06.00..			mô-đem, bộ điều giải
+modem	oewn-modem__1.06.00..			bộ điều giải, môđem
 monument	oewn-monument__1.06.00..			đài tưởng niệm, tượng đài
 monument	oewn-monument__1.15.00..			di tích
 mosquito	oewn-mosquito__1.05.00..			con muỗi
@@ -10418,9 +10415,9 @@ toiletry	oewn-toiletry__1.06.00..			đồ dùng vệ sinh cá nhân
 tuna	oewn-tuna__1.13.00..			cá ngừ
 validate	oewn-validate__2.31.00..			xác nhận, kiểm chứng
 validate	oewn-validate__2.41.00..			làm cho có hiệu lực
-vanilla	oewn-vanilla__1.13.00..			va-ni
-vanilla	oewn-vanilla__1.20.00..			cây va-ni
-vanilla	oewn-vanilla__3.01.00..			có vị va-ni
+vanilla	oewn-vanilla__1.13.00..			vani
+vanilla	oewn-vanilla__1.20.00..			cây vani
+vanilla	oewn-vanilla__3.01.00..			có vị vani
 wristwatch	oewn-wristwatch__1.06.00..			đồng hồ đeo tay
 abide	lumen:abide:1	verb	(abide by) to accept and obey a rule or decision	tuân theo
 abide	oewn-abide__2.31.00..			chịu đựng

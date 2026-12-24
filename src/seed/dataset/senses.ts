@@ -37,12 +37,13 @@ export function buildSense(
   isKnown: isKnownTerm,
 ): DatasetSense {
   const sense = findWordNetSense(term, curated, oewn);
+  // A curated part of speech or definition replaces the one from WordNet.
   const partOfSpeech = toPartOfSpeech(
-    sense?.partOfSpeech ?? curated.partOfSpeech,
+    curated.partOfSpeech || sense?.partOfSpeech || '',
   );
-  const definition = sense
-    ? oewn.synsets.get(sense.synsetId)?.definition
-    : curated.definition;
+  const definition =
+    curated.definition ||
+    (sense ? oewn.synsets.get(sense.synsetId)?.definition : undefined);
   if (!definition) {
     throw new Error(`"${term}": sense ${curated.ref} has no definition`);
   }
@@ -51,8 +52,9 @@ export function buildSense(
   return {
     ref: curated.ref,
     partOfSpeech,
+    pronunciation: null,
     definition: { en: definition, vi: curated.meaning },
-    source: sense ? SOURCES.oewn.source : SOURCES.ai.source,
+    source: curated.definition ? SOURCES.ai.source : SOURCES.oewn.source,
     translationSource: sourced ? SOURCES.wiktionary.source : SOURCES.ai.source,
     translationStatus: sourced
       ? TranslationStatus.SOURCED
