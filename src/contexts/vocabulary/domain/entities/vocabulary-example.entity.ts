@@ -1,8 +1,6 @@
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
-import type {
-  ExampleAttribution,
-  TranslationStatus,
-} from '../types/word-source.type';
+import type { TranslationStatus } from '../../../../shared/constants/enums';
+import type { ExampleAttribution } from '../types/word-source.type';
 
 export class VocabularyExample {
   constructor(

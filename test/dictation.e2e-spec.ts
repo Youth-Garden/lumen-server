@@ -10,7 +10,7 @@ import { ActivityEntity } from '../src/contexts/progress/infrastructure/entities
 import { LearningProfileEntity } from '../src/contexts/progress/infrastructure/entities/learning-profile.entity';
 import { UserEntity } from '../src/contexts/iam/infrastructure/entities/user.entity';
 import { FlashcardsReviewedEvent } from '../src/shared/domain/events/flashcards-reviewed.event';
-import { TranslationStatus } from '../src/contexts/vocabulary/domain/types/word-source.type';
+import { TranslationStatus } from '../src/shared/constants/enums';
 import { EventBus } from '@nestjs/cqrs';
 import {
   createTestApp,

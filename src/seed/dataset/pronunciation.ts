@@ -1,5 +1,5 @@
 import { PartOfSpeech } from './dataset.types';
-import { arpabetToIpa, britfoneToIpa } from './ipa';
+import { arpabetToIpa, britfoneToIpa, markCompound } from './ipa';
 
 export type PronunciationDictionary = Map<string, string[]>;
 
@@ -74,7 +74,9 @@ function pronounce(
   const parts = lookupKeys(term).map((key) => dictionary.get(key));
   if (parts.some((variants) => !variants)) return null;
   const spoken = parts.map((variants) => {
-    const candidates = (variants ?? []).map(toIpa);
+    const candidates = (variants ?? []).map((variant) =>
+      markCompound(term, toIpa(variant)),
+    );
     if (override === undefined) {
       const ipa = selectVariant(candidates, pos);
       return ipa && pos === PartOfSpeech.VERB

@@ -77,6 +77,42 @@ export function splitRColoredVowels(ipa: string): string {
   return ipa.replace(/ɚ([ˈˌ]?)(?=[aeiouæɑɒɔəɜɝɚɪʊʌ])/g, 'ə$1r');
 }
 
+// Last parts of compound words and their sound. Their stress mark must not take
+// a consonant of the first part: "bedroom" is /ˈbedˌruːm/, not /ˈbeˌdruːm/.
+const COMPOUND_ENDINGS: [spelling: string, sound: string][] = [
+  ['weekend', 'end'],
+  ['line', 'laɪn'],
+  ['man', 'mæn'],
+  ['mate', 'meɪt'],
+  ['out', 'aʊt'],
+  ['over', '(?:oʊvɚ|əʊvə)'],
+  ['owner', '(?:oʊnɚ|əʊnə)'],
+  ['port', 'pɔːr?t'],
+  ['read', 'riːd'],
+  ['room', 'ruːm'],
+  ['time', 'taɪm'],
+  ['walk', 'wɔːk'],
+  ['watch', 'w[ɑɒ]ː?tʃ'],
+  ['way', 'weɪ'],
+  ['wear', '(?:wer|weə)'],
+  ['where', '(?:wer|weə)'],
+  ['while', 'waɪl'],
+  ['wise', 'waɪz'],
+  ['word', 'w[ɝɜ]ːd'],
+  ['work', 'w[ɝɜ]ːk'],
+];
+
+const NOT_COMPOUND = new Set(['about', 'without', 'decline', 'incline']);
+
+export function markCompound(term: string, ipa: string): string {
+  const ending = COMPOUND_ENDINGS.find(([spelling]) => term.endsWith(spelling));
+  if (!ending || NOT_COMPOUND.has(term)) return ipa;
+  return ipa.replace(
+    new RegExp(`([ˈˌ])([^aeiouæɑɒɔəɜɝɚɪʊʌˈˌ/]+)(${ending[1]}/)$`),
+    '$2$1$3',
+  );
+}
+
 // The dictionaries mark stresses that learner dictionaries leave out: on a
 // short prefix right before another stress ("invite") and on a final "-ly" or
 // "-ty". In "outweigh" and "lightweight" the "t" closes the first syllable.
