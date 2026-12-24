@@ -1545,38 +1545,6 @@
     },
     {
       "term": "to",
-      "found": 0
-    },
-    {
-      "term": "it",
-      "found": 1
-    },
-    {
-      "term": "he",
-      "found": 1
-    },
-    {
-      "term": "for",
-      "found": 1
-    },
-    {
-      "term": "on",
-      "found": 1
-    },
-    {
-      "term": "I",
-      "found": 1
-    },
-    {
-      "term": "do",
-      "found": 0
-    },
-    {
-      "term": "but",
-      "found": 1
-    },
-    {
-      "term": "by",
       "found": 1
     },
     {
@@ -1584,39 +1552,11 @@
       "found": 1
     },
     {
-      "term": "would",
-      "found": 0
-    },
-    {
       "term": "there",
-      "found": 0
+      "found": 1
     },
     {
       "term": "get",
-      "found": 1
-    },
-    {
-      "term": "when",
-      "found": 1
-    },
-    {
-      "term": "up",
-      "found": 0
-    },
-    {
-      "term": "some",
-      "found": 1
-    },
-    {
-      "term": "other",
-      "found": 1
-    },
-    {
-      "term": "out",
-      "found": 1
-    },
-    {
-      "term": "good",
       "found": 1
     },
     {
@@ -1629,11 +1569,7 @@
     },
     {
       "term": "come",
-      "found": 0
-    },
-    {
-      "term": "use",
-      "found": 0
+      "found": 1
     },
     {
       "term": "into",
@@ -1641,30 +1577,10 @@
     },
     {
       "term": "look",
-      "found": 0
-    },
-    {
-      "term": "way",
       "found": 1
     },
     {
       "term": "over",
-      "found": 0
-    },
-    {
-      "term": "after",
-      "found": 1
-    },
-    {
-      "term": "should",
-      "found": 1
-    },
-    {
-      "term": "right",
-      "found": 1
-    },
-    {
-      "term": "back",
       "found": 1
     },
     {
@@ -1672,39 +1588,7 @@
       "found": 1
     },
     {
-      "term": "even",
-      "found": 1
-    },
-    {
-      "term": "tell",
-      "found": 1
-    },
-    {
-      "term": "before",
-      "found": 1
-    },
-    {
-      "term": "down",
-      "found": 1
-    },
-    {
       "term": "life",
-      "found": 1
-    },
-    {
-      "term": "place",
-      "found": 1
-    },
-    {
-      "term": "long",
-      "found": 1
-    },
-    {
-      "term": "try",
-      "found": 1
-    },
-    {
-      "term": "number",
       "found": 1
     },
     {
@@ -1712,24 +1596,12 @@
       "found": 1
     },
     {
-      "term": "little",
-      "found": 1
-    },
-    {
-      "term": "meet",
-      "found": 1
-    },
-    {
-      "term": "start",
-      "found": 1
-    },
-    {
       "term": "put",
-      "found": 0
+      "found": 1
     },
     {
       "term": "interest",
-      "found": 0
+      "found": 1
     },
     {
       "term": "late",
@@ -1740,36 +1612,12 @@
       "found": 1
     },
     {
-      "term": "end",
-      "found": 1
-    },
-    {
-      "term": "while",
-      "found": 1
-    },
-    {
-      "term": "never",
-      "found": 1
-    },
-    {
       "term": "case",
-      "found": 1
-    },
-    {
-      "term": "around",
       "found": 1
     },
     {
       "term": "let",
       "found": 1
-    },
-    {
-      "term": "keep",
-      "found": 1
-    },
-    {
-      "term": "set",
-      "found": 0
     },
     {
       "term": "run",
@@ -1784,32 +1632,8 @@
       "found": 1
     },
     {
-      "term": "move",
-      "found": 1
-    },
-    {
-      "term": "however",
-      "found": 1
-    },
-    {
-      "term": "open",
-      "found": 1
-    },
-    {
-      "term": "pay",
-      "found": 1
-    },
-    {
-      "term": "build",
-      "found": 1
-    },
-    {
-      "term": "idea",
-      "found": 1
-    },
-    {
       "term": "head",
-      "found": 0
+      "found": 1
     },
     {
       "term": "once",
@@ -1824,31 +1648,7 @@
       "found": 1
     },
     {
-      "term": "quite",
-      "found": 1
-    },
-    {
       "term": "term",
-      "found": 0
-    },
-    {
-      "term": "least",
-      "found": 1
-    },
-    {
-      "term": "possible",
-      "found": 1
-    },
-    {
-      "term": "actually",
-      "found": 1
-    },
-    {
-      "term": "parent",
-      "found": 1
-    },
-    {
-      "term": "hard",
       "found": 1
     },
     {
@@ -1856,31 +1656,7 @@
       "found": 1
     },
     {
-      "term": "concern",
-      "found": 1
-    },
-    {
-      "term": "stand",
-      "found": 1
-    },
-    {
-      "term": "care",
-      "found": 1
-    },
-    {
-      "term": "fall",
-      "found": 0
-    },
-    {
       "term": "deal",
-      "found": 1
-    },
-    {
-      "term": "test",
-      "found": 1
-    },
-    {
-      "term": "center",
       "found": 1
     },
     {
@@ -1888,19 +1664,7 @@
       "found": 0
     },
     {
-      "term": "record",
-      "found": 1
-    },
-    {
       "term": "force",
-      "found": 0
-    },
-    {
-      "term": "share",
-      "found": 1
-    },
-    {
-      "term": "sit",
       "found": 1
     },
     {
@@ -1908,15 +1672,7 @@
       "found": 1
     },
     {
-      "term": "subject",
-      "found": 1
-    },
-    {
       "term": "break",
-      "found": 1
-    },
-    {
-      "term": "among",
       "found": 1
     },
     {
@@ -1924,31 +1680,11 @@
       "found": 0
     },
     {
-      "term": "body",
-      "found": 1
-    },
-    {
-      "term": "toward",
-      "found": 1
-    },
-    {
-      "term": "black",
-      "found": 1
-    },
-    {
-      "term": "sense",
-      "found": 0
-    },
-    {
       "term": "pass",
-      "found": 0
+      "found": 1
     },
     {
       "term": "short",
-      "found": 1
-    },
-    {
-      "term": "war",
       "found": 1
     },
     {
@@ -1956,63 +1692,19 @@
       "found": 0
     },
     {
-      "term": "someone",
-      "found": 1
-    },
-    {
-      "term": "carry",
-      "found": 1
-    },
-    {
       "term": "forward",
       "found": 1
     },
     {
-      "term": "main",
-      "found": 1
-    },
-    {
       "term": "bear",
-      "found": 0
+      "found": 1
     },
     {
       "term": "else",
       "found": 1
     },
     {
-      "term": "join",
-      "found": 1
-    },
-    {
-      "term": "action",
-      "found": 1
-    },
-    {
-      "term": "true",
-      "found": 1
-    },
-    {
-      "term": "draw",
-      "found": 1
-    },
-    {
-      "term": "white",
-      "found": 1
-    },
-    {
       "term": "front",
-      "found": 0
-    },
-    {
-      "term": "door",
-      "found": 1
-    },
-    {
-      "term": "outside",
-      "found": 1
-    },
-    {
-      "term": "death",
       "found": 1
     },
     {
@@ -2020,63 +1712,15 @@
       "found": 1
     },
     {
-      "term": "range",
-      "found": 1
-    },
-    {
-      "term": "opportunity",
-      "found": 1
-    },
-    {
-      "term": "road",
-      "found": 1
-    },
-    {
       "term": "accord",
       "found": 0
-    },
-    {
-      "term": "wish",
-      "found": 1
-    },
-    {
-      "term": "rest",
-      "found": 1
     },
     {
       "term": "kill",
       "found": 1
     },
     {
-      "term": "field",
-      "found": 1
-    },
-    {
       "term": "air",
-      "found": 1
-    },
-    {
-      "term": "risk",
-      "found": 1
-    },
-    {
-      "term": "news",
-      "found": 1
-    },
-    {
-      "term": "space",
-      "found": 1
-    },
-    {
-      "term": "data",
-      "found": 1
-    },
-    {
-      "term": "address",
-      "found": 1
-    },
-    {
-      "term": "save",
       "found": 1
     },
     {
@@ -2092,71 +1736,15 @@
       "found": 1
     },
     {
-      "term": "ground",
-      "found": 1
-    },
-    {
-      "term": "patient",
-      "found": 1
-    },
-    {
-      "term": "voice",
-      "found": 1
-    },
-    {
-      "term": "suppose",
-      "found": 1
-    },
-    {
-      "term": "apply",
-      "found": 1
-    },
-    {
-      "term": "source",
-      "found": 1
-    },
-    {
-      "term": "firm",
-      "found": 1
-    },
-    {
-      "term": "cell",
-      "found": 1
-    },
-    {
       "term": "drop",
       "found": 1
     },
     {
-      "term": "opinion",
-      "found": 1
-    },
-    {
-      "term": "myself",
-      "found": 1
-    },
-    {
       "term": "catch",
-      "found": 0
-    },
-    {
-      "term": "thus",
-      "found": 1
-    },
-    {
-      "term": "skill",
       "found": 1
     },
     {
       "term": "establish",
-      "found": 0
-    },
-    {
-      "term": "guy",
-      "found": 1
-    },
-    {
-      "term": "size",
       "found": 1
     },
     {
@@ -2164,52 +1752,8 @@
       "found": 1
     },
     {
-      "term": "population",
-      "found": 1
-    },
-    {
-      "term": "player",
-      "found": 1
-    },
-    {
-      "term": "alone",
-      "found": 1
-    },
-    {
-      "term": "review",
-      "found": 1
-    },
-    {
-      "term": "window",
-      "found": 1
-    },
-    {
-      "term": "mark",
-      "found": 1
-    },
-    {
-      "term": "cent",
-      "found": 1
-    },
-    {
-      "term": "stuff",
-      "found": 1
-    },
-    {
-      "term": "doctor",
-      "found": 1
-    },
-    {
-      "term": "challenge",
-      "found": 0
-    },
-    {
-      "term": "link",
-      "found": 1
-    },
-    {
       "term": "strike",
-      "found": 0
+      "found": 1
     },
     {
       "term": "unit",
@@ -2224,39 +1768,7 @@
       "found": 1
     },
     {
-      "term": "red",
-      "found": 1
-    },
-    {
-      "term": "shall",
-      "found": 1
-    },
-    {
-      "term": "supply",
-      "found": 1
-    },
-    {
-      "term": "express",
-      "found": 1
-    },
-    {
-      "term": "beyond",
-      "found": 1
-    },
-    {
-      "term": "promise",
-      "found": 0
-    },
-    {
-      "term": "trouble",
-      "found": 1
-    },
-    {
       "term": "file",
-      "found": 1
-    },
-    {
-      "term": "deep",
       "found": 1
     },
     {
@@ -2264,79 +1776,7 @@
       "found": 1
     },
     {
-      "term": "fill",
-      "found": 1
-    },
-    {
       "term": "operation",
-      "found": 0
-    },
-    {
-      "term": "associate",
-      "found": 0
-    },
-    {
-      "term": "box",
-      "found": 1
-    },
-    {
-      "term": "refer",
-      "found": 1
-    },
-    {
-      "term": "propose",
-      "found": 1
-    },
-    {
-      "term": "reference",
-      "found": 0
-    },
-    {
-      "term": "profit",
-      "found": 1
-    },
-    {
-      "term": "fun",
-      "found": 1
-    },
-    {
-      "term": "balance",
-      "found": 1
-    },
-    {
-      "term": "hair",
-      "found": 1
-    },
-    {
-      "term": "male",
-      "found": 1
-    },
-    {
-      "term": "earn",
-      "found": 1
-    },
-    {
-      "term": "post",
-      "found": 1
-    },
-    {
-      "term": "everybody",
-      "found": 1
-    },
-    {
-      "term": "green",
-      "found": 1
-    },
-    {
-      "term": "maintain",
-      "found": 1
-    },
-    {
-      "term": "credit",
-      "found": 1
-    },
-    {
-      "term": "ring",
       "found": 0
     },
     {
@@ -2348,19 +1788,7 @@
       "found": 0
     },
     {
-      "term": "direction",
-      "found": 1
-    },
-    {
-      "term": "facility",
-      "found": 1
-    },
-    {
       "term": "daily",
-      "found": 1
-    },
-    {
-      "term": "screen",
       "found": 1
     },
     {
@@ -2368,103 +1796,15 @@
       "found": 1
     },
     {
-      "term": "female",
-      "found": 1
-    },
-    {
-      "term": "rock",
-      "found": 1
-    },
-    {
-      "term": "dream",
-      "found": 1
-    },
-    {
-      "term": "university",
-      "found": 1
-    },
-    {
-      "term": "yeah",
-      "found": 1
-    },
-    {
-      "term": "favorite",
-      "found": 1
-    },
-    {
-      "term": "independent",
-      "found": 1
-    },
-    {
-      "term": "appropriate",
-      "found": 1
-    },
-    {
-      "term": "block",
-      "found": 1
-    },
-    {
-      "term": "count",
-      "found": 1
-    },
-    {
-      "term": "content",
-      "found": 1
-    },
-    {
       "term": "beat",
       "found": 1
-    },
-    {
-      "term": "administration",
-      "found": 1
-    },
-    {
-      "term": "ride",
-      "found": 1
-    },
-    {
-      "term": "heavy",
-      "found": 1
-    },
-    {
-      "term": "remove",
-      "found": 1
-    },
-    {
-      "term": "otherwise",
-      "found": 1
-    },
-    {
-      "term": "extra",
-      "found": 1
-    },
-    {
-      "term": "deliver",
-      "found": 1
-    },
-    {
-      "term": "appeal",
-      "found": 0
     },
     {
       "term": "flat",
       "found": 1
     },
     {
-      "term": "additional",
-      "found": 1
-    },
-    {
       "term": "hang",
-      "found": 1
-    },
-    {
-      "term": "relative",
-      "found": 1
-    },
-    {
-      "term": "leg",
       "found": 1
     },
     {
@@ -2480,15 +1820,7 @@
       "found": 1
     },
     {
-      "term": "politics",
-      "found": 1
-    },
-    {
       "term": "display",
-      "found": 1
-    },
-    {
-      "term": "slow",
       "found": 1
     },
     {
@@ -2500,30 +1832,6 @@
       "found": 1
     },
     {
-      "term": "spot",
-      "found": 1
-    },
-    {
-      "term": "horse",
-      "found": 1
-    },
-    {
-      "term": "eventually",
-      "found": 1
-    },
-    {
-      "term": "reader",
-      "found": 1
-    },
-    {
-      "term": "feed",
-      "found": 0
-    },
-    {
-      "term": "pain",
-      "found": 1
-    },
-    {
       "term": "satisfy",
       "found": 1
     },
@@ -2532,27 +1840,7 @@
       "found": 1
     },
     {
-      "term": "river",
-      "found": 1
-    },
-    {
-      "term": "defense",
-      "found": 1
-    },
-    {
-      "term": "neither",
-      "found": 1
-    },
-    {
       "term": "left",
-      "found": 0
-    },
-    {
-      "term": "traffic",
-      "found": 1
-    },
-    {
-      "term": "lesson",
       "found": 1
     },
     {
@@ -2560,51 +1848,7 @@
       "found": 0
     },
     {
-      "term": "funny",
-      "found": 1
-    },
-    {
-      "term": "adopt",
-      "found": 1
-    },
-    {
-      "term": "appreciate",
-      "found": 1
-    },
-    {
-      "term": "secret",
-      "found": 1
-    },
-    {
-      "term": "apparently",
-      "found": 1
-    },
-    {
-      "term": "union",
-      "found": 1
-    },
-    {
-      "term": "burn",
-      "found": 1
-    },
-    {
-      "term": "gather",
-      "found": 1
-    },
-    {
-      "term": "mostly",
-      "found": 1
-    },
-    {
       "term": "pop",
-      "found": 1
-    },
-    {
-      "term": "essential",
-      "found": 1
-    },
-    {
-      "term": "desire",
       "found": 1
     },
     {
@@ -2616,47 +1860,7 @@
       "found": 1
     },
     {
-      "term": "package",
-      "found": 0
-    },
-    {
       "term": "somewhere",
-      "found": 1
-    },
-    {
-      "term": "commit",
-      "found": 1
-    },
-    {
-      "term": "host",
-      "found": 1
-    },
-    {
-      "term": "broad",
-      "found": 1
-    },
-    {
-      "term": "tire",
-      "found": 1
-    },
-    {
-      "term": "spring",
-      "found": 0
-    },
-    {
-      "term": "pool",
-      "found": 1
-    },
-    {
-      "term": "cash",
-      "found": 1
-    },
-    {
-      "term": "enable",
-      "found": 1
-    },
-    {
-      "term": "cancer",
       "found": 1
     },
     {
@@ -2664,19 +1868,7 @@
       "found": 1
     },
     {
-      "term": "blow",
-      "found": 1
-    },
-    {
-      "term": "tape",
-      "found": 1
-    },
-    {
       "term": "opposite",
-      "found": 1
-    },
-    {
-      "term": "stone",
       "found": 1
     },
     {
@@ -2684,51 +1876,7 @@
       "found": 0
     },
     {
-      "term": "shock",
-      "found": 1
-    },
-    {
-      "term": "usual",
-      "found": 1
-    },
-    {
-      "term": "pack",
-      "found": 1
-    },
-    {
-      "term": "camera",
-      "found": 1
-    },
-    {
-      "term": "theater",
-      "found": 1
-    },
-    {
-      "term": "onto",
-      "found": 1
-    },
-    {
-      "term": "taste",
-      "found": 1
-    },
-    {
-      "term": "decrease",
-      "found": 1
-    },
-    {
-      "term": "hurt",
-      "found": 1
-    },
-    {
       "term": "sight",
-      "found": 1
-    },
-    {
-      "term": "gift",
-      "found": 1
-    },
-    {
-      "term": "minister",
       "found": 1
     },
     {
@@ -2736,75 +1884,11 @@
       "found": 1
     },
     {
-      "term": "switch",
-      "found": 1
-    },
-    {
-      "term": "tough",
-      "found": 1
-    },
-    {
-      "term": "tear",
-      "found": 1
-    },
-    {
       "term": "shake",
-      "found": 0
-    },
-    {
-      "term": "ad",
       "found": 1
     },
     {
       "term": "hall",
-      "found": 0
-    },
-    {
-      "term": "studio",
-      "found": 0
-    },
-    {
-      "term": "tourist",
-      "found": 1
-    },
-    {
-      "term": "error",
-      "found": 1
-    },
-    {
-      "term": "wake",
-      "found": 1
-    },
-    {
-      "term": "hire",
-      "found": 1
-    },
-    {
-      "term": "tie",
-      "found": 1
-    },
-    {
-      "term": "victim",
-      "found": 1
-    },
-    {
-      "term": "division",
-      "found": 1
-    },
-    {
-      "term": "birth",
-      "found": 1
-    },
-    {
-      "term": "channel",
-      "found": 1
-    },
-    {
-      "term": "rank",
-      "found": 1
-    },
-    {
-      "term": "west",
       "found": 1
     },
     {
@@ -2812,36 +1896,16 @@
       "found": 0
     },
     {
-      "term": "ice",
-      "found": 1
-    },
-    {
       "term": "master",
-      "found": 0
+      "found": 1
     },
     {
       "term": "wed",
       "found": 0
     },
     {
-      "term": "till",
-      "found": 1
-    },
-    {
-      "term": "narrow",
-      "found": 1
-    },
-    {
-      "term": "soft",
-      "found": 1
-    },
-    {
       "term": "row",
       "found": 0
-    },
-    {
-      "term": "lock",
-      "found": 1
     },
     {
       "term": "sexual",
@@ -2852,75 +1916,15 @@
       "found": 0
     },
     {
-      "term": "honor",
-      "found": 1
-    },
-    {
-      "term": "capture",
-      "found": 1
-    },
-    {
-      "term": "folk",
-      "found": 1
-    },
-    {
-      "term": "reduction",
-      "found": 1
-    },
-    {
-      "term": "reserve",
-      "found": 1
-    },
-    {
-      "term": "bore",
-      "found": 1
-    },
-    {
-      "term": "thin",
-      "found": 1
-    },
-    {
       "term": "circle",
       "found": 1
     },
     {
-      "term": "sick",
-      "found": 1
-    },
-    {
-      "term": "joke",
-      "found": 1
-    },
-    {
-      "term": "sky",
-      "found": 1
-    },
-    {
-      "term": "column",
-      "found": 1
-    },
-    {
-      "term": "besides",
-      "found": 1
-    },
-    {
-      "term": "properly",
-      "found": 1
-    },
-    {
       "term": "ill",
-      "found": 0
+      "found": 1
     },
     {
       "term": "kick",
-      "found": 0
-    },
-    {
-      "term": "multiple",
-      "found": 1
-    },
-    {
-      "term": "yield",
       "found": 1
     },
     {
@@ -2928,44 +1932,12 @@
       "found": 0
     },
     {
-      "term": "household",
-      "found": 1
-    },
-    {
       "term": "accuse",
-      "found": 1
-    },
-    {
-      "term": "gap",
-      "found": 1
-    },
-    {
-      "term": "alive",
-      "found": 1
-    },
-    {
-      "term": "tall",
-      "found": 1
-    },
-    {
-      "term": "urge",
-      "found": 1
-    },
-    {
-      "term": "smell",
       "found": 1
     },
     {
       "term": "stable",
       "found": 0
-    },
-    {
-      "term": "exhibition",
-      "found": 1
-    },
-    {
-      "term": "slip",
-      "found": 1
     },
     {
       "term": "accompany",
@@ -2976,52 +1948,8 @@
       "found": 0
     },
     {
-      "term": "core",
-      "found": 1
-    },
-    {
-      "term": "metal",
-      "found": 0
-    },
-    {
-      "term": "maximum",
-      "found": 1
-    },
-    {
-      "term": "sharp",
-      "found": 1
-    },
-    {
       "term": "complicate",
       "found": 0
-    },
-    {
-      "term": "discipline",
-      "found": 1
-    },
-    {
-      "term": "coat",
-      "found": 1
-    },
-    {
-      "term": "pocket",
-      "found": 1
-    },
-    {
-      "term": "concentration",
-      "found": 1
-    },
-    {
-      "term": "king",
-      "found": 1
-    },
-    {
-      "term": "collapse",
-      "found": 1
-    },
-    {
-      "term": "educational",
-      "found": 1
     },
     {
       "term": "distinguish",
@@ -3032,83 +1960,11 @@
       "found": 1
     },
     {
-      "term": "breast",
-      "found": 1
-    },
-    {
-      "term": "highlight",
-      "found": 1
-    },
-    {
-      "term": "brown",
-      "found": 1
-    },
-    {
-      "term": "creation",
-      "found": 1
-    },
-    {
-      "term": "aside",
-      "found": 1
-    },
-    {
       "term": "bet",
       "found": 0
     },
     {
-      "term": "plain",
-      "found": 1
-    },
-    {
-      "term": "calm",
-      "found": 1
-    },
-    {
-      "term": "delight",
-      "found": 1
-    },
-    {
       "term": "spell",
-      "found": 1
-    },
-    {
-      "term": "premise",
-      "found": 1
-    },
-    {
-      "term": "typically",
-      "found": 1
-    },
-    {
-      "term": "peer",
-      "found": 1
-    },
-    {
-      "term": "acquisition",
-      "found": 1
-    },
-    {
-      "term": "deeply",
-      "found": 1
-    },
-    {
-      "term": "undertake",
-      "found": 1
-    },
-    {
-      "term": "gay",
-      "found": 1
-    },
-    {
-      "term": "owe",
-      "found": 1
-    },
-    {
-      "term": "pitch",
-      "found": 1
-    },
-    {
-      "term": "gate",
       "found": 1
     },
     {
@@ -3124,10 +1980,6 @@
       "found": 1
     },
     {
-      "term": "string",
-      "found": 1
-    },
-    {
       "term": "cloud",
       "found": 1
     },
@@ -3136,31 +1988,11 @@
       "found": 0
     },
     {
-      "term": "convert",
-      "found": 1
-    },
-    {
-      "term": "truck",
-      "found": 1
-    },
-    {
-      "term": "nose",
-      "found": 1
-    },
-    {
       "term": "terrorist",
       "found": 0
     },
     {
-      "term": "justify",
-      "found": 1
-    },
-    {
       "term": "spare",
-      "found": 1
-    },
-    {
-      "term": "underlie",
       "found": 1
     },
     {
@@ -3168,36 +2000,8 @@
       "found": 1
     },
     {
-      "term": "badly",
-      "found": 1
-    },
-    {
-      "term": "strain",
-      "found": 1
-    },
-    {
-      "term": "trail",
-      "found": 0
-    },
-    {
-      "term": "brilliant",
-      "found": 1
-    },
-    {
-      "term": "alcohol",
-      "found": 1
-    },
-    {
-      "term": "entrance",
-      "found": 1
-    },
-    {
-      "term": "log",
-      "found": 1
-    },
-    {
       "term": "strip",
-      "found": 0
+      "found": 1
     },
     {
       "term": "loud",
@@ -3205,46 +2009,14 @@
     },
     {
       "term": "dimension",
-      "found": 0
-    },
-    {
-      "term": "jacket",
-      "found": 1
-    },
-    {
-      "term": "pure",
       "found": 1
     },
     {
       "term": "bloody",
-      "found": 0
-    },
-    {
-      "term": "alarm",
-      "found": 1
-    },
-    {
-      "term": "cite",
-      "found": 1
-    },
-    {
-      "term": "sponsor",
       "found": 1
     },
     {
       "term": "grab",
-      "found": 1
-    },
-    {
-      "term": "translate",
-      "found": 1
-    },
-    {
-      "term": "formation",
-      "found": 1
-    },
-    {
-      "term": "advocate",
       "found": 1
     },
     {
@@ -3253,7 +2025,7 @@
     },
     {
       "term": "rough",
-      "found": 0
+      "found": 1
     },
     {
       "term": "seal",
@@ -3261,10 +2033,6 @@
     },
     {
       "term": "tube",
-      "found": 1
-    },
-    {
-      "term": "operator",
       "found": 1
     },
     {
@@ -3276,36 +2044,16 @@
       "found": 1
     },
     {
-      "term": "shower",
-      "found": 1
-    },
-    {
-      "term": "custom",
-      "found": 1
-    },
-    {
       "term": "charm",
-      "found": 0
+      "found": 1
     },
     {
       "term": "compound",
       "found": 1
     },
     {
-      "term": "mess",
-      "found": 1
-    },
-    {
-      "term": "league",
-      "found": 1
-    },
-    {
-      "term": "stroke",
-      "found": 1
-    },
-    {
       "term": "rid",
-      "found": 0
+      "found": 1
     },
     {
       "term": "counsel",
@@ -3313,43 +2061,11 @@
     },
     {
       "term": "greatly",
-      "found": 0
-    },
-    {
-      "term": "electric",
-      "found": 1
-    },
-    {
-      "term": "awareness",
       "found": 1
     },
     {
       "term": "burst",
       "found": 0
-    },
-    {
-      "term": "dedicate",
-      "found": 1
-    },
-    {
-      "term": "compromise",
-      "found": 1
-    },
-    {
-      "term": "accomplish",
-      "found": 1
-    },
-    {
-      "term": "opera",
-      "found": 1
-    },
-    {
-      "term": "gallery",
-      "found": 1
-    },
-    {
-      "term": "weigh",
-      "found": 1
     },
     {
       "term": "versus",
@@ -3360,35 +2076,11 @@
       "found": 0
     },
     {
-      "term": "injure",
-      "found": 1
-    },
-    {
-      "term": "pregnant",
-      "found": 1
-    },
-    {
-      "term": "fortune",
-      "found": 1
-    },
-    {
-      "term": "pile",
-      "found": 1
-    },
-    {
       "term": "stake",
       "found": 1
     },
     {
-      "term": "chamber",
-      "found": 1
-    },
-    {
       "term": "evolve",
-      "found": 1
-    },
-    {
-      "term": "constraint",
       "found": 1
     },
     {
@@ -3408,19 +2100,7 @@
       "found": 0
     },
     {
-      "term": "pipe",
-      "found": 1
-    },
-    {
-      "term": "moon",
-      "found": 1
-    },
-    {
       "term": "bless",
-      "found": 1
-    },
-    {
-      "term": "airline",
       "found": 1
     },
     {
@@ -3429,38 +2109,10 @@
     },
     {
       "term": "maker",
-      "found": 0
-    },
-    {
-      "term": "shine",
-      "found": 0
-    },
-    {
-      "term": "interior",
       "found": 1
     },
     {
       "term": "extract",
-      "found": 0
-    },
-    {
-      "term": "bias",
-      "found": 1
-    },
-    {
-      "term": "consume",
-      "found": 1
-    },
-    {
-      "term": "luxury",
-      "found": 1
-    },
-    {
-      "term": "attraction",
-      "found": 1
-    },
-    {
-      "term": "reflection",
       "found": 1
     },
     {
@@ -3472,39 +2124,11 @@
       "found": 1
     },
     {
-      "term": "grain",
-      "found": 1
-    },
-    {
-      "term": "summarize",
-      "found": 1
-    },
-    {
-      "term": "leap",
-      "found": 0
-    },
-    {
-      "term": "pregnancy",
-      "found": 1
-    },
-    {
-      "term": "functional",
-      "found": 1
-    },
-    {
       "term": "unite",
-      "found": 0
+      "found": 1
     },
     {
       "term": "compute",
-      "found": 1
-    },
-    {
-      "term": "wipe",
-      "found": 1
-    },
-    {
-      "term": "aunt",
       "found": 1
     },
     {
@@ -3513,10 +2137,6 @@
     },
     {
       "term": "rose",
-      "found": 0
-    },
-    {
-      "term": "insure",
       "found": 1
     },
     {
@@ -3524,31 +2144,7 @@
       "found": 0
     },
     {
-      "term": "thirst",
-      "found": 1
-    },
-    {
-      "term": "seventy",
-      "found": 1
-    },
-    {
-      "term": "twelve",
-      "found": 1
-    },
-    {
       "term": "bee",
-      "found": 0
-    },
-    {
-      "term": "bye",
-      "found": 1
-    },
-    {
-      "term": "captain",
-      "found": 1
-    },
-    {
-      "term": "cookie",
       "found": 0
     },
     {
@@ -3558,10 +2154,6 @@
     {
       "term": "hurrah",
       "found": 0
-    },
-    {
-      "term": "lion",
-      "found": 1
     },
     {
       "term": "ooh",
@@ -3577,7 +2169,7 @@
     },
     {
       "term": "squeak",
-      "found": 0
+      "found": 1
     },
     {
       "term": "swish",
@@ -3596,19 +2188,7 @@
       "found": 1
     },
     {
-      "term": "absorb",
-      "found": 1
-    },
-    {
-      "term": "accelerate",
-      "found": 1
-    },
-    {
       "term": "aerosol",
-      "found": 1
-    },
-    {
-      "term": "afterward",
       "found": 1
     },
     {
@@ -3620,10 +2200,6 @@
       "found": 0
     },
     {
-      "term": "artificial",
-      "found": 1
-    },
-    {
       "term": "assembly",
       "found": 1
     },
@@ -3632,64 +2208,12 @@
       "found": 1
     },
     {
-      "term": "beam",
-      "found": 1
-    },
-    {
-      "term": "bodily",
-      "found": 1
-    },
-    {
-      "term": "bound",
-      "found": 1
-    },
-    {
-      "term": "breakdown",
-      "found": 1
-    },
-    {
-      "term": "bucket",
-      "found": 1
-    },
-    {
-      "term": "bulk",
-      "found": 1
-    },
-    {
-      "term": "bundle",
-      "found": 1
-    },
-    {
       "term": "capillary",
-      "found": 1
-    },
-    {
-      "term": "carrier",
       "found": 1
     },
     {
       "term": "characterization",
       "found": 0
-    },
-    {
-      "term": "chemotherapy",
-      "found": 1
-    },
-    {
-      "term": "clever",
-      "found": 1
-    },
-    {
-      "term": "clip",
-      "found": 1
-    },
-    {
-      "term": "compact",
-      "found": 1
-    },
-    {
-      "term": "complement",
-      "found": 1
     },
     {
       "term": "conceptual",
@@ -3700,10 +2224,6 @@
       "found": 0
     },
     {
-      "term": "confound",
-      "found": 1
-    },
-    {
       "term": "congruent",
       "found": 1
     },
@@ -3712,15 +2232,7 @@
       "found": 1
     },
     {
-      "term": "conservation",
-      "found": 1
-    },
-    {
       "term": "contour",
-      "found": 1
-    },
-    {
-      "term": "controversy",
       "found": 1
     },
     {
@@ -3728,27 +2240,11 @@
       "found": 0
     },
     {
-      "term": "corpus",
-      "found": 1
-    },
-    {
-      "term": "correctly",
-      "found": 1
-    },
-    {
       "term": "correlate",
       "found": 1
     },
     {
-      "term": "corruption",
-      "found": 1
-    },
-    {
       "term": "cortex",
-      "found": 1
-    },
-    {
-      "term": "crystal",
       "found": 1
     },
     {
@@ -3772,10 +2268,6 @@
       "found": 1
     },
     {
-      "term": "denominator",
-      "found": 1
-    },
-    {
       "term": "derivative",
       "found": 1
     },
@@ -3784,23 +2276,11 @@
       "found": 0
     },
     {
-      "term": "diagnostic",
-      "found": 1
-    },
-    {
-      "term": "differentiate",
-      "found": 1
-    },
-    {
       "term": "differentiation",
       "found": 0
     },
     {
       "term": "diffusion",
-      "found": 0
-    },
-    {
-      "term": "discharge",
       "found": 0
     },
     {
@@ -3816,35 +2296,15 @@
       "found": 0
     },
     {
-      "term": "dose",
-      "found": 1
-    },
-    {
       "term": "dye",
-      "found": 0
+      "found": 1
     },
     {
       "term": "dynamic",
       "found": 0
     },
     {
-      "term": "economically",
-      "found": 1
-    },
-    {
-      "term": "elaborate",
-      "found": 1
-    },
-    {
       "term": "elasticity",
-      "found": 1
-    },
-    {
-      "term": "elevation",
-      "found": 1
-    },
-    {
-      "term": "embed",
       "found": 1
     },
     {
@@ -3860,28 +2320,12 @@
       "found": 0
     },
     {
-      "term": "ex",
-      "found": 1
-    },
-    {
-      "term": "explicit",
-      "found": 1
-    },
-    {
-      "term": "fertility",
-      "found": 1
-    },
-    {
       "term": "fiber",
       "found": 1
     },
     {
       "term": "fin",
       "found": 0
-    },
-    {
-      "term": "flip",
-      "found": 1
     },
     {
       "term": "formulation",
@@ -3892,19 +2336,7 @@
       "found": 0
     },
     {
-      "term": "gross",
-      "found": 1
-    },
-    {
-      "term": "gut",
-      "found": 0
-    },
-    {
       "term": "helix",
-      "found": 1
-    },
-    {
-      "term": "horizontal",
       "found": 1
     },
     {
@@ -3912,28 +2344,8 @@
       "found": 1
     },
     {
-      "term": "individually",
-      "found": 1
-    },
-    {
       "term": "induction",
       "found": 0
-    },
-    {
-      "term": "infect",
-      "found": 0
-    },
-    {
-      "term": "infinity",
-      "found": 1
-    },
-    {
-      "term": "insert",
-      "found": 1
-    },
-    {
-      "term": "interval",
-      "found": 1
     },
     {
       "term": "interviewer",
@@ -3944,15 +2356,7 @@
       "found": 1
     },
     {
-      "term": "ion",
-      "found": 1
-    },
-    {
       "term": "junior",
-      "found": 1
-    },
-    {
-      "term": "kidney",
       "found": 1
     },
     {
@@ -3968,14 +2372,6 @@
       "found": 0
     },
     {
-      "term": "loop",
-      "found": 1
-    },
-    {
-      "term": "lump",
-      "found": 1
-    },
-    {
       "term": "marble",
       "found": 1
     },
@@ -3986,10 +2382,6 @@
     {
       "term": "mercury",
       "found": 0
-    },
-    {
-      "term": "merge",
-      "found": 1
     },
     {
       "term": "micro",
@@ -4017,14 +2409,10 @@
     },
     {
       "term": "non",
-      "found": 0
-    },
-    {
-      "term": "nonlinear",
       "found": 1
     },
     {
-      "term": "offspring",
+      "term": "nonlinear",
       "found": 1
     },
     {
@@ -4033,14 +2421,6 @@
     },
     {
       "term": "oxidize",
-      "found": 1
-    },
-    {
-      "term": "par",
-      "found": 1
-    },
-    {
-      "term": "partial",
       "found": 1
     },
     {
@@ -4064,10 +2444,6 @@
       "found": 0
     },
     {
-      "term": "plug",
-      "found": 1
-    },
-    {
       "term": "portrayal",
       "found": 1
     },
@@ -4088,15 +2464,7 @@
       "found": 1
     },
     {
-      "term": "projection",
-      "found": 1
-    },
-    {
       "term": "protocol",
-      "found": 1
-    },
-    {
-      "term": "psychology",
       "found": 1
     },
     {
@@ -4108,36 +2476,12 @@
       "found": 1
     },
     {
-      "term": "quotation",
-      "found": 1
-    },
-    {
-      "term": "rack",
-      "found": 1
-    },
-    {
-      "term": "rainfall",
-      "found": 0
-    },
-    {
       "term": "rationality",
       "found": 1
     },
     {
-      "term": "realism",
-      "found": 1
-    },
-    {
-      "term": "render",
-      "found": 0
-    },
-    {
       "term": "replication",
       "found": 0
-    },
-    {
-      "term": "reproduction",
-      "found": 1
     },
     {
       "term": "residual",
@@ -4145,38 +2489,6 @@
     },
     {
       "term": "resistant",
-      "found": 1
-    },
-    {
-      "term": "rub",
-      "found": 1
-    },
-    {
-      "term": "semantic",
-      "found": 1
-    },
-    {
-      "term": "sensation",
-      "found": 1
-    },
-    {
-      "term": "sensitivity",
-      "found": 1
-    },
-    {
-      "term": "shortly",
-      "found": 1
-    },
-    {
-      "term": "simulate",
-      "found": 1
-    },
-    {
-      "term": "slot",
-      "found": 1
-    },
-    {
-      "term": "sniff",
       "found": 1
     },
     {
@@ -4188,12 +2500,8 @@
       "found": 0
     },
     {
-      "term": "spatial",
-      "found": 1
-    },
-    {
       "term": "spectrum",
-      "found": 0
+      "found": 1
     },
     {
       "term": "sperm",
@@ -4216,14 +2524,6 @@
       "found": 1
     },
     {
-      "term": "strategic",
-      "found": 1
-    },
-    {
-      "term": "strictly",
-      "found": 1
-    },
-    {
       "term": "stripe",
       "found": 0
     },
@@ -4240,14 +2540,6 @@
       "found": 0
     },
     {
-      "term": "theorist",
-      "found": 1
-    },
-    {
-      "term": "thumb",
-      "found": 1
-    },
-    {
       "term": "ton",
       "found": 1
     },
@@ -4256,27 +2548,7 @@
       "found": 1
     },
     {
-      "term": "trans",
-      "found": 1
-    },
-    {
       "term": "transmission",
-      "found": 1
-    },
-    {
-      "term": "upward",
-      "found": 1
-    },
-    {
-      "term": "urine",
-      "found": 1
-    },
-    {
-      "term": "usage",
-      "found": 1
-    },
-    {
-      "term": "utility",
       "found": 1
     },
     {
@@ -4293,14 +2565,6 @@
     },
     {
       "term": "equity",
-      "found": 1
-    },
-    {
-      "term": "inventory",
-      "found": 0
-    },
-    {
-      "term": "premium",
       "found": 1
     },
     {
@@ -4344,10 +2608,6 @@
       "found": 0
     },
     {
-      "term": "administrative",
-      "found": 1
-    },
-    {
       "term": "payoff",
       "found": 1
     },
@@ -4364,10 +2624,6 @@
       "found": 1
     },
     {
-      "term": "withdrawal",
-      "found": 1
-    },
-    {
       "term": "managerial",
       "found": 1
     },
@@ -4376,23 +2632,7 @@
       "found": 1
     },
     {
-      "term": "violation",
-      "found": 1
-    },
-    {
-      "term": "surge",
-      "found": 1
-    },
-    {
-      "term": "favorable",
-      "found": 1
-    },
-    {
       "term": "sue",
-      "found": 1
-    },
-    {
-      "term": "franchise",
       "found": 1
     },
     {
@@ -4404,15 +2644,7 @@
       "found": 1
     },
     {
-      "term": "subscription",
-      "found": 1
-    },
-    {
       "term": "lessee",
-      "found": 0
-    },
-    {
-      "term": "bust",
       "found": 0
     },
     {
@@ -4424,39 +2656,15 @@
       "found": 0
     },
     {
-      "term": "virtual",
-      "found": 1
-    },
-    {
       "term": "counterpart",
       "found": 0
-    },
-    {
-      "term": "consistently",
-      "found": 1
-    },
-    {
-      "term": "amend",
-      "found": 1
     },
     {
       "term": "appraisal",
       "found": 1
     },
     {
-      "term": "scrap",
-      "found": 0
-    },
-    {
-      "term": "uncertain",
-      "found": 1
-    },
-    {
       "term": "mislead",
-      "found": 0
-    },
-    {
-      "term": "seize",
       "found": 1
     },
     {
@@ -4468,19 +2676,7 @@
       "found": 0
     },
     {
-      "term": "assurance",
-      "found": 1
-    },
-    {
       "term": "statutory",
-      "found": 1
-    },
-    {
-      "term": "renew",
-      "found": 1
-    },
-    {
-      "term": "slump",
       "found": 1
     },
     {
@@ -4496,27 +2692,11 @@
       "found": 0
     },
     {
-      "term": "terminate",
-      "found": 1
-    },
-    {
-      "term": "inter",
-      "found": 1
-    },
-    {
-      "term": "demographic",
-      "found": 1
-    },
-    {
       "term": "prospective",
       "found": 1
     },
     {
       "term": "conglomerate",
-      "found": 0
-    },
-    {
-      "term": "flaw",
       "found": 0
     },
     {
@@ -4528,12 +2708,8 @@
       "found": 1
     },
     {
-      "term": "plunge",
-      "found": 1
-    },
-    {
       "term": "automatic",
-      "found": 0
+      "found": 1
     },
     {
       "term": "incremental",
@@ -4541,30 +2717,14 @@
     },
     {
       "term": "grip",
-      "found": 0
+      "found": 1
     },
     {
       "term": "multiplier",
       "found": 0
     },
     {
-      "term": "wholesale",
-      "found": 1
-    },
-    {
-      "term": "bail",
-      "found": 0
-    },
-    {
       "term": "litigation",
-      "found": 1
-    },
-    {
-      "term": "generic",
-      "found": 1
-    },
-    {
-      "term": "bidder",
       "found": 1
     },
     {
@@ -4574,14 +2734,6 @@
     {
       "term": "odds",
       "found": 0
-    },
-    {
-      "term": "jet",
-      "found": 1
-    },
-    {
-      "term": "hybrid",
-      "found": 1
     },
     {
       "term": "incorporation",
@@ -4604,19 +2756,7 @@
       "found": 1
     },
     {
-      "term": "median",
-      "found": 1
-    },
-    {
-      "term": "wholly",
-      "found": 1
-    },
-    {
       "term": "liquidation",
-      "found": 1
-    },
-    {
-      "term": "residential",
       "found": 1
     },
     {
@@ -4626,14 +2766,6 @@
     {
       "term": "accrual",
       "found": 0
-    },
-    {
-      "term": "steadily",
-      "found": 1
-    },
-    {
-      "term": "junk",
-      "found": 1
     },
     {
       "term": "covenant",
@@ -4652,39 +2784,11 @@
       "found": 0
     },
     {
-      "term": "refine",
-      "found": 1
-    },
-    {
       "term": "antitrust",
       "found": 0
     },
     {
-      "term": "riot",
-      "found": 1
-    },
-    {
-      "term": "concede",
-      "found": 0
-    },
-    {
-      "term": "vest",
-      "found": 1
-    },
-    {
-      "term": "bankrupt",
-      "found": 1
-    },
-    {
       "term": "endowment",
-      "found": 1
-    },
-    {
-      "term": "governmental",
-      "found": 1
-    },
-    {
-      "term": "scarce",
       "found": 1
     },
     {
@@ -4693,7 +2797,7 @@
     },
     {
       "term": "crunch",
-      "found": 0
+      "found": 1
     },
     {
       "term": "quantify",
@@ -4704,19 +2808,11 @@
       "found": 1
     },
     {
-      "term": "forge",
-      "found": 1
-    },
-    {
       "term": "populist",
-      "found": 0
+      "found": 1
     },
     {
       "term": "debenture",
-      "found": 1
-    },
-    {
-      "term": "promotional",
       "found": 1
     },
     {
@@ -4740,23 +2836,11 @@
       "found": 1
     },
     {
-      "term": "speculative",
-      "found": 1
-    },
-    {
       "term": "amortize",
       "found": 0
     },
     {
-      "term": "loser",
-      "found": 1
-    },
-    {
       "term": "counterparty",
-      "found": 1
-    },
-    {
-      "term": "overwhelm",
       "found": 1
     },
     {
@@ -4768,19 +2852,7 @@
       "found": 1
     },
     {
-      "term": "bomber",
-      "found": 1
-    },
-    {
-      "term": "packet",
-      "found": 1
-    },
-    {
       "term": "placement",
-      "found": 1
-    },
-    {
-      "term": "desktop",
       "found": 1
     },
     {
@@ -4792,10 +2864,6 @@
       "found": 0
     },
     {
-      "term": "dot",
-      "found": 1
-    },
-    {
       "term": "inflationary",
       "found": 0
     },
@@ -4804,27 +2872,7 @@
       "found": 0
     },
     {
-      "term": "remarkably",
-      "found": 0
-    },
-    {
-      "term": "spark",
-      "found": 1
-    },
-    {
-      "term": "dip",
-      "found": 0
-    },
-    {
-      "term": "hostility",
-      "found": 0
-    },
-    {
       "term": "enlargement",
-      "found": 1
-    },
-    {
-      "term": "forthcoming",
       "found": 1
     },
     {
@@ -4852,20 +2900,12 @@
       "found": 0
     },
     {
-      "term": "blend",
-      "found": 1
-    },
-    {
       "term": "deregulation",
       "found": 1
     },
     {
       "term": "macro",
       "found": 0
-    },
-    {
-      "term": "setup",
-      "found": 1
     },
     {
       "term": "policymaker",
@@ -4892,31 +2932,11 @@
       "found": 0
     },
     {
-      "term": "cotton",
-      "found": 1
-    },
-    {
-      "term": "peg",
-      "found": 1
-    },
-    {
-      "term": "allegedly",
-      "found": 1
-    },
-    {
       "term": "annualize",
       "found": 0
     },
     {
       "term": "marketable",
-      "found": 1
-    },
-    {
-      "term": "pan",
-      "found": 0
-    },
-    {
-      "term": "nomination",
       "found": 1
     },
     {
@@ -4936,15 +2956,7 @@
       "found": 1
     },
     {
-      "term": "relieve",
-      "found": 1
-    },
-    {
       "term": "downgrade",
-      "found": 1
-    },
-    {
-      "term": "openly",
       "found": 1
     },
     {
@@ -4960,10 +2972,6 @@
       "found": 1
     },
     {
-      "term": "cleaner",
-      "found": 1
-    },
-    {
       "term": "entrepreneurial",
       "found": 1
     },
@@ -4972,35 +2980,11 @@
       "found": 1
     },
     {
-      "term": "restrictive",
-      "found": 1
-    },
-    {
-      "term": "reap",
-      "found": 1
-    },
-    {
       "term": "arbitration",
       "found": 1
     },
     {
-      "term": "doom",
-      "found": 1
-    },
-    {
-      "term": "smuggle",
-      "found": 1
-    },
-    {
-      "term": "disable",
-      "found": 0
-    },
-    {
       "term": "bounce",
-      "found": 0
-    },
-    {
-      "term": "reformer",
       "found": 1
     },
     {
@@ -5008,32 +2992,12 @@
       "found": 0
     },
     {
-      "term": "clout",
-      "found": 1
-    },
-    {
       "term": "unauthorize",
       "found": 0
     },
     {
-      "term": "pin",
-      "found": 1
-    },
-    {
-      "term": "census",
-      "found": 1
-    },
-    {
       "term": "subsection",
       "found": 0
-    },
-    {
-      "term": "expectancy",
-      "found": 1
-    },
-    {
-      "term": "syndicate",
-      "found": 1
     },
     {
       "term": "proprietorship",
@@ -5050,18 +3014,6 @@
     {
       "term": "reinvestment",
       "found": 0
-    },
-    {
-      "term": "dissent",
-      "found": 1
-    },
-    {
-      "term": "patch",
-      "found": 0
-    },
-    {
-      "term": "pending",
-      "found": 1
     },
     {
       "term": "annum",
@@ -5088,20 +3040,8 @@
       "found": 0
     },
     {
-      "term": "ounce",
-      "found": 1
-    },
-    {
-      "term": "killer",
-      "found": 1
-    },
-    {
       "term": "negotiable",
       "found": 0
-    },
-    {
-      "term": "baseball",
-      "found": 1
     },
     {
       "term": "reformist",
@@ -5117,7 +3057,7 @@
     },
     {
       "term": "maneuver",
-      "found": 0
+      "found": 1
     },
     {
       "term": "cleric",
@@ -5125,10 +3065,6 @@
     },
     {
       "term": "empowerment",
-      "found": 1
-    },
-    {
-      "term": "confirmation",
       "found": 1
     },
     {
@@ -5140,27 +3076,11 @@
       "found": 1
     },
     {
-      "term": "blast",
-      "found": 0
-    },
-    {
-      "term": "accomplishment",
-      "found": 1
-    },
-    {
-      "term": "bully",
-      "found": 1
-    },
-    {
       "term": "revaluation",
       "found": 0
     },
     {
       "term": "corrective",
-      "found": 1
-    },
-    {
-      "term": "grim",
       "found": 1
     },
     {
@@ -5177,7 +3097,7 @@
     },
     {
       "term": "serial",
-      "found": 0
+      "found": 1
     },
     {
       "term": "saver",
@@ -5192,24 +3112,12 @@
       "found": 0
     },
     {
-      "term": "reception",
-      "found": 1
-    },
-    {
       "term": "preview",
       "found": 1
     },
     {
-      "term": "outdoor",
-      "found": 0
-    },
-    {
       "term": "explanatory",
       "found": 0
-    },
-    {
-      "term": "keyboard",
-      "found": 1
     },
     {
       "term": "distractor",
@@ -5217,26 +3125,6 @@
     },
     {
       "term": "indoor",
-      "found": 1
-    },
-    {
-      "term": "bulletin",
-      "found": 0
-    },
-    {
-      "term": "annoy",
-      "found": 1
-    },
-    {
-      "term": "commute",
-      "found": 1
-    },
-    {
-      "term": "rainy",
-      "found": 1
-    },
-    {
-      "term": "lounge",
       "found": 1
     },
     {
@@ -5252,55 +3140,15 @@
       "found": 0
     },
     {
-      "term": "fountain",
-      "found": 1
-    },
-    {
-      "term": "overdue",
-      "found": 1
-    },
-    {
       "term": "conditioner",
       "found": 0
-    },
-    {
-      "term": "laundry",
-      "found": 1
     },
     {
       "term": "caterer",
       "found": 0
     },
     {
-      "term": "anytime",
-      "found": 1
-    },
-    {
-      "term": "inexperience",
-      "found": 1
-    },
-    {
-      "term": "lengthy",
-      "found": 1
-    },
-    {
       "term": "airfare",
-      "found": 1
-    },
-    {
-      "term": "jam",
-      "found": 1
-    },
-    {
-      "term": "kit",
-      "found": 1
-    },
-    {
-      "term": "parade",
-      "found": 1
-    },
-    {
-      "term": "postage",
       "found": 1
     },
     {
@@ -5312,39 +3160,7 @@
       "found": 1
     },
     {
-      "term": "spam",
-      "found": 1
-    },
-    {
-      "term": "detach",
-      "found": 0
-    },
-    {
-      "term": "locker",
-      "found": 1
-    },
-    {
-      "term": "sauna",
-      "found": 1
-    },
-    {
       "term": "economize",
-      "found": 1
-    },
-    {
-      "term": "entrée",
-      "found": 1
-    },
-    {
-      "term": "fry",
-      "found": 0
-    },
-    {
-      "term": "periodical",
-      "found": 1
-    },
-    {
-      "term": "shorten",
       "found": 1
     },
     {
@@ -5364,27 +3180,15 @@
       "found": 0
     },
     {
-      "term": "dive",
-      "found": 1
-    },
-    {
       "term": "reflexive",
       "found": 1
     },
     {
       "term": "cooler",
-      "found": 0
+      "found": 1
     },
     {
       "term": "disconnect",
-      "found": 1
-    },
-    {
-      "term": "freelance",
-      "found": 1
-    },
-    {
-      "term": "teen",
       "found": 1
     },
     {
@@ -5400,26 +3204,6 @@
       "found": 0
     },
     {
-      "term": "publicize",
-      "found": 1
-    },
-    {
-      "term": "affirmative",
-      "found": 1
-    },
-    {
-      "term": "deluxe",
-      "found": 1
-    },
-    {
-      "term": "dull",
-      "found": 1
-    },
-    {
-      "term": "lighter",
-      "found": 0
-    },
-    {
       "term": "misidentify",
       "found": 0
     },
@@ -5428,19 +3212,7 @@
       "found": 0
     },
     {
-      "term": "evacuate",
-      "found": 1
-    },
-    {
-      "term": "expedite",
-      "found": 1
-    },
-    {
       "term": "relocation",
-      "found": 1
-    },
-    {
-      "term": "someday",
       "found": 1
     },
     {
@@ -5448,19 +3220,7 @@
       "found": 1
     },
     {
-      "term": "circus",
-      "found": 1
-    },
-    {
-      "term": "compliment",
-      "found": 1
-    },
-    {
       "term": "consignment",
-      "found": 1
-    },
-    {
-      "term": "disgust",
       "found": 1
     },
     {
@@ -5472,32 +3232,12 @@
       "found": 1
     },
     {
-      "term": "plow",
-      "found": 1
-    },
-    {
       "term": "toiletry",
-      "found": 1
-    },
-    {
-      "term": "wristwatch",
-      "found": 1
-    },
-    {
-      "term": "abide",
       "found": 1
     },
     {
       "term": "by-law",
       "found": 0
-    },
-    {
-      "term": "drastically",
-      "found": 1
-    },
-    {
-      "term": "factual",
-      "found": 1
     },
     {
       "term": "fixture",
