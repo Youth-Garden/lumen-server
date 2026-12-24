@@ -30,6 +30,18 @@ export const validationSchema = Joi.object({
     otherwise: Joi.string().allow('').optional(),
   }),
 
+  MEDIA_STORAGE: Joi.string()
+    .valid('local', 'remote')
+    .allow('')
+    .optional()
+    .when('NODE_ENV', {
+      is: 'production',
+      then: Joi.string().invalid('local').messages({
+        'any.invalid': 'MEDIA_STORAGE cannot be local in production',
+      }),
+    }),
+  MEDIA_DIRECTORY: Joi.string().allow('').optional(),
+
   R2_ACCESS_KEY: Joi.string().required(),
   R2_SECRET_KEY: Joi.string().required(),
   R2_BUCKET_NAME: Joi.string().required(),

@@ -5,7 +5,8 @@ import * as path from 'path';
 import { AuthProvider } from '../src/contexts/iam/domain/enums/auth-provider.enum';
 import { UserEntity } from '../src/contexts/iam/infrastructure/entities/user.entity';
 import { GoogleAuthService } from '../src/shared/application/services';
-import { StorageService } from '../src/shared/infrastructure/storage/storage.service';
+import { FILE_STORAGE } from '../src/shared/application/ports/file-storage';
+import type { IFileStorage } from '../src/shared/application/ports/file-storage';
 import { createTestApp, randomAddress, TestApp } from './support/test-app';
 
 const STORAGE = 'https://files.example.com';
@@ -17,7 +18,7 @@ describe('Stored Google pictures (e2e)', () => {
   beforeAll(async () => {
     test = await createTestApp();
     uploadFile = jest.spyOn(
-      test.app.get(StorageService, { strict: false }),
+      test.app.get<IFileStorage>(FILE_STORAGE, { strict: false }),
       'uploadFile',
     );
   });

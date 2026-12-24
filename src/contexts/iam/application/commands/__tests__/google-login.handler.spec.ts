@@ -6,7 +6,7 @@ import {
   HttpClientService,
   TokenService,
 } from '../../../../../shared/application/services';
-import { StorageService } from '../../../../../shared/infrastructure/storage/storage.service';
+import type { IFileStorage } from '../../../../../shared/application/ports/file-storage';
 import { User } from '../../../domain/entities/user.entity';
 import { ISessionRepository } from '../../../domain/repositories/session.repository.interface';
 import { SignInService } from '../../services/sign-in.service';
@@ -58,7 +58,7 @@ describe('GoogleLoginHandler', () => {
         } as Partial<ConfigService> as ConfigService,
         { get: getUserInfo } as Partial<HttpClientService> as HttpClientService,
       ),
-      {} as StorageService,
+      {} as IFileStorage,
     );
   });
 

@@ -52,4 +52,21 @@ describe('validationSchema', () => {
       );
     },
   );
+
+  it('should not start in production with files on the local disk', () => {
+    const env = { NODE_ENV: 'production', MEDIA_STORAGE: 'local' };
+
+    expect(failedKeys(env)).toContain('MEDIA_STORAGE');
+    expect(failedKeys({ ...env, NODE_ENV: 'development' })).not.toContain(
+      'MEDIA_STORAGE',
+    );
+    for (const value of ['remote', '']) {
+      expect(failedKeys({ ...env, MEDIA_STORAGE: value })).not.toContain(
+        'MEDIA_STORAGE',
+      );
+    }
+    expect(failedKeys({ ...env, MEDIA_STORAGE: 'disk' })).toContain(
+      'MEDIA_STORAGE',
+    );
+  });
 });

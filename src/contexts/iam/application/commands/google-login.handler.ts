@@ -3,9 +3,10 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import axios from 'axios';
 import { randomUUID } from 'crypto';
 import { GoogleAuthService } from '../../../../shared/application/services';
+import { FILE_STORAGE } from '../../../../shared/application/ports/file-storage';
+import type { IFileStorage } from '../../../../shared/application/ports/file-storage';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { describeError } from '../../../../shared/infrastructure/logging/describe-error';
-import { StorageService } from '../../../../shared/infrastructure/storage/storage.service';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
 import { AuthEx } from '../../domain/exceptions/auth.exception';
 import type { IUserRepository } from '../../domain/repositories/user.repository.interface';
@@ -27,7 +28,7 @@ export class GoogleLoginHandler implements ICommandHandler<
     @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
     private readonly signInService: SignInService,
     private readonly googleAuthService: GoogleAuthService,
-    private readonly storageService: StorageService,
+    @Inject(FILE_STORAGE) private readonly fileStorage: IFileStorage,
   ) {}
 
   private async downloadAndUploadAvatar(
@@ -48,11 +49,7 @@ export class GoogleLoginHandler implements ICommandHandler<
       const ext = contentType.includes('png') ? 'png' : 'jpg';
       const key = `avatars/${randomUUID()}.${ext}`;
 
-      const url = await this.storageService.uploadFile(
-        buffer,
-        key,
-        contentType,
-      );
+      const url = await this.fileStorage.uploadFile(buffer, key, contentType);
       return { url, key };
     } catch (err: unknown) {
       this.logger.error(
