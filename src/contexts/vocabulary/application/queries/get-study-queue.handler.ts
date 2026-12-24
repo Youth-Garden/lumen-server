@@ -58,6 +58,7 @@ export class GetStudyQueueHandler implements IQueryHandler<
     const { userId } = scope;
     const now = new Date();
     const calendar = await this.calendars.findByUserId(userId);
+    const time = calendar.getStudyTime(now);
     const [startedWords, newWordIds, studiedToday, settings] =
       await Promise.all([
         this.queueRepo.findStartedWords(scope),
@@ -75,8 +76,7 @@ export class GetStudyQueueHandler implements IQueryHandler<
       newWordIds,
       studiedToday,
       settings: settings ?? DEFAULT_STUDY_SETTINGS,
-      now,
-      endOfDay: calendar.getEndOfDay(now),
+      ...time,
       getRecallChance: (state) => this.scheduler.getRecallChance(state, now),
     });
     const cards = await this.queueRepo.findCards(
@@ -92,7 +92,7 @@ export class GetStudyQueueHandler implements IQueryHandler<
         return [
           {
             ...card,
-            memory: toWordMemory(this.scheduler, calendar, state, now),
+            memory: toWordMemory(this.scheduler, state, time),
             nextIntervals: this.scheduler.getNextIntervals(
               toMemoryCardId(userId, wordId),
               state,

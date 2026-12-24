@@ -41,9 +41,4 @@ export const VocabEx = {
     message: 'Only the latest review of a word can be undone, within 24 hours',
     httpStatus: 409,
   },
-  InvalidReviewQuality: {
-    code: 'VOCAB_INVALID_REVIEW_QUALITY',
-    message: 'Quality must be between 1 and 4',
-    httpStatus: 400,
-  },
 } satisfies ExceptionMap;

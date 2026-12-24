@@ -4,7 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
 import * as path from 'path';
 import { DataSource } from 'typeorm';
-import { FlashcardsReviewedListener } from '../../src/contexts/progress/application/event-handlers/flashcards-reviewed.listener';
+import { WordsStudiedListener } from '../../src/contexts/progress/application/event-handlers/words-studied.listener';
 import { GetDashboardQuery } from '../../src/contexts/progress/application/queries/get-dashboard.query';
 import { GetHeatmapQuery } from '../../src/contexts/progress/application/queries/get-heatmap.query';
 import { GetLeaderboardQuery } from '../../src/contexts/progress/application/queries/get-leaderboard.query';
@@ -20,7 +20,10 @@ import {
 import { LEARNING_PROFILE_REPOSITORY } from '../../src/contexts/progress/domain/repositories/learning-profile.repository.interface';
 import type { ILearningProfileRepository } from '../../src/contexts/progress/domain/repositories/learning-profile.repository.interface';
 import { ProgressModule } from '../../src/contexts/progress/progress.module';
-import { FlashcardsReviewedEvent } from '../../src/shared/domain/events/flashcards-reviewed.event';
+import { WordsStudiedEvent } from '../../src/shared/domain/events/words-studied.event';
+import { LearnerCalendars } from '../../src/contexts/vocabulary/infrastructure/learner-calendars';
+import { LEARNER_TIME_ZONE_REPOSITORY } from '../../src/shared/application/ports/learner-time-zone.repository';
+import { LearnerTimeZoneModule } from '../../src/shared/infrastructure/learner-time-zone/learner-time-zone.module';
 import { SharedCqrsModule } from '../../src/shared/application/cqrs/shared-cqrs.module';
 import { readMigrationFiles } from '../../src/shared/infrastructure/database/migrations/migration-files';
 import {
@@ -37,8 +40,9 @@ describe('Days of the learner on Postgres', () => {
   let module: TestingModule;
   let dataSource: DataSource;
   let queryBus: QueryBus;
-  let listener: FlashcardsReviewedListener;
+  let listener: WordsStudiedListener;
   let profiles: ILearningProfileRepository;
+  let calendars: LearnerCalendars;
 
   beforeAll(async () => {
     database = await createTestDatabase();
@@ -52,13 +56,18 @@ describe('Days of the learner on Postgres', () => {
         }),
         SharedCqrsModule,
         ProgressModule,
+        LearnerTimeZoneModule,
       ],
     }).compile();
     await module.init();
     dataSource = module.get(DataSource);
     queryBus = module.get(QueryBus);
-    listener = module.get(FlashcardsReviewedListener);
+    listener = module.get(WordsStudiedListener);
     profiles = module.get(LEARNING_PROFILE_REPOSITORY);
+    calendars = new LearnerCalendars(
+      dataSource,
+      module.get(LEARNER_TIME_ZONE_REPOSITORY),
+    );
   });
 
   afterEach(() => jest.useRealTimers());
@@ -100,7 +109,17 @@ describe('Days of the learner on Postgres', () => {
     ]);
   const review = async (userId: string, now: Date | string) => {
     setNow(now);
-    await listener.handle(new FlashcardsReviewedEvent(userId, ['card']));
+    const studiedAt = new Date(now);
+    const calendar = await calendars.findByUserId(userId);
+    await listener.handle(
+      new WordsStudiedEvent(userId, [
+        {
+          wordId: randomUUID(),
+          studiedAt,
+          localDate: calendar.toLocalDate(studiedAt),
+        },
+      ]),
+    );
   };
   const heatmap = (userId: string) =>
     queryBus.execute<GetHeatmapQuery, { date: string; count: number }[]>(
@@ -210,6 +229,41 @@ describe('Days of the learner on Postgres', () => {
       });
     },
   );
+
+  it.each([
+    ['America/New_York', '2026-03-08', 23],
+    ['America/New_York', '2026-11-01', 25],
+    ['Africa/Cairo', '2026-04-24', 23],
+    [HO_CHI_MINH, '2026-09-01', 24],
+  ])(
+    'should end the day in %s on %s after %d hours (AC-175)',
+    async (timeZone, day, hours) => {
+      const calendar = await calendars.findByUserId(await createUser(timeZone));
+      const start = startOfDayInZone(day, timeZone);
+      const last = new Date(start.getTime() + hours * 3_600_000 - 1);
+
+      for (const now of [start, last]) {
+        expect(calendar.toLocalDate(now)).toBe(day);
+        expect(calendar.getStudyTime(now)).toEqual({
+          now,
+          endOfDay: new Date(last.getTime() + 1),
+        });
+      }
+    },
+  );
+
+  it('should know when the account was created, and refuse a deleted one', async () => {
+    const userId = await createUser(HO_CHI_MINH);
+
+    const { accountCreatedAt } = await calendars.findByUserId(userId);
+
+    expect(Math.abs(Date.now() - accountCreatedAt.getTime())).toBeLessThan(
+      60_000,
+    );
+    await expect(calendars.findByUserId(randomUUID())).rejects.toMatchObject({
+      httpStatus: 401,
+    });
+  });
 
   it('should restore the streak when the reviews of a missed day arrive late (AC-539)', async () => {
     const userId = await createUser(HO_CHI_MINH);

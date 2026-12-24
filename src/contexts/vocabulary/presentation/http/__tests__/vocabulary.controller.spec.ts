@@ -185,40 +185,7 @@ describe('VocabularyController', () => {
     },
   );
 
-  const review = { flashcardId: ID, isCorrect: true };
-
   it.each([
-    ['is empty', [], 'reviews'],
-    ['repeats a card', [review, review], 'reviews'],
-    ['misses isCorrect', [{ flashcardId: ID }], 'reviews.0.isCorrect'],
-    [
-      'has an invalid card id',
-      [{ ...review, flashcardId: 'abc' }],
-      'reviews.0.flashcardId',
-    ],
-    ['has a null item', [null, null], 'reviews'],
-    ['exceeds 500 items', Array<unknown>(501).fill(review), 'reviews'],
-  ])(
-    'should reject the review batch when it %s',
-    async (_label, reviews, field) => {
-      const response = await app.inject({
-        method: 'POST',
-        url: `${WORDS}/flashcards/review-batch`,
-        payload: { reviews },
-        headers: { staff: 'false' },
-      });
-
-      expect(response.statusCode).toBe(400);
-      const body = response.json<{ errors: Array<{ field: string }> }>();
-      expect(body.errors.map((error) => error.field)).toContain(field);
-      expect(commandBus.execute).not.toHaveBeenCalled();
-    },
-  );
-
-  it.each([
-    ['due?folderId=abc', 400],
-    ['due?limit=501', 400],
-    ['due?limit=500', 200],
     ['topics?limit=501', 400],
     [`folders/${ID}/words?limit=501`, 400],
     ['?limit=501', 400],

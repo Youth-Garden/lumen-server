@@ -44,7 +44,11 @@ export class ResetWordHandler implements ICommandHandler<
         word.reset(now);
         return {
           wordId,
-          memory: toWordMemory(this.scheduler, calendar, word.state, now),
+          memory: toWordMemory(
+            this.scheduler,
+            word.state,
+            calendar.getStudyTime(now),
+          ),
         };
       },
     );

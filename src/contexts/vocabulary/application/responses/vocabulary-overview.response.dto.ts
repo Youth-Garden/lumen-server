@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
+import { WordMemoryResponseDto } from './word-memory.response.dto';
 
 export class MemoryStageDto {
   @ApiProperty({ example: 1 })
@@ -7,11 +8,6 @@ export class MemoryStageDto {
 
   @ApiProperty({ example: 12 })
   count: number;
-
-  constructor(level: number, count: number) {
-    this.level = level;
-    this.count = count;
-  }
 }
 
 export class FrequentlyMissedWordDto {
@@ -24,47 +20,34 @@ export class FrequentlyMissedWordDto {
   @ApiProperty()
   term: string;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({ type: String, nullable: true })
   partOfSpeech: string | null;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({ type: Object, nullable: true })
   definition: I18nString | null;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({ type: String, nullable: true })
   phonetic: string | null;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({ type: String, nullable: true })
   audioUrl: string | null;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({ type: String, nullable: true })
   audioUsUrl: string | null;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({ type: String, nullable: true })
   imageUrl: string | null;
 
-  @ApiProperty({ example: 33 })
+  @ApiProperty({
+    example: 25,
+    minimum: 1,
+    maximum: 100,
+    description: 'Wrong answers divided by answers, in percent',
+  })
   errorRate: number;
 
-  @ApiProperty({ example: 25 })
-  masteryScore: number;
-
-  @ApiProperty({ example: true })
-  isWilted: boolean;
-
-  constructor(partial: Partial<FrequentlyMissedWordDto>) {
-    this.flashcardId = partial.flashcardId || '';
-    this.wordId = partial.wordId || '';
-    this.term = partial.term || '';
-    this.partOfSpeech = partial.partOfSpeech ?? null;
-    this.definition = partial.definition ?? null;
-    this.phonetic = partial.phonetic ?? null;
-    this.audioUrl = partial.audioUrl ?? null;
-    this.audioUsUrl = partial.audioUsUrl ?? null;
-    this.imageUrl = partial.imageUrl ?? null;
-    this.errorRate = partial.errorRate ?? 0;
-    this.masteryScore = partial.masteryScore ?? 0;
-    this.isWilted = partial.isWilted ?? false;
-  }
+  @ApiProperty({ type: WordMemoryResponseDto })
+  memory: WordMemoryResponseDto;
 }
 
 export class VocabularyOverviewResponseDto {
@@ -79,16 +62,4 @@ export class VocabularyOverviewResponseDto {
 
   @ApiProperty({ type: [FrequentlyMissedWordDto] })
   frequentlyMissedWords: FrequentlyMissedWordDto[];
-
-  constructor(
-    totalLearnedWords: number,
-    dueCount: number,
-    memoryLevels: MemoryStageDto[],
-    frequentlyMissedWords: FrequentlyMissedWordDto[],
-  ) {
-    this.totalLearnedWords = totalLearnedWords;
-    this.dueCount = dueCount;
-    this.memoryLevels = memoryLevels;
-    this.frequentlyMissedWords = frequentlyMissedWords;
-  }
 }

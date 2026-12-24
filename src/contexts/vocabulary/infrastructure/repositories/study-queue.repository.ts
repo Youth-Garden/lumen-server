@@ -9,16 +9,35 @@ import {
   sortByOrderIndex,
   toWordDefinition,
 } from '../../application/responses/word-definition.response.dto';
-import { MemoryStage } from '../../domain/memory/memory-state';
+import {
+  MemoryStage,
+  type MemoryState,
+} from '../../domain/memory/memory-state';
 import { ReviewStatus } from '../../domain/memory/review';
 import type { StartedWord, StudyCounts } from '../../domain/memory/study-queue';
 import { isCefrLevelEstimated } from '../../domain/types/word-source.type';
 import { FlashcardEntity } from '../entities/flashcard.entity';
 import { MemoryStateEntity } from '../entities/memory-state.entity';
 import { ReviewLogEntity } from '../entities/review-log.entity';
-import { visibleFolderCondition } from './folder-visibility';
-import { toMemoryState } from './memory-state.mapper';
+import {
+  selectVisibleWordIds,
+  visibleFolderCondition,
+} from './folder-visibility';
 import { filterByTopic } from './topic-filter';
+
+const MEMORY_STATE_COLUMNS = [
+  'stage',
+  'stability',
+  'stabilityFast',
+  'difficulty',
+  'intervalDays',
+  'dueAt',
+  'lastReviewedAt',
+  'learningStep',
+  'reps',
+  'lapses',
+  'level',
+] as const satisfies readonly (keyof MemoryState)[];
 
 @Injectable()
 export class StudyQueueRepository implements IStudyQueueRepository {
@@ -26,20 +45,16 @@ export class StudyQueueRepository implements IStudyQueueRepository {
 
   async findStartedWords(scope: StudyScope): Promise<StartedWord[]> {
     const { userId, folderId } = scope;
-    const states = await this.dataSource
+    const query = this.dataSource
       .createQueryBuilder(MemoryStateEntity, 'state')
+      .select('state.wordId', 'wordId')
       .where('state.userId = :userId', { userId })
       .andWhere('state.stage <> :newStage', { newStage: MemoryStage.NEW })
-      .andWhere((query) => {
-        const cards = query
-          .subQuery()
-          .select('flashcard.wordId')
-          .from(FlashcardEntity, 'flashcard')
-          .innerJoin('flashcard.folder', 'folder')
-          .where(visibleFolderCondition('folder'));
-        return `state.wordId IN ${cards.getQuery()}`;
-      })
-      .getMany();
+      .andWhere((words) => `state.wordId IN ${selectVisibleWordIds(words)}`);
+    for (const column of MEMORY_STATE_COLUMNS) {
+      query.addSelect(`state.${column}`, column);
+    }
+    const rows = await query.getRawMany<MemoryState & { wordId: string }>();
     const inScope = folderId
       ? new Set(
           (
@@ -50,10 +65,10 @@ export class StudyQueueRepository implements IStudyQueueRepository {
         )
       : null;
 
-    return states.map((entity) => ({
-      wordId: entity.wordId,
-      state: toMemoryState(entity),
-      isInScope: inScope?.has(entity.wordId) ?? true,
+    return rows.map(({ wordId, ...state }) => ({
+      wordId,
+      state,
+      isInScope: inScope?.has(wordId) ?? true,
     }));
   }
 
@@ -79,7 +94,7 @@ export class StudyQueueRepository implements IStudyQueueRepository {
         'newWords',
       )
       .addSelect(
-        `COUNT(DISTINCT log.wordId) FILTER (WHERE log.stateBefore->>'stage' = :reviewStage)::int`,
+        `COUNT(DISTINCT log.wordId) FILTER (WHERE (log.stateBefore)->>'stage' = :reviewStage)::int`,
         'reviews',
       )
       .where('log.userId = :userId', { userId })

@@ -56,8 +56,10 @@ const calendars: ILearnerCalendars = {
       timeZone: 'UTC',
       accountCreatedAt: new Date(0),
       toLocalDate: (time) => time.toISOString().slice(0, 10),
-      getEndOfDay: (time) =>
-        new Date((Math.floor(time.getTime() / DAY) + 1) * DAY),
+      getStudyTime: (now) => ({
+        now,
+        endOfDay: new Date((Math.floor(now.getTime() / DAY) + 1) * DAY),
+      }),
     }),
 };
 

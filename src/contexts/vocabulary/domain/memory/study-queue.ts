@@ -3,6 +3,7 @@ import {
   MemoryStage,
   type MemoryState,
   NEW_MEMORY_STATE,
+  type StudyTime,
 } from './memory-state';
 import type { StudySettings } from './study-settings';
 
@@ -30,7 +31,7 @@ export interface StudyCounts {
   reviews: number;
 }
 
-export interface StudyQueueInput {
+export interface StudyQueueInput extends StudyTime {
   mode: StudyMode;
   limit: number;
   newLimit: number | undefined;
@@ -40,8 +41,6 @@ export interface StudyQueueInput {
   newWordIds: string[];
   studiedToday: StudyCounts;
   settings: StudySettings;
-  now: Date;
-  endOfDay: Date;
   getRecallChance: (state: MemoryState) => number | null;
 }
 
@@ -60,9 +59,9 @@ export interface StudyQueue {
 }
 
 export function planStudyQueue(input: StudyQueueInput): StudyQueue {
-  const { mode, limit, settings, studiedToday, now, endOfDay } = input;
+  const { mode, limit, settings, studiedToday } = input;
   const allDue = input.startedWords.filter(({ state }) =>
-    isMemoryDue(state, now, endOfDay),
+    isMemoryDue(state, input),
   );
   const due = allDue.filter(({ isInScope }) => isInScope);
   const newPausedReason = getNewPausedReason(input, allDue);
@@ -80,7 +79,7 @@ export function planStudyQueue(input: StudyQueueInput): StudyQueue {
           (word) =>
             word.isInScope &&
             word.state.level > 0 &&
-            !isMemoryDue(word.state, now, endOfDay),
+            !isMemoryDue(word.state, input),
         )
         .sort(compareDue),
   }[mode]();

@@ -1,16 +1,8 @@
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
-import {
-  Entity,
-  Column,
-  ManyToOne,
-  JoinColumn,
-  OneToMany,
-  Index,
-} from 'typeorm';
+import { Entity, Column, ManyToOne, JoinColumn, Index } from 'typeorm';
 import { FolderEntity } from './folder.entity';
 import { WordEntity } from './word.entity';
 import { TopicEntity } from './topic.entity';
-import { UserProgressEntity } from './user-progress.entity';
 
 @Entity('vocab_flashcards')
 @Index('idx_flashcards_folder_id', ['folderId'])
@@ -44,7 +36,4 @@ export class FlashcardEntity extends BaseEntity {
   })
   @JoinColumn({ name: 'wordId' })
   word: WordEntity;
-
-  @OneToMany(() => UserProgressEntity, (progress) => progress.flashcard)
-  progresses: UserProgressEntity[];
 }
