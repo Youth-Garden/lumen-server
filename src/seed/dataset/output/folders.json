@@ -3266,13 +3266,7 @@
           "vi": "Từ thông dụng"
         },
         "imageUrl": "/images/vocabulary/topics/common.webp",
-        "terms": [
-          "yeah",
-          "active",
-          "noise",
-          "hell",
-          "hi"
-        ]
+        "terms": ["yeah", "active", "noise", "hell", "hi"]
       }
     ]
   },

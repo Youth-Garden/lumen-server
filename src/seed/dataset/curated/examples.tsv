@@ -1,7 +1,7 @@
 term	ref	sentenceId	translation
 the	lumen:the:1	8658033	Bạn sẽ thấy danh sách các sản phẩm bàn giao ở gần đầu tài liệu.
 be	oewn-be__2.42.06..	2095724	Nói đơn giản, con người là tổng số của nhiều tế bào.
-be	oewn-be__2.42.05..	10935458	Sự kiện tụng như vậy có thể rất tốn kém.
+be	oewn-be__2.42.05..	1580172	Cốc của bạn ở trên bàn.
 and	lumen:and:1	2947038	Kỹ năng giải quyết vấn đề và ra quyết định là thiết yếu trong một vị trí quản lý.
 and	lumen:and:1	8904642	Nông nghiệp dễ bị tổn thương trước tính biến thiên của thời tiết và khí hậu.
 of	lumen:of:1	8402360	Sự đáng tin cậy là một phần của văn hóa kinh doanh của chúng tôi.
@@ -299,8 +299,8 @@ world	lumen:world:1	8312531	Trung Quốc dẫn đầu thế giới về sự tri
 world	lumen:world:1	12382626	Nền kinh tế thế giới đang trải qua sự gián đoạn liên tục.
 week	oewn-week__1.28.00..	27716	Chúng tôi đã dùng hết khẩu phần than của tuần này.
 week	oewn-week__1.28.00..	2431169	Tuần này là đến lượt ghi danh của tôi.
-play	oewn-play__2.36.12..	837254	Tối nay Schalke thi đấu với Inter Milan.
-play	oewn-play__2.33.00..	13361070	Giờ bạn chỉ đang chơi trò chơi ngữ nghĩa thôi.
+play	oewn-play__2.33.00..	837254	Tối nay Schalke thi đấu với Inter Milan.
+play	oewn-play__2.36.12..	6665213	Tôi sẽ chơi ghi-ta cho bạn nghe.
 might	lumen:might:1	7015377	Có thể sẽ có ích nếu bạn đảo ngược màu sắc.
 might	lumen:might:1	11858791	Có thể sẽ có ích nếu bạn đảo ngược các màu.
 must	lumen:must:1	5128390	Bạn phải cắm đầu nối trước.
@@ -374,7 +374,6 @@ few	oewn-few__3.00.00..	8997441	Hộp bột mực phải được thay thế ch�
 bring	oewn-bring__2.36.00..	497989	Một số người muốn đưa ra những sửa đổi cho hiến pháp.
 bring	oewn-bring__2.38.00..	11073130	Hãy kén chọn những người bạn mang đến vòng thân thiết bên trong của mình.
 early	oewn-early__3.00.00..	5257486	Đầu những năm 1990, cuộc nổi dậy trở nên gay gắt hơn.
-early	oewn-early__4.02.00..	8778526	Thật thú vị, trước đó tôi cũng đã có cùng suy nghĩ như vậy.
 hand	oewn-hand__1.08.00..	12115428	Không có nước, nhân viên y tế sẽ không thể rửa bàn tay một cách đầy đủ.
 hand	oewn-hand__1.08.00..	12623370	Con dao gọt này vừa vặn trong bàn tay và cắt rất ngọt.
 state	oewn-state__1.03.00..	238005	Tình hình kinh tế đang trong trạng thái thay đổi liên tục.
@@ -422,7 +421,7 @@ market	oewn-market__1.04.00..	7071534	Đó là một thị trường có tính t
 pay	oewn-pay__2.40.00..	8428987	Khoản thuế bạn trả tỷ lệ với thu nhập bạn có.
 pay	oewn-pay__2.40.00..	8779352	Tôi trả tiền bằng thẻ ghi nợ này.
 build	oewn-build__2.36.00..	8108717	Axit amin là những khối xây nên chất đạm.
-build	oewn-build__2.36.09..	12268772	Làm thế nào để tạo một bàn phím đặt làm riêng?
+build	oewn-build__2.36.00..	12268772	Làm thế nào để tạo một bàn phím đặt làm riêng?
 hold	lumen:hold:1	5279180	Họ đang tổ chức một đợt bán thanh lý.
 hold	lumen:hold:1	12204460	Một cuộc bầu cử bổ sung sẽ được tổ chức ở khu vực bầu cử này sau một tháng.
 service	oewn-service__1.04.08..	4466404	Dịch vụ phòng sang trọng gồm những gì?
@@ -439,7 +438,7 @@ yes	oewn-yes__1.10.00..	5282320	Câu trả lời cho những câu hỏi đó l�
 yes	oewn-yes__1.10.00..	9400677	Trong tất cả các câu trả lời khẳng định, đơn giản nhất là "có".
 love	oewn-love__2.37.00..	9353316	Tôi yêu anh ấy, bất chấp những sự suy giảm chức năng của anh ấy.
 love	oewn-love__1.12.00..	13201096	Cường độ của tình yêu có thể giảm khi sự thân mật tăng lên.
-increase	oewn-increase__1.11.00..	327683	Giá trị trung bình của tần số giảm khi biên độ tăng.
+increase	oewn-increase__2.30.00..	327683	Giá trị trung bình của tần số giảm khi biên độ tăng.
 increase	oewn-increase__2.30.00..	12269584	Hàm số mũ tăng một cách nghiêm ngặt.
 job	oewn-job__1.04.00..	2418616	Lý tưởng là ứng viên cho việc làm này nên có bốn năm kinh nghiệm.
 job	oewn-job__1.04.00..	13694694	Việc làm này không có tỷ số lợi nhuận phù hợp.
@@ -493,7 +492,7 @@ until	lumen:until:1	25346	Các công ty hóa chất đang chờ đến khi mọi
 until	lumen:until:1	10134571	Cho đến khi ngày đó tới, chúng tôi chỉ nói chuyện qua những người trung gian.
 reason	oewn-reason__1.16.00..	8257603	Tôi vẫn nghĩ đó là lý do hợp lý nhất.
 reason	oewn-reason__1.16.00..	8257604	Tôi vẫn cho rằng đó là lý do hợp lý nhất.
-form	lumen:form:1	269142	Khung của tòa nhà mới đang dần thành hình.
+form	oewn-form__1.09.01..	269142	Khung của tòa nhà mới đang dần thành hình.
 form	oewn-form__1.09.01..	11676016	Sự kém hiệu quả là một dạng lãng phí.
 spend	oewn-spend__2.40.00..	10943512	Tôi dùng bảng tính này để theo dõi số tiền tôi tiêu mỗi tháng.
 spend	oewn-spend__2.40.00..	11492060	Tiền tiêu cho hàng xa xỉ không được tính là khoản khấu trừ thuế.
@@ -547,7 +546,7 @@ age	oewn-age__1.28.02..	10900095	Quyền sở hữu có ý nghĩa gì trong th�
 low	oewn-low__3.00.02..	6783652	Hợp đồng được trao cho bên bỏ thầu thấp nhất.
 low	oewn-low__3.00.02..	10107589	Bạn cần tìm mẫu số chung thấp nhất.
 speak	oewn-speak__2.32.02..	3135458	Người này nói một ngôn ngữ khó hiểu.
-speak	oewn-speak__2.32.02..	10289378	Hãy cẩn thận và cố đừng nói về những điều có tính suy đoán.
+speak	oewn-speak__2.32.01..	10289378	Hãy cẩn thận và cố đừng nói về những điều có tính suy đoán.
 within	lumen:within:1	10978618	Hệ thống tưới tiêu sẽ được sửa trong vòng một tuần.
 within	oewn-within__4.02.00..	13727647	Tòa án của bạn ở bên trong chính bạn, sao lại tìm nó ở nơi khác?
 process	oewn-process__1.04.00..	6214391	Khi họ tin học hóa quy trình, mọi việc sẽ dễ dàng hơn.
@@ -557,7 +556,7 @@ public	oewn-public__3.00.00..	7863185	Algeria có cần tư nhân hóa các côn
 often	oewn-often__4.02.00..	7742006	Tiếng Anh thường không được phát âm theo quy tắc âm vị học.
 often	oewn-often__4.02.00..	12484002	Thềm lục địa thường được trầm tích trẻ có nguồn gốc từ đất liền che phủ.
 train	oewn-train__2.31.01..	2622587	Nhìn chung cũng có sự thiếu hụt nhân lực được đào tạo.
-train	oewn-train__2.31.00..	11785568	Toán lính của NATO có thể cho là được tập luyện tốt.
+train	oewn-train__2.31.01..	11785568	Toán lính của NATO có thể cho là được tập luyện tốt.
 possible	oewn-possible__3.00.00..	5141185	Cái chết có phải là sự miễn trừ duy nhất có thể có không?
 possible	oewn-possible__3.00.00..	11502271	Tôi muốn sống cuộc đời đẹp nhất có thể.
 actually	oewn-actually__4.02.01..	508255	Cô ấy trông trẻ, nhưng thực ra cô ấy lớn tuổi hơn bạn.
@@ -787,7 +786,7 @@ wait	oewn-wait__2.42.00..	11612602	Chúng tôi đã phải chờ xếp hàng mư
 general	oewn-general__3.00.00..	2380	Nhìn chung, người ta biết rất ít về các phương trình vi phân phi tuyến bậc hai.
 general	oewn-general__3.00.00..	2622587	Nhìn chung cũng có sự thiếu hụt nhân lực được đào tạo.
 appear	oewn-appear__2.30.00..	8855969	Cuốn tiểu thuyết đã xuất hiện dưới dạng sách bìa mềm.
-appear	oewn-appear__2.30.00..	11280856	Không một nơ-ron đơn lẻ nào có vẻ đang hoạt động.
+appear	oewn-appear__2.39.00..	11280856	Không một nơ-ron đơn lẻ nào có vẻ đang hoạt động.
 toward	lumen:toward:1	10139115	Algeria đang nỗ lực lớn để di chuyển về phía sự tư nhân hóa.
 toward	lumen:toward:1	11808028	Tôi rời ra khỏi anh ấy và đi về phía cô ấy.
 team	oewn-team__1.14.00..	3154114	Vào giờ nghỉ sau một nửa trận đấu, cả hai đội đều có sự thay thế.
@@ -869,7 +868,7 @@ sometimes	oewn-sometimes__4.02.01..	2942468	Đôi khi tôi thấy thực tế nh
 condition	oewn-condition__1.26.00..	238005	Tình hình kinh tế đang trong trạng thái thay đổi liên tục.
 condition	oewn-condition__1.26.00..	6556090	Tình trạng của cô ấy có thể so sánh với của tôi.
 carry	oewn-carry__2.35.02..	8219078	Người giao hàng mang nhiều lá thư.
-carry	oewn-carry__2.38.03..	11260593	Chiếc xe buýt này có thể chở mức tối đa là 40 người.
+carry	oewn-carry__2.35.02..	11260593	Chiếc xe buýt này có thể chở mức tối đa là 40 người.
 choose	oewn-choose__2.31.00..	1689020	Quá nhiều lựa chọn dẫn đến việc không thể chọn được.
 choose	oewn-choose__2.31.00..	3786160	Hãy chọn một bài hát và chép lại lời.
 father	oewn-father__1.18.00..	709120	Cha tôi có nhiều thế lực ở tòa thị chính.
@@ -918,7 +917,6 @@ difficult	oewn-difficult__3.00.00..	275004	Thật khó để tiêu chuẩn hóa 
 difficult	oewn-difficult__3.00.00..	14043749	Thật khó để sử dụng thời gian một cách khôn ngoan.
 please	oewn-please__4.02.00..	7435082	Làm ơn cho tôi xem một ví dụ rõ ràng.
 please	oewn-please__4.02.00..	8681024	Làm ơn gửi mọi bài nộp bằng phương tiện điện tử vì chúng tôi không nhận thư bưu điện.
-detail	oewn-detail__2.32.00..	11112174	Mỗi thí sinh được phát một cuốn sách và bản đồ trình bày chi tiết đường đua.
 detail	oewn-detail__1.09.00..	13399048	Bạn có sẵn các chi tiết đăng nhập không?
 difference	oewn-difference__1.07.00..	265265	Giá tăng giải thích sự khác biệt giữa tốc độ tăng trưởng thực và danh nghĩa.
 difference	oewn-difference__1.07.00..	7758203	Sự khác biệt giữa một câu và một phát ngôn là gì?
@@ -1123,7 +1121,7 @@ due	oewn-due__3.00.00..	9188897	Ngày đến hạn được liệt kê trong ch�
 wrong	oewn-wrong__3.00.02..	1286415	Đừng quên rằng quan niệm sai dẫn đến kết luận sai.
 wrong	oewn-wrong__3.00.02..	12277696	Bạn có biết máy phô tô bị sai ở đâu không?
 foot	oewn-foot__1.08.01..	3001283	Hàng xóm của tôi phải cắt bỏ hai bàn chân do nhiễm vi khuẩn.
-foot	oewn-foot__1.15.00..	6579351	Những chiếc tất giữ nhiệt này sẽ giữ ấm chân bạn.
+foot	oewn-foot__1.08.01..	6579351	Những chiếc tất giữ nhiệt này sẽ giữ ấm chân bạn.
 effort	oewn-effort__1.04.00..	286942	Thành công của anh ấy phụ thuộc vào nỗ lực của anh ấy.
 effort	oewn-effort__1.04.00..	12079151	Nỗ lực hòa giải đã mang lại một giải pháp mà các bên đều chấp nhận được lẫn nhau.
 attention	oewn-attention__1.09.00..	6769522	Tôi đã cố chuyển hướng sự chú ý của họ nhưng không thành công.
@@ -1287,8 +1285,8 @@ represent	lumen:represent:1	12776963	Họ có đại diện cho cử tri của m
 represent	oewn-represent__2.42.02..	13479707	Một đứa con trai sẽ tượng trưng cho sự liên tục trong một thế giới thay đổi nhanh chóng.
 key	oewn-key__5.00.00.important.00	3349307	Bộ phim đó là một sự miêu tả cực kỳ sai lệch về các sự kiện lịch sử chủ chốt.
 key	oewn-key__5.00.00.important.00	11576957	Thương mại quốc tế là một yếu tố quyết định chủ chốt của sự thịnh vượng.
-inside	oewn-inside__1.15.01..	11177385	Phía trong khán phòng được phủ hoàn toàn bằng gỗ.
 inside	lumen:inside:1	13778395	Có một mô-đem ở trong điện thoại của bạn.
+inside	oewn-inside__1.15.01..	12115664	Phía trong lò vi sóng thật sự rất bẩn.
 manager	oewn-manager__1.18.00..	246292	Người quản lý đe dọa sa thải anh ta.
 manager	oewn-manager__1.18.00..	7967261	Sami đã viết cho người quản lý một đơn từ chức dài dòng.
 international	oewn-international__3.00.00..	11918109	Đối với Mỹ, pháp luật quốc tế là không bắt buộc.
@@ -1342,7 +1340,7 @@ skill	oewn-skill__1.09.01..	11892656	Hãy luyện tập kỹ năng quản lý th
 attempt	oewn-attempt__1.04.00..	5396884	Tâm trí của tổng thống bị xáo trộn nghiêm trọng sau sự cố gắng đảo chính thất bại.
 attempt	oewn-attempt__2.41.00..	13714020	Từ giờ tôi muốn cố gắng tinh giản sự quản lý.
 son	oewn-son__1.18.00..	8405590	Họ đã đưa con trai mình cho người khác nhận làm con nuôi.
-son	oewn-son__1.18.00..	9627119	Con trai cả của bà sẽ là người quản lý điền trang.
+son	oewn-son__1.18.00..	9627119	Con trai cả của bà sẽ là người quản lý di sản.
 simple	oewn-simple__5.00.00.easy.01	3493051	Việc điều chỉnh luồng khí nhiều cấp đơn giản được cung cấp bằng phương tiện điện tử.
 simple	oewn-simple__5.00.00.easy.01	8657795	Không có mẫu đơn giản nào có thể dùng làm khuôn mẫu.
 medium	oewn-medium__1.10.01..	1208524	Đó là một phương tiện giao tiếp, không phải một chất hay hoạt động cụ thể.
@@ -1425,8 +1423,8 @@ director	oewn-director__1.18.00..	5941872	Các giám đốc gặp nhau trong ph�
 director	oewn-director__1.18.00..	8180049	Hội đồng giám đốc thiếu năng lực.
 clearly	oewn-clearly__4.02.01..	322144	Thường thì người sống trên đảo mới nhìn rõ đất liền nhất.
 clearly	oewn-clearly__4.02.01..	1336131	Nhà vua rõ ràng đã vượt quá vai trò hiến pháp của mình.
-lack	oewn-lack__1.26.00..	9164244	Trang web này có sự thiếu các bản chép lại.
-lack	oewn-lack__1.26.00..	10650003	Tôi bị hạn chế bởi sự thiếu thời gian.
+lack	oewn-lack__1.26.00..	9164244	Trang web này thiếu các bản chép lời.
+lack	oewn-lack__1.26.00..	10650003	Tôi bị hạn chế vì thiếu thời gian.
 review	oewn-review__1.10.01..	4314108	Tôi sẽ viết một bài phê bình về cuốn sách đó.
 review	oewn-review__1.09.00..	11247738	Sau khi xem xét lại, có vẻ như tôi đã bị tính giá quá đắt cho món này.
 depend	oewn-depend__2.42.00..	6062111	Tương lai của chúng ta phụ thuộc vào thiện chí của một giới tinh hoa nhỏ.
@@ -1657,8 +1655,8 @@ fill	oewn-fill__2.42.00..	306402	Họ lấp vị trí còn trống bằng cách 
 fill	oewn-fill__2.30.01..	11933791	Chúng tôi có một thùng giữ lạnh được làm đầy bằng đồ ăn.
 star	oewn-star__1.17.00..	51707	Mỗi ngôi sao là một hình cầu.
 star	oewn-star__1.17.00..	4828325	Có lẽ các ngôi sao không được căn chỉnh thẳng hàng.
-network	oewn-network__1.06.01..	5964916	Google dùng mạng thần kinh để dịch câu.
 network	oewn-network__1.14.00..	10459760	Thị trấn của chúng tôi là một trung tâm trong mạng lưới đường sắt.
+network	oewn-network__1.06.01..	11502035	Đài truyền hình Bangladesh là một mạng truyền hình thuộc sở hữu nhà nước.
 generally	oewn-generally__4.02.02..	5922182	Văn bản viết thường không truyền đạt được ngữ điệu của ngôn ngữ nói.
 generally	oewn-generally__4.02.02..	9012891	Học sau đại học thường yêu cầu có bằng cử nhân.
 operation	lumen:operation:1	46738	Ca phẫu thuật đi kèm với rất nhiều đau đớn.
@@ -1669,7 +1667,7 @@ avoid	oewn-avoid__2.32.00..	954069	Hầu như không thể tránh ăn thực ph�
 avoid	oewn-avoid__2.32.00..	13607608	Câu văn của anh ấy tránh dạng viết tắt như tránh bệnh dịch.
 seat	oewn-seat__1.15.01..	21752	Hãy về đúng chỗ ngồi của mình.
 seat	oewn-seat__1.15.01..	6603753	Không còn một chỗ ngồi đơn nào trên chiếc xe buýt bị làm cho quá đông.
-throw	oewn-throw__1.04.00..	10584961	Anh ấy tung nhiều cú đấm trong sự liên tiếp nhanh.
+throw	oewn-throw__2.35.00..	10584961	Anh ấy tung nhiều cú đấm trong sự liên tiếp nhanh.
 throw	oewn-throw__2.35.00..	12340117	Bốn người bọn họ tự ném chính họ lên trên người tôi.
 task	oewn-task__1.04.00..	12219046	Anh ấy đã hoàn thành nhiệm vụ bằng chính những ưu điểm của mình.
 task	oewn-task__1.04.00..	12776094	Anh ấy cố gắng đạt sự xuất sắc trong mọi nhiệm vụ.
@@ -1684,7 +1682,7 @@ blue	oewn-blue__5.00.00.chromatic.00	5788564	Người đàn ông vĩnh viễn ch
 positive	lumen:positive:1	2972164	Tuy nhiên, chúng ta sẽ kết thúc phần nhìn tổng quan bằng một ví dụ tích cực.
 positive	lumen:positive:1	11698584	Bạn lúc nào cũng rất tích cực và lạc quan.
 option	oewn-option__1.09.00..	10901947	Chúng tôi cung cấp các lựa chọn trả nợ linh hoạt.
-option	oewn-option__1.09.00..	12890309	Tôi bị gây ấn tượng bởi hàng loạt lựa chọn.
+option	oewn-option__1.09.00..	12890309	Tôi ấn tượng với hàng loạt lựa chọn.
 box	oewn-box__1.06.00..	1334912	Những bí ẩn sẽ được hé lộ khi chiếc hộp cuối cùng cũng mở.
 box	oewn-box__1.06.00..	8910295	Chiếc hộp ở trong phòng kho.
 huge	oewn-huge__5.00.01.large.00	463344	Nhiệm vụ này đòi hỏi những rủi ro khổng lồ.
@@ -1881,7 +1879,7 @@ track	oewn-track__1.17.00..	11853855
 track	oewn-track__2.39.00..	11889865	Hãy luôn thúc đẩy bản thân bằng cách theo dõi những thành tựu của mình.
 dance	oewn-dance__1.04.00..	410197	Bạn có muốn cùng tôi khiêu vũ trong phòng khiêu vũ không?
 dance	oewn-dance__2.36.00..	2660346	Khi nhạc lạc quan vang lên, tôi liền bắt đầu nhảy.
-completely	oewn-completely__4.02.04..	4448272	Bạc clorua không tan hoàn toàn trong nước, dù là muối clorua.
+completely	oewn-completely__4.02.04..	4448272	Bạc clorua không tan hoàn toàn trong nước.
 completely	oewn-completely__4.02.04..	7077471	Người môi giới bất động sản đưa ra sự định giá hoàn toàn khác cho ngôi nhà.
 female	oewn-female__3.00.00..	1213521	Sẽ tuyệt nhất nếu có thêm vài ca sĩ nữ đến.
 female	oewn-female__3.00.00..	10921349	Các nhà văn nữ cũng có được ảnh hưởng chưa từng có trong thời gian này.
@@ -2049,11 +2047,11 @@ glass	oewn-glass__1.27.00..	63531	Chiếc bát thủy tinh vỡ thành những m
 glass	oewn-glass__1.27.00..	11525744	Thủy tinh rẻ hơn nhôm.
 trial	lumen:trial:1	806661	Ai là nguyên đơn trong phiên tòa này?
 trial	oewn-trial__1.04.00..	950932	Thuốc phải qua các thử nghiệm lâm sàng trước khi được phê duyệt.
-stress	oewn-stress__2.32.00..	2255707	Từ này được nhấn mạnh ở âm tiết cuối.
 stress	oewn-stress__1.26.01..	10676504	Mỗi người có trạng thái tinh thần và khả năng chịu đựng căng thẳng khác nhau.
+stress	oewn-stress__2.32.00..	12084256	Giáo viên nhấn mạnh tầm quan trọng của giáo dục.
 radio	oewn-radio__1.10.00..	29790	Theo đài phát thanh, một cơn bão sắp xảy ra ở miền Bắc.
 radio	oewn-radio__1.10.00..	958910	Tôi nghe đài phát thanh khi đang di chuyển.
-administration	oewn-administration__1.04.00..	237962	Chúng tôi cần ai đó có kinh nghiệm về sự quản lý.
+administration	oewn-administration__1.04.00..	237962	Chúng tôi cần người có kinh nghiệm quản lý.
 administration	oewn-administration__1.14.00..	2264374	Ban quản trị phản đối những khoản thuế mới này.
 complex	oewn-complex__3.00.00..	3077824	Những bản chép lại phức tạp thì khó đọc.
 complex	oewn-complex__3.00.00..	6128521	Sự hiểu của tôi về những chủ đề phức tạp như thế này còn hạn chế.
@@ -2103,8 +2101,8 @@ collect	oewn-collect__2.40.00..	2854689	Tôi thích tìm và thu thập tem bưu
 collect	oewn-collect__2.40.01..	13877455	Chúng tôi đang thu tiền để mua bánh sinh nhật cho giảng viên.
 inform	oewn-inform__2.32.00..	6993395	Ngoài việc thông báo, tin tức còn có thể giải trí.
 inform	oewn-inform__2.32.00..	13659513	Tôi hy vọng với điều này tôi đã thông báo đủ cho bạn.
-principle	oewn-principle__1.09.01..	2658201	Nguyên tắc của cuốn sách giáo khoa này dựa trên phương pháp giao tiếp.
-principle	oewn-principle__1.09.01..	12800940	Học thuyết quân sự đặt ra những nguyên tắc cơ bản của hành động quân sự.
+principle	oewn-principle__1.09.03..	2658201	Nguyên tắc của cuốn sách giáo khoa này dựa trên phương pháp giao tiếp.
+principle	oewn-principle__1.09.03..	12800940	Học thuyết quân sự đặt ra những nguyên tắc cơ bản của hành động quân sự.
 straight	oewn-straight__4.02.05..	11880175	Anh ấy ngồi thẳng dậy trên giường, chăm chú lắng nghe.
 straight	oewn-straight__3.00.01..	12046186	Đường thẳng phải được kẻ bằng thước kẻ.
 appeal	oewn-appeal__1.07.00..	1549291	Mốt mới nhanh chóng mất đi sức hấp dẫn.
@@ -2203,7 +2201,7 @@ regular	oewn-regular__1.18.00..	10893292	Nếu bạn là khách quen, xin hãy k
 physical	oewn-physical__3.00.00..	270107	Mọi người nên được khám sức khỏe định kỳ.
 physical	oewn-physical__3.00.00..	5506391	Xe lăn giúp người khuyết tật thể chất có tính di động cao hơn.
 apart	oewn-apart__4.02.03..	2167234	Các cơn co cách nhau bao xa?
-apart	oewn-apart__4.02.01..	12712328	Chuyên ngành của anh ta là làm tách ra những cặp đã đính hôn.
+apart	oewn-apart__4.02.07..	12712328	Chuyên ngành của anh ta là làm tách ra những cặp đã đính hôn.
 suit	oewn-suit__2.42.05..	57122	Chiếc mũ này rất hợp với tôi.
 suit	oewn-suit__1.06.00..	12079683	Đôi giày đen bổ sung một cách hoàn hảo cho bộ com lê của anh ấy.
 federal	oewn-federal__3.01.02..	320230	Cục Dự trữ Liên bang đã cắt giảm mạnh lãi suất.
@@ -2243,7 +2241,7 @@ horse	oewn-horse__1.05.00..	11592548	Ở khu vực đó, con ngựa thường l�
 eventually	oewn-eventually__4.02.00..	10113437	Tuy nhiên, cuối cùng cô ấy cũng ngủ thiếp đi.
 eventually	oewn-eventually__4.02.00..	13667446	
 heat	oewn-heat__2.30.01..	12351559	Làm nóng nhà bằng gỗ thì có tính sinh thái hơn.
-heat	oewn-heat__1.19.00..	12918724	Căn hộ của chúng tôi lạnh vì nhiệt sưởi không đủ.
+heat	oewn-heat__1.19.00..	9967386	Nhiệt do chính chiếc máy tạo ra.
 excite	oewn-excite__2.37.02..	6143141	Tôi phấn khích trước lời hứa về khoản bồi hoàn cho món hàng đã mua.
 excite	oewn-excite__2.37.02..	11111146	Bài học của giáo sư đạo đức học của tôi làm người ta phấn khích như xem sơn khô vậy.
 reader	oewn-reader__1.18.00..	13062431	Độc giả của cuốn sách này tự xem mình là người tinh tế.
@@ -2364,7 +2362,6 @@ driver	oewn-driver__1.18.00..	7833473	Phụ nữ và đàn ông là những tài
 driver	oewn-driver__1.18.00..	11097736	Các tài xế phàn nàn về sự ùn tắc.
 ball	oewn-ball__1.06.01..	11879336	Anh ấy đã chặn lại quả bóng của đối thủ.
 ball	oewn-ball__1.06.01..	11879372	Quả bóng bật lại từ ngực anh ấy.
-cry	oewn-cry__2.32.01..	1439141	Cô ấy bật khóc trong nỗi thống khổ.
 cry	oewn-cry__2.29.00..	11585255	Khóc có thể tạm thời nâng tinh thần của một người.
 introduction	oewn-introduction__1.10.01..	47947	Diễn giả nổi tiếng đến mức không cần giới thiệu.
 introduction	oewn-introduction__1.10.00..	3526289	Tôi đến làm việc ở đây nhờ lời giới thiệu của anh ấy.
@@ -2651,8 +2648,8 @@ consideration	oewn-consideration__1.09.00..	5428761	Những sự cân nhắc đ�
 consideration	oewn-consideration__1.09.01..	12140997	Yếu tố cần cân nhắc chính là tối đa hóa lợi nhuận.
 strange	oewn-strange__3.00.00..	309071	Bạn suy ra điều gì từ hành vi kỳ lạ của cô ấy?
 strange	oewn-strange__3.00.00..	12106476	Máy điều hòa đang phát ra tiếng động lạ.
-code	oewn-code__1.10.02..	6731155	Con mèo béo của bạn sống trên hai mã bưu điện.
-code	oewn-code__1.10.02..	13707228	Tôi quên mất mã bưu điện của chúng tôi là gì.
+code	oewn-code__1.10.00..	6731155	Con mèo béo của bạn sống trên hai mã bưu điện.
+code	oewn-code__1.10.00..	13707228	Tôi quên mất mã bưu điện của chúng tôi là gì.
 possibly	oewn-possibly__4.02.00..	40584	Có thể nhà máy sẽ đóng cửa vào tuần sau.
 possibly	oewn-possibly__4.02.00..	11157049	Lời dự đoán của anh ấy có thể sẽ thành sự thật.
 threat	oewn-threat__1.26.00..	7123133	Chúng ta nên ước lượng mối đe dọa đó như thế nào?
@@ -2774,8 +2771,8 @@ oppose	oewn-oppose__2.32.01..	2326866	Các chính trị gia địa phương ph�
 oppose	oewn-oppose__2.32.01..	2514658	Các nhà sản xuất dụng cụ phản đối sự chuyển đổi sang hệ mét.
 branch	oewn-branch__1.25.00..	1862582	Nông nghiệp vĩnh cửu là một nhánh của thiết kế sinh thái.
 branch	oewn-branch__1.20.00..	10003240	Cành cây trĩu trái cây không thể tránh khỏi bị cong xuống.
-vehicle	oewn-vehicle__1.10.00..	6974706	Chào mừng đến với thế hệ phương tiện tự chủ tiếp theo.
-vehicle	oewn-vehicle__1.10.00..	10255379	Pin lithi ion được dùng trong hầu hết các phương tiện chạy điện.
+vehicle	oewn-vehicle__1.06.00..	10255379	Pin lithi ion được dùng trong hầu hết các phương tiện chạy điện.
+vehicle	oewn-vehicle__1.10.00..	5493754	Ngôn ngữ là phương tiện truyền đạt của tư duy.
 scientist	oewn-scientist__1.18.00..	12939543	Các nhà khoa học đang nghiên cứu biến đổi khí hậu ảnh hưởng thế nào đến quy luật lượng mưa toàn cầu.
 scientist	oewn-scientist__1.18.00..	13756544	Nhà khoa học cho rằng lý thuyết này có sai sót.
 route	oewn-route__1.15.00..	27792	Vì vậy, cả nhóm phải đi tuyến đường khác.
@@ -2785,7 +2782,7 @@ bind	lumen:bind:1	9980420	Lời cam kết bằng văn bản này không ràng bu
 belong	oewn-belong__2.40.00..	930865	Chủ quyền thuộc về quốc gia một cách vô điều kiện.
 belong	oewn-belong__2.40.00..	2966813	Đáng buồn là cha tôi không còn thuộc về nhóm đó nữa.
 taste	oewn-taste__1.09.01..	285642	Gu âm nhạc của anh ấy thật tuyệt vời.
-taste	oewn-taste__1.09.01..	10606311	Anh ấy có gu thích các cuộc tranh cãi chỉ vì bản thân sự tranh cãi.
+taste	oewn-taste__1.09.01..	10606311	Anh ấy thích tranh cãi chỉ vì muốn tranh cãi.
 tonight	oewn-tonight__4.02.00..	837254	Tối nay Schalke thi đấu với Inter Milan.
 tonight	oewn-tonight__4.02.00..	8390782	Nghi lễ của lễ kết nạp diễn ra tối nay.
 fashion	oewn-fashion__1.09.00..	920834	Thời trang không phải là chuyên môn của tôi.
@@ -2985,8 +2982,8 @@ slowly	oewn-slowly__4.02.02..	269142	Khung của tòa nhà mới đang dần th�
 slowly	oewn-slowly__4.02.02..	8904513	Từ lúc sau đó, nền kinh tế đã hồi phục chậm.
 bond	oewn-bond__1.21.02..	58435	Trái phiếu này vô hiệu và không có giá trị.
 bond	oewn-bond__1.21.02..	5729908	Giá trái phiếu ngân khố đã giảm.
-hire	oewn-hire__2.41.01..	2019169	Tôi muốn thuê bạn làm cố vấn.
-hire	oewn-hire__2.41.01..	13868888	
+hire	oewn-hire__2.41.00..	13868888	
+hire	oewn-hire__2.41.01..	12171961	Thuê một chiếc xe đạp giá bao nhiêu?
 hole	oewn-hole__1.17.01..	7849832	Các nhà khoa học đã công bố bức ảnh đầu tiên về một lỗ đen.
 hole	oewn-hole__1.17.01..	10668512	Lỗ đen là ổ cứng ở mức tột bậc.
 tie	oewn-tie__2.35.00..	322067	Những cuốn sách được buộc lại thành một bó.
@@ -3004,7 +3001,7 @@ threaten	oewn-threaten__2.32.00..	12928447	Nhà máy này bị đe dọa bởi n
 division	oewn-division__1.04.00..	12236902	Nguyên tắc làm nền tảng cho chế độ dân chủ là sự phân chia quyền lực.
 division	lumen:division:2	14026372	Phép chia là một trong những phép tính số học cơ bản.
 secure	oewn-secure__3.00.02..	8543021	Họ cảm thấy an toàn hơn trong mối quan hệ của mình.
-secure	oewn-secure__2.40.00..	9991032	Các tờ báo đã giành được một bản sao của tài liệu bí mật.
+secure	oewn-secure__2.40.00..	9991032	Các tờ báo đã có được một bản sao của tài liệu bí mật.
 amaze	oewn-amaze__2.31.00..	5725724	Đó là những khoản cổ tức khá làm kinh ngạc.
 amaze	oewn-amaze__2.31.00..	11958848	Sự thích nghi của cô ấy đã làm kinh ngạc vị giám đốc.
 device	oewn-device__1.06.00..	11535931	Áo phao là một loại thiết bị nổi.
@@ -3040,7 +3037,6 @@ resident	oewn-resident__1.18.00..	11162567	Chúng tôi giúp đỡ các cư dân
 provision	oewn-provision__1.10.00..	2337166	May thay, luật đã lường trước và có điều khoản cho trường hợp đó.
 provision	oewn-provision__1.04.01..	12639141	Họ chuẩn bị đồ dùng cung cấp cho chuyến đi của chúng tôi.
 concentrate	oewn-concentrate__2.31.00..	8904742	Hoạt động công nghiệp tập trung vào chế biến hàng hóa nông sản.
-concentrate	oewn-concentrate__2.30.01..	11193559	Nước ép cô đặc có hương vị rất đậm.
 plenty	oewn-plenty__1.23.00..	283576	Sức khỏe tốt của ông ấy được cho là nhờ ngủ đủ giấc.
 plenty	lumen:plenty:1	5134284	Chúng tôi muốn một căn bếp có nhiều chỗ lưu trữ.
 export	oewn-export__2.40.00..	23537	Chúng tôi xuất khẩu nhiều loại máy tính đi khắp thế giới.
@@ -3127,7 +3123,7 @@ rely	oewn-rely__2.31.11..	13204710	Anh ấy dựa vào đồ ăn vặt vì sự 
 narrow	oewn-narrow__2.30.00..	10511476	Con đường ở đó thu hẹp lại một cách mạnh mẽ.
 narrow	oewn-narrow__3.00.00..	12331184	Lý trí là đỉnh hẹp nằm giữa sự phi lý và sự sáng suốt.
 succeed	oewn-succeed__2.41.00..	11672360	Tôi có mọi chứng chỉ cần thiết để thành công trong cuộc sống.
-succeed	oewn-succeed__2.41.00..	13006496	Anh ấy thành công trong kỳ thi với một khoảng chênh lệch rất nhỏ.
+succeed	oewn-succeed__2.41.00..	13006496	Anh ấy thành công trong kỳ thi, nhưng chỉ sát nút.
 identity	oewn-identity__1.09.00..	11421286	Sự thay đổi có khả năng làm suy yếu bản sắc của chúng ta.
 identity	oewn-identity__1.09.00..	12080121	Không thể thay đổi khuynh hướng tính dục hay bản sắc giới tính của một người.
 desk	oewn-desk__1.06.00..	681117	Một số công ty có bảo vệ ở quầy phía trước thay vì nhân viên lễ tân.
@@ -3368,7 +3364,7 @@ ban	oewn-ban__2.32.00..	12627995	Vũ khí hủy diệt hàng loạt cần bị c
 steal	oewn-steal__2.40.00..	3891842	Anh ta bị bắt quả tang khi đang ăn cắp khẩu phần ở nhà bếp.
 steal	oewn-steal__2.40.00..	5725376	Theo tin đã đưa, nghi phạm đã ăn cắp máy tính.
 protest	oewn-protest__2.32.00..	11023267	Nhân viên đang phản đối chống lại sự sa thải do thừa người.
-protest	oewn-protest__2.32.00..	13946501	Sổ tay hướng dẫn của trường liệt kê các hình thức phản đối không được phép trong khuôn viên trường đại học.
+protest	oewn-protest__1.04.00..	13946501	Sổ tay hướng dẫn của trường liệt kê các hình thức phản đối không được phép trong khuôn viên trường đại học.
 index	oewn-index__1.24.00..	21209	
 index	oewn-index__1.24.00..	6293809	Chỉ số giá tiêu dùng, tức giá mà người tiêu dùng trả, đã tăng 2% trong năm nay.
 sad	oewn-sad__3.00.00..	6240117	Người đàn ông ngồi ở quầy hàng có vẻ buồn.
@@ -3512,7 +3508,7 @@ enormous	oewn-enormous__5.00.00.large.00	12568755	Lò phản ứng nguyên tử 
 sweet	oewn-sweet__5.00.00.lovable.00	35550	Tiếng đàn vĩ cầm rất êm dịu.
 sweet	oewn-sweet__1.13.00..	10162235	Tôi mua kẹo từ một đầu bếp bánh ngọt nướng.
 permanent	oewn-permanent__3.00.00..	5292072	Không có gì lâu dài hơn một giải pháp tạm thời.
-permanent	oewn-permanent__3.00.00..	10520303	Điều ban đầu là biện pháp tạm thời đã trở nên lâu dài.
+permanent	oewn-permanent__3.00.00..	10520303	Điều ban đầu chỉ là biện pháp tạm thời đã trở thành lâu dài.
 emotion	oewn-emotion__1.12.00..	7748402	Nhiều người phụ thuộc vào cảm xúc của mình.
 emotion	oewn-emotion__1.12.00..	10542577	Cảm xúc của cô ấy ở trong sự hỗn loạn.
 pursue	oewn-pursue__2.41.00..	684743	Con người theo đuổi nhiều tự do và bình đẳng hơn.
@@ -3890,7 +3886,7 @@ premise	oewn-premise__1.10.00..	5948257	Tiền đề của cuốn sách về cơ
 premise	lumen:premise:1	12152143	Phần lớn tiền được cất giữ bên ngoài cơ sở.
 lean	oewn-lean__2.38.00..	3634121	Tom nghiêng người về phía trước và hôn cô ấy.
 lean	oewn-lean__2.35.00..	11739741	Tôi ngồi xuống, dựa lưng vào cái cây.
-dramatic	oewn-dramatic__5.00.00.impressive.00	2665458	Chúng ta đang ở trong giai đoạn thay đổi gây ấn tượng mạnh.
+dramatic	oewn-dramatic__5.00.00.impressive.00	2665458	Chúng ta đang ở trong giai đoạn thay đổi đột ngột.
 dramatic	oewn-dramatic__5.00.00.impressive.00	8326106	Các bác sĩ đã dùng những biện pháp quyết liệt để cứu mạng cậu thanh thiếu niên.
 differ	oewn-differ__2.42.00..	44848	Về mặt đó, ý kiến của tôi khác với bạn.
 differ	oewn-differ__2.42.00..	2881116	Đó là chỗ sự ưa thích của chúng ta khác nhau.
@@ -4006,7 +4002,7 @@ emphasis	oewn-emphasis__1.26.00..	6866429	Sự nhấn mạnh của khóa học n
 emphasis	oewn-emphasis__1.26.00..	13859901	Chúng tôi đặt sự nhấn mạnh vào việc luyện tập bằng lời ngay từ những buổi học đầu tiên.
 edition	oewn-edition__1.10.02..	57480	Ấn bản này chỉ giới hạn bảy nghìn bản.
 edition	oewn-edition__1.10.02..	11341010	Ấn bản này thiếu các phụ lục.
-silver	oewn-silver__5.00.00.bright.00	5788564	Người đàn ông vĩnh viễn chuyển sang màu xanh lam sau khi uống dung dịch bạc.
+silver	oewn-silver__1.27.00..	5788564	Người đàn ông vĩnh viễn chuyển sang màu xanh lam sau khi uống dung dịch bạc.
 silver	oewn-silver__1.27.00..	12775950	Chiếc bàn đại tiệc được phủ đầy bạc và vàng.
 entertainment	oewn-entertainment__1.04.00..	9345383	Trong tương lai, sự giải trí sẽ được tạo ra một cách ngẫu nhiên.
 entertainment	oewn-entertainment__1.04.00..	11353593	
@@ -4305,7 +4301,7 @@ trail	oewn-trail__1.06.00..	8654714	Có một ngôi làng ở cuối, nơi kết
 trail	oewn-trail__1.06.00..	12035804	Người ta đã thấy gấu đen gần con đường mòn.
 trap	oewn-trap__2.35.00..	12909113	Cô ấy bị mắc bẫy trong số phận bi đát.
 trap	oewn-trap__1.06.00..	14014345	Bạn vừa kích hoạt lá bài bẫy của tôi!
-loose	lumen:loose:1	10727128	Chiếc răng vĩnh viễn ở bên dưới đã đẩy chiếc răng sữa lung lay ra.
+loose	oewn-loose__3.00.01..	10727128	Chiếc răng vĩnh viễn ở bên dưới đã đẩy chiếc răng sữa lung lay ra.
 loose	lumen:loose:1	14058666	Con chó đó đang chạy tự do mà không có vòng cổ!
 extension	oewn-extension__1.28.00..	24333	Việc kéo dài kỳ nghỉ hè làm bọn trẻ vui sướng.
 extension	lumen:extension:1	13838249	Số máy lẻ của anh ấy là tám bốn ba hai.
@@ -4380,7 +4376,7 @@ curve	oewn-curve__1.25.00..	6814266	Nụ cười là một đường cong làm m
 knee	oewn-knee__1.08.00..	406982	Khi trượt ván, đầu gối của bạn phải chịu áp lực khá lớn.
 knee	oewn-knee__1.08.00..	8192467	Ba tháng trước tôi đã phẫu thuật thay thế đầu gối.
 overcome	oewn-overcome__2.33.01..	22630	Chúng tôi giúp nhau vượt qua khó khăn.
-overcome	oewn-overcome__2.37.00..	11291990	Tôi thấy hơi bị áp đảo bởi quy mô của những hệ quả đó.
+overcome	oewn-overcome__2.37.00..	11291990	Tôi thấy hơi choáng ngợp trước quy mô của những hệ quả đó.
 web	lumen:web:2	2055638	Làm sao để nhúng đồng hồ nợ công vào trang web của tôi?
 web	lumen:web:2	11697553	Tôi làm thêm nghề cố vấn về mạng toàn cầu.
 depth	oewn-depth__1.07.00..	10636241	Hình minh họa cho thấy những độ sâu của trái đất.
@@ -5178,14 +5174,13 @@ invent	oewn-invent__2.36.01..	812390	Sở thích của tôi: bịa ra các dạn
 invent	oewn-invent__2.36.01..	10503855	Các tôn giáo của họ được bịa ra vào thế kỷ 19 và sau đó.
 tourism	oewn-tourism__1.04.00..	8904744	Phần lớn lực lượng lao động được thuê trong ngành trồng chuối và ngành du lịch.
 tourism	oewn-tourism__1.04.00..	13845586	Ngành du lịch và đánh cá nâng đỡ nền kinh tế của hòn đảo.
-pro	oewn-pro__1.18.00..	11892389	Hãy đánh răng như một vận động viên chuyên nghiệp và giữ răng khỏe mạnh.
+pro	oewn-pro__1.18.00..	11892389	Hãy đánh răng như một người chuyên nghiệp và giữ răng khỏe mạnh.
 pro	oewn-pro__1.10.00..	13886551	Phương pháp này có điểm thuận và nhược điểm.
 stair	oewn-stair__1.06.00..	245946	Đứa trẻ ngã nhào xuống cầu thang.
 stair	oewn-stair__1.06.00..	11748847	Dấu mũi tên chỉ xuống các bậc thang.
 hesitate	oewn-hesitate__2.42.00..	291749	Anh ấy do dự một lúc.
 hesitate	oewn-hesitate__2.42.00..	2820179	Nếu bạn có câu hỏi nào, đừng do dự mà hãy hỏi.
 shine	oewn-shine__2.43.01..	3233534	Một tia lửa hy vọng chiếu sáng trong mắt anh ấy.
-shine	oewn-shine__2.39.01..	9289110	Bạn đánh giày cho bóng loáng bao lâu một lần?
 motivation	oewn-motivation__1.03.00..	11487152	Cạnh tranh là hình thức động lực tốt nhất.
 motivation	oewn-motivation__1.03.00..	11488370	Thực ra, đó là một trong những động lực sống của tôi.
 romantic	oewn-romantic__5.00.01.loving.00	4380891	Những người vụng về trong giao tiếp xã hội khó tìm được người yêu lãng mạn hơn.
@@ -5351,7 +5346,7 @@ portrait	oewn-portrait__1.06.00..	12775977	Gia đình hoàng gia tụ họp đ�
 innocent	oewn-innocent__3.00.00..	283570	Tôi tin chắc rằng anh ấy vô tội.
 innocent	oewn-innocent__3.00.00..	2731652	
 substitute	oewn-substitute__1.09.00..	2951365	Hãy im lặng chờ đến khi giáo viên thay thế tới.
-substitute	oewn-substitute__2.40.00..	10191374	Khẩu hiệu không thể thay thế cho giải pháp.
+substitute	oewn-substitute__2.40.00..	23579	Chúng tôi dùng bơ thực vật thay thế bơ.
 supplement	oewn-supplement__1.06.00..	12341248	Các đội huấn luyện viên phải chịu trách nhiệm về phần bổ sung dinh dưỡng của vận động viên.
 supplement	oewn-supplement__2.40.00..	14056572	
 adjustment	oewn-adjustment__1.11.00..	2264358	Cô ấy đã có sự thích nghi nhanh với công việc mới.
@@ -5389,7 +5384,7 @@ probability	oewn-probability__1.07.01..	11060450	Tuy nhiên, xác suất đó th
 leather	oewn-leather__1.27.00..	12079866	Chiếc ghế sô pha bằng da thuộc màu đen chiếm ưu thế trong phòng khách.
 leather	oewn-leather__1.27.00..	12079919	Đôi ủng da thuộc màu đen của cô ấy giẫm lên lá thu rụng.
 uncertainty	oewn-uncertainty__1.09.00..	2932629	Năm ngoái là một thời kỳ kinh tế có nhiều sự không chắc chắn.
-uncertainty	oewn-uncertainty__1.09.00..	11570138	Anh ấy sống trong trạng thái liên miên của sự không chắc chắn.
+uncertainty	oewn-uncertainty__1.09.00..	11570138	Anh ấy luôn sống trong sự không chắc chắn.
 swear	oewn-swear__2.32.02..	1244894	Tôi thề đây là việc tôi làm mỗi sáng.
 swear	oewn-swear__2.32.02..	13786736	Tôi thề là điều đó không đúng.
 refugee	oewn-refugee__1.18.00..	4478353	Nhiều người di cư là người tị nạn chiến tranh.
@@ -5647,10 +5642,10 @@ flashcard	oewn-flashcard__1.10.00..	13752704	Hãy bắt đầu học thẻ học
 frog	oewn-frog__1.05.00..	46399	
 frog	oewn-frog__1.05.00..	8734072	Phù thủy đã biến cậu bé thành một con ếch.
 gasp	oewn-gasp__2.29.00..	26407	Người bơi ngẩng đầu lên và há miệng thở lấy hơi.
-gasp	oewn-gasp__1.04.00..	1079482	Người chạy đang thở hổn hển.
+gasp	oewn-gasp__2.29.00..	1079482	Người chạy đang thở hổn hển.
 giggle	oewn-giggle__2.29.00..	8515939	Anh ấy bắt đầu cười khúc khích mỗi khi gặp cô ấy.
 giggle	oewn-giggle__2.29.00..	8515940	Cô ấy bắt đầu cười khúc khích mỗi khi gặp anh ấy.
-goat	oewn-goat__1.05.00..	6212437	Những con dê của tôi có lợi cho sức khỏe hơn đàn bò của người đàn ông này.
+goat	oewn-goat__1.05.00..	6212437	Những con dê của tôi khỏe mạnh hơn đàn bò của người đàn ông này.
 goat	oewn-goat__1.05.00..	10782357	Cắt cuộn phô mai sữa dê thành từng lát.
 goodbye	oewn-goodbye__1.10.00..	2877131	Aebat bước qua cổng mà không nói lời tạm biệt.
 goodbye	oewn-goodbye__1.10.00..	10697052	
@@ -5948,7 +5943,7 @@ calculus	oewn-calculus__1.09.00..	9198564	Tom tự học giải tích vi phân c
 campus	oewn-campus__1.15.00..	8247559	Cô ấy bị giật mất khăn quàng trong khuôn viên trường đại học.
 campus	oewn-campus__1.15.00..	13946501	Sổ tay hướng dẫn của trường liệt kê các hình thức phản đối không được phép trong khuôn viên trường đại học.
 capillary	oewn-capillary__1.08.00..	1174135	Ông ấy bị vỡ nhiều mao mạch ở chân.
-capillary	oewn-capillary__1.08.00..	1690442	
+capillary	oewn-capillary__1.08.00..	1690442	Phổi, tim, tĩnh mạch, động mạch và mao mạch tạo thành hệ tim mạch.
 capitalism	oewn-capitalism__1.14.00..	12198584	Không phải mọi thứ đều là lỗi của chủ nghĩa tư bản.
 capitalism	oewn-capitalism__1.14.00..	12198592	Phong trào công đoàn là chủ nghĩa tư bản của giai cấp công nhân.
 capitalist	oewn-capitalist__1.18.01..	4979464	Các nhà tư bản cho rằng con người bản chất là hiếu thắng.
@@ -5961,7 +5956,6 @@ censor	oewn-censor__2.31.00..	838886	Tin tức tạm thời bị kiểm duyệt.
 censor	oewn-censor__2.31.00..	9795216	Đừng kiểm duyệt tôi, tôi có quyền tự do diễn đạt ý kiến của mình.
 characterization	oewn-characterization__1.04.00..	793698	Cách đoàn kịch khắc họa Anne Frank rất giàu cảm xúc nhưng tinh tế.
 characterization	oewn-characterization__1.10.01..	13627706	Tôi không nghĩ đó là cách mô tả chính xác quan điểm của anh ấy.
-cheat	oewn-cheat__2.41.00..	1549275	Người phụ nữ đó luôn lừa dối chồng mình.
 cheat	oewn-cheat__2.41.01..	11145610	Thí sinh này đã bị loại vì gian lận.
 chemistry	oewn-chemistry__1.09.00..	18647	Hóa học đã đạt được những tiến bộ đáng chú ý trong những năm gần đây.
 chemistry	oewn-chemistry__1.09.00..	13708677	
@@ -6053,7 +6047,7 @@ composer	oewn-composer__1.18.00..	302208
 composer	oewn-composer__1.18.00..	12516036	Nhà soạn nhạc rất tự hào về tác phẩm mới của mình.
 composite	oewn-composite__5.00.00.complex.00	11123482	Sau khi thử nghiệm trong xưởng sửa xe của mình, họ tạo ra các vật liệu ghép tự nhiên mới.
 composite	oewn-composite__5.00.00.complex.00	11502053	Bức ảnh con ma này được làm khéo, nhưng nó chỉ là ảnh ghép.
-comprehension	oewn-comprehension__1.09.00..	36360	Tại sao anh ta làm vậy nằm ngoài sự hiểu của tôi.
+comprehension	oewn-comprehension__1.09.00..	36360	Tôi không thể hiểu nổi tại sao anh ta làm vậy.
 comprehension	oewn-comprehension__1.09.00..	6128521	Sự hiểu của tôi về những chủ đề phức tạp như thế này còn hạn chế.
 computation	oewn-computation__1.04.00..	7071528	Học máy đòi hỏi rất nhiều sự tính toán.
 computation	oewn-computation__1.04.00..	7071529	Tôi không chắc máy tính của mình có xử lý được nhiều phép tính toán đến thế không.
@@ -6170,7 +6164,7 @@ decay	oewn-decay__2.30.02..	21008	Ăn quá nhiều đồ ngọt khiến răng b�
 decay	oewn-decay__2.30.02..	268670	Thực phẩm nhanh hỏng khi trời nóng.
 deceive	oewn-deceive__2.32.00..	36792	Không gì có thể dụ dỗ tôi lừa dối anh ấy.
 deceive	oewn-deceive__2.32.00..	317946	Hàng nghìn người đã bị quảng cáo đó lừa dối.
-defect	oewn-defect__1.26.01..	271938	Nhà sản xuất chịu trách nhiệm pháp lý về khuyết tật trong sản phẩm của họ.
+defect	oewn-defect__1.26.00..	271938	Nhà sản xuất chịu trách nhiệm pháp lý về khuyết tật trong sản phẩm của họ.
 defect	oewn-defect__1.26.00..	10163181	Tuổi trẻ là một khuyết điểm tự sửa mình mỗi ngày.
 deficiency	oewn-deficiency__1.26.00..	10250727	Trang web này không phù hợp cho người có sự thiếu hụt khả năng phân biệt màu đỏ và xanh lá.
 deficiency	oewn-deficiency__1.26.00..	10943104	Tuy nhiên, có thể có một số thiếu hụt do quá tải bệnh nhân và nguồn lực có hạn.
@@ -6379,7 +6373,7 @@ explicitly	oewn-explicitly__4.02.00..	10774897	Không phải mọi thứ đều 
 exploit	oewn-exploit__2.34.00..	1370901	Tôi không muốn bị bóc lột.
 exploit	oewn-exploit__2.34.00..	12039535	Công ty đó đã lớn lên bằng cách bóc lột công nhân.
 exponential	oewn-exponential__3.01.00..	5141154	Hàm số mũ có một tiệm cận ngang.
-exponential	oewn-exponential__1.24.00..	12269584	Hàm số mũ tăng một cách nghiêm ngặt.
+exponential	oewn-exponential__3.01.00..	12269584	Hàm số mũ tăng một cách nghiêm ngặt.
 fabric	oewn-fabric__1.06.00..	13480910	Anh ấy lật tấm vải để lộ ra mặt chưa dùng.
 fabric	oewn-fabric__1.06.00..	13678864	Có thể nhận dạng loại vải qua mẫu.
 facet	oewn-facet__1.09.00..	11535919	Đó mới là một khía cạnh duy nhất của vấn đề.
@@ -6437,7 +6431,7 @@ fringe	lumen:fringe:1	13862334	Cô ấy thích để tóc mái.
 fundamentally	oewn-fundamentally__4.02.00..	4659421	Bản thân câu hỏi đó về cơ bản đã sai.
 fundamentally	oewn-fundamentally__4.02.00..	5948257	Tiền đề của cuốn sách về cơ bản là sai.
 fungus	oewn-fungus__1.20.00..	8098965	Móng tay của tôi bị nấm tấn công và chuyển sang màu vàng.
-fungus	oewn-fungus__1.20.00..	8132173	Loại nấm này có thể kiểm soát sự phát triển của chính nó.
+fungus	oewn-fungus__1.20.00..	8132173	Loại nấm này có thể tự kiểm soát sự phát triển của mình.
 fusion	oewn-fusion__1.26.00..	681047	Jazz fusion là sự kết hợp giữa nhạc rock và nhạc jazz.
 fusion	oewn-fusion__1.26.00..	681048	Mọi người đến với nhau là một ví dụ về sự hợp nhất.
 gauge	oewn-gauge__2.31.00..	7123133	Chúng ta nên ước lượng mối đe dọa đó như thế nào?
@@ -6737,7 +6731,7 @@ meaningful	oewn-meaningful__3.00.00..	1223165	Tôi đã học cách sống một
 meaningful	oewn-meaningful__3.00.00..	2266546	Chào mừng đến với một thực tại mới có ý nghĩa hơn.
 mechanic	oewn-mechanic__1.18.01..	6349958	Bạn không phải là thợ máy, đúng không?
 mechanic	oewn-mechanic__1.18.01..	6898276	Bạn không phải là thợ máy, phải không?
-mechanical	lumen:mechanical:1	20471	Sức mạnh máy móc đã thay thế lao động chân tay.
+mechanical	oewn-mechanical__3.00.00..	20471	Sức mạnh máy móc đã thay thế lao động chân tay.
 mechanical	oewn-mechanical__3.00.00..	5119631	Thiết bị cơ khí đáng tin cậy hơn thiết bị điện tử.
 media	lumen:media:1	1657960	Tác giả này chỉ trích truyền thông chính thống.
 media	lumen:media:1	12099393	Tôi không muốn có những bức ảnh trái phép của mình trên truyền thông xã hội của người khác.
@@ -7044,8 +7038,6 @@ progression	oewn-progression__1.11.00..	10853820	Việc này có thể gây hạ
 progression	oewn-progression__1.11.00..	12787216	Đừng để bất cứ ai làm chậm sự tiến triển của bạn tới ước mơ cuộc đời.
 progressive	oewn-progressive__3.00.01..	9231566	Trong mọi xã hội đều có những thành phần bảo thủ và tiến bộ.
 progressive	oewn-progressive__3.00.01..	13620779	Một chế độ độc tài tiến bộ còn tốt hơn một nền dân chủ thất bại.
-projection	oewn-projection__1.10.00..	8222223	Đây chỉ là sự chiếu ra từ những gì tôi nghĩ về chính tôi.
-projection	oewn-projection__1.10.00..	10555864	Phải chăng linh hồn là sự chiếu ra từ ở đâu đó khác?
 prominent	oewn-prominent__5.00.02.conspicuous.00	45090	Nhà tâm lý học nổi tiếng đó có vẻ ngoài giống chú tôi.
 prominent	oewn-prominent__5.00.00.conspicuous.00	294623	Ông ấy giữ một vị trí nổi bật trong công ty.
 pronounce	oewn-pronounce__2.32.01..	59394	
@@ -7126,7 +7118,7 @@ regime	oewn-regime__1.14.00..	8165272	Cô ấy không còn là người ủng h�
 regime	oewn-regime__1.14.00..	13526846	Hàng triệu người đã tuần hành chống lại chế độ.
 regression	oewn-regression__1.26.00..	3126555	Đó không phải là sự tiến bộ mà là sự thoái lui.
 regression	oewn-regression__1.09.00..	8983404	Phép hồi quy tuyến tính cho thấy chủng tộc có liên hệ với kết quả sức khỏe tinh thần.
-rehabilitation	oewn-rehabilitation__1.04.00..	4402002	Sửa chữa lỗi lầm là bước đầu tiên hướng tới sự cải tạo.
+rehabilitation	oewn-rehabilitation__1.04.01..	4402002	Sửa chữa lỗi lầm là bước đầu tiên hướng tới sự cải tạo.
 rehabilitation	oewn-rehabilitation__1.04.01..	12913385	Anh ấy xứng đáng có cơ hội phục hồi và tìm sự cứu rỗi.
 reinforce	oewn-reinforce__2.30.00..	5874650	Chúng ta cần củng cố mái nhà.
 reinforce	oewn-reinforce__2.30.00..	10612147	Các cột được làm bằng bê tông được củng cố.
@@ -7528,7 +7520,7 @@ viable	oewn-viable__5.00.00.possible.00	6015021	Năng lượng mặt trời mỗ
 viable	oewn-viable__5.00.00.possible.00	9776633	Chúng ta cần một giải pháp khả thi hơn.
 virtue	oewn-virtue__1.07.03..	70741	Kế hoạch của bạn có ưu điểm là thực tế.
 virtue	oewn-virtue__1.07.01..	3764964	Sự kín đáo là một đức hạnh hiếm và quan trọng.
-vitamin	oewn-vitamin__1.27.00..	10669849	Mỗi ngày Tom uống các viên thuốc sinh tố và khoáng chất.
+vitamin	oewn-vitamin__1.27.00..	10669849	Mỗi ngày Tom uống các viên vitamin và khoáng chất.
 vitamin	oewn-vitamin__1.27.00..	13261114	Loại vitamin này khiến bạn có sức kháng bệnh tốt hơn.
 vocabulary	oewn-vocabulary__1.09.00..	5493653	Vốn từ của một ngôn ngữ là không giới hạn.
 vocabulary	oewn-vocabulary__1.10.00..	12770338	Tôi dùng thẻ học để giúp mình học từ vựng.
@@ -7603,7 +7595,7 @@ creditor	oewn-creditor__1.18.00..	2563219	Cửa nhà người nghèo có then c�
 incur	oewn-incur__2.42.00..	9841147	Trì hoãn việc học khiến bạn gánh chịu rủi ro tốn công sức to lớn mà ít thành công.
 incur	oewn-incur__2.42.00..	13806218	Sẽ không phải gánh chịu thêm chi phí nào.
 annuity	oewn-annuity__1.21.00..	9032567	Nếu không nhờ khoản niên kim, bà ấy sẽ chẳng bao giờ trả nổi các hóa đơn.
-disclosure	oewn-disclosure__1.10.00..	9916050	Sẽ có một sự tiết lộ to lớn.
+disclosure	oewn-disclosure__1.10.00..	9916050	Sẽ có một tiết lộ lớn.
 disclosure	oewn-disclosure__1.10.00..	11602428	William ngạc nhiên bởi sự tiết lộ của Sandra.
 risky	oewn-risky__5.00.00.dangerous.00	2264328	Nó có thể sẽ là một cuộc phiêu lưu rủi ro.
 risky	oewn-risky__5.00.00.dangerous.00	9608216	Đó có vẻ là một việc rủi ro.
@@ -7688,8 +7680,6 @@ scandal	oewn-scandal__1.11.00..	52293	Vụ bê bối đã làm tổn hại nặn
 scandal	oewn-scandal__1.11.00..	9574782	Những vụ bê bối này sẽ không nâng cao danh tiếng của công ty.
 defer	oewn-defer__2.42.00..	6213246	Vậy giả sử chúng ta hoãn đám cưới lại cho đến khi mùa thu tới.
 defer	oewn-defer__2.42.00..	7031156	Hy vọng bị hoãn lại làm lòng người héo hon.
-worldwide	oewn-worldwide__5.00.00.intercontinental.00	13388737	Công ty này có danh tiếng xuất sắc trên toàn thế giới.
-worldwide	oewn-worldwide__5.00.00.intercontinental.00	13842670	Ruồi là một loài côn trùng phổ biến trên toàn thế giới.
 payoff	oewn-payoff__1.21.02..	11799480	Boris sẽ nhận được lợi nhuận thu được tốt hơn.
 publicly	oewn-publicly__4.02.00..	5293180	Ông ta đã công khai tuyên bố mình là người lãnh đạo.
 publicly	oewn-publicly__4.02.00..	12835761	Anh ấy trưng bày công khai bộ xương khủng long.
@@ -8010,8 +8000,8 @@ gamble	oewn-gamble__2.33.00..	287299	Có phải cờ bạc đã khiến ông ấ
 gamble	oewn-gamble__2.33.00..	8472183	Anh ta đánh bạc mất cả một gia tài trong một đêm.
 deduction	oewn-deduction__1.21.00..	272095	Nhân viên thuế đã cho phép khoản khấu trừ đó.
 deduction	oewn-deduction__1.21.00..	11492060	Tiền tiêu cho hàng xa xỉ không được tính là khoản khấu trừ thuế.
-tighten	oewn-tighten__2.30.02..	9966854	Công tắc đèn này cần được siết chặt vào tường.
-tighten	oewn-tighten__2.30.02..	11279654	Hãy siết chặt cơ bụng và thử hát.
+tighten	oewn-tighten__2.30.01..	9966854	Công tắc đèn này cần được siết chặt vào tường.
+tighten	oewn-tighten__2.30.01..	11279654	Hãy siết chặt cơ bụng và thử hát.
 amend	oewn-amend__2.32.00..	676936	Cảm ơn bạn đã sửa đổi lỗi đó.
 amend	oewn-amend__2.30.00..	1862576	Đất của bạn cần được cải thiện.
 squeeze	oewn-squeeze__2.35.00..	1728259	
@@ -8245,7 +8235,7 @@ bureaucracy	oewn-bureaucracy__1.14.02..	10803149	Ziri được chú ý nhờ tà
 timely	oewn-timely__5.00.00.opportune.00	4728166	Một trận tuyết kịp thời báo hiệu một vụ mùa bội thu.
 timely	oewn-timely__5.00.00.opportune.00	12747184	Một lời nói kịp thời là một sức mạnh lớn.
 wholesale	oewn-wholesale__1.04.00..	25482	Giá bán buôn về cơ bản không thay đổi.
-wholesale	oewn-wholesale__5.00.00.indiscriminate.00	8387055	Giá bán buôn, tức bán hàng loạt, hầu như không đổi.
+wholesale	oewn-wholesale__1.04.00..	8387055	Giá bán buôn, tức bán hàng loạt, hầu như không đổi.
 privacy	oewn-privacy__1.07.00..	12767014	Sự riêng tư là cái khiên của sự tự chủ.
 privacy	oewn-privacy__1.07.00..	12767834	Sự riêng tư đảm bảo quyền tự do tự mình suy nghĩ.
 tangible	oewn-tangible__5.00.00.concrete.00	7435082	Làm ơn cho tôi xem một ví dụ rõ ràng.
@@ -9619,7 +9609,7 @@ ounce	oewn-ounce__1.23.01..	8394595	Anh ấy ăn rất nhiều nhưng không bao
 tunnel	oewn-tunnel__1.06.00..	4778395	Tai nạn xảy ra ở cửa đường hầm.
 tunnel	oewn-tunnel__1.06.00..	9281617	Đường hầm bắt đầu hướng lên trên.
 referral	oewn-referral__1.04.00..	268212	Cảm ơn sự giới thiệu của bạn.
-referral	oewn-referral__1.04.00..	6218419	Các chương trình giới thiệu nhân viên đang đạt được sự nổi tiếng.
+referral	oewn-referral__1.04.00..	6218419	Các chương trình giới thiệu nhân viên ngày càng phổ biến.
 plague	oewn-plague__1.26.01..	8969618	Bệnh dịch này chủ yếu do chuột lây lan.
 plague	oewn-plague__1.26.01..	13607608	Câu văn của anh ấy tránh dạng viết tắt như tránh bệnh dịch.
 killer	oewn-killer__1.18.00..	2857261	Kẻ giết người hàng loạt ấy là nô lệ cho dục vọng của mình.
@@ -9672,8 +9662,7 @@ clarity	oewn-clarity__1.07.01..	11554828	Câu này là một hình mẫu về s�
 clarity	oewn-clarity__1.07.01..	12849298	Tôi phải nhấn mạnh điểm này vì sự rõ ràng.
 rigorous	oewn-rigorous__5.00.00.demanding.01	37880	Kỹ sư hàng đầu đã cho chiếc xe qua một loạt thử nghiệm khắt khe.
 rigorous	oewn-rigorous__5.00.00.demanding.01	11774380	Tòa nhà này được thiết kế trong sự phù hợp với các tiêu chuẩn môi trường khắt khe nhất.
-suite	lumen:suite:1	312180	Cô ấy có cả phòng hạng sang của khách sạn cho riêng mình.
-suite	lumen:suite:1	1739270	Công ty chúng tôi đã chọn bộ phần mềm văn phòng này.
+suite	oewn-suite__1.06.00..	312180	Cô ấy có cả phòng hạng sang của khách sạn cho riêng mình.
 flotation	oewn-flotation__1.19.00..	11535931	Áo phao là một loại thiết bị nổi.
 flotation	oewn-flotation__1.19.00..	13564071	Thiết bị nổi giữ Tom một cách an toàn ở trên mặt nước.
 hitherto	oewn-hitherto__4.02.00..	272127	Lịch sử của mọi xã hội tồn tại cho đến nay là lịch sử đấu tranh giai cấp.
@@ -10170,8 +10159,8 @@ nap	oewn-nap__1.28.00..	1741625	Bảo cô ấy là tôi đang chợp mắt một
 nap	oewn-nap__1.28.00..	9165073	Tom thường ngủ một giấc ngủ ngắn sau bữa trưa.
 sender	oewn-sender__1.18.00..	9037371	Tại sao bạn chưa viết tên người gửi lên lá thư?
 sender	oewn-sender__1.18.00..	10898880	Tên của bạn sẽ được hiển thị là người gửi.
-vacuum	oewn-vacuum__2.35.00..	58038	Chiếc máy hút bụi này rất ồn.
 vacuum	oewn-vacuum__1.26.00..	13919739	Không gì có thể vượt quá tốc độ ánh sáng trong chân không.
+vacuum	oewn-vacuum__2.35.00..	11886113	Bạn đã hút bụi thảm trong nhà chưa?
 cooperate	oewn-cooperate__2.41.00..	4016570	Bạn sẽ hợp tác chứ?
 cooperate	oewn-cooperate__2.41.00..	10684133	Họ đã từng hợp tác với nhà cung cấp này.
 distract	oewn-distract__2.37.00..	9373229	Hãy thử đọc sách để làm mình sao nhãng.
@@ -10428,7 +10417,7 @@ translator	oewn-translator__1.18.01..	13928909	Ước mơ của tôi là trở t
 tuition	oewn-tuition__1.21.00..	30327	Tiền trợ cấp của tôi không đủ trả học phí.
 tuition	oewn-tuition__1.21.00..	306827	Họ biểu tình phản đối việc tăng học phí.
 unavailable	oewn-unavailable__3.00.00..	11122085	Tiếc là lúc đó quỹ không có sẵn để thực hiện những sửa chữa này.
-unavailable	oewn-unavailable__3.00.00..	13239467	Đặc điểm này hiện không có sẵn.
+unavailable	oewn-unavailable__3.00.00..	13239467	Tính năng này hiện không có sẵn.
 webpage	oewn-webpage__1.10.00..	597682	Chúng tôi không thể tìm thấy trang web mà bạn yêu cầu.
 webpage	oewn-webpage__1.10.00..	11808681	Làm thế nào để tải xuống một bức ảnh từ trang web đó?
 booth	oewn-booth__1.06.00..	7762936	Tôi để quên cái ô trong buồng điện thoại.
@@ -10615,7 +10604,6 @@ paperback	oewn-paperback__1.06.00..	8855969	Cuốn tiểu thuyết đã xuất h
 recur	oewn-recur__2.30.00..	60433	Chúng ta phải ngăn loại sự cố này tái diễn.
 recur	oewn-recur__2.30.00..	12173078	Đây có vẻ là một vấn đề cứ tái diễn.
 staple	oewn-staple__5.00.00.essential.00	320206	Gạo là một trong những mặt hàng chủ yếu đó.
-staple	oewn-staple__5.00.00.essential.00	11731995	Món rau trộn của Benedito là món chủ yếu trong mỗi buổi họp mặt gia đình.
 teen	oewn-teen__1.18.00..	8326106	Các bác sĩ đã dùng những biện pháp quyết liệt để cứu mạng cậu thanh thiếu niên.
 teen	oewn-teen__1.18.00..	8783876	Những thanh thiếu niên này thật buồn cười.
 timer	oewn-timer__1.06.01..	5726218	Chiếc đèn được nối với một bộ hẹn giờ.
@@ -10627,7 +10615,7 @@ vacate	oewn-vacate__2.38.00..	12975581	Khách được yêu cầu bỏ trống k
 wisely	oewn-wisely__4.02.00..	12971584	Người biết suy ngẫm hành động một cách khôn ngoan.
 wisely	oewn-wisely__4.02.00..	14043749	Thật khó để sử dụng thời gian một cách khôn ngoan.
 amateur	oewn-amateur__5.00.00.nonprofessional.00	8830931	Tôi vừa nhận được giấy phép vô tuyến nghiệp dư.
-amateur	oewn-amateur__5.00.00.nonprofessional.00	11191494	Dân nghiệp dư nói về chiến lược, dân chuyên nghiệp nói về hậu cần.
+amateur	oewn-amateur__1.18.00..	11191494	Dân nghiệp dư nói về chiến lược, dân chuyên nghiệp nói về hậu cần.
 anew	oewn-anew__4.02.00..	5356142	Tình yêu làm mù mắt, hôn nhân giúp người ta nhìn thấy lại.
 anew	oewn-anew__4.02.00..	14133654	Tôi đã phải bắt đầu lại mọi thứ.
 architectural	oewn-architectural__3.01.00..	1955505	Phần lớn công việc của chúng tôi bắt nguồn từ các cuộc thi kiến trúc.
@@ -11040,3 +11028,7 @@ unauthorized	oewn-unauthorized__5.00.00.unofficial.00	12099393	Tôi không muố
 unplug	oewn-unplug__2.35.00..	1604689	Thử đoán xem chuyện gì sẽ xảy ra nếu bạn rút dây điện đó ra.
 unplug	oewn-unplug__2.35.00..	12115975	Nếu có sự tràn nước gần thiết bị gia dụng, hãy rút phích cắm trước khi lau.
 videoconference	lumen:videoconference:1	12036748	Dân làng được bác sĩ ở bệnh viện chăm sóc qua hội nghị truyền hình.
+projection	oewn-projection__1.09.01..	10077912	Dự báo tăng trưởng của Algeria cho năm nay là bao nhiêu?
+projection	oewn-projection__1.09.01..	5502012	Tôi phải nộp bản dự báo doanh số hai lần mỗi quý.
+worldwide	oewn-worldwide__5.00.00.intercontinental.00	12489404	Bộ phim đã thành công trên toàn thế giới.
+worldwide	oewn-worldwide__5.00.00.intercontinental.00	9679750	Lãng phí tài nguyên thiên nhiên là vấn đề trên toàn thế giới.

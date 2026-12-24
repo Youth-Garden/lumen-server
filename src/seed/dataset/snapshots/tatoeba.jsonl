@@ -133,6 +133,7 @@
 {"id":"23537","text":"We export various kinds of computers all over the globe.","author":"CK"}
 {"id":"23550","text":"Our showroom made a hit with young ladies.","author":"trieuho","translation":{"id":"1564355","text":"Phòng trưng bày của chúng tôi gây tiếng vang bởi các quý cô trẻ.","author":"trieuho"}}
 {"id":"23564","text":"Our troops were constantly attacked by the guerrillas.","author":"Ivan24"}
+{"id":"23579","text":"We substitute margarine for butter.","author":"CK"}
 {"id":"23614","text":"Too much drinking may be hazardous to your health.","author":"CK"}
 {"id":"23689","text":"In case the shipment is delayed, we have special delay insurance.","author":"CC"}
 {"id":"23772","text":"No poverty can catch up with industry.","author":"trieuho","translation":{"id":"1564356","text":"Đói nghèo không thể bắt kịp nền công nghiệp.","author":"trieuho"}}
@@ -404,7 +405,6 @@
 {"id":"57698","text":"This telephone is connected to the fax machine.","author":"CN"}
 {"id":"57880","text":"These beams will not carry the weight of the roof.","author":"CM"}
 {"id":"57918","text":"This has been designated a conservation area.","author":"CM"}
-{"id":"58038","text":"This vacuum cleaner makes a lot of noise.","author":"CK"}
 {"id":"58042","text":"This organization relies entirely on voluntary donations.","author":"CM"}
 {"id":"58043","text":"This institution came into being after the war.","author":"Lumi_alt"}
 {"id":"58256","text":"This world is but a place of passage.","author":"Lumi"}
@@ -1461,7 +1461,6 @@
 {"id":"1547646","text":"When a team makes its entrance, the captain leads the way.","author":"trieuho","translation":{"id":"1547648","text":"Khi cả đội tiến vào, đội trưởng đi đầu.","author":"trieuho"}}
 {"id":"1547699","text":"There's a lot of flu about.","author":"trieuho","translation":{"id":"1547695","text":"Quanh đây có nhiều người bị bệnh cúm.","author":"trieuho"}}
 {"id":"1547701","text":"People are sitting about on the grass.","author":"trieuho","translation":{"id":"1547692","text":"Người ngồi la liệt trên bãi cỏ.","author":"trieuho"}}
-{"id":"1549275","text":"That woman always cheated on her husband.","author":"trieuho","translation":{"id":"1549274","text":"Người đàn bà ấy chẳng lúc nào ăn ở chung thủy với chồng mình.","author":"trieuho"}}
 {"id":"1549291","text":"The new fashion soon lost its appeal.","author":"trieuho","translation":{"id":"1549290","text":"Mốt mới chẳng bao lâu đã mất sức hấp dẫn.","author":"trieuho"}}
 {"id":"1549292","text":"Does jazz hold any appeal for you?","author":"trieuho","translation":{"id":"1549289","text":"Nhạc jazz có hấp dẫn anh chút nào không?","author":"trieuho"}}
 {"id":"1549295","text":"I'm appealing on behalf of the famine victims.","author":"trieuho","translation":{"id":"1549294","text":"Tôi khẩn khoản kêu gọi các ngài nhân danh các nạn nhân của vụ đói kém.","author":"trieuho"}}
@@ -1472,6 +1471,7 @@
 {"id":"1566529","text":"You check for a pulse, but find none.","author":"corvard"}
 {"id":"1575667","text":"My daughter is a communicative and inquisitive girl.","author":"human600"}
 {"id":"1575670","text":"I propose to investigate the vegetation of the island in great detail.","author":"human600"}
+{"id":"1580172","text":"Your cup is on the table.","author":"fanty"}
 {"id":"1582100","text":"He's the king's most trusted advisor.","author":"Spamster"}
 {"id":"1582945","text":"If not, how do you explain the acceleration?","author":"al_ex_an_der"}
 {"id":"1589742","text":"He worked as a diplomat for many years.","author":"tsayng"}
@@ -2473,6 +2473,8 @@
 {"id":"5480204","text":"The policymaker made sure to carefully consider the pros and cons in his work.","author":"cockyhen"}
 {"id":"5485908","text":"Due to technical reasons, the search feature is currently disabled.","author":"krzysiek"}
 {"id":"5493653","text":"The vocabulary of a language is unlimited.","author":"carlosalberto"}
+{"id":"5493754","text":"Language is the vehicle of thought.","author":"carlosalberto"}
+{"id":"5502012","text":"I have to submit sales projections twice a quarter.","author":"kamikun"}
 {"id":"5506391","text":"Wheelchairs give people with physical disabilities more mobility.","author":"confusedchild02"}
 {"id":"5539755","text":"I heard you majored in linguistics at university.","author":"Catriona"}
 {"id":"5543587","text":"Can you prove the validity of your assertion?","author":"joshodude_1308"}
@@ -2805,6 +2807,7 @@
 {"id":"6639411","text":"He eats beans only if he has no pending social engagements.","author":"Eccles17"}
 {"id":"6660059","text":"I have a lot of unpaid parking tickets.","author":"CK"}
 {"id":"6660738","text":"I almost never drink beer before noon.","author":"CK","translation":{"id":"13477324","text":"Tôi hầu như không bao giờ uống bia trước buổi trưa.","author":"Dominicus_Ng_03"}}
+{"id":"6665213","text":"I'll play the guitar for you.","author":"CK"}
 {"id":"6672874","text":"The games are fixed by the league.","author":"Eccles17"}
 {"id":"6683338","text":"I don't want to take on another liability.","author":"Eccles17"}
 {"id":"6684380","text":"Tom was interred in a small cemetery.","author":"Hybrid"}
@@ -3542,7 +3545,6 @@
 {"id":"9275801","text":"Can I use this style by default?","author":"DJ_Saidez"}
 {"id":"9279984","text":"Grammar can be annoying to adhere to.","author":"DJ_Saidez"}
 {"id":"9281617","text":"The tunnel is starting to turn upward.","author":"Amastan"}
-{"id":"9289110","text":"How often do you shine your shoes?","author":"CK","translation":{"id":"11445199","text":"Bạn đánh giày bao lâu một lần?","author":"chaule3"}}
 {"id":"9292283","text":"We've had a technological revolution.","author":"shekitten"}
 {"id":"9305414","text":"She backed into a stack of books.","author":"Lillith"}
 {"id":"9305954","text":"We also assess analytical ability.","author":"Lillith"}
@@ -3634,6 +3636,7 @@
 {"id":"9672808","text":"Something’s wrong in the realm of sentences.","author":"sacredceltic"}
 {"id":"9675234","text":"The child interprets the mother's criticism as a lack of acceptance.","author":"Nylez"}
 {"id":"9677535","text":"The host of this pub is always so friendly.","author":"Taam"}
+{"id":"9679750","text":"The wastage of natural resources is a worldwide problem.","author":"jlpinheiro1971"}
 {"id":"9685546","text":"Everything goes from bad to worse for the specialist.","author":"Nylez"}
 {"id":"9687451","text":"People are fed up with the restrictions.","author":"Ergulis"}
 {"id":"9696623","text":"Being modest never hurt anybody.","author":"DJ_Saidez","translation":{"id":"11371307","text":"Khiêm tốn không bao giờ làm tổn thương đến ai.","author":"chaule3"}}
@@ -3718,6 +3721,7 @@
 {"id":"9962800","text":"Be sure to restate the question in your answer.","author":"shekitten"}
 {"id":"9966854","text":"This light switch needs to be tightened to the wall.","author":"Amastan"}
 {"id":"9966856","text":"Why did you buy these light switches?","author":"Amastan","translation":{"id":"11534405","text":"Mua mấy cái công tắc đèn này để làm gì?","author":"OneJanuary"}}
+{"id":"9967386","text":"The heat is generated by the machine itself.","author":"Amastan"}
 {"id":"9970471","text":"These windshield chips are probably less than a millimeter wide.","author":"Amastan"}
 {"id":"9980420","text":"This written pledge is not legally binding.","author":"tsp_2"}
 {"id":"9980460","text":"This push pin is supplied with the kit.","author":"Amastan"}
@@ -3760,6 +3764,7 @@
 {"id":"10075785","text":"When was the agreement ratified?","author":"sundown"}
 {"id":"10076438","text":"A brilliant future stretched out before him.","author":"AlanF_US"}
 {"id":"10076567","text":"Migration is a basic human right.","author":"shekitten"}
+{"id":"10077912","text":"What are Algeria's growth projections for this year?","author":"Amastan"}
 {"id":"10078434","text":"My flag will soar in the sky.","author":"AlanF_US"}
 {"id":"10078536","text":"The motor is making a strange sound.","author":"JimBreen"}
 {"id":"10079288","text":"The first biologists worked hard towards the classification of living things.","author":"Nylez"}
@@ -4578,6 +4583,7 @@
 {"id":"11497978","text":"I wish I had your discipline.","author":"CK"}
 {"id":"11501216","text":"The black tea has more tannin since black tea leaves are more oxidized.","author":"GemMonkey"}
 {"id":"11501967","text":"He takes out his frustrations on his wife.","author":"Nuel"}
+{"id":"11502035","text":"Bangladesh Television is a state-owned television network.","author":"robingaspi"}
 {"id":"11502053","text":"This ghost photo is well made, but it's just a composite.","author":"pip"}
 {"id":"11502271","text":"I want to live the finest life possible.","author":"Nuel"}
 {"id":"11502493","text":"There are no indications that his health is getting better.","author":"Nuel"}
@@ -4878,6 +4884,7 @@
 {"id":"11882428","text":"Remember to save your important files in multiple locations.","author":"Amastan"}
 {"id":"11886030","text":"Pay attention and participate actively in class.","author":"Amastan"}
 {"id":"11886050","text":"Would you like shoe inserts for shock absorption?","author":"Amastan"}
+{"id":"11886113","text":"Did you vacuum the carpets in the house?","author":"Amastan"}
 {"id":"11886206","text":"Always be aware of the river's potential hazards.","author":"Amastan"}
 {"id":"11886241","text":"Remember, cleanliness is a reflection of your character.","author":"Amastan"}
 {"id":"11886515","text":"Make sure the fish have enough space to swim comfortably.","author":"Amastan"}
@@ -5001,6 +5008,7 @@
 {"id":"12080752","text":"Student loan repayment begins next month.","author":"joan_LanguageProcess"}
 {"id":"12083562","text":"The poor man was looking for a handout.","author":"CK"}
 {"id":"12084167","text":"Tom overslept, thereby missing the bus he usually catches.","author":"sundown"}
+{"id":"12084256","text":"The teacher stressed the importance of education.","author":"sundown"}
 {"id":"12086613","text":"That sounded like some sort of declaration of love.","author":"sundown"}
 {"id":"12089636","text":"I felt no pain when the nurse gave me the injection.","author":"Nuel"}
 {"id":"12092164","text":"The artifacts included statues and pieces made of bronze and terracotta.","author":"Cangarejo"}
@@ -5025,6 +5033,7 @@
 {"id":"12115595","text":"National and international courts share the burden of prosecuting war criminals.","author":"Amastan"}
 {"id":"12115598","text":"Fair trials ensure the legitimacy of holding war criminals accountable.","author":"Amastan"}
 {"id":"12115601","text":"Nations committing war crimes should face targeted sanctions.","author":"Amastan"}
+{"id":"12115664","text":"The inside of the microwave was really, really dirty.","author":"Amastan"}
 {"id":"12115890","text":"Silverware should be sorted and cleaned individually.","author":"Amastan"}
 {"id":"12115975","text":"If there are spills near appliances, unplug them before cleaning.","author":"Amastan"}
 {"id":"12117182","text":"Our inability to talk has prevented us from addressing important matters.","author":"Nuel"}
@@ -5057,6 +5066,7 @@
 {"id":"12168965","text":"The reservoir is getting fuller every day.","author":"CK"}
 {"id":"12169963","text":"How did you bust out of jail?","author":"CK"}
 {"id":"12171761","text":"What a petty thing to do!","author":"CK"}
+{"id":"12171961","text":"How much does it cost to hire a bicycle?","author":"sundown"}
 {"id":"12172023","text":"The suggestion was broadly welcomed.","author":"sundown"}
 {"id":"12173078","text":"This seems to be a recurring problem.","author":"CK"}
 {"id":"12173161","text":"That could potentially become a problem.","author":"CK"}
@@ -5218,6 +5228,7 @@
 {"id":"12484033","text":"Earthquakes often occur at subduction zones.","author":"Lumi","translation":{"id":"13379417","text":"Động đất thường xảy ra ở các đới hút chìm.","author":"leucammieuvu"}}
 {"id":"12486826","text":"It's definitely their most accessible album.","author":"Miktsoanit"}
 {"id":"12489172","text":"Only club members have access to this lounge.","author":"Lumi"}
+{"id":"12489404","text":"The film was a worldwide success.","author":"sundown"}
 {"id":"12490096","text":"Because this is a beta version, there may be bugs.","author":"Lumi"}
 {"id":"12490212","text":"They watered their sound down for the mainstream.","author":"Miktsoanit"}
 {"id":"12499554","text":"Which of these periodicals would you prefer?","author":"Miktsoanit"}
