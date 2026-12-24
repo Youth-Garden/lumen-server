@@ -31,13 +31,14 @@ export class UserRepository
       ormEntity.email,
       ormEntity.authProvider,
       ormEntity.providerId,
-      ormEntity.role,
       ormEntity.planId,
       ormEntity.createdAt,
       ormEntity.updatedAt,
       ormEntity.fullName,
       ormEntity.avatarUrl,
       ormEntity.phone,
+      ormEntity.lockedAt !== null,
+      ormEntity.isDeleted(),
     );
   }
 
@@ -59,7 +60,6 @@ export class UserRepository
     ormEntity.email = user.email;
     ormEntity.authProvider = user.authProvider;
     ormEntity.providerId = user.providerId;
-    ormEntity.role = user.role;
     ormEntity.planId = user.planId;
     ormEntity.createdAt = user.createdAt;
     ormEntity.updatedAt = user.updatedAt;
@@ -67,8 +67,8 @@ export class UserRepository
     ormEntity.avatarUrl = user.avatarUrl;
     ormEntity.phone = user.phone;
 
-    const saved = await this.userRepository.save(ormEntity);
-    return this.mapToDomain(saved);
+    await this.userRepository.save(ormEntity);
+    return user;
   }
 
   async createSession(
@@ -117,7 +117,6 @@ export class UserRepository
     if (!session || !session.user) return null;
     return {
       userId: session.userId,
-      role: session.user.role,
       email: session.user.email,
       expiresAt: session.expiresAt,
     };

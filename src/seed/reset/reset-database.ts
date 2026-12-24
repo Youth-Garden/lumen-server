@@ -18,6 +18,8 @@ const RESET_TABLES = [
   'transcripts',
   'materials',
   'badges',
+  'iam_audit_logs',
+  'iam_user_roles',
   'iam_sessions',
   'iam_users',
 ];

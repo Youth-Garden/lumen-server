@@ -7,22 +7,23 @@ import {
 } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
 import type { FastifyRequest } from 'fastify';
+import { Permission } from '../../../../../shared/constants/enums';
 import { ExceptionsFilter } from '../../../../../shared/presentation/filters/exception.filter';
+import { PermissionsGuard } from '../../../../../shared/presentation/guards/permissions.guard';
 import { createValidationPipe } from '../../../../../shared/presentation/pipes/validation.pipe';
-import { Role } from '../../../../iam/domain/enums/role.enum';
 import { NotificationController } from '../notification.controller';
 
 const NOTIFICATION_ID = '7b0f2c1e-3c55-4a7e-9a52-0a8c5d1f7e11';
 
 describe('NotificationController', () => {
   let app: NestFastifyApplication;
-  let role = Role.USER;
+  let permissions: Permission[] = [];
   const execute = jest.fn().mockResolvedValue(undefined);
 
   const signedInGuard: CanActivate = {
     canActivate: (context: ExecutionContext) => {
       const request = context.switchToHttp().getRequest<FastifyRequest>();
-      request.user = { userId: 'user-1', role };
+      request.user = { userId: 'user-1', isAdmin: false, permissions };
       return true;
     },
   };
@@ -34,6 +35,7 @@ describe('NotificationController', () => {
         { provide: CommandBus, useValue: { execute } },
         { provide: QueryBus, useValue: { execute } },
         { provide: APP_GUARD, useValue: signedInGuard },
+        { provide: APP_GUARD, useClass: PermissionsGuard },
       ],
     }).compile();
     app = module.createNestApplication<NestFastifyApplication>(
@@ -57,8 +59,8 @@ describe('NotificationController', () => {
   const markAsRead = (id: string) =>
     app.inject({ method: 'PATCH', url: `/notifications/${id}/read` });
 
-  it('should refuse debug notifications when the user is not an admin', async () => {
-    role = Role.USER;
+  it('should refuse debug notifications without the permission', async () => {
+    permissions = [];
 
     const response = await createDebug();
 
@@ -66,8 +68,8 @@ describe('NotificationController', () => {
     expect(execute).not.toHaveBeenCalled();
   });
 
-  it('should create a debug notification when the user is an admin', async () => {
-    role = Role.ADMIN;
+  it('should create a debug notification with the permission', async () => {
+    permissions = [Permission.NOTIFICATION_SEND];
 
     const response = await createDebug();
 

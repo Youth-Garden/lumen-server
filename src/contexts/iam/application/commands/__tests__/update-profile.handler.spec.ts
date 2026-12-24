@@ -3,7 +3,6 @@ import { Test } from '@nestjs/testing';
 import { AppException } from '../../../../../shared/domain/exceptions';
 import { User } from '../../../domain/entities/user.entity';
 import { AuthProvider } from '../../../domain/enums/auth-provider.enum';
-import { Role } from '../../../domain/enums/role.enum';
 import { AuthEx } from '../../../domain/exceptions/auth.exception';
 import { USER_REPOSITORY } from '../../../domain/repositories/user.repository.interface';
 import { GetMeHandler } from '../../queries/get-me.handler';
@@ -26,13 +25,14 @@ describe('UpdateProfileHandler', () => {
       'an@example.com',
       AuthProvider.EMAIL,
       null,
-      Role.USER,
       null,
       new Date(),
       new Date(),
       'An',
       'https://cdn.example.com/a.png',
       '0901234567',
+      false,
+      false,
     );
     mockUserRepo.findById.mockResolvedValue(user);
     mockUserRepo.save.mockImplementation((saved: User) =>

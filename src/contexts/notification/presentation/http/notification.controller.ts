@@ -6,15 +6,14 @@ import {
   Param,
   Body,
   Query,
-  UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
-import { Roles } from '../../../../shared/presentation/decorators/roles.decorator';
-import { RolesGuard } from '../../../../shared/presentation/guards/roles.guard';
+import { RequirePermissions } from '../../../../shared/presentation/decorators/require-permissions.decorator';
+import { Permission } from '../../../../shared/constants/enums';
 import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
-import { Role } from '../../../iam/domain/enums/role.enum';
 import { GetNotificationsQuery } from '../../application/queries/get-notifications.query';
 import { MarkNotificationReadCommand } from '../../application/commands/mark-notification-read.command';
 import { MarkAllNotificationsReadCommand } from '../../application/commands/mark-all-notifications-read.command';
@@ -34,6 +33,7 @@ export class NotificationController {
   ) {}
 
   @Get()
+  @SignedIn()
   @ApiOperation({ summary: 'Get all notifications for the current user' })
   @ApiResponse({ type: [NotificationResponseDto], status: 200 })
   async getNotifications(
@@ -47,6 +47,7 @@ export class NotificationController {
   }
 
   @Patch(':id/read')
+  @SignedIn()
   @ApiOperation({ summary: 'Mark a single notification as read' })
   @ApiParam({ name: 'id', description: 'Notification UUID' })
   @ApiResponse({ status: 200, description: 'Notification marked as read.' })
@@ -61,6 +62,7 @@ export class NotificationController {
   }
 
   @Patch('read-all')
+  @SignedIn()
   @ApiOperation({ summary: 'Mark all notifications as read' })
   @ApiResponse({
     status: 200,
@@ -73,13 +75,11 @@ export class NotificationController {
   }
 
   @Post('debug')
-  @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN)
+  @RequirePermissions(Permission.NOTIFICATION_SEND)
   @ApiOperation({
     summary: '[DEBUG] Create a test notification for the current user',
   })
   @ApiResponse({ status: 201, description: 'Notification created.' })
-  @ApiResponse({ status: 403, description: 'Forbidden. Admin only.' })
   async createDebugNotification(
     @Body() dto: CreateNotificationDto,
     @CurrentUser() userId: string,

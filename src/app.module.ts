@@ -23,6 +23,7 @@ import { SharedCqrsModule } from './shared/application/cqrs/shared-cqrs.module';
 import { DatabaseModule } from './shared/infrastructure/database/database.module';
 import { KeepAliveService } from './shared/infrastructure/keep-alive/keep-alive.service';
 import { JwtAuthGuard } from './shared/presentation/guards/jwt-auth.guard';
+import { PermissionsGuard } from './shared/presentation/guards/permissions.guard';
 import { RequestContextInterceptor } from './shared/presentation/interceptors/request-context.interceptor';
 
 @Module({
@@ -75,6 +76,10 @@ import { RequestContextInterceptor } from './shared/presentation/interceptors/re
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: PermissionsGuard,
     },
     {
       provide: APP_INTERCEPTOR,

@@ -1,5 +1,4 @@
 import { User } from '../entities/user.entity';
-import { Role } from '../enums/role.enum';
 
 export interface Session {
   id: string;
@@ -11,7 +10,6 @@ export interface Session {
 
 export interface SessionMetadata {
   userId: string;
-  role: Role;
   email: string;
   expiresAt: Date;
 }

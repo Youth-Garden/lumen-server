@@ -1,5 +1,4 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Role } from '../../domain/enums/role.enum';
 import { User } from '../../domain/entities/user.entity';
 
 export class UserResponseDto {
@@ -8,9 +7,6 @@ export class UserResponseDto {
 
   @ApiProperty()
   email: string;
-
-  @ApiProperty({ enum: Role })
-  role: string;
 
   @ApiProperty({ required: false, nullable: true })
   fullName: string | null;
@@ -27,7 +23,6 @@ export class UserResponseDto {
   constructor(user: User) {
     this.id = user.id;
     this.email = user.email;
-    this.role = user.role;
     this.fullName = user.fullName;
     this.avatarUrl = user.avatarUrl;
     this.phone = user.phone;

@@ -7,6 +7,7 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { BuyStreakFreezeCommand } from '../../application/commands/buy-streak-freeze.command';
 import { UpdateProgressSettingsCommand } from '../../application/commands/update-progress-settings.command';
@@ -35,6 +36,7 @@ export class ProgressController {
   ) {}
 
   @Get('dashboard')
+  @SignedIn()
   @ApiOperation({ summary: 'Get user dashboard statistics' })
   @ApiResponse({
     status: 200,
@@ -50,6 +52,7 @@ export class ProgressController {
   }
 
   @Get('leaderboard')
+  @SignedIn()
   @ApiOperation({ summary: 'Get the leaderboard for a period' })
   @ApiResponse({
     status: 200,
@@ -71,6 +74,7 @@ export class ProgressController {
   }
 
   @Get('badges')
+  @SignedIn()
   @ApiOperation({ summary: 'Get badges with the progress of the current user' })
   @ApiResponse({
     status: 200,
@@ -84,6 +88,7 @@ export class ProgressController {
   }
 
   @Get('heatmap')
+  @SignedIn()
   @ApiOperation({ summary: 'Get user activity heatmap' })
   @ApiResponse({
     status: 200,
@@ -100,6 +105,7 @@ export class ProgressController {
   }
 
   @Get('activities')
+  @SignedIn()
   @ApiOperation({ summary: 'Get activity totals by day and type' })
   @ApiResponse({
     status: 200,
@@ -117,6 +123,7 @@ export class ProgressController {
   }
 
   @Put('settings')
+  @SignedIn()
   @ApiOperation({ summary: 'Update progress settings' })
   @ApiBody({ type: UpdateProgressSettingsDto })
   @ApiResponse({
@@ -133,6 +140,7 @@ export class ProgressController {
   }
 
   @Post('streak-freeze')
+  @SignedIn()
   @ApiOperation({ summary: 'Buy a streak freeze with 500 XP points' })
   @ApiResponse({
     status: 200,

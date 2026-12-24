@@ -1,5 +1,6 @@
 import type { EntityManager } from 'typeorm';
-import { Role } from '../../contexts/iam/domain/enums/role.enum';
+import { RoleEntity } from '../../contexts/iam/infrastructure/entities/role.entity';
+import { UserRoleEntity } from '../../contexts/iam/infrastructure/entities/user-role.entity';
 import { UserEntity } from '../../contexts/iam/infrastructure/entities/user.entity';
 import { MaterialEntity } from '../../contexts/material/infrastructure/entities/material.entity';
 import { TranscriptEntity } from '../../contexts/material/infrastructure/entities/transcript.entity';
@@ -14,6 +15,7 @@ const ACTIVITY_SPACING_MS = 3_600_000;
 
 export async function seedDemoData(manager: EntityManager): Promise<void> {
   await seedUsers(manager);
+  await seedRoleAssignments(manager);
   await seedMaterials(manager);
   await seedLearnerProgress(manager);
 }
@@ -27,13 +29,31 @@ async function seedUsers(manager: EntityManager): Promise<void> {
       repository.create({
         email: user.email,
         fullName: user.fullName,
-        role: user.role === 'ADMIN' ? Role.ADMIN : Role.USER,
       }),
     );
   await repository.save(missing);
   console.log(
     `Demo users: ${missing.length} added, ${userData.length - missing.length} kept.`,
   );
+}
+
+async function seedRoleAssignments(manager: EntityManager): Promise<void> {
+  const roles = await manager.getRepository(RoleEntity).find();
+  const users = await manager.getRepository(UserEntity).find();
+  const assignments = userData
+    .filter(({ roleCode }) => roleCode)
+    .map(({ email, roleCode }) => ({
+      userId: users.find((user) => user.email === email)?.id,
+      roleId: roles.find((role) => role.code === roleCode)?.id,
+    }));
+  await manager
+    .createQueryBuilder()
+    .insert()
+    .into(UserRoleEntity)
+    .values(assignments)
+    .orIgnore()
+    .execute();
+  console.log(`Demo staff: ${assignments.length} people with a role.`);
 }
 
 async function seedMaterials(manager: EntityManager): Promise<void> {

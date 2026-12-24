@@ -84,6 +84,19 @@ describe('runMigrations', () => {
     expect(executed).toEqual(['0001_b.sql', '0002_c.sql']);
   });
 
+  it('should apply a missing file even when a later one is already recorded', async () => {
+    const { run, executed } = setup({
+      history: {
+        '0000_a.sql': 'sum-0000_a.sql',
+        '0002_c.sql': 'sum-0002_c.sql',
+      },
+    });
+
+    await run();
+
+    expect(executed).toEqual(['0001_b.sql']);
+  });
+
   it('should roll back the failing file and keep earlier ones', async () => {
     const { run, runner, recordedNames } = setup({ failOn: '0001_b.sql' });
 

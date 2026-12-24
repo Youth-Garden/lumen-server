@@ -32,10 +32,12 @@ export class RefreshTokenHandler implements ICommandHandler<
       throw new AppException(AuthEx.InvalidCredentials);
     }
 
-    const accessToken = this.tokenService.generateAccessToken(
-      session.userId,
-      session.role,
-    );
+    const user = await this.userRepository.findById(session.userId);
+    if (!user || user.isLocked || user.isDeleted) {
+      throw new AppException(AuthEx.InvalidCredentials);
+    }
+
+    const accessToken = this.tokenService.generateAccessToken(user.id);
     const newRefreshToken = this.tokenService.generateRefreshToken(
       session.userId,
     );
@@ -50,11 +52,6 @@ export class RefreshTokenHandler implements ICommandHandler<
       command.userAgent,
       command.ipAddress,
     );
-
-    const user = await this.userRepository.findById(session.userId);
-    if (!user) {
-      throw new AppException(AuthEx.InvalidCredentials);
-    }
 
     return new AuthTokensResponseDto(accessToken, newRefreshToken, user);
   }
