@@ -52,6 +52,16 @@ import { ROLE_QUERY_REPOSITORY } from './application/ports/role-query.repository
 import { AuditLogModule } from './infrastructure/audit/audit-log.module';
 import { AccessChangeRepository } from './infrastructure/repositories/access-change.repository';
 import { RoleQueryRepository } from './infrastructure/repositories/role-query.repository';
+import { LockAccountHandler } from './application/commands/lock-account.handler';
+import { RevokeAccountSessionsHandler } from './application/commands/revoke-account-sessions.handler';
+import { UnlockAccountHandler } from './application/commands/unlock-account.handler';
+import { UpdateAccountHandler } from './application/commands/update-account.handler';
+import { ViewAccountContactHandler } from './application/commands/view-account-contact.handler';
+import { ACCOUNT_REPOSITORY } from './application/ports/account.repository';
+import { GetAccountHandler } from './application/queries/get-account.handler';
+import { ListAccountsHandler } from './application/queries/list-accounts.handler';
+import { AccountRepository } from './infrastructure/repositories/account.repository';
+import { AccountController } from './presentation/http/account.controller';
 import { RoleController } from './presentation/http/role.controller';
 import { SessionEntity } from './infrastructure/entities/session.entity';
 import { ConfigService } from '@nestjs/config';
@@ -85,7 +95,12 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     }),
     EmailModule,
   ],
-  controllers: [IamController, AuditLogController, RoleController],
+  controllers: [
+    IamController,
+    AuditLogController,
+    RoleController,
+    AccountController,
+  ],
   providers: [
     SendEmailOtpHandler,
     VerifyEmailOtpHandler,
@@ -103,6 +118,13 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     ListPermissionsHandler,
     ListRolesHandler,
     ListStaffHandler,
+    ListAccountsHandler,
+    GetAccountHandler,
+    ViewAccountContactHandler,
+    UpdateAccountHandler,
+    LockAccountHandler,
+    UnlockAccountHandler,
+    RevokeAccountSessionsHandler,
     ListSessionsHandler,
     RevokeSessionHandler,
     RevokeOtherSessionsHandler,
@@ -134,6 +156,10 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     {
       provide: ROLE_QUERY_REPOSITORY,
       useClass: RoleQueryRepository,
+    },
+    {
+      provide: ACCOUNT_REPOSITORY,
+      useClass: AccountRepository,
     },
     {
       provide: AUDIT_LOG_REPOSITORY,

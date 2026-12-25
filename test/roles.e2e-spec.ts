@@ -122,6 +122,32 @@ describe('Roles and assignments (e2e)', () => {
     ]);
   });
 
+  it('should refuse to change own roles whatever the case of the id (AC-235)', async () => {
+    const person = await staffWith(Permission.ROLE_ASSIGN);
+    const secondAdmin = await newPerson();
+    await give(secondAdmin, adminRoleId);
+
+    for (const [caller, roleId] of [
+      [person, person.roleId],
+      [secondAdmin, adminRoleId],
+    ] as const) {
+      for (const id of [caller.id, caller.id.toUpperCase()]) {
+        await expect(
+          call(caller, 'DELETE', `${ASSIGNMENTS}/${id}/${roleId}`),
+        ).resolves.toMatchObject({
+          status: 403,
+          code: 'IAM_SELF_ROLE_CHANGE',
+        });
+      }
+    }
+    await expect(
+      assignments().countBy([
+        { userId: person.id },
+        { userId: secondAdmin.id },
+      ]),
+    ).resolves.toBe(2);
+  });
+
   it('should list the catalog, the admin role first, and member counts', async () => {
     const roleId = await createRole([]);
     await give(await newPerson(), roleId);

@@ -22,7 +22,7 @@ export class User extends AggregateRoot {
     private readonly _isDeleted = false,
     private readonly _timeZone = DEFAULT_TIME_ZONE,
     private readonly _timeZoneMode = TimeZoneMode.AUTO,
-    private readonly _avatarStorageKey: string | null = null,
+    private _avatarStorageKey: string | null = null,
   ) {
     super();
   }
@@ -144,13 +144,22 @@ export class User extends AggregateRoot {
     if (this._isLocked) throw new AppException(AuthEx.AccountLocked);
   }
 
+  /**
+   * Returns the key of a stored picture that no longer belongs to the account.
+   * Delete that file only after the change is saved.
+   */
   updateProfile(
     fullName?: string,
     avatarUrl?: string | null,
     phone?: string | null,
-  ): void {
+  ): string | null {
     if (fullName !== undefined) this._fullName = fullName;
-    if (avatarUrl !== undefined) this._avatarUrl = avatarUrl;
     if (phone !== undefined) this._phone = phone;
+    if (avatarUrl === undefined || avatarUrl === this._avatarUrl) return null;
+
+    const droppedKey = this._avatarStorageKey;
+    this._avatarUrl = avatarUrl;
+    this._avatarStorageKey = null;
+    return droppedKey;
   }
 }

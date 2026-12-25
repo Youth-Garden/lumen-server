@@ -52,21 +52,26 @@ export class UserRepository
   }
 
   async save(user: User): Promise<User> {
-    const ormEntity = new UserEntity();
-    ormEntity.id = user.id;
-    ormEntity.email = user.email;
-    ormEntity.authProvider = user.authProvider;
-    ormEntity.providerId = user.providerId;
-    ormEntity.planId = user.planId;
-    ormEntity.createdAt = user.createdAt;
-    ormEntity.updatedAt = user.updatedAt;
-    ormEntity.fullName = user.fullName;
-    ormEntity.avatarUrl = user.avatarUrl;
-    ormEntity.avatarStorageKey = user.avatarStorageKey;
-    ormEntity.phone = user.phone;
-
-    await this.userRepository.save(ormEntity);
+    await this.userRepository.save(toOrmEntity(user));
     return user;
+  }
+
+  async update<T>(
+    userId: string,
+    change: (user: User) => T,
+  ): Promise<{ user: User; result: T } | null> {
+    return this.userRepository.manager.transaction(async (manager) => {
+      const entity = await manager.findOne(UserEntity, {
+        where: { id: userId },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!entity) return null;
+
+      const user = this.mapToDomain(entity);
+      const result = change(user);
+      await manager.save(toOrmEntity(user));
+      return { user, result };
+    });
   }
 
   async updateTimeZone(
@@ -76,4 +81,20 @@ export class UserRepository
   ): Promise<void> {
     await this.userRepository.update(userId, { timeZone, timeZoneMode: mode });
   }
+}
+
+function toOrmEntity(user: User): UserEntity {
+  const ormEntity = new UserEntity();
+  ormEntity.id = user.id;
+  ormEntity.email = user.email;
+  ormEntity.authProvider = user.authProvider;
+  ormEntity.providerId = user.providerId;
+  ormEntity.planId = user.planId;
+  ormEntity.createdAt = user.createdAt;
+  ormEntity.updatedAt = user.updatedAt;
+  ormEntity.fullName = user.fullName;
+  ormEntity.avatarUrl = user.avatarUrl;
+  ormEntity.avatarStorageKey = user.avatarStorageKey;
+  ormEntity.phone = user.phone;
+  return ormEntity;
 }

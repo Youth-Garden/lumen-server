@@ -234,6 +234,25 @@ describe('LearningProfile', () => {
     });
   });
 
+  describe('longestStreak', () => {
+    it('should count studied days across frozen days, without the frozen ones', () => {
+      const profile = restore(1, TODAY, 0, [TWO_DAYS_AGO]);
+      const days = [
+        TODAY,
+        YESTERDAY,
+        addDays(TODAY, -3),
+        ...daysEndingOn('2026-08-01', 2),
+      ];
+
+      expect(profile.longestStreak(days)).toBe(3);
+    });
+
+    it('should not be shorter than the saved streak of an old account', () => {
+      expect(restore(30, TODAY).longestStreak([TODAY])).toBe(30);
+      expect(LearningProfile.create('user-1').longestStreak([])).toBe(0);
+    });
+  });
+
   it('should unlock XP badges at their thresholds', () => {
     const profile = LearningProfile.create('user-1');
 

@@ -5,13 +5,12 @@ import {
   IsOptional,
   IsString,
   IsUUID,
-  Max,
   MaxLength,
 } from 'class-validator';
-import { PaginationDto } from '../../../../shared/presentation/dtos/pagination.dto';
+import { AdminPaginationDto } from '../../../../shared/presentation/dtos/pagination.dto';
 import { IsBefore } from '../../../../shared/presentation/validators/is-before.validator';
 
-export class ListAuditLogsDto extends PaginationDto {
+export class ListAuditLogsDto extends AdminPaginationDto {
   @ApiPropertyOptional({ format: 'uuid' })
   @IsOptional()
   @IsUUID()
@@ -51,8 +50,4 @@ export class ListAuditLogsDto extends PaginationDto {
   @Type(() => Date)
   @IsDate()
   to?: Date;
-
-  @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20 })
-  @Max(100)
-  declare limit: number;
 }

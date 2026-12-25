@@ -21,6 +21,11 @@ export const AccessEx = {
     message: 'You cannot change your own access',
     httpStatus: 403,
   },
+  SelfLock: {
+    code: 'IAM_SELF_LOCK',
+    message: 'You cannot lock your own account',
+    httpStatus: 403,
+  },
   RoleNameTaken: {
     code: 'IAM_ROLE_NAME_TAKEN',
     message: 'Another role has this name',
