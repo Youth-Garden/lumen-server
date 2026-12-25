@@ -4,6 +4,7 @@ import { BaseRepository } from '../../../../shared/infrastructure/database/base.
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { TranslationStatus } from '../../../../shared/constants/enums';
 import type {
   IVocabularyWordRepository,
   WordSortField,
@@ -162,9 +163,16 @@ export class VocabularyWordRepository
           OR
           to_tsvector('english', coalesce(definition.definition->>'en', '')) @@ plainto_tsquery('english', :search)
           OR
-          to_tsvector('simple', coalesce(definition.definition->>'vi', '')) @@ plainto_tsquery('simple', :search)
+          (
+            definition.translationStatus IS DISTINCT FROM :rejectedStatus
+            AND to_tsvector('simple', coalesce(definition.definition->>'vi', '')) @@ plainto_tsquery('simple', :search)
+          )
         )`,
-        { search: filter.search, searchPattern: `%${filter.search}%` },
+        {
+          search: filter.search,
+          searchPattern: `%${filter.search}%`,
+          rejectedStatus: TranslationStatus.AI_REJECTED,
+        },
       );
     }
 

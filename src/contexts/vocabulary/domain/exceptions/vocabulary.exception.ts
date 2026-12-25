@@ -46,4 +46,13 @@ export const VocabEx = {
     message: 'More learners are affected than expected',
     httpStatus: 409,
   },
+  ReviewConflict: (ids: string[]) => ({
+    code: 'VOCAB_REVIEW_CONFLICT',
+    message: 'Some items changed after they were loaded',
+    httpStatus: 409,
+    errors: ids.map((id) => ({
+      field: id,
+      message: 'Text changed after it was loaded',
+    })),
+  }),
 } satisfies ExceptionMap;

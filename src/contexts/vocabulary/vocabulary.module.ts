@@ -20,13 +20,19 @@ import { GetVocabularyOverviewHandler } from './application/queries/get-vocabula
 import { BulkDeleteWordsHandler } from './application/commands/bulk-delete-words.handler';
 import { CreateWordHandler } from './application/commands/create-word.handler';
 import { SetWordLevelHandler } from './application/commands/set-word-level.handler';
+import { SubmitReviewsHandler } from './application/commands/submit-reviews.handler';
 import { UpdateWordHandler } from './application/commands/update-word.handler';
 import { GetAdminWordHandler } from './application/queries/get-admin-word.handler';
 import { GetBulkWordImpactHandler } from './application/queries/get-bulk-word-impact.handler';
+import { GetContentSummaryHandler } from './application/queries/get-content-summary.handler';
 import { GetWordImpactHandler } from './application/queries/get-word-impact.handler';
+import { ListAdminReviewsHandler } from './application/queries/list-admin-reviews.handler';
 import { ListAdminWordsHandler } from './application/queries/list-admin-words.handler';
+import { ADMIN_REVIEW_REPOSITORY } from './application/ports/admin-review.repository';
 import { ADMIN_WORD_REPOSITORY } from './application/ports/admin-word.repository';
+import { AdminReviewRepository } from './infrastructure/repositories/admin-review.repository';
 import { AdminWordRepository } from './infrastructure/repositories/admin-word.repository';
+import { AdminReviewController } from './presentation/http/admin-review.controller';
 import { AdminWordController } from './presentation/http/admin-word.controller';
 import { SeedExclusionEntity } from './infrastructure/entities/seed-exclusion.entity';
 import { UpdateFolderHandler } from './application/commands/update-folder.handler';
@@ -95,7 +101,12 @@ import { MediaModule } from '../media/media.module';
       MemoryConversionEntity,
     ]),
   ],
-  controllers: [VocabularyController, AdminWordController, StudyController],
+  controllers: [
+    VocabularyController,
+    AdminWordController,
+    AdminReviewController,
+    StudyController,
+  ],
   providers: [
     CreateFolderHandler,
     CreateFlashcardHandler,
@@ -108,11 +119,15 @@ import { MediaModule } from '../media/media.module';
     UpdateWordHandler,
     SetWordLevelHandler,
     BulkDeleteWordsHandler,
+    SubmitReviewsHandler,
     ListAdminWordsHandler,
     GetAdminWordHandler,
     GetWordImpactHandler,
     GetBulkWordImpactHandler,
+    ListAdminReviewsHandler,
+    GetContentSummaryHandler,
     { provide: ADMIN_WORD_REPOSITORY, useClass: AdminWordRepository },
+    { provide: ADMIN_REVIEW_REPOSITORY, useClass: AdminReviewRepository },
     UpdateFolderHandler,
     DeleteFolderHandler,
     DeleteFlashcardHandler,

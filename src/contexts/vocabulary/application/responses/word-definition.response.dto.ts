@@ -1,5 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
-import type { I18nString } from '../../../../shared/domain/types/translation.type';
+import {
+  Locale,
+  type I18nString,
+} from '../../../../shared/domain/types/translation.type';
 import {
   type DefinitionPronunciation,
   type PronunciationFields,
@@ -117,16 +120,23 @@ export function sortByOrderIndex<T extends { id: string; orderIndex: number }>(
 export function toWordDefinition(
   definition: DefinitionSource,
 ): WordDefinitionResponseDto {
+  const text: I18nString =
+    definition.translationStatus === TranslationStatus.AI_REJECTED
+      ? { ...definition.definition, [Locale.VI]: '' }
+      : definition.definition;
+  const visibleExamples = definition.examples.filter(
+    (example) => example.translationStatus !== TranslationStatus.AI_REJECTED,
+  );
   return {
     id: definition.id,
     partOfSpeech: definition.partOfSpeech,
-    definition: definition.definition,
+    definition: text,
     orderIndex: definition.orderIndex,
     translationStatus: definition.translationStatus,
     pronunciation:
       definition.pronunciation &&
       pickPronunciationFields(definition.pronunciation),
-    examples: sortByOrderIndex(definition.examples).map(toWordExample),
+    examples: sortByOrderIndex(visibleExamples).map(toWordExample),
   };
 }
 
