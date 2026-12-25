@@ -4,7 +4,8 @@ import { Type } from 'class-transformer';
 import { IsInt, IsOptional, IsString, Max, Min, IsEnum } from 'class-validator';
 
 export const MAX_PAGE_LIMIT = 500;
-const MAX_ADMIN_PAGE_LIMIT = 100;
+export const MAX_ADMIN_PAGE_LIMIT = 100;
+export const MAX_PAGE_NUMBER = 1_000_000;
 
 export enum SortOrder {
   ASC = 'ASC',
@@ -31,12 +32,14 @@ export class PaginationDto {
   @ApiPropertyOptional({
     description: 'Page number (starts from 1)',
     minimum: 1,
+    maximum: MAX_PAGE_NUMBER,
     default: 1,
   })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)
+  @Max(MAX_PAGE_NUMBER)
   page: number = 1;
 
   @PageLimit(MAX_PAGE_LIMIT)
