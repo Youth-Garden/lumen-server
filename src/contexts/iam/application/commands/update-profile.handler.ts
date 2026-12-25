@@ -8,6 +8,7 @@ import { USER_REPOSITORY } from '../../domain/repositories/user.repository.inter
 import { userProfileCacheKey } from '../queries/get-me.query';
 import { UserResponseDto } from '../responses/user.response.dto';
 import { AppException } from '../../../../shared/domain/exceptions';
+import { StoredFileRemover } from '../../../../shared/infrastructure/storage/stored-file-remover';
 import { AuthEx } from '../../domain/exceptions/auth.exception';
 
 @CommandHandler(UpdateProfileCommand)
@@ -18,19 +19,19 @@ export class UpdateProfileHandler implements ICommandHandler<
   constructor(
     @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
     @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
+    private readonly storedFileRemover: StoredFileRemover,
   ) {}
 
   async execute(command: UpdateProfileCommand): Promise<UserResponseDto> {
-    const user = await this.userRepository.findById(command.userId);
+    const { userId, fullName, avatarUrl, phone } = command;
+    const updated = await this.userRepository.update(userId, (user) =>
+      user.updateProfile(fullName, avatarUrl, phone),
+    );
+    if (!updated) throw new AppException(AuthEx.UserNotFound);
 
-    if (!user) {
-      throw new AppException(AuthEx.UserNotFound);
-    }
+    await this.cacheManager.del(userProfileCacheKey(userId));
+    if (updated.result) await this.storedFileRemover.remove(updated.result);
 
-    user.updateProfile(command.fullName, command.avatarUrl, command.phone);
-    const updatedUser = await this.userRepository.save(user);
-    await this.cacheManager.del(userProfileCacheKey(command.userId));
-
-    return new UserResponseDto(updatedUser);
+    return new UserResponseDto(updated.user);
   }
 }

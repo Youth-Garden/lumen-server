@@ -5,6 +5,14 @@ export interface IUserRepository {
   findByEmail(email: string): Promise<User | null>;
   findById(id: string): Promise<User | null>;
   save(user: User): Promise<User>;
+  /**
+   * Applies a change while nothing else can change the account. Returns null
+   * when there is no such account.
+   */
+  update<T>(
+    userId: string,
+    change: (user: User) => T,
+  ): Promise<{ user: User; result: T } | null>;
   updateTimeZone(
     userId: string,
     timeZone: string,

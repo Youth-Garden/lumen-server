@@ -10,10 +10,12 @@ import { AppException, CommonEx } from '../../../../shared/domain/exceptions';
 import { isConstraintViolation } from '../../../../shared/infrastructure/database/constraint-violation';
 import type {
   AccessChange,
+  AccountChanges,
   IAccessChangeRepository,
 } from '../../application/ports/access-change.repository';
 import type {
   AccessCaller,
+  ManagedAccount,
   ManagedRole,
   RoleContent,
 } from '../../domain/access-rules';
@@ -25,6 +27,7 @@ import {
   resolvePermissions,
 } from '../../domain/role-permissions';
 import { RoleEntity } from '../entities/role.entity';
+import { SessionEntity } from '../entities/session.entity';
 import { UserRoleEntity } from '../entities/user-role.entity';
 import { UserEntity } from '../entities/user.entity';
 import { toManagedRole } from './role.mapper';
@@ -135,6 +138,33 @@ class TransactionalAccessChange implements AccessChange {
       roleId,
     });
     return Boolean(affected);
+  }
+
+  async findAccountById(userId: string): Promise<ManagedAccount | null> {
+    const user = await this.manager.findOne(UserEntity, {
+      where: { id: userId, deletedAt: IsNull() },
+      lock: { mode: 'pessimistic_write' },
+    });
+    if (!user) return null;
+    return {
+      id: user.id,
+      fullName: user.fullName,
+      avatarUrl: user.avatarUrl,
+      avatarStorageKey: user.avatarStorageKey,
+      isLocked: user.lockedAt !== null,
+      lockedReason: user.lockedReason,
+      isStaff: await this.manager.existsBy(UserRoleEntity, { userId }),
+    };
+  }
+
+  async updateAccount(userId: string, changes: AccountChanges): Promise<void> {
+    const user = await this.manager.findOneByOrFail(UserEntity, { id: userId });
+    await this.manager.save(Object.assign(user, changes));
+  }
+
+  async endSessions(userId: string): Promise<number> {
+    const { affected } = await this.manager.delete(SessionEntity, { userId });
+    return affected ?? 0;
   }
 
   audit(entry: AuditEntry): Promise<void> {

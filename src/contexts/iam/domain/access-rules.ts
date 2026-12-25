@@ -23,6 +23,16 @@ export interface AccessCaller {
   roleIds: string[];
 }
 
+export interface ManagedAccount {
+  id: string;
+  fullName: string | null;
+  avatarUrl: string | null;
+  avatarStorageKey: string | null;
+  isLocked: boolean;
+  lockedReason: string | null;
+  isStaff: boolean;
+}
+
 export function assertCanGrant(
   caller: AccessCaller,
   permissions: Permission[],
@@ -50,6 +60,15 @@ export function assertNotOwnRole(
 ): void {
   if (!caller.isAdmin && caller.roleIds.includes(role.id)) {
     throw new AppException(AccessEx.SelfRoleChange);
+  }
+}
+
+export function assertCanManage(
+  caller: AccessCaller,
+  account: ManagedAccount,
+): void {
+  if (account.isStaff && !caller.isAdmin) {
+    throw new AppException(AccessEx.PrivilegeExceeded);
   }
 }
 

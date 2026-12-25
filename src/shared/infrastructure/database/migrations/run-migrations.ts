@@ -1,4 +1,3 @@
-import * as dotenv from 'dotenv';
 import * as path from 'path';
 import { DataSource } from 'typeorm';
 import { readMigrationFiles } from './migration-files';
@@ -7,8 +6,17 @@ import { runMigrations } from './migration-runner';
 const MIGRATIONS_DIRECTORY = path.join(process.cwd(), 'migrations');
 const BASELINE_FLAG = '--baseline';
 
+async function loadEnvIfAvailable(): Promise<void> {
+  try {
+    const dotenv = await import('dotenv');
+    dotenv.config({ quiet: true });
+  } catch {
+    // Production images prune devDependencies (including dotenv); env vars come from the runtime.
+  }
+}
+
 async function main(): Promise<void> {
-  dotenv.config({ quiet: true });
+  await loadEnvIfAvailable();
   const args = process.argv.slice(2);
   const unknown = args.filter((arg) => arg !== BASELINE_FLAG);
   if (unknown.length > 0) {

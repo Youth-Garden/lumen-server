@@ -9,9 +9,9 @@ export interface AppConfig {
 }
 
 export default registerAs('app', (): AppConfig => ({
-  port: parseInt(process.env.PORT ?? '3000', 10),
+  port: parseInt(process.env.PORT ?? '8080', 10),
   nodeEnv: (process.env.NODE_ENV as AppConfig['nodeEnv']) ?? 'development',
   cookieSecret: process.env.COOKIE_SECRET || 'my-cookie-secret',
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3001',
+  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3000',
   backendUrl: process.env.BACKEND_URL,
 }));

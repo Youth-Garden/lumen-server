@@ -6,10 +6,9 @@ import {
   IsIn,
   IsOptional,
   IsString,
-  Max,
   MaxLength,
 } from 'class-validator';
-import { PaginationDto } from '../../../../shared/presentation/dtos/pagination.dto';
+import { AdminPaginationDto } from '../../../../shared/presentation/dtos/pagination.dto';
 import { MediaKind } from '../../domain/enums/media.enum';
 import type { MediaSort } from '../ports/media-asset.repository';
 
@@ -19,7 +18,7 @@ const BOOLEANS = new Map<unknown, boolean>([
   ['false', false],
 ]);
 
-export class ListMediaDto extends PaginationDto {
+export class ListMediaDto extends AdminPaginationDto {
   @ApiPropertyOptional({ enum: MediaKind })
   @IsOptional()
   @IsEnum(MediaKind)
@@ -41,8 +40,4 @@ export class ListMediaDto extends PaginationDto {
   @IsOptional()
   @IsIn(SORTS)
   sort: MediaSort = '-createdAt';
-
-  @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20 })
-  @Max(100)
-  declare limit: number;
 }

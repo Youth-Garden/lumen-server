@@ -5,10 +5,9 @@ import {
   IsOptional,
   IsString,
   IsUUID,
-  Max,
   MaxLength,
 } from 'class-validator';
-import { PaginationDto } from '../../../../shared/presentation/dtos/pagination.dto';
+import { AdminPaginationDto } from '../../../../shared/presentation/dtos/pagination.dto';
 
 const trimString = ({ value }: { value: unknown }): unknown =>
   typeof value === 'string' ? value.trim() : value;
@@ -24,7 +23,7 @@ export class AssignRoleDto {
   roleId: string;
 }
 
-export class ListStaffDto extends PaginationDto {
+export class ListStaffDto extends AdminPaginationDto {
   @ApiPropertyOptional({ description: 'Part of a name or email' })
   @Transform(trimString)
   @IsOptional()
@@ -36,8 +35,4 @@ export class ListStaffDto extends PaginationDto {
   @IsOptional()
   @IsUUID()
   roleId?: string;
-
-  @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20 })
-  @Max(100)
-  declare limit: number;
 }

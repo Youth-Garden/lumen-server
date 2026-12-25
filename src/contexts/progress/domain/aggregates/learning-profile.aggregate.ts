@@ -71,6 +71,20 @@ export class LearningProfile {
     return missedDays <= this._streakFreezes ? this.streak : 0;
   }
 
+  /** Frozen days join two parts of a streak but do not count. */
+  longestStreak(activeDays: Iterable<string>): number {
+    const studied = new Set(activeDays);
+    const days = [...new Set([...studied, ...this._frozenDates])].sort();
+    let longest = this.streak;
+    let current = 0;
+    days.forEach((day, index) => {
+      if (index > 0 && day !== addDays(days[index - 1], 1)) current = 0;
+      if (studied.has(day)) current += 1;
+      longest = Math.max(longest, current);
+    });
+    return longest;
+  }
+
   /** Uses freezes for missed days, or ends the streak when they run out. */
   syncStreak(today: string, hasActivityToday: boolean): boolean {
     let changed = false;

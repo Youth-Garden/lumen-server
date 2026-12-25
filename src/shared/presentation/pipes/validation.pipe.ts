@@ -3,6 +3,7 @@ import {
   ValidationError,
   ValidationPipe,
 } from '@nestjs/common';
+import { isUUID } from 'class-validator';
 import { AppException, CommonEx } from '../../domain/exceptions';
 import { ErrorItem } from '../response/error-item';
 
@@ -40,13 +41,38 @@ export function rejectNulCharacters(value: unknown, path = ''): void {
   });
 }
 
+export function normalizeUuid(value: string): string {
+  return value.toLowerCase();
+}
+
+export function lowercaseUuids(value: unknown): unknown {
+  if (typeof value === 'string') {
+    return isUUID(value) ? normalizeUuid(value) : value;
+  }
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i++) {
+      value[i] = lowercaseUuids(value[i]);
+    }
+    return value;
+  }
+  if (typeof value === 'object' && value !== null && !(value instanceof Date)) {
+    const record = value as Record<string, unknown>;
+    for (const key of Object.keys(record)) {
+      record[key] = lowercaseUuids(record[key]);
+    }
+    return value;
+  }
+  return value;
+}
+
 class RequestValidationPipe extends ValidationPipe {
   async transform(
     value: unknown,
     metadata: ArgumentMetadata,
   ): Promise<unknown> {
     if (metadata.type !== 'custom') rejectNulCharacters(value, metadata.data);
-    return super.transform(value, metadata) as Promise<unknown>;
+    const validated = (await super.transform(value, metadata)) as unknown;
+    return metadata.type !== 'custom' ? lowercaseUuids(validated) : validated;
   }
 }
 

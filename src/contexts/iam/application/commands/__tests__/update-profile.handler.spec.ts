@@ -4,6 +4,7 @@ import { AppException } from '../../../../../shared/domain/exceptions';
 import { TimeZoneMode } from '../../../domain/enums/time-zone-mode.enum';
 import { User } from '../../../domain/entities/user.entity';
 import { AuthProvider } from '../../../domain/enums/auth-provider.enum';
+import { StoredFileRemover } from '../../../../../shared/infrastructure/storage/stored-file-remover';
 import { AuthEx } from '../../../domain/exceptions/auth.exception';
 import { USER_REPOSITORY } from '../../../domain/repositories/user.repository.interface';
 import { GetMeHandler } from '../../queries/get-me.handler';
@@ -16,7 +17,8 @@ describe('UpdateProfileHandler', () => {
   let getMeHandler: GetMeHandler;
   let cache: Map<string, unknown>;
 
-  const mockUserRepo = { findById: jest.fn(), save: jest.fn() };
+  const mockUserRepo = { findById: jest.fn(), update: jest.fn() };
+  const remover = { remove: jest.fn() };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -36,17 +38,19 @@ describe('UpdateProfileHandler', () => {
       false,
       'Asia/Ho_Chi_Minh',
       TimeZoneMode.AUTO,
-      null,
+      'avatars/an.png',
     );
     mockUserRepo.findById.mockResolvedValue(user);
-    mockUserRepo.save.mockImplementation((saved: User) =>
-      Promise.resolve(saved),
+    mockUserRepo.update.mockImplementation(
+      (_id: string, change: (user: User) => string | null) =>
+        Promise.resolve({ user, result: change(user) }),
     );
 
     const module = await Test.createTestingModule({
       providers: [
         UpdateProfileHandler,
         GetMeHandler,
+        { provide: StoredFileRemover, useValue: remover },
         { provide: USER_REPOSITORY, useValue: mockUserRepo },
         {
           provide: CACHE_MANAGER,
@@ -100,11 +104,36 @@ describe('UpdateProfileHandler', () => {
   });
 
   it('should throw UserNotFound when the account no longer exists', async () => {
-    mockUserRepo.findById.mockResolvedValue(null);
+    mockUserRepo.update.mockResolvedValue(null);
 
     await expect(
       handler.execute(new UpdateProfileCommand('user-1', 'Bình')),
     ).rejects.toThrow(new AppException(AuthEx.UserNotFound));
-    expect(mockUserRepo.save).not.toHaveBeenCalled();
+    expect(remover.remove).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['replaced', 'https://example.com/other.png', [['avatars/an.png']]],
+    ['removed', null, [['avatars/an.png']]],
+    ['kept', 'https://cdn.example.com/a.png', []],
+    ['not sent', undefined, []],
+  ])(
+    'should delete the stored picture only when it is dropped: %s (AC-573)',
+    async (_case, avatarUrl, removed) => {
+      await handler.execute(
+        new UpdateProfileCommand('user-1', 'An', avatarUrl),
+      );
+
+      expect(remover.remove.mock.calls).toEqual(removed);
+    },
+  );
+
+  it('should not delete a picture when the change is not saved (AC-573)', async () => {
+    mockUserRepo.update.mockRejectedValue(new Error('not saved'));
+
+    await expect(
+      handler.execute(new UpdateProfileCommand('user-1', undefined, null)),
+    ).rejects.toThrow('not saved');
+    expect(remover.remove).not.toHaveBeenCalled();
   });
 });

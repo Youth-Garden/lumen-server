@@ -22,6 +22,8 @@ import { GetAllBadgesHandler } from './application/queries/get-all-badges.handle
 import { GetHeatmapHandler } from './application/queries/get-heatmap.handler';
 import { BuyStreakFreezeHandler } from './application/commands/buy-streak-freeze.handler';
 import { UpdateProgressSettingsHandler } from './application/commands/update-progress-settings.handler';
+import { GetLearnerProgressHandler } from './application/queries/get-learner-progress.handler';
+import { LearnerProgressController } from './presentation/http/learner-progress.controller';
 import { ProgressController } from './presentation/http/progress.controller';
 
 import { DailyGoalHistoryEntity } from './infrastructure/entities/daily-goal-history.entity';
@@ -33,6 +35,7 @@ const QueryHandlers = [
   GetLeaderboardHandler,
   GetAllBadgesHandler,
   GetHeatmapHandler,
+  GetLearnerProgressHandler,
 ];
 const CommandHandlers = [UpdateProgressSettingsHandler, BuyStreakFreezeHandler];
 
@@ -47,7 +50,7 @@ const CommandHandlers = [UpdateProgressSettingsHandler, BuyStreakFreezeHandler];
       DailyGoalHistoryEntity,
     ]),
   ],
-  controllers: [ProgressController],
+  controllers: [ProgressController, LearnerProgressController],
   providers: [
     ...EventHandlers,
     ...QueryHandlers,
