@@ -1,5 +1,6 @@
 import * as path from 'path';
 import { DataSource } from 'typeorm';
+import { withServerTimeZone } from '../postgres-options';
 import { readMigrationFiles } from './migration-files';
 import { runMigrations } from './migration-runner';
 
@@ -31,10 +32,11 @@ async function main(): Promise<void> {
     `Migrating host=${hostname} port=${port || '5432'} database=${pathname.slice(1)}`,
   );
 
-  const dataSource = new DataSource({
-    type: 'postgres',
-    url: process.env.DATABASE_URL,
-  });
+  const dataSource = new DataSource(
+    withServerTimeZone({
+      url: process.env.DATABASE_URL,
+    }),
+  );
   await dataSource.initialize();
   try {
     const runner = dataSource.createQueryRunner();

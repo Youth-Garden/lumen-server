@@ -1,5 +1,6 @@
 import * as dotenv from 'dotenv';
 import { DataSource } from 'typeorm';
+import { withServerTimeZone } from '../../../../shared/infrastructure/database/postgres-options';
 import { DefinitionEntity } from '../entities/definition.entity';
 import { ExampleEntity } from '../entities/example.entity';
 import { FlashcardEntity } from '../entities/flashcard.entity';
@@ -32,23 +33,24 @@ export async function runMemoryCommand(
     console.log(
       `host=${hostname} port=${port || '5432'} database=${pathname.slice(1)} dryRun=${isDryRun}`,
     );
-    const dataSource = await new DataSource({
-      type: 'postgres',
-      url,
-      entities: [
-        DefinitionEntity,
-        ExampleEntity,
-        FlashcardEntity,
-        FolderEntity,
-        MemoryConversionEntity,
-        MemoryStateEntity,
-        SchedulerConfigEntity,
-        TopicEntity,
-        UserProgressEntity,
-        WordEntity,
-        WordRelationEntity,
-      ],
-    }).initialize();
+    const dataSource = await new DataSource(
+      withServerTimeZone({
+        url,
+        entities: [
+          DefinitionEntity,
+          ExampleEntity,
+          FlashcardEntity,
+          FolderEntity,
+          MemoryConversionEntity,
+          MemoryStateEntity,
+          SchedulerConfigEntity,
+          TopicEntity,
+          UserProgressEntity,
+          WordEntity,
+          WordRelationEntity,
+        ],
+      }),
+    ).initialize();
     try {
       console.log(JSON.stringify(await command(dataSource, isDryRun), null, 2));
     } finally {

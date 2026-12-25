@@ -1,6 +1,7 @@
 import { existsSync } from 'fs';
 import { DataSource, EntityManager } from 'typeorm';
 import type { DataSourceOptions } from 'typeorm';
+import { withServerTimeZone } from './postgres-options';
 
 /** Runs a server command in one transaction on DATABASE_URL. */
 export async function runDatabaseCommand(
@@ -17,7 +18,7 @@ export async function runDatabaseCommand(
       `Database: host=${hostname} port=${port || '5432'} name=${pathname.slice(1)}`,
     );
 
-    const dataSource = new DataSource({ type: 'postgres', url, entities });
+    const dataSource = new DataSource(withServerTimeZone({ url, entities }));
     await dataSource.initialize();
     try {
       const lines = await dataSource.transaction(task);

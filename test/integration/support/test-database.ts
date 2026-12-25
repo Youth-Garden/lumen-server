@@ -3,6 +3,7 @@ import * as path from 'path';
 import { DataSource } from 'typeorm';
 import { readMigrationFiles } from '../../../src/shared/infrastructure/database/migrations/migration-files';
 import { runMigrations } from '../../../src/shared/infrastructure/database/migrations/migration-runner';
+import { withServerTimeZone } from '../../../src/shared/infrastructure/database/postgres-options';
 
 const LOCAL_HOSTS = ['127.0.0.1', 'localhost'];
 
@@ -48,10 +49,9 @@ async function runOnServer(url: string, sql: string): Promise<void> {
 }
 
 async function migrate(url: string): Promise<void> {
-  const dataSource = await new DataSource({
-    type: 'postgres',
-    url,
-  }).initialize();
+  const dataSource = await new DataSource(
+    withServerTimeZone({ url }),
+  ).initialize();
   const runner = dataSource.createQueryRunner();
   try {
     await runMigrations(

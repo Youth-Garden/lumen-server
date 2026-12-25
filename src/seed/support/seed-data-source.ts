@@ -1,4 +1,5 @@
 import { DataSource } from 'typeorm';
+import { withServerTimeZone } from '../../shared/infrastructure/database/postgres-options';
 import { RoleEntity } from '../../contexts/iam/infrastructure/entities/role.entity';
 import { SessionEntity } from '../../contexts/iam/infrastructure/entities/session.entity';
 import { UserRoleEntity } from '../../contexts/iam/infrastructure/entities/user-role.entity';
@@ -20,29 +21,30 @@ import { WordEntity } from '../../contexts/vocabulary/infrastructure/entities/wo
 import type { SeedTarget } from './seed-environment';
 
 export function createSeedDataSource(target: SeedTarget): DataSource {
-  return new DataSource({
-    type: 'postgres',
-    url: target.url,
-    synchronize: false,
-    entities: [
-      UserEntity,
-      RoleEntity,
-      UserRoleEntity,
-      SessionEntity,
-      MaterialEntity,
-      TranscriptEntity,
-      ActivityEntity,
-      BadgeEntity,
-      LearningProfileEntity,
-      FolderEntity,
-      TopicEntity,
-      WordEntity,
-      DefinitionEntity,
-      ExampleEntity,
-      WordRelationEntity,
-      FlashcardEntity,
-      UserProgressEntity,
-      SeedVersionEntity,
-    ],
-  });
+  return new DataSource(
+    withServerTimeZone({
+      url: target.url,
+      synchronize: false,
+      entities: [
+        UserEntity,
+        RoleEntity,
+        UserRoleEntity,
+        SessionEntity,
+        MaterialEntity,
+        TranscriptEntity,
+        ActivityEntity,
+        BadgeEntity,
+        LearningProfileEntity,
+        FolderEntity,
+        TopicEntity,
+        WordEntity,
+        DefinitionEntity,
+        ExampleEntity,
+        WordRelationEntity,
+        FlashcardEntity,
+        UserProgressEntity,
+        SeedVersionEntity,
+      ],
+    }),
+  );
 }
