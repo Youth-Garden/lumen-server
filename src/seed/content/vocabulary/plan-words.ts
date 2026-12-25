@@ -12,6 +12,7 @@ import {
   ExampleFields,
   hasEditedRelations,
   isReviewed,
+  isSettled,
   isUnsourced,
   mergeDefinition,
   mergeWord,
@@ -19,6 +20,7 @@ import {
   WordFields,
 } from './merge-word';
 import { RowChanges } from './row-changes';
+import type { SeedExclusions } from './seed-exclusions';
 
 type Placed<Fields> = Fields & { orderIndex: number };
 type RelationFields = Pick<
@@ -42,27 +44,43 @@ export class WordPlan {
   readonly relations = new RowChanges<RelationFields>();
   readonly wordIds = new Map<string, string>();
   readonly withoutOwnPronunciation: string[] = [];
+  // Stored words of which any part changes. Their version goes up.
+  readonly changedWordIds = new Set<string>();
+
+  countChanges(): number {
+    return [this.definitions, this.examples, this.relations]
+      .flatMap(({ added, changed, removed }) => [added, changed, removed])
+      .reduce((total, rows) => total + rows.length, 0);
+  }
 }
 
 export function planWords(
   stored: WordEntity[],
   dataset: DatasetWord[],
+  exclusions: SeedExclusions,
 ): WordPlan {
   const plan = new WordPlan();
   const byLowerTerm = new Map(stored.map((word) => [termKey(word.term), word]));
-  const matches = dataset.map((data) => {
+  const matches = dataset.flatMap((data) => {
     const word = findByTerm(byLowerTerm, data.term);
+    if (!word && exclusions.hasWord(data.term)) return [];
     const id = word?.createdBy
       ? word.id
       : plan.words.put(word, mergeWord(word, data));
     plan.wordIds.set(termKey(data.term), id);
-    return { id, word, data };
+    return [{ id, word, data }];
   });
   for (const { id, word, data } of matches) {
     // An admin added this word, so all of it belongs to them.
-    if (word?.createdBy) plan.words.kept++;
-    else planDefinitions(plan, id, word, data);
+    if (word?.createdBy) {
+      plan.words.kept++;
+      continue;
+    }
+    const before = plan.countChanges();
+    planDefinitions(plan, id, word, data, exclusions.hasContent(data.term));
+    if (word && plan.countChanges() > before) plan.changedWordIds.add(id);
   }
+  for (const { id } of plan.words.changed) plan.changedWordIds.add(id);
   return plan;
 }
 
@@ -71,10 +89,12 @@ function planDefinitions(
   wordId: string,
   word: WordEntity | undefined,
   data: DatasetWord,
+  isContentClosed: boolean,
 ): void {
   const refs = new Set(data.senses.map((sense) => sense.ref));
   const stored = (word?.definitions ?? []).filter((definition) => {
     const isOutdated =
+      !isContentClosed &&
       !isReviewed(definition) &&
       (definition.sourceRef === null
         ? word !== undefined && isUnsourced(word)
@@ -88,6 +108,7 @@ function planDefinitions(
   );
   const definitionIds = data.senses.map((sense, index) => {
     const definition = stored.find((item) => item.sourceRef === sense.ref);
+    if (!definition && isContentClosed) return null;
     const definitionId = planDefinition(
       plan,
       wordId,
@@ -98,7 +119,7 @@ function planDefinitions(
     if (definition && !definition.pronunciation && sense.pronunciation) {
       plan.withoutOwnPronunciation.push(`${data.term} (${sense.ref})`);
     }
-    planExamples(plan, definitionId, definition, sense);
+    planExamples(plan, definitionId, definition, sense, isContentClosed);
     return definitionId;
   });
   if (!word || !hasEditedRelations(word)) {
@@ -113,7 +134,10 @@ function planDefinition(
   sense: DatasetSense,
   orderIndex: number,
 ): string {
-  if (definition && isReviewed(definition)) {
+  if (
+    definition &&
+    isSettled(definition, definition.definition.vi, sense.definition.vi)
+  ) {
     plan.definitions.kept++;
     return definition.id;
   }
@@ -129,10 +153,12 @@ function planExamples(
   definitionId: string,
   definition: DefinitionEntity | undefined,
   sense: DatasetSense,
+  isContentClosed: boolean,
 ): void {
   const refs = new Set(sense.examples.map((example) => example.ref));
   const stored = (definition?.examples ?? []).filter((example) => {
     const isOutdated =
+      !isContentClosed &&
       !isReviewed(example) &&
       example.sourceRef !== null &&
       !refs.has(example.sourceRef);
@@ -142,9 +168,11 @@ function planExamples(
   const place = createPlacement(stored, Boolean(definition?.updatedBy));
   sense.examples.forEach((data, index) => {
     const example = stored.find((item) => item.sourceRef === data.ref);
+    if (!example && isContentClosed) return;
     const orderIndex = place(example, index);
-    if (example && isReviewed(example)) plan.examples.kept++;
-    else {
+    if (example && isSettled(example, example.sentence.vi, data.sentence.vi)) {
+      plan.examples.kept++;
+    } else {
       plan.examples.put(example, {
         ...toExampleFields(data),
         definitionId,
@@ -169,7 +197,7 @@ function planRelations(
   wordId: string,
   word: WordEntity | undefined,
   data: DatasetWord,
-  definitionIds: string[],
+  definitionIds: (string | null)[],
 ): void {
   const refById = new Map(
     word?.definitions.map(({ id, sourceRef }) => [id, sourceRef]),
@@ -186,6 +214,7 @@ function planRelations(
   );
   data.senses.forEach((sense, index) => {
     const definitionId = definitionIds[index];
+    if (!definitionId) return;
     const relations = [
       ...sense.synonyms.map((term) => ({
         targetTerm: term,

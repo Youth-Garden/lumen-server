@@ -94,8 +94,10 @@ describe('Study reviews on Postgres', () => {
           timeZone: 'UTC',
           accountCreatedAt,
           toLocalDate: (time) => time.toISOString().slice(0, 10),
-          getEndOfDay: (time) =>
-            new Date((Math.floor(time.getTime() / DAY) + 1) * DAY),
+          getStudyTime: (now) => ({
+            now,
+            endOfDay: new Date((Math.floor(now.getTime() / DAY) + 1) * DAY),
+          }),
         }),
     };
     const module = await Test.createTestingModule({

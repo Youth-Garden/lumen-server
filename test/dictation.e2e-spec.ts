@@ -9,7 +9,7 @@ import {
 import { ActivityEntity } from '../src/contexts/progress/infrastructure/entities/activity.entity';
 import { LearningProfileEntity } from '../src/contexts/progress/infrastructure/entities/learning-profile.entity';
 import { UserEntity } from '../src/contexts/iam/infrastructure/entities/user.entity';
-import { FlashcardsReviewedEvent } from '../src/shared/domain/events/flashcards-reviewed.event';
+import { WordsStudiedEvent } from '../src/shared/domain/events/words-studied.event';
 import { TranslationStatus } from '../src/shared/constants/enums';
 import { EventBus } from '@nestjs/cqrs';
 import {
@@ -368,7 +368,14 @@ describe('Dictation (e2e)', () => {
       await Promise.all(
         lessons.map(async (lesson) => {
           eventBus.publish(
-            new FlashcardsReviewedEvent(user.id, [randomUUID(), randomUUID()]),
+            new WordsStudiedEvent(
+              user.id,
+              [randomUUID(), randomUUID()].map((wordId) => ({
+                wordId,
+                studiedAt: new Date(),
+                localDate: '2026-01-01',
+              })),
+            ),
           );
           await submitted(lesson, PERFECT);
         }),

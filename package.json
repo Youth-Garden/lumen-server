@@ -31,6 +31,7 @@
     "dataset:build": "ts-node -r tsconfig-paths/register src/scripts/dataset-build.ts",
     "dataset:snapshot:tatoeba": "ts-node -r tsconfig-paths/register src/scripts/dataset-snapshot-tatoeba.ts",
     "dataset:snapshot:wiktionary": "ts-node -r tsconfig-paths/register src/scripts/dataset-snapshot-wiktionary.ts",
+    "audio:list": "ts-node -r tsconfig-paths/register src/scripts/audio-list.ts",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",

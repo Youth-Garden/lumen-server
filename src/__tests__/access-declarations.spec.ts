@@ -11,6 +11,7 @@ import { IS_SIGNED_IN_KEY } from '../shared/presentation/decorators/signed-in.de
 const PUBLIC = 'Public';
 const SIGNED_IN = 'SignedIn';
 const WORDS = '/vocabulary/words';
+const STUDY = '/vocabulary/study';
 
 /** Access table of docs/plans/lumen-complete/spec-rbac.md. */
 const EXPECTED_ACCESS: Record<string, string> = {
@@ -53,9 +54,14 @@ const EXPECTED_ACCESS: Record<string, string> = {
   'POST /admin/users/:id/session-revocations': 'user.revoke-sessions',
   [`GET ${WORDS}`]: PUBLIC,
   [`GET ${WORDS}/:id`]: PUBLIC,
-  [`POST ${WORDS}`]: 'vocabulary.create',
-  [`PUT ${WORDS}/:id`]: 'vocabulary.update',
-  [`DELETE ${WORDS}/:id`]: 'vocabulary.delete',
+  'GET /admin/vocabulary/words': 'vocabulary.read',
+  'GET /admin/vocabulary/words/:id': 'vocabulary.read',
+  'GET /admin/vocabulary/words/:id/impact': 'vocabulary.delete',
+  'POST /admin/vocabulary/words': 'vocabulary.create',
+  'PUT /admin/vocabulary/words/:id': 'vocabulary.update',
+  'POST /admin/vocabulary/words/bulk-level': 'vocabulary.update',
+  'POST /admin/vocabulary/words/bulk-impact': 'vocabulary.delete',
+  'POST /admin/vocabulary/words/bulk-delete': 'vocabulary.delete',
   [`GET ${WORDS}/folders`]: SIGNED_IN,
   [`GET ${WORDS}/folders/:id`]: SIGNED_IN,
   [`GET ${WORDS}/folders/:id/topics`]: SIGNED_IN,
@@ -66,10 +72,13 @@ const EXPECTED_ACCESS: Record<string, string> = {
   [`DELETE ${WORDS}/folders/:id`]: SIGNED_IN,
   [`POST ${WORDS}/flashcards`]: SIGNED_IN,
   [`DELETE ${WORDS}/flashcards/:id`]: SIGNED_IN,
-  [`GET ${WORDS}/due`]: SIGNED_IN,
   [`GET ${WORDS}/overview`]: SIGNED_IN,
-  [`POST ${WORDS}/flashcards/review`]: SIGNED_IN,
-  [`POST ${WORDS}/flashcards/review-batch`]: SIGNED_IN,
+  [`GET ${STUDY}/queue`]: SIGNED_IN,
+  [`POST ${STUDY}/reviews`]: SIGNED_IN,
+  [`POST ${STUDY}/reviews/:id/undo`]: SIGNED_IN,
+  [`POST ${STUDY}/words/:wordId/reset`]: SIGNED_IN,
+  [`GET ${STUDY}/settings`]: SIGNED_IN,
+  [`PUT ${STUDY}/settings`]: SIGNED_IN,
   'GET /progress/dashboard': SIGNED_IN,
   'GET /progress/leaderboard': SIGNED_IN,
   'GET /progress/badges': SIGNED_IN,

@@ -1,8 +1,7 @@
 import { AppException } from '../../../../../shared/domain/exceptions';
 import { Folder } from '../../../domain/aggregates/folder.aggregate';
 import { VocabEx } from '../../../domain/exceptions/vocabulary.exception';
-import { ListDueWordsHandler } from '../list-due-words.handler';
-import { ListDueWordsQuery } from '../list-due-words.query';
+import { MemoryScheduler } from '../../../domain/memory/memory-scheduler';
 import { ListFolderFlashcardsHandler } from '../list-folder-flashcards.handler';
 import { ListFolderFlashcardsQuery } from '../list-folder-flashcards.query';
 import { ListFolderTopicsHandler } from '../list-folder-topics.handler';
@@ -24,37 +23,46 @@ describe('Folder read access', () => {
     findFolderByIdAndUserId: jest.fn(),
     findFolderTopics: jest.fn(),
     findAllTopics: jest.fn(),
-    findFlashcardsByFolderAndTopic: jest.fn(),
-    findDueWords: jest.fn(),
-    getOverview: jest.fn(),
+    findFolderWords: jest.fn(),
+    findMemoryStates: jest.fn(),
+    countWordsByLevel: jest.fn(),
+    findMissedWords: jest.fn(),
+  };
+  const calendars = {
+    findByUserId: () =>
+      Promise.resolve({
+        timeZone: 'UTC',
+        accountCreatedAt: new Date(0),
+        toLocalDate: () => '2026-01-01',
+        getStudyTime: (now: Date) => ({ now, endOfDay: now }),
+      }),
   };
 
-  beforeEach(() => jest.resetAllMocks());
+  beforeEach(() => {
+    jest.resetAllMocks();
+    queryRepo.findFolderWords.mockResolvedValue({ words: [], total: 0 });
+    queryRepo.findMemoryStates.mockResolvedValue(new Map());
+  });
 
   describe.each([
     {
       name: 'topics',
       run: () =>
-        new ListFolderTopicsHandler(queryRepo, folderRepo).execute(
+        new ListFolderTopicsHandler(queryRepo, folderRepo, calendars).execute(
           new ListFolderTopicsQuery('folder', USER),
         ),
       read: queryRepo.findFolderTopics,
     },
     {
       name: 'words',
-      run: () =>
-        new ListFolderFlashcardsHandler(queryRepo, folderRepo).execute(
-          new ListFolderFlashcardsQuery('folder', USER),
-        ),
-      read: queryRepo.findFlashcardsByFolderAndTopic,
-    },
-    {
-      name: 'due words',
-      run: () =>
-        new ListDueWordsHandler(queryRepo, folderRepo).execute(
-          new ListDueWordsQuery(USER, 'folder'),
-        ),
-      read: queryRepo.findDueWords,
+      run: async () =>
+        new ListFolderFlashcardsHandler(
+          queryRepo,
+          folderRepo,
+          calendars,
+          await MemoryScheduler.create(),
+        ).execute(new ListFolderFlashcardsQuery('folder', USER)),
+      read: queryRepo.findFolderWords,
     },
   ])('$name', ({ run, read }) => {
     it.each([
@@ -79,14 +87,5 @@ describe('Folder read access', () => {
       );
       expect(read).not.toHaveBeenCalled();
     });
-  });
-
-  it('should not look up a folder when due words are requested without one', async () => {
-    await new ListDueWordsHandler(queryRepo, folderRepo).execute(
-      new ListDueWordsQuery(USER),
-    );
-
-    expect(folderRepo.findById).not.toHaveBeenCalled();
-    expect(queryRepo.findDueWords).toHaveBeenCalledTimes(1);
   });
 });

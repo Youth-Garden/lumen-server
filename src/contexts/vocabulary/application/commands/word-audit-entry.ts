@@ -4,39 +4,41 @@ import {
   type AuditSnapshot,
 } from '../../../../shared/application/ports/audit-log.writer';
 import type { Permission } from '../../../../shared/constants/enums';
-import type { VocabularyWord } from '../../domain/aggregates/vocabulary-word.aggregate';
+import type { RelatedWord, WordContent } from '../../domain/word-content';
 
 export function toWordAuditEntry(
   action: Permission,
-  word: VocabularyWord,
-  before: AuditSnapshot | null,
-  after: AuditSnapshot | null,
+  before: WordContent | null,
+  after: WordContent,
 ): AuditEntry {
   return {
     action,
     targetType: AuditTargetType.WORD,
-    targetId: word.id,
-    targetLabel: word.term,
-    before,
-    after,
+    targetId: after.id,
+    targetLabel: after.term,
+    before: before && toWordAuditSnapshot(before),
+    after: toWordAuditSnapshot(after),
   };
 }
 
-export function toWordAuditSnapshot(word: VocabularyWord): AuditSnapshot {
+const toTerms = (words: RelatedWord[]) => words.map(({ term }) => term);
+
+export function toWordAuditSnapshot(word: WordContent): AuditSnapshot {
   return {
     term: word.term,
-    phonetic: word.phonetic,
     phoneticUs: word.phoneticUs,
     phoneticUk: word.phoneticUk,
-    audioUrl: word.audioUrl,
     audioUsUrl: word.audioUsUrl,
     audioUkUrl: word.audioUkUrl,
     cefrLevel: word.cefrLevel,
+    isCefrEstimated: word.sources?.cefrLevel?.estimated === true,
     imageUrl: word.imageUrl,
     definitions: word.definitions.map((definition) => ({
       partOfSpeech: definition.partOfSpeech,
       definition: definition.definition,
       pronunciation: definition.pronunciation,
+      synonyms: toTerms(definition.synonyms),
+      antonyms: toTerms(definition.antonyms),
       examples: definition.examples.map(({ sentence }) => sentence),
     })),
   };

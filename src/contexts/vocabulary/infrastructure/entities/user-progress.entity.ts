@@ -2,6 +2,7 @@ import { BaseEntity } from '../../../../shared/infrastructure/database/base.enti
 import { Entity, Column, ManyToOne, JoinColumn, Index } from 'typeorm';
 import { FlashcardEntity } from './flashcard.entity';
 
+/** The progress kept before the memory states. Only the conversion uses it. */
 @Entity('vocab_user_progress')
 @Index('idx_user_progress_due', ['userId', 'nextReviewAt'])
 @Index('idx_user_progress_user_flashcard', ['userId', 'flashcardId'], {
@@ -36,9 +37,7 @@ export class UserProgressEntity extends BaseEntity {
   @Column({ type: 'timestamp', nullable: true })
   lastReviewedAt: Date | null;
 
-  @ManyToOne(() => FlashcardEntity, (flashcard) => flashcard.progresses, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(() => FlashcardEntity, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'flashcardId' })
   flashcard: FlashcardEntity;
 }

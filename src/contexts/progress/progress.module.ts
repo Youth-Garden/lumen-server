@@ -13,7 +13,7 @@ import { LeaderboardRepository } from './infrastructure/repositories/leaderboard
 import { BADGE_REPOSITORY } from './application/ports/badge.repository';
 import { LEADERBOARD_REPOSITORY } from './application/ports/leaderboard.repository';
 import { LearnerTimeZoneModule } from '../../shared/infrastructure/learner-time-zone/learner-time-zone.module';
-import { FlashcardsReviewedListener } from './application/event-handlers/flashcards-reviewed.listener';
+import { WordsStudiedListener } from './application/event-handlers/words-studied.listener';
 import { DictationCompletedListener } from './application/event-handlers/dictation-completed.listener';
 import { GetDashboardHandler } from './application/queries/get-dashboard.handler';
 import { GetRecentActivitiesHandler } from './application/queries/get-recent-activities.handler';
@@ -28,7 +28,7 @@ import { ProgressController } from './presentation/http/progress.controller';
 
 import { DailyGoalHistoryEntity } from './infrastructure/entities/daily-goal-history.entity';
 
-const EventHandlers = [FlashcardsReviewedListener, DictationCompletedListener];
+const EventHandlers = [WordsStudiedListener, DictationCompletedListener];
 const QueryHandlers = [
   GetDashboardHandler,
   GetRecentActivitiesHandler,

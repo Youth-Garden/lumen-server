@@ -3,6 +3,7 @@ import { SystemRole } from '../src/contexts/iam/domain/enums/system-role.enum';
 import { AuditLogEntity } from '../src/contexts/iam/infrastructure/entities/audit-log.entity';
 import { RoleEntity } from '../src/contexts/iam/infrastructure/entities/role.entity';
 import { UserRoleEntity } from '../src/contexts/iam/infrastructure/entities/user-role.entity';
+import type { AdminWordDetailResponseDto } from '../src/contexts/vocabulary/application/responses/admin-word.response.dto';
 import { WordEntity } from '../src/contexts/vocabulary/infrastructure/entities/word.entity';
 import { AuditLogListResponseDto } from '../src/contexts/iam/application/responses/audit-log.response.dto';
 import { AUDIT_LOG_WRITER } from '../src/shared/application/ports/audit-log.writer';
@@ -15,7 +16,12 @@ import {
   TestApp,
 } from './support/test-app';
 
-const WORDS = '/api/vocabulary/words';
+const ADMIN_WORDS = '/api/admin/vocabulary/words';
+const definition = {
+  partOfSpeech: 'noun',
+  definition: { en: 'a fruit', vi: 'quả' },
+  examples: [{ sentence: { en: 'Eat it.', vi: 'Ăn đi.' } }],
+};
 const LOGS = '/api/admin/audit-logs';
 
 describe('Audit log (e2e)', () => {
@@ -55,20 +61,25 @@ describe('Audit log (e2e)', () => {
   };
   const createWord = async () => {
     const term = `word-${randomUUID()}`;
-    const response = await call('POST', WORDS, {
+    const response = await call('POST', ADMIN_WORDS, {
       term,
       cefrLevel: 'A1',
-      definitions: [
-        {
-          partOfSpeech: 'noun',
-          definitionEn: 'a fruit',
-          translationVi: 'quả',
-          examples: [{ sentenceEn: 'Eat it.', translationVi: 'Ăn đi.' }],
-        },
-      ],
+      definitions: [definition],
     });
     expect(response.statusCode).toBe(201);
     return { id: response.json<{ data: { id: string } }>().data.id, term };
+  };
+  const editWord = async (id: string, change: object) => {
+    const { json } = await call('GET', `${ADMIN_WORDS}/${id}`);
+    const { data } = json<{ data: AdminWordDetailResponseDto }>();
+    return call('PUT', `${ADMIN_WORDS}/${id}`, {
+      version: data.version,
+      term: data.term,
+      definitions: [
+        { ...definition, id: data.definitions[0].id, examples: undefined },
+      ],
+      ...change,
+    });
   };
   const words = () => test.dataSource.getRepository(WordEntity);
   const failNextEntry = () =>
@@ -82,9 +93,16 @@ describe('Audit log (e2e)', () => {
   it('should record who changed a word and only what changed (AC-224, AC-226, AC-227)', async () => {
     const { id, term } = await createWord();
     const edit = { cefrLevel: 'B1' };
-    expect((await call('PUT', `${WORDS}/${id}`, edit)).statusCode).toBe(200);
-    expect((await call('PUT', `${WORDS}/${id}`, edit)).statusCode).toBe(200);
-    expect((await call('DELETE', `${WORDS}/${id}`)).statusCode).toBe(200);
+    expect((await editWord(id, edit)).statusCode).toBe(200);
+    expect((await editWord(id, edit)).statusCode).toBe(200);
+    expect(
+      (
+        await call('POST', `${ADMIN_WORDS}/bulk-delete`, {
+          ids: [id],
+          expectedLearners: 0,
+        })
+      ).statusCode,
+    ).toBe(201);
 
     const { items } = await list({ targetId: id });
 
@@ -127,9 +145,12 @@ describe('Audit log (e2e)', () => {
     const { id } = await createWord();
 
     failNextEntry();
-    const edit = await call('PUT', `${WORDS}/${id}`, { cefrLevel: 'C2' });
+    const edit = await editWord(id, { cefrLevel: 'C2' });
     failNextEntry();
-    const removal = await call('DELETE', `${WORDS}/${id}`);
+    const removal = await call('POST', `${ADMIN_WORDS}/bulk-delete`, {
+      ids: [id],
+      expectedLearners: 0,
+    });
 
     expect([edit.statusCode, removal.statusCode]).toEqual([500, 500]);
     const word = await words().findOneByOrFail({ id });
@@ -140,7 +161,7 @@ describe('Audit log (e2e)', () => {
   it('should write no entry when the change is refused (AC-225)', async () => {
     const [first, second] = [await createWord(), await createWord()];
 
-    const response = await call('PUT', `${WORDS}/${second.id}`, {
+    const response = await editWord(second.id, {
       term: first.term,
     });
 

@@ -5,8 +5,8 @@ import {
   MemoryStage,
   type MemoryState,
   type NextIntervals,
+  type StudyTime,
 } from '../../domain/memory/memory-state';
-import type { LearnerCalendar } from '../ports/learner-calendar';
 
 export class WordMemoryResponseDto {
   @ApiProperty({ enum: MemoryStage })
@@ -47,15 +47,14 @@ export class NextIntervalsResponseDto implements NextIntervals {
 
 export function toWordMemory(
   scheduler: MemoryScheduler,
-  calendar: LearnerCalendar,
   state: MemoryState,
-  now: Date,
+  time: StudyTime,
 ): WordMemoryResponseDto {
-  const recallChance = scheduler.getRecallChance(state, now);
+  const recallChance = scheduler.getRecallChance(state, time.now);
   return {
     stage: state.stage,
     level: state.level,
-    isDue: isMemoryDue(state, now, calendar.getEndOfDay(now)),
+    isDue: isMemoryDue(state, time),
     dueAt: state.dueAt,
     lastReviewedAt: state.lastReviewedAt,
     intervalDays: state.stage === MemoryStage.NEW ? null : state.intervalDays,

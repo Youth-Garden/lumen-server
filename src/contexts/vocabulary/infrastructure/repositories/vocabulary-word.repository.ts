@@ -1,17 +1,9 @@
 import { BaseRepository } from '../../../../shared/infrastructure/database/base.repository';
-import { isConstraintViolation } from '../../../../shared/infrastructure/database/constraint-violation';
-import { AppException } from '../../../../shared/domain/exceptions';
-import { VocabEx } from '../../domain/exceptions/vocabulary.exception';
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, In, Not, Raw, Repository } from 'typeorm';
-import { AUDIT_LOG_WRITER } from '../../../../shared/application/ports/audit-log.writer';
-import type {
-  AuditEntry,
-  IAuditLogWriter,
-} from '../../../../shared/application/ports/audit-log.writer';
+import { Repository } from 'typeorm';
 import type {
   IVocabularyWordRepository,
   WordSortField,
@@ -21,12 +13,8 @@ import { VocabularyWord } from '../../domain/aggregates/vocabulary-word.aggregat
 import { VocabularyDefinition } from '../../domain/entities/vocabulary-definition.entity';
 import { VocabularyExample } from '../../domain/entities/vocabulary-example.entity';
 import { WordEntity } from '../entities/word.entity';
-import { DefinitionEntity } from '../entities/definition.entity';
-import { ExampleEntity } from '../entities/example.entity';
 
 import { VocabularyWordRelation } from '../../domain/entities/vocabulary-word-relation.entity';
-
-const TERM_UNIQUE_INDEX = 'uq_words_term_lower';
 
 @Injectable()
 export class VocabularyWordRepository
@@ -36,9 +24,6 @@ export class VocabularyWordRepository
   constructor(
     @InjectRepository(WordEntity)
     private readonly wordRepo: Repository<WordEntity>,
-    private readonly dataSource: DataSource,
-    @Inject(AUDIT_LOG_WRITER)
-    private readonly auditLog: IAuditLogWriter,
   ) {
     super(wordRepo);
   }
@@ -46,20 +31,6 @@ export class VocabularyWordRepository
   async findById(id: string): Promise<VocabularyWord | null> {
     const entity = await this.wordRepo.findOne({
       where: { id },
-      relations: {
-        definitions: { examples: true, relations: true },
-        relations: true,
-      },
-    });
-    if (!entity) return null;
-    return this.toDomain(entity);
-  }
-
-  async findByTerm(term: string): Promise<VocabularyWord | null> {
-    const entity = await this.wordRepo.findOne({
-      where: {
-        term: Raw((column) => `lower(${column}) = lower(:term)`, { term }),
-      },
       relations: {
         definitions: { examples: true, relations: true },
         relations: true,
@@ -93,66 +64,6 @@ export class VocabularyWordRepository
     entities.sort(() => Math.random() - 0.5);
 
     return entities.map((entity) => this.toDomain(entity));
-  }
-
-  async save(word: VocabularyWord, audit: AuditEntry): Promise<void> {
-    const wordEntity = new WordEntity();
-    wordEntity.id = word.id;
-    wordEntity.term = word.term;
-    wordEntity.phonetic = word.phonetic;
-    wordEntity.phoneticUs = word.phoneticUs;
-    wordEntity.phoneticUk = word.phoneticUk;
-    wordEntity.audioUrl = word.audioUrl;
-    wordEntity.audioUsUrl = word.audioUsUrl;
-    wordEntity.audioUkUrl = word.audioUkUrl;
-    wordEntity.cefrLevel = word.cefrLevel;
-    wordEntity.imageUrl = word.imageUrl;
-    wordEntity.sources = word.sources;
-
-    const definitions = word.definitions.map((def) => {
-      const defEntity = new DefinitionEntity();
-      defEntity.id = def.id;
-      defEntity.wordId = word.id;
-      defEntity.partOfSpeech = def.partOfSpeech;
-      defEntity.definition = def.definition;
-      defEntity.orderIndex = def.orderIndex;
-      defEntity.translationStatus = def.translationStatus;
-      defEntity.pronunciation = def.pronunciation;
-      return defEntity;
-    });
-
-    const examples = word.definitions.flatMap((def) =>
-      def.examples.map((ex) => {
-        const exEntity = new ExampleEntity();
-        exEntity.id = ex.id;
-        exEntity.definitionId = def.id;
-        exEntity.sentence = ex.sentence;
-        exEntity.orderIndex = ex.orderIndex;
-        exEntity.translationStatus = ex.translationStatus;
-        exEntity.source = ex.source;
-        exEntity.sourceRef = ex.sourceRef;
-        exEntity.attribution = ex.attribution;
-        return exEntity;
-      }),
-    );
-
-    try {
-      await this.dataSource.transaction(async (manager) => {
-        await manager.save(wordEntity);
-        await manager.delete(DefinitionEntity, {
-          wordId: word.id,
-          id: Not(In(definitions.map((def) => def.id))),
-        });
-        await manager.save(definitions);
-        await manager.save(examples);
-        await this.auditLog.write(manager, audit);
-      });
-    } catch (error) {
-      if (isConstraintViolation(error, TERM_UNIQUE_INDEX)) {
-        throw new AppException(VocabEx.WordAlreadyExists);
-      }
-      throw error;
-    }
   }
 
   private toDomain(entity: WordEntity): VocabularyWord {
@@ -281,12 +192,5 @@ export class VocabularyWordRepository
 
     const items = entities.map((entity) => this.toDomain(entity));
     return { items, total };
-  }
-
-  async delete(id: string, audit: AuditEntry): Promise<void> {
-    await this.dataSource.transaction(async (manager) => {
-      const { affected } = await manager.delete(WordEntity, id);
-      if (affected) await this.auditLog.write(manager, audit);
-    });
   }
 }

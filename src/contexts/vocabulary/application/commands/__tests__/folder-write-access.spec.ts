@@ -39,11 +39,8 @@ describe('Folder write access', () => {
   };
   const wordRepo = {
     findById: jest.fn(),
-    findByTerm: jest.fn(),
     findRandom: jest.fn(),
     findAll: jest.fn(),
-    save: jest.fn(),
-    delete: jest.fn(),
   };
 
   const saveFolder = jest.fn();

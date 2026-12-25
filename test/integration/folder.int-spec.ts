@@ -48,6 +48,10 @@ describe('Folders on Postgres', () => {
     await module.init();
     dataSource = module.get(DataSource);
     commandBus = module.get(CommandBus);
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2)',
+      [userId, `${userId}@example.com`],
+    );
   });
 
   afterAll(async () => {

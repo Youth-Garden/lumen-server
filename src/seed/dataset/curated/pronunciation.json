@@ -100,6 +100,7 @@
       "clothes": 1,
       "coincide": "wiktionary",
       "consumption": 1,
+      "contact": 1,
       "deflection": "wiktionary",
       "divert": "wiktionary",
       "for": 1,
@@ -117,6 +118,7 @@
       "reconsider": null,
       "renovate": null,
       "researcher": 0,
+      "restaurant": "wiktionary",
       "résumé": 1,
       "sanction": 1,
       "shall": 1,
@@ -129,8 +131,7 @@
       "to": 2,
       "use": 1,
       "will": 1,
-      "you": 2,
-      "contact": 1
+      "you": 2
     }
   },
   "senses": {

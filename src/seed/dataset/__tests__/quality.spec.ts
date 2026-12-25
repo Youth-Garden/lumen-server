@@ -1,5 +1,6 @@
 import { TranslationStatus } from '../../../shared/constants/enums';
-import { DatasetSense, DatasetWord, PartOfSpeech } from '../dataset.types';
+import { PartOfSpeech } from '../../../contexts/vocabulary/domain/types/part-of-speech';
+import { DatasetSense, DatasetWord } from '../dataset.types';
 import { findWordProblems } from '../quality';
 
 function createSense(overrides: Partial<DatasetSense> = {}): DatasetSense {

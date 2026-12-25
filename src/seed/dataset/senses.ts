@@ -1,5 +1,6 @@
 import { TranslationStatus } from '../../shared/constants/enums';
-import { DatasetSense, PartOfSpeech } from './dataset.types';
+import { PartOfSpeech } from '../../contexts/vocabulary/domain/types/part-of-speech';
+import { DatasetSense } from './dataset.types';
 import { termKey } from './ngsl';
 import type { Oewn, OewnSense } from './oewn';
 import { SOURCES } from './provenance';

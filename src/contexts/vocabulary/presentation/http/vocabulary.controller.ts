@@ -20,43 +20,29 @@ import { Locale } from '../../../../shared/domain/types/translation.type';
 import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
-import { RequirePermissions } from '../../../../shared/presentation/decorators/require-permissions.decorator';
-import { Permission } from '../../../../shared/constants/enums';
 import { CreatedEntityResponseDto } from '../../../../shared/presentation/dtos/created-entity.response.dto';
 import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
-import { BatchReviewFlashcardsCommand } from '../../application/commands/batch-review-flashcards.command';
 import { CreateFlashcardCommand } from '../../application/commands/create-flashcard.command';
 import { CreateFolderCommand } from '../../application/commands/create-folder.command';
-import { CreateVocabularyWordCommand } from '../../application/commands/create-vocabulary-word.command';
 import { DeleteFlashcardCommand } from '../../application/commands/delete-flashcard.command';
 import { DeleteFolderCommand } from '../../application/commands/delete-folder.command';
-import { DeleteVocabularyWordCommand } from '../../application/commands/delete-vocabulary-word.command';
-import { ReviewFlashcardCommand } from '../../application/commands/review-flashcard.command';
 import { UpdateFolderCommand } from '../../application/commands/update-folder.command';
-import { UpdateVocabularyWordCommand } from '../../application/commands/update-vocabulary-word.command';
-import { BatchReviewFlashcardsDto } from '../../application/dtos/batch-review-flashcards.dto';
-import { CreateVocabularyWordDto } from '../../application/dtos/create-vocabulary-word.dto';
 import {
   CreateFlashcardDto,
   CreateFolderDto,
 } from '../../application/dtos/folder-flashcard.dto';
-import { ListDueWordsDto } from '../../application/dtos/list-due-words.dto';
 import { ListFolderFlashcardsDto } from '../../application/dtos/list-folder-flashcards.dto';
 import { ListTopicsDto } from '../../application/dtos/list-topics.dto';
 import { ListWordsFilterDto } from '../../application/dtos/list-words-filter.dto';
-import { ReviewFlashcardDto } from '../../application/dtos/review-flashcard.dto';
 import { UpdateFolderDto } from '../../application/dtos/update-folder.dto';
-import { UpdateVocabularyWordDto } from '../../application/dtos/update-vocabulary-word.dto';
 import { GetFolderByIdQuery } from '../../application/queries/get-folder-by-id.query';
 import { GetVocabularyOverviewQuery } from '../../application/queries/get-vocabulary-overview.query';
 import { GetVocabularyWordByIdQuery } from '../../application/queries/get-vocabulary-word-by-id.query';
 import { ListAllTopicsQuery } from '../../application/queries/list-all-topics.query';
-import { ListDueWordsQuery } from '../../application/queries/list-due-words.query';
 import { ListFolderFlashcardsQuery } from '../../application/queries/list-folder-flashcards.query';
 import { ListFolderTopicsQuery } from '../../application/queries/list-folder-topics.query';
 import { ListFoldersQuery } from '../../application/queries/list-folders.query';
 import { ListWordsQuery } from '../../application/queries/list-words.query';
-import { DueWordResponseDto } from '../../application/responses/due-word.response.dto';
 import { FolderTopicResponseDto } from '../../application/responses/folder-topic.response.dto';
 import {
   FolderDetailResponseDto,
@@ -74,86 +60,6 @@ export class VocabularyController {
     private readonly commandBus: CommandBus,
     private readonly queryBus: QueryBus,
   ) {}
-
-  @Post()
-  @RequirePermissions(Permission.VOCABULARY_CREATE)
-  @ApiOperation({
-    summary: 'Create a new vocabulary word',
-    description:
-      'Add a new word to the vocabulary bank. Includes phonetics, audio, CEFR level, definitions and example sentences.',
-  })
-  @ApiBody({ type: CreateVocabularyWordDto })
-  @ApiResponse({
-    status: 201,
-    description: 'Word created successfully. Returns the new word ID.',
-    type: CreatedEntityResponseDto,
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Validation error in the request body.',
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Unauthorized. Missing or invalid access token.',
-  })
-  async createWord(
-    @Body() dto: CreateVocabularyWordDto,
-  ): Promise<CreatedEntityResponseDto> {
-    const id = await this.commandBus.execute<
-      CreateVocabularyWordCommand,
-      string
-    >(
-      new CreateVocabularyWordCommand(
-        dto.term,
-        dto.phonetic,
-        dto.audioUrl,
-        dto.cefrLevel,
-        dto.definitions,
-        dto.audioUsUrl,
-        dto.audioUkUrl,
-        dto.phoneticUs,
-        dto.phoneticUk,
-      ),
-    );
-    return new CreatedEntityResponseDto(id);
-  }
-
-  @Put(':id')
-  @RequirePermissions(Permission.VOCABULARY_UPDATE)
-  @ApiOperation({ summary: 'Update a vocabulary word' })
-  @ApiParam({ name: 'id', description: 'The UUID of the word' })
-  @ApiBody({ type: UpdateVocabularyWordDto })
-  @ApiResponse({ status: 200, description: 'Word updated successfully.' })
-  async updateWord(
-    @Param('id', createUuidParamPipe('id')) id: string,
-    @Body() dto: UpdateVocabularyWordDto,
-  ): Promise<void> {
-    await this.commandBus.execute(
-      new UpdateVocabularyWordCommand(
-        id,
-        dto.term,
-        dto.phonetic,
-        dto.audioUrl,
-        dto.cefrLevel,
-        dto.definitions,
-        dto.audioUsUrl,
-        dto.audioUkUrl,
-        dto.phoneticUs,
-        dto.phoneticUk,
-      ),
-    );
-  }
-
-  @Delete(':id')
-  @RequirePermissions(Permission.VOCABULARY_DELETE)
-  @ApiOperation({ summary: 'Delete a vocabulary word' })
-  @ApiParam({ name: 'id', description: 'The UUID of the word' })
-  @ApiResponse({ status: 200, description: 'Word deleted successfully.' })
-  async deleteWord(
-    @Param('id', createUuidParamPipe('id')) id: string,
-  ): Promise<void> {
-    await this.commandBus.execute(new DeleteVocabularyWordCommand(id));
-  }
 
   @Public()
   @Get()
@@ -331,8 +237,7 @@ export class VocabularyController {
   @SignedIn()
   @ApiOperation({
     summary: 'Add a flashcard to a folder',
-    description:
-      'Link a vocabulary word to a folder as a flashcard. The flashcard will be initialized with SM-2 algorithm defaults for spaced repetition.',
+    description: 'Link a vocabulary word to a folder as a flashcard.',
   })
   @ApiBody({ type: CreateFlashcardDto })
   @ApiResponse({
@@ -367,26 +272,6 @@ export class VocabularyController {
     @CurrentUser() userId: string,
   ): Promise<void> {
     await this.commandBus.execute(new DeleteFlashcardCommand(id, userId));
-  }
-
-  @Get('due')
-  @SignedIn()
-  @ApiOperation({ summary: 'List due words for today' })
-  @ApiResponse({ type: [DueWordResponseDto], status: 200 })
-  async listDueWords(
-    @CurrentUser() userId: string,
-    @Query() queryDto: ListDueWordsDto,
-  ): Promise<DueWordResponseDto[]> {
-    return this.queryBus.execute<ListDueWordsQuery, DueWordResponseDto[]>(
-      new ListDueWordsQuery(
-        userId,
-        queryDto.folderId,
-        queryDto.page,
-        queryDto.limit,
-        queryDto.includeNew ?? false,
-        queryDto.topic,
-      ),
-    );
   }
 
   @Get('overview')
@@ -430,65 +315,5 @@ export class VocabularyController {
       GetVocabularyWordByIdQuery,
       VocabularyWordResponseDto
     >(new GetVocabularyWordByIdQuery(id));
-  }
-
-  @Post('flashcards/review')
-  @SignedIn()
-  @ApiOperation({
-    summary: 'Submit a flashcard review (SM-2 spaced repetition)',
-    description:
-      'Record a review result for a flashcard. Quality is an integer between 1 and 4. Returns the updated schedule.',
-  })
-  @ApiBody({ type: ReviewFlashcardDto })
-  @ApiResponse({
-    status: 200,
-    description: 'Flashcard review recorded and next due date updated.',
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Validation error or invalid review quality.',
-  })
-  @ApiResponse({ status: 401, description: 'Unauthorized.' })
-  @ApiResponse({ status: 404, description: 'Flashcard not found.' })
-  async reviewFlashcard(
-    @Body() dto: ReviewFlashcardDto,
-    @CurrentUser() userId: string,
-  ): Promise<void> {
-    await this.commandBus.execute(
-      new ReviewFlashcardCommand(
-        dto.flashcardId,
-        dto.isCorrect,
-        dto.isFastTrackKnown,
-        dto.isFastTrackTempMemory,
-        dto.isResetToUnlearned,
-        userId,
-      ),
-    );
-  }
-
-  @Post('flashcards/review-batch')
-  @SignedIn()
-  @ApiOperation({
-    summary: 'Submit multiple flashcard reviews in a single batch',
-    description:
-      'Record review results for multiple flashcards in a study session. Updates progress for each flashcard.',
-  })
-  @ApiBody({ type: BatchReviewFlashcardsDto })
-  @ApiResponse({
-    status: 200,
-    description: 'Flashcard reviews recorded successfully.',
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Validation error in batch reviews.',
-  })
-  @ApiResponse({ status: 401, description: 'Unauthorized.' })
-  async batchReviewFlashcards(
-    @Body() dto: BatchReviewFlashcardsDto,
-    @CurrentUser() userId: string,
-  ): Promise<void> {
-    await this.commandBus.execute(
-      new BatchReviewFlashcardsCommand(dto.reviews, userId),
-    );
   }
 }

@@ -5,6 +5,7 @@ import {
   WordsStudiedEvent,
 } from '../../../../shared/domain/events/words-studied.event';
 import { MemoryScheduler } from '../../domain/memory/memory-scheduler';
+import type { StudyTime } from '../../domain/memory/memory-state';
 import { compareReviews } from '../../domain/memory/review';
 import { RecordOutcome, WordMemory } from '../../domain/memory/word-memory';
 import {
@@ -50,6 +51,7 @@ export class RecordReviewsHandler implements ICommandHandler<
   }: RecordReviewsCommand): Promise<RecordReviewsResponseDto> {
     const receivedAt = new Date();
     const calendar = await this.calendars.findByUserId(userId);
+    const time = calendar.getStudyTime(receivedAt);
     const corrected = reviews.map((review) => ({
       ...review,
       reviewedAt: correctTime(review.reviewedAt, sentAt, receivedAt, calendar),
@@ -75,8 +77,7 @@ export class RecordReviewsHandler implements ICommandHandler<
             review,
             outcomes,
             memories.visible.get(review.wordId),
-            calendar,
-            receivedAt,
+            time,
           ),
         );
         return { results, studied };
@@ -132,8 +133,7 @@ export class RecordReviewsHandler implements ICommandHandler<
     { id, wordId }: ReviewInput,
     outcomes: Map<string, Outcome>,
     word: WordMemory | undefined,
-    calendar: LearnerCalendar,
-    now: Date,
+    time: StudyTime,
   ): ReviewResultDto {
     const outcome = outcomes.get(id);
     if (!outcome) throw new Error(`Review ${id} was not handled.`);
@@ -141,10 +141,8 @@ export class RecordReviewsHandler implements ICommandHandler<
       id,
       wordId,
       ...outcome,
-      memory: word
-        ? toWordMemory(this.scheduler, calendar, word.state, now)
-        : null,
-      nextIntervals: word ? word.getNextIntervals(now) : null,
+      memory: word ? toWordMemory(this.scheduler, word.state, time) : null,
+      nextIntervals: word ? word.getNextIntervals(time.now) : null,
     };
   }
 }

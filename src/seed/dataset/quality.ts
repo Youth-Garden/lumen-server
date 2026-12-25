@@ -1,10 +1,6 @@
 import { TranslationStatus } from '../../shared/constants/enums';
-import {
-  DatasetExample,
-  DatasetSense,
-  DatasetWord,
-  PartOfSpeech,
-} from './dataset.types';
+import { PartOfSpeech } from '../../contexts/vocabulary/domain/types/part-of-speech';
+import { DatasetExample, DatasetSense, DatasetWord } from './dataset.types';
 import {
   countSyllables,
   isPrefixedVerb,
