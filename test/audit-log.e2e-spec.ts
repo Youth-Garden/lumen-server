@@ -16,7 +16,6 @@ import {
   TestApp,
 } from './support/test-app';
 
-const WORDS = '/api/vocabulary/words';
 const ADMIN_WORDS = '/api/admin/vocabulary/words';
 const definition = {
   partOfSpeech: 'noun',
@@ -96,7 +95,14 @@ describe('Audit log (e2e)', () => {
     const edit = { cefrLevel: 'B1' };
     expect((await editWord(id, edit)).statusCode).toBe(200);
     expect((await editWord(id, edit)).statusCode).toBe(200);
-    expect((await call('DELETE', `${WORDS}/${id}`)).statusCode).toBe(200);
+    expect(
+      (
+        await call('POST', `${ADMIN_WORDS}/bulk-delete`, {
+          ids: [id],
+          expectedLearners: 0,
+        })
+      ).statusCode,
+    ).toBe(201);
 
     const { items } = await list({ targetId: id });
 
@@ -141,7 +147,10 @@ describe('Audit log (e2e)', () => {
     failNextEntry();
     const edit = await editWord(id, { cefrLevel: 'C2' });
     failNextEntry();
-    const removal = await call('DELETE', `${WORDS}/${id}`);
+    const removal = await call('POST', `${ADMIN_WORDS}/bulk-delete`, {
+      ids: [id],
+      expectedLearners: 0,
+    });
 
     expect([edit.statusCode, removal.statusCode]).toEqual([500, 500]);
     const word = await words().findOneByOrFail({ id });

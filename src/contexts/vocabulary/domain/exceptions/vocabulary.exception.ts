@@ -41,4 +41,9 @@ export const VocabEx = {
     message: 'Only the latest review of a word can be undone, within 24 hours',
     httpStatus: 409,
   },
+  DeleteImpactChanged: {
+    code: 'VOCAB_DELETE_IMPACT_CHANGED',
+    message: 'More learners are affected than expected',
+    httpStatus: 409,
+  },
 } satisfies ExceptionMap;

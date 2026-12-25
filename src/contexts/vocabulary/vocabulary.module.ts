@@ -17,16 +17,18 @@ import { ListWordsHandler } from './application/queries/list-words.handler';
 import { ListFoldersHandler } from './application/queries/list-folders.handler';
 import { GetFolderByIdHandler } from './application/queries/get-folder-by-id.handler';
 import { GetVocabularyOverviewHandler } from './application/queries/get-vocabulary-overview.handler';
+import { BulkDeleteWordsHandler } from './application/commands/bulk-delete-words.handler';
 import { CreateWordHandler } from './application/commands/create-word.handler';
 import { SetWordLevelHandler } from './application/commands/set-word-level.handler';
 import { UpdateWordHandler } from './application/commands/update-word.handler';
 import { GetAdminWordHandler } from './application/queries/get-admin-word.handler';
+import { GetBulkWordImpactHandler } from './application/queries/get-bulk-word-impact.handler';
+import { GetWordImpactHandler } from './application/queries/get-word-impact.handler';
 import { ListAdminWordsHandler } from './application/queries/list-admin-words.handler';
 import { ADMIN_WORD_REPOSITORY } from './application/ports/admin-word.repository';
 import { AdminWordRepository } from './infrastructure/repositories/admin-word.repository';
 import { AdminWordController } from './presentation/http/admin-word.controller';
 import { SeedExclusionEntity } from './infrastructure/entities/seed-exclusion.entity';
-import { DeleteVocabularyWordHandler } from './application/commands/delete-vocabulary-word.handler';
 import { UpdateFolderHandler } from './application/commands/update-folder.handler';
 import { DeleteFolderHandler } from './application/commands/delete-folder.handler';
 import { DeleteFlashcardHandler } from './application/commands/delete-flashcard.handler';
@@ -105,9 +107,11 @@ import { MediaModule } from '../media/media.module';
     CreateWordHandler,
     UpdateWordHandler,
     SetWordLevelHandler,
-    DeleteVocabularyWordHandler,
+    BulkDeleteWordsHandler,
     ListAdminWordsHandler,
     GetAdminWordHandler,
+    GetWordImpactHandler,
+    GetBulkWordImpactHandler,
     { provide: ADMIN_WORD_REPOSITORY, useClass: AdminWordRepository },
     UpdateFolderHandler,
     DeleteFolderHandler,

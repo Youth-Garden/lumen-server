@@ -7,7 +7,6 @@ import {
 } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
 import type { FastifyRequest } from 'fastify';
-import { Permission } from '../../../../../shared/constants/enums';
 import { ExceptionsFilter } from '../../../../../shared/presentation/filters/exception.filter';
 import { PermissionsGuard } from '../../../../../shared/presentation/guards/permissions.guard';
 import { createValidationPipe } from '../../../../../shared/presentation/pipes/validation.pipe';
@@ -15,7 +14,6 @@ import { VocabularyController } from '../vocabulary.controller';
 
 const ID = '123e4567-e89b-42d3-a456-426614174000';
 const WORDS = '/vocabulary/words';
-const WORD_PERMISSIONS = [Permission.VOCABULARY_DELETE];
 
 class HeaderAuthGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
@@ -24,7 +22,7 @@ class HeaderAuthGuard implements CanActivate {
       userId: 'user-1',
       sessionId: 'session-1',
       isAdmin: false,
-      permissions: request.headers.staff === 'true' ? WORD_PERMISSIONS : [],
+      permissions: [],
     };
     return true;
   }
@@ -62,38 +60,8 @@ describe('VocabularyController', () => {
     commandBus.execute.mockResolvedValue(ID);
   });
 
-  const wordRequests = [{ method: 'DELETE' as const, url: `${WORDS}/${ID}` }];
-
-  it.each(wordRequests)(
-    'should reject $method word without the permission',
-    async (request) => {
-      const response = await app.inject({
-        ...request,
-        headers: { staff: 'false' },
-      });
-
-      expect(response.statusCode).toBe(403);
-      expect(response.json()).toMatchObject({ code: 'FORBIDDEN' });
-      expect(commandBus.execute).not.toHaveBeenCalled();
-    },
-  );
-
-  it.each(wordRequests)(
-    'should run $method word with the permission',
-    async (request) => {
-      const response = await app.inject({
-        ...request,
-        headers: { staff: 'true' },
-      });
-
-      expect(response.statusCode).toBeLessThan(300);
-      expect(commandBus.execute).toHaveBeenCalledTimes(1);
-    },
-  );
-
   it.each([
     ['GET', `${WORDS}/abc`],
-    ['DELETE', `${WORDS}/abc`],
     ['GET', `${WORDS}/folders/abc`],
     ['GET', `${WORDS}/folders/abc/topics`],
     ['GET', `${WORDS}/folders/abc/words`],

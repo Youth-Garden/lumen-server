@@ -86,15 +86,23 @@ export interface SelectedWord {
   cefrLevel: string | null;
 }
 
+export interface WordDeleteImpact {
+  folders: number;
+  privateFolders: number;
+  learners: number;
+}
+
 /** Changes in one transaction. Words that are read stay locked until its end. */
 export interface WordChanges {
   findById(id: string): Promise<WordContent | null>;
+  findByIds(ids: string[]): Promise<WordContent[]>;
   findByTerms(terms: string[]): Promise<RelatedWord[]>;
   /** Throws unless every address is a file of the media library. */
   requireMedia(images: string[], audio: string[]): Promise<void>;
   select(selection: WordSelection): Promise<SelectedWord[]>;
+  countLearners(wordIds: string[]): Promise<number>;
   save(change: WordChange): Promise<void>;
-  delete(word: WordContent, audit: AuditEntry): Promise<void>;
+  deleteMany(words: WordContent[], audit: AuditEntry[]): Promise<void>;
   setLevel(
     wordIds: string[],
     level: CefrLevel | null,
@@ -105,6 +113,8 @@ export interface WordChanges {
 export interface IAdminWordRepository {
   findPage(page: AdminWordPage): Promise<PaginatedResult<AdminWordItem>>;
   findById(id: string): Promise<WordContent | null>;
+  exists(id: string): Promise<boolean>;
   findSystemFolders(wordId: string): Promise<WordFolder[]>;
+  findImpact(wordIds: string[]): Promise<WordDeleteImpact>;
   change<T>(work: (changes: WordChanges) => Promise<T>): Promise<T>;
 }

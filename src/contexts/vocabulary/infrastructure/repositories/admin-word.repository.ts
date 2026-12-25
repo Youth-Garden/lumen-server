@@ -24,6 +24,7 @@ import {
   type SelectedWord,
   type WordChange,
   type WordChanges,
+  type WordDeleteImpact,
   type WordFolder,
   type WordSelection,
 } from '../../application/ports/admin-word.repository';
@@ -34,6 +35,7 @@ import type { RelatedWord, WordContent } from '../../domain/word-content';
 import { DefinitionEntity } from '../entities/definition.entity';
 import { ExampleEntity } from '../entities/example.entity';
 import { FlashcardEntity } from '../entities/flashcard.entity';
+import { MemoryStateEntity } from '../entities/memory-state.entity';
 import {
   SeedExclusionEntity,
   SeedExclusionKind,
@@ -140,6 +142,10 @@ export class AdminWordRepository implements IAdminWordRepository {
     return findWord(this.dataSource.manager, id);
   }
 
+  exists(id: string): Promise<boolean> {
+    return this.dataSource.getRepository(WordEntity).existsBy({ id });
+  }
+
   findSystemFolders(wordId: string): Promise<WordFolder[]> {
     return this.dataSource
       .createQueryBuilder(FlashcardEntity, 'card')
@@ -154,6 +160,33 @@ export class AdminWordRepository implements IAdminWordRepository {
       .orderBy('folder.createdAt', 'ASC')
       .addOrderBy('folder.id', 'ASC')
       .getRawMany<WordFolder>();
+  }
+
+  async findImpact(wordIds: string[]): Promise<WordDeleteImpact> {
+    if (wordIds.length === 0) {
+      return { folders: 0, privateFolders: 0, learners: 0 };
+    }
+    const [folderCounts, learners] = await Promise.all([
+      this.dataSource
+        .createQueryBuilder(FlashcardEntity, 'card')
+        .innerJoin('card.folder', 'folder')
+        .select(
+          'COUNT(DISTINCT CASE WHEN folder.isSystem = true OR folder.category IS NOT NULL THEN folder.id END)::int',
+          'folders',
+        )
+        .addSelect(
+          'COUNT(DISTINCT CASE WHEN folder.isSystem = false AND folder.category IS NULL THEN folder.id END)::int',
+          'privateFolders',
+        )
+        .where('card.wordId = ANY(:wordIds)', { wordIds })
+        .getRawOne<{ folders: number; privateFolders: number }>(),
+      countLearnersByWordIds(this.dataSource.manager, wordIds),
+    ]);
+    return {
+      folders: folderCounts?.folders ?? 0,
+      privateFolders: folderCounts?.privateFolders ?? 0,
+      learners,
+    };
   }
 
   async change<T>(work: (changes: WordChanges) => Promise<T>): Promise<T> {
@@ -207,6 +240,19 @@ async function findWord(
   return word && toWordContent(word);
 }
 
+async function countLearnersByWordIds(
+  manager: EntityManager,
+  wordIds: string[],
+): Promise<number> {
+  if (wordIds.length === 0) return 0;
+  const row = await manager
+    .createQueryBuilder(MemoryStateEntity, 'state')
+    .select('COUNT(DISTINCT state.userId)::int', 'learners')
+    .where('state.wordId = ANY(:wordIds)', { wordIds })
+    .getRawOne<{ learners: number }>();
+  return row?.learners ?? 0;
+}
+
 class TransactionalWordChanges implements WordChanges {
   constructor(
     private readonly manager: EntityManager,
@@ -221,6 +267,30 @@ class TransactionalWordChanges implements WordChanges {
       lock: { mode: 'pessimistic_write' },
     });
     return isLocked && findWord(this.manager, id);
+  }
+
+  async findByIds(ids: string[]): Promise<WordContent[]> {
+    if (ids.length === 0) return [];
+    const locked = await this.manager
+      .createQueryBuilder(WordEntity, 'word')
+      .select('word.id', 'id')
+      .where('word.id = ANY(:ids)', { ids })
+      .orderBy('word.id', 'ASC')
+      .setLock('pessimistic_write', undefined, ['word'])
+      .getRawMany<{ id: string }>();
+    if (locked.length === 0) return [];
+    const words = await this.manager.find(WordEntity, {
+      where: { id: In(locked.map(({ id }) => id)) },
+      relations: { definitions: { examples: true, relations: true } },
+    });
+    const byId = new Map(words.map((word) => [word.id, toWordContent(word)]));
+    return locked
+      .map(({ id }) => byId.get(id))
+      .filter((word): word is WordContent => Boolean(word));
+  }
+
+  countLearners(wordIds: string[]): Promise<number> {
+    return countLearnersByWordIds(this.manager, wordIds);
   }
 
   async findByTerms(terms: string[]): Promise<RelatedWord[]> {
@@ -329,10 +399,24 @@ class TransactionalWordChanges implements WordChanges {
     await this.auditLog.write(this.manager, ...audit);
   }
 
-  async delete(word: WordContent, audit: AuditEntry): Promise<void> {
-    await this.manager.delete(WordEntity, word.id);
-    await this.exclude(SeedExclusionKind.WORD, word.term);
-    await this.auditLog.write(this.manager, audit);
+  async deleteMany(words: WordContent[], audit: AuditEntry[]): Promise<void> {
+    if (words.length === 0) return;
+    await this.manager.delete(WordEntity, {
+      id: In(words.map(({ id }) => id)),
+    });
+    await this.manager
+      .createQueryBuilder()
+      .insert()
+      .into(SeedExclusionEntity)
+      .values(
+        words.map(({ term }) => ({
+          kind: SeedExclusionKind.WORD,
+          key: toKey(term),
+        })),
+      )
+      .orIgnore()
+      .execute();
+    await this.auditLog.write(this.manager, ...audit);
   }
 
   private async removeMissing(

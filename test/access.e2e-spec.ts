@@ -17,7 +17,6 @@ import {
   TestApp,
 } from './support/test-app';
 
-const WORDS = '/api/vocabulary/words';
 const ADMIN_WORDS = '/api/admin/vocabulary/words';
 
 describe('Access control (e2e)', () => {
@@ -70,7 +69,7 @@ describe('Access control (e2e)', () => {
       cefrLevel: 'B1',
     });
   const deleteMissingWord = (user?: SignedInUser) =>
-    call('DELETE', `${WORDS}/${randomUUID()}`, user);
+    call('GET', `${ADMIN_WORDS}/${randomUUID()}/impact`, user);
 
   it('should answer 401 to a guest and 403 to a learner on a protected endpoint', async () => {
     const guest = await editWord();

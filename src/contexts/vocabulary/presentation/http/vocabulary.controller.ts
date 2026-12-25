@@ -20,15 +20,12 @@ import { Locale } from '../../../../shared/domain/types/translation.type';
 import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
-import { RequirePermissions } from '../../../../shared/presentation/decorators/require-permissions.decorator';
-import { Permission } from '../../../../shared/constants/enums';
 import { CreatedEntityResponseDto } from '../../../../shared/presentation/dtos/created-entity.response.dto';
 import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
 import { CreateFlashcardCommand } from '../../application/commands/create-flashcard.command';
 import { CreateFolderCommand } from '../../application/commands/create-folder.command';
 import { DeleteFlashcardCommand } from '../../application/commands/delete-flashcard.command';
 import { DeleteFolderCommand } from '../../application/commands/delete-folder.command';
-import { DeleteVocabularyWordCommand } from '../../application/commands/delete-vocabulary-word.command';
 import { UpdateFolderCommand } from '../../application/commands/update-folder.command';
 import {
   CreateFlashcardDto,
@@ -63,17 +60,6 @@ export class VocabularyController {
     private readonly commandBus: CommandBus,
     private readonly queryBus: QueryBus,
   ) {}
-
-  @Delete(':id')
-  @RequirePermissions(Permission.VOCABULARY_DELETE)
-  @ApiOperation({ summary: 'Delete a vocabulary word' })
-  @ApiParam({ name: 'id', description: 'The UUID of the word' })
-  @ApiResponse({ status: 200, description: 'Word deleted successfully.' })
-  async deleteWord(
-    @Param('id', createUuidParamPipe('id')) id: string,
-  ): Promise<void> {
-    await this.commandBus.execute(new DeleteVocabularyWordCommand(id));
-  }
 
   @Public()
   @Get()

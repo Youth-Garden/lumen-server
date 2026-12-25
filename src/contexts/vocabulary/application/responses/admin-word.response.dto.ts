@@ -15,6 +15,7 @@ import type {
 import {
   type AdminWordItem,
   MissingItem,
+  type WordDeleteImpact,
   type WordFolder,
 } from '../ports/admin-word.repository';
 
@@ -186,4 +187,15 @@ export class AdminWordDetailResponseDto implements Omit<
 export class WordVersionResponseDto {
   @ApiProperty()
   version: number;
+}
+
+export class WordDeleteImpactResponseDto implements WordDeleteImpact {
+  @ApiProperty()
+  folders: number;
+
+  @ApiProperty()
+  privateFolders: number;
+
+  @ApiProperty()
+  learners: number;
 }

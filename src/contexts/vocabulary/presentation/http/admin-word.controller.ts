@@ -11,6 +11,7 @@ import { RequirePermissions } from '../../../../shared/presentation/decorators/r
 import { BulkResultResponseDto } from '../../../../shared/presentation/dtos/bulk-result.response.dto';
 import { CreatedEntityResponseDto } from '../../../../shared/presentation/dtos/created-entity.response.dto';
 import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
+import { BulkDeleteWordsCommand } from '../../application/commands/bulk-delete-words.command';
 import { CreateWordCommand } from '../../application/commands/create-word.command';
 import { SetWordLevelCommand } from '../../application/commands/set-word-level.command';
 import { UpdateWordCommand } from '../../application/commands/update-word.command';
@@ -18,16 +19,23 @@ import {
   ListAdminWordsDto,
   toWordSelection,
 } from '../../application/dtos/admin-word-filter.dto';
-import { SetWordLevelDto } from '../../application/dtos/bulk-word.dto';
+import {
+  BulkDeleteWordsDto,
+  BulkWordImpactDto,
+  SetWordLevelDto,
+} from '../../application/dtos/bulk-word.dto';
 import {
   SaveWordDto,
   UpdateWordDto,
 } from '../../application/dtos/save-word.dto';
 import { GetAdminWordQuery } from '../../application/queries/get-admin-word.query';
+import { GetBulkWordImpactQuery } from '../../application/queries/get-bulk-word-impact.query';
+import { GetWordImpactQuery } from '../../application/queries/get-word-impact.query';
 import { ListAdminWordsQuery } from '../../application/queries/list-admin-words.query';
 import {
   AdminWordDetailResponseDto,
   AdminWordListResponseDto,
+  WordDeleteImpactResponseDto,
   WordVersionResponseDto,
 } from '../../application/responses/admin-word.response.dto';
 
@@ -86,6 +94,45 @@ export class AdminWordController {
     return this.commandBus.execute<SetWordLevelCommand, BulkResultResponseDto>(
       new SetWordLevelCommand(toWordSelection(selection), cefrLevel),
     );
+  }
+
+  @Post('bulk-impact')
+  @RequirePermissions(Permission.VOCABULARY_DELETE)
+  @ApiOperation({ summary: 'Count what deleting many words affects' })
+  @ApiResponse({ status: 201, type: WordDeleteImpactResponseDto })
+  async getBulkImpact(
+    @Body() { ids }: BulkWordImpactDto,
+  ): Promise<WordDeleteImpactResponseDto> {
+    return this.queryBus.execute<
+      GetBulkWordImpactQuery,
+      WordDeleteImpactResponseDto
+    >(new GetBulkWordImpactQuery(ids));
+  }
+
+  @Post('bulk-delete')
+  @RequirePermissions(Permission.VOCABULARY_DELETE)
+  @ApiOperation({ summary: 'Delete up to 100 words, checking learner impact' })
+  @ApiResponse({ status: 201, type: BulkResultResponseDto })
+  async bulkDelete(
+    @Body() { ids, expectedLearners }: BulkDeleteWordsDto,
+  ): Promise<BulkResultResponseDto> {
+    return this.commandBus.execute<
+      BulkDeleteWordsCommand,
+      BulkResultResponseDto
+    >(new BulkDeleteWordsCommand(ids, expectedLearners));
+  }
+
+  @Get(':id/impact')
+  @RequirePermissions(Permission.VOCABULARY_DELETE)
+  @ApiOperation({ summary: 'Count what deleting one word affects' })
+  @ApiResponse({ status: 200, type: WordDeleteImpactResponseDto })
+  async getImpact(
+    @Param('id', createUuidParamPipe('id')) id: string,
+  ): Promise<WordDeleteImpactResponseDto> {
+    return this.queryBus.execute<
+      GetWordImpactQuery,
+      WordDeleteImpactResponseDto
+    >(new GetWordImpactQuery(id));
   }
 
   @Put(':id')
