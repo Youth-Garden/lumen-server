@@ -11,10 +11,11 @@ import { ListMediaDto } from '../../../../contexts/media/application/dtos/list-m
 import { ListNotificationsDto } from '../../../../contexts/notification/application/dtos/list-notifications.dto';
 import { GetLeaderboardDto } from '../../../../contexts/progress/application/dtos/get-leaderboard.dto';
 import { ListActivitiesDto } from '../../../../contexts/progress/application/dtos/list-activities.dto';
-import { ListDueWordsDto } from '../../../../contexts/vocabulary/application/dtos/list-due-words.dto';
+import { ListAdminWordsDto } from '../../../../contexts/vocabulary/application/dtos/admin-word-filter.dto';
 import { ListFolderFlashcardsDto } from '../../../../contexts/vocabulary/application/dtos/list-folder-flashcards.dto';
 import { ListTopicsDto } from '../../../../contexts/vocabulary/application/dtos/list-topics.dto';
 import { ListWordsFilterDto } from '../../../../contexts/vocabulary/application/dtos/list-words-filter.dto';
+import { AdminListDto } from '../admin-list.dto';
 import {
   AdminPaginationDto,
   BaseFilterDto,
@@ -31,17 +32,18 @@ const PAGINATED_DTOS: ReadonlyArray<
 > = [
   ['PaginationDto', PaginationDto, MAX_PAGE_LIMIT],
   ['AdminPaginationDto', AdminPaginationDto, MAX_ADMIN_PAGE_LIMIT],
+  ['AdminListDto', AdminListDto, MAX_ADMIN_PAGE_LIMIT],
   ['BaseFilterDto', BaseFilterDto, MAX_PAGE_LIMIT],
   ['ListAccountsDto', ListAccountsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListAuditLogsDto', ListAuditLogsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListStaffDto', ListStaffDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListAdminMaterialsDto', ListAdminMaterialsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListMediaDto', ListMediaDto, MAX_ADMIN_PAGE_LIMIT],
+  ['ListAdminWordsDto', ListAdminWordsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListMaterialsDto', ListMaterialsDto, MAX_PAGE_LIMIT],
   ['ListNotificationsDto', ListNotificationsDto, MAX_PAGE_LIMIT],
   ['GetLeaderboardDto', GetLeaderboardDto, MAX_PAGE_LIMIT],
   ['ListActivitiesDto', ListActivitiesDto, MAX_PAGE_LIMIT],
-  ['ListDueWordsDto', ListDueWordsDto, MAX_PAGE_LIMIT],
   ['ListFolderFlashcardsDto', ListFolderFlashcardsDto, MAX_PAGE_LIMIT],
   ['ListTopicsDto', ListTopicsDto, MAX_PAGE_LIMIT],
   ['ListWordsFilterDto', ListWordsFilterDto, MAX_PAGE_LIMIT],
@@ -56,7 +58,7 @@ function findExtendingDtos(directory: string): string[] {
     } else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.spec.ts')) {
       const content = readFileSync(fullPath, 'utf8');
       for (const match of content.matchAll(
-        /export\s+class\s+(\w+)\s+extends\s+(?:PaginationDto|AdminPaginationDto|BaseFilterDto)\b/g,
+        /export\s+class\s+(\w+)\s+extends\s+(?:IntersectionType\([^)]*,\s*)?(?:PaginationDto|AdminPaginationDto|AdminListDto|BaseFilterDto)\b/g,
       )) {
         results.push(match[1]);
       }
