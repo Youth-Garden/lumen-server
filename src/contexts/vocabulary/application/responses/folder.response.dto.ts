@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import { WordDefinitionResponseDto } from './word-definition.response.dto';
+import { WordMemoryResponseDto } from './word-memory.response.dto';
 
 export class FolderResponseDto {
   @ApiProperty()
@@ -86,17 +87,8 @@ export class FlashcardSummaryDto {
   @ApiProperty({ nullable: true, required: false })
   imageUrl?: string | null;
 
-  @ApiProperty({ nullable: true, required: false })
-  level?: number;
-
-  @ApiProperty({ nullable: true, required: false })
-  learningStep?: number;
-
-  @ApiProperty({ nullable: true, required: false })
-  masteryScore?: number;
-
-  @ApiProperty({ nullable: true, required: false })
-  isWilted?: boolean;
+  @ApiProperty({ type: WordMemoryResponseDto })
+  memory: WordMemoryResponseDto;
 
   @ApiProperty({ type: [WordDefinitionResponseDto] })
   definitions: WordDefinitionResponseDto[];

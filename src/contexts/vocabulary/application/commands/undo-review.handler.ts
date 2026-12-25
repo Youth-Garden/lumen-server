@@ -35,6 +35,7 @@ export class UndoReviewHandler implements ICommandHandler<
   }: UndoReviewCommand): Promise<UndoReviewResponseDto> {
     const now = new Date();
     const calendar = await this.calendars.findByUserId(userId);
+    const time = calendar.getStudyTime(now);
     return this.memoryRepo.change(
       userId,
       { reviewIds: [reviewId] },
@@ -44,7 +45,7 @@ export class UndoReviewHandler implements ICommandHandler<
         word.undo(reviewId, now);
         return {
           wordId: word.wordId,
-          memory: toWordMemory(this.scheduler, calendar, word.state, now),
+          memory: toWordMemory(this.scheduler, word.state, time),
           nextIntervals: word.getNextIntervals(now),
         };
       },

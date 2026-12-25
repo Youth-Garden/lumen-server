@@ -1,5 +1,6 @@
 import * as dotenv from 'dotenv';
 import { DataSource } from 'typeorm';
+import { describeError } from '../../../../shared/infrastructure/logging/describe-error';
 import { DefinitionEntity } from '../entities/definition.entity';
 import { ExampleEntity } from '../entities/example.entity';
 import { FlashcardEntity } from '../entities/flashcard.entity';
@@ -55,7 +56,7 @@ export async function runMemoryCommand(
       await dataSource.destroy();
     }
   } catch (error) {
-    console.error(error instanceof Error ? error.message : error);
+    console.error(describeError(error));
     process.exitCode = 1;
   }
 }

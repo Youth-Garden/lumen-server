@@ -9,6 +9,7 @@ import { UserProgressEntity } from '../../src/contexts/vocabulary/infrastructure
 import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entities/word.entity';
 import { MemoryStage } from '../../src/contexts/vocabulary/domain/memory/memory-state';
 import { convertProgress } from '../../src/contexts/vocabulary/infrastructure/memory-conversion/convert-progress';
+import { MemoryConversionCheck } from '../../src/contexts/vocabulary/infrastructure/memory-conversion/memory-conversion.check';
 import { restoreLegacyProgress } from '../../src/contexts/vocabulary/infrastructure/memory-conversion/restore-legacy-progress';
 import { createTestDatabase, TestDatabase } from './support/test-database';
 
@@ -180,6 +181,20 @@ describe('Memory conversion on Postgres', () => {
       expect(await countStates(bulkUserId)).toBe(wordCount);
       expect(await countStates(userId)).toBe(1);
     }, 60_000);
+  });
+
+  it('should let the app start only without old progress or after a conversion (AC-185)', async () => {
+    const start = () => new MemoryConversionCheck(dataSource).onModuleInit();
+    await expect(start()).resolves.toBeUndefined();
+
+    await addWord({ level: 0 });
+    await expect(start()).rejects.toThrow('pnpm memory:convert');
+    await convertProgress(dataSource, true);
+    await expect(start()).rejects.toThrow('pnpm memory:convert');
+
+    await convertProgress(dataSource, false);
+    expect(await dataSource.getRepository(MemoryStateEntity).count()).toBe(0);
+    await expect(start()).resolves.toBeUndefined();
   });
 
   it('should make a started word at level 0 due now and leave untouched words new', async () => {

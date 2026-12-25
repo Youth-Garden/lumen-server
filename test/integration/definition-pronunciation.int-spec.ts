@@ -19,9 +19,11 @@ import { ListWordsQuery } from '../../src/contexts/vocabulary/application/querie
 import { DefinitionEntity } from '../../src/contexts/vocabulary/infrastructure/entities/definition.entity';
 import { FlashcardEntity } from '../../src/contexts/vocabulary/infrastructure/entities/flashcard.entity';
 import { FolderEntity } from '../../src/contexts/vocabulary/infrastructure/entities/folder.entity';
+import { MemoryStateEntity } from '../../src/contexts/vocabulary/infrastructure/entities/memory-state.entity';
+import { ReviewLogEntity } from '../../src/contexts/vocabulary/infrastructure/entities/review-log.entity';
 import { TopicEntity } from '../../src/contexts/vocabulary/infrastructure/entities/topic.entity';
-import { UserProgressEntity } from '../../src/contexts/vocabulary/infrastructure/entities/user-progress.entity';
 import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entities/word.entity';
+import { StudyQueueRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/study-queue.repository';
 import { VocabularyQueryRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/vocabulary-query.repository';
 import { AdminWordRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/admin-word.repository';
 import { VocabularyWordRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/vocabulary-word.repository';
@@ -130,19 +132,15 @@ describe('Definition pronunciation on Postgres', () => {
     const folder = await dataSource
       .getRepository(FolderEntity)
       .save({ name: { en: 'Mine' }, authorId });
-    const card = await dataSource
+    await dataSource
       .getRepository(FlashcardEntity)
       .save({ folderId: folder.id, wordId });
-    await dataSource.getRepository(UserProgressEntity).save({
-      userId: authorId,
-      flashcardId: card.id,
-      nextReviewAt: new Date(0),
-    });
     const queries = new VocabularyQueryRepository(
       dataSource.getRepository(FolderEntity),
-      dataSource.getRepository(UserProgressEntity),
       dataSource.getRepository(FlashcardEntity),
       dataSource.getRepository(TopicEntity),
+      dataSource.getRepository(MemoryStateEntity),
+      dataSource.getRepository(ReviewLogEntity),
     );
 
     const detail = await new GetVocabularyWordByIdHandler(words).execute(
@@ -151,16 +149,13 @@ describe('Definition pronunciation on Postgres', () => {
     const list = await new ListWordsHandler(words).execute(
       new ListWordsQuery(1, 10, term),
     );
-    const due = await queries.findDueWords(authorId, undefined, 1, 10);
-    const inFolder = await queries.findFlashcardsByFolderAndTopic(
-      folder.id,
-      authorId,
-      undefined,
-      1,
-      10,
+    const queue = await new StudyQueueRepository(dataSource).findCards(
+      { userId: authorId },
+      [wordId],
     );
+    const inFolder = await queries.findFolderWords(folder.id, undefined, 1, 10);
 
-    for (const word of [detail, list.items[0], due[0], inFolder.items[0]]) {
+    for (const word of [detail, list.items[0], queue[0], inFolder.words[0]]) {
       expect(word.definitions.map((item) => item.pronunciation)).toEqual([
         null,
         own,

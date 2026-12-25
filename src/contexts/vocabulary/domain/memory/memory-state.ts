@@ -26,6 +26,12 @@ export interface MemoryState {
   level: number;
 }
 
+/** The moment of a request, and when the day of the learner ends. */
+export interface StudyTime {
+  now: Date;
+  endOfDay: Date;
+}
+
 export interface NextIntervals {
   again: number;
   hard: number;
@@ -66,8 +72,7 @@ export function toMemoryLevel(
 
 export function isMemoryDue(
   { dueAt, intervalDays }: MemoryState,
-  now: Date,
-  endOfDay: Date,
+  { now, endOfDay }: StudyTime,
 ): boolean {
   if (dueAt === null) return false;
   return intervalDays < 1 ? dueAt <= now : dueAt < endOfDay;
