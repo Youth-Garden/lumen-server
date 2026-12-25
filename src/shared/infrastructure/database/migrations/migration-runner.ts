@@ -2,6 +2,40 @@ import type { MigrationFile } from './migration-files';
 
 const HISTORY_TABLE = 'schema_migrations';
 const ADVISORY_LOCK_ID = 727_001;
+const EXTENSION_STATEMENT_PATTERN =
+  /^\s*CREATE\s+EXTENSION\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:"([^"]+)"|([a-zA-Z0-9_-]+))\s*;/gim;
+
+interface ExtensionStatement {
+  name: string;
+  statement: string;
+}
+
+function extractBaselineExtensions(sql: string): ExtensionStatement[] {
+  const extensions: ExtensionStatement[] = [];
+  for (const match of sql.matchAll(EXTENSION_STATEMENT_PATTERN)) {
+    const name = match[1] ?? match[2];
+    if (name) {
+      extensions.push({ name, statement: match[0].trim() });
+    }
+  }
+  return extensions;
+}
+
+async function ensureBaselineExtensions(
+  runner: MigrationConnection,
+  file: MigrationFile,
+): Promise<void> {
+  for (const extension of extractBaselineExtensions(file.sql)) {
+    try {
+      await runner.query(extension.statement);
+    } catch (error) {
+      throw new Error(
+        `Failed to install required extension "${extension.name}" from ${file.name}: ${error instanceof Error ? error.message : String(error)}`,
+        { cause: error },
+      );
+    }
+  }
+}
 
 export interface MigrationConnection {
   query(sql: string, parameters?: unknown[]): Promise<unknown>;
@@ -34,6 +68,7 @@ export async function runMigrations(
       try {
         await createHistoryTable(runner);
         if (options.baseline) {
+          await ensureBaselineExtensions(runner, files[0]);
           await recordMigration(runner, files[0]);
           result.baselined.push(files[0].name);
         }

@@ -142,4 +142,73 @@ describe('runMigrations', () => {
     await expect(run(true)).rejects.toThrow('--baseline');
     expect(executed).toEqual([]);
   });
+
+  it('should install extensions from the baseline file without running its table statements (AC-80)', async () => {
+    const baselineFile: MigrationFile = {
+      name: '0000_baseline_schema.sql',
+      sql: [
+        'CREATE EXTENSION IF NOT EXISTS "uuid-ossp";',
+        'CREATE EXTENSION IF NOT EXISTS pg_trgm;',
+        'CREATE TABLE "iam_users" (id uuid PRIMARY KEY);',
+      ].join('\n'),
+      checksum: 'sum-0000',
+    };
+    const migrationFiles = [baselineFile, file('0001_b.sql')];
+    const extensionStatements: string[] = [];
+    const { runner, executed, recordedNames } = setup({ tableCount: 5 });
+    const originalQuery = runner.query.getMockImplementation()!;
+    runner.query.mockImplementation((sql: string, params?: unknown[]) => {
+      if (sql.startsWith('CREATE EXTENSION')) {
+        extensionStatements.push(sql);
+        return Promise.resolve([]);
+      }
+      return originalQuery(sql, params);
+    });
+
+    await expect(
+      runMigrations(runner, migrationFiles, { baseline: true }),
+    ).resolves.toEqual({
+      baselined: ['0000_baseline_schema.sql'],
+      applied: ['0001_b.sql'],
+    });
+    expect(extensionStatements).toEqual([
+      'CREATE EXTENSION IF NOT EXISTS "uuid-ossp";',
+      'CREATE EXTENSION IF NOT EXISTS pg_trgm;',
+    ]);
+    expect(executed).toEqual(['0001_b.sql']);
+    expect(recordedNames()).toEqual(['0000_baseline_schema.sql', '0001_b.sql']);
+  });
+
+  it('should roll back, name the missing extension, and record no file when installing an extension fails (AC-81)', async () => {
+    const baselineFile: MigrationFile = {
+      name: '0000_baseline_schema.sql',
+      sql: [
+        'CREATE EXTENSION IF NOT EXISTS "uuid-ossp";',
+        'CREATE EXTENSION IF NOT EXISTS pg_trgm;',
+      ].join('\n'),
+      checksum: 'sum-0000',
+    };
+    const migrationFiles = [baselineFile, file('0001_b.sql')];
+    const { runner, executed, recordedNames } = setup({ tableCount: 5 });
+    const originalQuery = runner.query.getMockImplementation()!;
+    runner.query.mockImplementation((sql: string, params?: unknown[]) => {
+      if (sql.includes('pg_trgm')) {
+        return Promise.reject(
+          new Error('permission denied to create extension "pg_trgm"'),
+        );
+      }
+      return originalQuery(sql, params);
+    });
+
+    await expect(
+      runMigrations(runner, migrationFiles, { baseline: true }),
+    ).rejects.toThrow(/pg_trgm/);
+    expect(runner.rollbackTransaction).toHaveBeenCalledTimes(1);
+    expect(recordedNames()).toEqual([]);
+    expect(executed).toEqual([]);
+    expect(runner.query).toHaveBeenLastCalledWith(
+      expect.stringContaining('pg_advisory_unlock'),
+      expect.anything(),
+    );
+  });
 });
