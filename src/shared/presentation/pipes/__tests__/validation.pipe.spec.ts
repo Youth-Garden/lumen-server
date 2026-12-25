@@ -6,6 +6,7 @@ import {
 import { Test } from '@nestjs/testing';
 import { IsOptional, IsString } from 'class-validator';
 import { ExceptionsFilter } from '../../filters/exception.filter';
+import { createUuidParamPipe } from '../uuid-param.pipe';
 import { createValidationPipe } from '../validation.pipe';
 
 class TextDto {
@@ -22,6 +23,11 @@ class TextController {
   @Get()
   search(@Query() query: TextDto) {
     return { text: query.text };
+  }
+
+  @Get('by-uuid/:id')
+  findByUuid(@Param('id', createUuidParamPipe('id')) id: string) {
+    return { id };
   }
 
   @Get(':id')
@@ -100,6 +106,39 @@ describe('createValidationPipe', () => {
     expect(response.json()).toMatchObject({
       code: 'VALIDATION_ERROR',
       errors: [{ field: 'text' }],
+    });
+  });
+
+  it('should lowercase UUIDs in params, query, and nested body without altering regular text (AC-593)', async () => {
+    const mixed = '550E8400-e29b-41D4-A716-446655440000';
+    const lower = mixed.toLowerCase();
+
+    const paramResponse = await app.inject({
+      method: 'GET',
+      url: `/texts/by-uuid/${mixed}`,
+    });
+    expect(paramResponse.statusCode).toBe(200);
+    expect(paramResponse.json()).toEqual({ id: lower });
+
+    const queryResponse = await app.inject({
+      method: 'GET',
+      url: `/texts?text=${mixed}`,
+    });
+    expect(queryResponse.statusCode).toBe(200);
+    expect(queryResponse.json()).toEqual({ text: lower });
+
+    const bodyResponse = await app.inject({
+      method: 'POST',
+      url: '/texts',
+      payload: {
+        text: 'Keep Mixed Case',
+        items: [mixed, { userId: mixed.toUpperCase(), note: 'ABC' }],
+      },
+    });
+    expect(bodyResponse.statusCode).toBe(201);
+    expect(bodyResponse.json()).toEqual({
+      text: 'Keep Mixed Case',
+      items: [lower, { userId: lower, note: 'ABC' }],
     });
   });
 });
