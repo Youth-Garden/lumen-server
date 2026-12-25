@@ -50,6 +50,86 @@ describe('Authentication (e2e)', () => {
     },
   );
 
+  describe('sign-in, refresh, and logout flow (GATE-01a)', () => {
+    it('should sign in by email OTP, read /me with Bearer token, rotate refresh tokens, and revoke on logout', async () => {
+      const email = `${randomUUID()}@example.com`;
+      const user = await test.signIn(email);
+
+      const meResponse = await test.app.inject({
+        method: 'GET',
+        url: '/api/iam/me',
+        headers: user.headers,
+      });
+      expect(meResponse.statusCode).toBe(200);
+      expect(meResponse.json()).toMatchObject({
+        data: { id: user.id, email },
+      });
+
+      const refreshResponse = await post('refresh', {
+        refreshToken: user.refreshToken,
+      });
+      expect(refreshResponse.statusCode).toBe(201);
+      const { data: rotated } = refreshResponse.json<{
+        data: { accessToken: string; refreshToken: string };
+      }>();
+      expect(rotated.accessToken).toBeTruthy();
+      expect(rotated.refreshToken).not.toBe(user.refreshToken);
+
+      const reusedRefresh = await post('refresh', {
+        refreshToken: user.refreshToken,
+      });
+      expect(reusedRefresh.statusCode).toBe(401);
+
+      const logoutResponse = await post('logout', {
+        refreshToken: rotated.refreshToken,
+      });
+      expect(logoutResponse.statusCode).toBe(201);
+
+      const meAfterLogout = await test.app.inject({
+        method: 'GET',
+        url: '/api/iam/me',
+        headers: { authorization: `Bearer ${rotated.accessToken}` },
+      });
+      expect(meAfterLogout.statusCode).toBe(401);
+
+      const refreshAfterLogout = await post('refresh', {
+        refreshToken: rotated.refreshToken,
+      });
+      expect(refreshAfterLogout.statusCode).toBe(401);
+    });
+
+    it('should invalidate the OTP after 5 wrong attempts even across different IPs', async () => {
+      const email = `${randomUUID()}@example.com`;
+      const sendResponse = await post('email-otp/send', { email });
+      expect(sendResponse.statusCode).toBe(201);
+      const validCode = test.emails.codes.get(email);
+      expect(validCode).toMatch(/^\d{6}$/);
+      const wrongCode = validCode === '000000' ? '111111' : '000000';
+
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const failed = await post('login', { email, otp: wrongCode });
+        expect(failed.statusCode).toBe(401);
+      }
+
+      const sixthAttempt = await post('login', { email, otp: validCode });
+      expect(sixthAttempt.statusCode).toBe(401);
+    });
+
+    it('should return 503 when email delivery fails', async () => {
+      const email = `${randomUUID()}@example.com`;
+      test.emails.accept = false;
+      try {
+        const response = await post('email-otp/send', { email });
+        expect(response.statusCode).toBe(503);
+        expect(response.json()).toMatchObject({
+          code: 'AUTH_EMAIL_SEND_FAILED',
+        });
+      } finally {
+        test.emails.accept = true;
+      }
+    });
+  });
+
   describe('nested bodies', () => {
     const nested = (levels: number, value = '1') =>
       '{"a":'.repeat(levels) + value + '}'.repeat(levels);
