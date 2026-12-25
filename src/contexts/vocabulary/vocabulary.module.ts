@@ -17,21 +17,26 @@ import { ListWordsHandler } from './application/queries/list-words.handler';
 import { ListFoldersHandler } from './application/queries/list-folders.handler';
 import { GetFolderByIdHandler } from './application/queries/get-folder-by-id.handler';
 import { GetVocabularyOverviewHandler } from './application/queries/get-vocabulary-overview.handler';
+import { ADMIN_FOLDER_COMMAND_HANDLERS } from './application/commands/admin-folder.commands';
 import { BulkDeleteWordsHandler } from './application/commands/bulk-delete-words.handler';
 import { CreateWordHandler } from './application/commands/create-word.handler';
 import { SetWordLevelHandler } from './application/commands/set-word-level.handler';
 import { SubmitReviewsHandler } from './application/commands/submit-reviews.handler';
 import { UpdateWordHandler } from './application/commands/update-word.handler';
+import { ADMIN_FOLDER_QUERY_HANDLERS } from './application/queries/admin-folder.queries';
 import { GetAdminWordHandler } from './application/queries/get-admin-word.handler';
 import { GetBulkWordImpactHandler } from './application/queries/get-bulk-word-impact.handler';
 import { GetContentSummaryHandler } from './application/queries/get-content-summary.handler';
 import { GetWordImpactHandler } from './application/queries/get-word-impact.handler';
 import { ListAdminReviewsHandler } from './application/queries/list-admin-reviews.handler';
 import { ListAdminWordsHandler } from './application/queries/list-admin-words.handler';
+import { ADMIN_FOLDER_REPOSITORY } from './application/ports/admin-folder.repository';
 import { ADMIN_REVIEW_REPOSITORY } from './application/ports/admin-review.repository';
 import { ADMIN_WORD_REPOSITORY } from './application/ports/admin-word.repository';
+import { AdminFolderRepository } from './infrastructure/repositories/admin-folder.repository';
 import { AdminReviewRepository } from './infrastructure/repositories/admin-review.repository';
 import { AdminWordRepository } from './infrastructure/repositories/admin-word.repository';
+import { AdminFolderController } from './presentation/http/admin-folder.controller';
 import { AdminReviewController } from './presentation/http/admin-review.controller';
 import { AdminWordController } from './presentation/http/admin-word.controller';
 import { SeedExclusionEntity } from './infrastructure/entities/seed-exclusion.entity';
@@ -105,6 +110,7 @@ import { MediaModule } from '../media/media.module';
     VocabularyController,
     AdminWordController,
     AdminReviewController,
+    AdminFolderController,
     StudyController,
   ],
   providers: [
@@ -126,8 +132,11 @@ import { MediaModule } from '../media/media.module';
     GetBulkWordImpactHandler,
     ListAdminReviewsHandler,
     GetContentSummaryHandler,
+    ...ADMIN_FOLDER_COMMAND_HANDLERS,
+    ...ADMIN_FOLDER_QUERY_HANDLERS,
     { provide: ADMIN_WORD_REPOSITORY, useClass: AdminWordRepository },
     { provide: ADMIN_REVIEW_REPOSITORY, useClass: AdminReviewRepository },
+    { provide: ADMIN_FOLDER_REPOSITORY, useClass: AdminFolderRepository },
     UpdateFolderHandler,
     DeleteFolderHandler,
     DeleteFlashcardHandler,

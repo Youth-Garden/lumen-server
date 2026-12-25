@@ -55,4 +55,24 @@ export const VocabEx = {
       message: 'Text changed after it was loaded',
     })),
   }),
+  FolderNameTaken: {
+    code: 'VOCAB_FOLDER_NAME_TAKEN',
+    message: 'A system folder with this name already exists',
+    httpStatus: 409,
+  },
+  TopicNotFound: {
+    code: 'VOCAB_TOPIC_NOT_FOUND',
+    message: 'Topic not found',
+    httpStatus: 404,
+  },
+  TopicNameTaken: {
+    code: 'VOCAB_TOPIC_NAME_TAKEN',
+    message: 'A topic with this name already exists in this folder',
+    httpStatus: 409,
+  },
+  TopicOrderChanged: {
+    code: 'VOCAB_TOPIC_ORDER_CHANGED',
+    message: 'The topics in this folder changed before reordering',
+    httpStatus: 409,
+  },
 } satisfies ExceptionMap;
