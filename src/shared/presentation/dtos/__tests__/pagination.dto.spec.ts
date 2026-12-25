@@ -5,6 +5,7 @@ import { validateSync } from 'class-validator';
 import { ListAccountsDto } from '../../../../contexts/iam/application/dtos/account.dto';
 import { ListAuditLogsDto } from '../../../../contexts/iam/application/dtos/list-audit-logs.dto';
 import { ListStaffDto } from '../../../../contexts/iam/application/dtos/role-assignment.dto';
+import { ListAdminMaterialsDto } from '../../../../contexts/material/application/dtos/admin-material.dto';
 import { ListMaterialsDto } from '../../../../contexts/material/application/dtos/list-materials.dto';
 import { ListMediaDto } from '../../../../contexts/media/application/dtos/list-media.dto';
 import { ListNotificationsDto } from '../../../../contexts/notification/application/dtos/list-notifications.dto';
@@ -34,6 +35,7 @@ const PAGINATED_DTOS: ReadonlyArray<
   ['ListAccountsDto', ListAccountsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListAuditLogsDto', ListAuditLogsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListStaffDto', ListStaffDto, MAX_ADMIN_PAGE_LIMIT],
+  ['ListAdminMaterialsDto', ListAdminMaterialsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListMediaDto', ListMediaDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListMaterialsDto', ListMaterialsDto, MAX_PAGE_LIMIT],
   ['ListNotificationsDto', ListNotificationsDto, MAX_PAGE_LIMIT],
