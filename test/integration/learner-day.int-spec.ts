@@ -252,6 +252,90 @@ describe('Days of the learner on Postgres', () => {
     });
   });
 
+  it('should return the used freeze and raise streak by 1 when late reviews arrive for a frozen day (AC-540)', async () => {
+    const userId = await createUser(HO_CHI_MINH);
+    const activity = (localDate: string) =>
+      Activity.create(
+        randomUUID(),
+        userId,
+        ActivityType.FLASHCARD_REVIEWED,
+        'title',
+        '',
+        1,
+        1,
+        new Date(`${localDate}T05:00:00Z`),
+        localDate,
+      );
+    const record = (...days: string[]) =>
+      profiles.recordActivities(userId, days.map(activity));
+    setNow('2026-09-12T06:00:00Z');
+    await record(
+      ...Array.from({ length: 9 }, (_, index) => addDays('2026-09-10', -index)),
+    );
+    await dataSource.query(
+      `UPDATE learning_profiles
+       SET "streakFreezes" = 2
+       WHERE "userId" = $1`,
+      [userId],
+    );
+    await record('2026-09-12');
+    expect(await dashboard(userId)).toMatchObject({
+      streak: 10,
+      streakFreezes: 1,
+    });
+
+    await record('2026-09-11');
+    const afterReturn = await dashboard(userId);
+    expect(afterReturn).toMatchObject({
+      streak: 11,
+      streakFreezes: 2,
+      lastActivityDate: new Date('2026-09-11T17:00:00Z'),
+    });
+
+    await record('2026-09-11');
+    expect(await dashboard(userId)).toMatchObject({
+      streak: 11,
+      streakFreezes: 2,
+    });
+  });
+
+  it('should not change streak or freezes when late activity arrives for an already active day (AC-541)', async () => {
+    const userId = await createUser(HO_CHI_MINH);
+    const activity = (localDate: string) =>
+      Activity.create(
+        randomUUID(),
+        userId,
+        ActivityType.FLASHCARD_REVIEWED,
+        'title',
+        '',
+        1,
+        1,
+        new Date(`${localDate}T05:00:00Z`),
+        localDate,
+      );
+    const record = (...days: string[]) =>
+      profiles.recordActivities(userId, days.map(activity));
+    setNow('2026-09-12T06:00:00Z');
+    await record(
+      ...Array.from({ length: 5 }, (_, index) => addDays('2026-09-12', -index)),
+    );
+    await dataSource.query(
+      `UPDATE learning_profiles
+       SET "streakFreezes" = 3
+       WHERE "userId" = $1`,
+      [userId],
+    );
+    const before = await dashboard(userId);
+
+    await record('2026-09-11');
+
+    expect(await dashboard(userId)).toMatchObject({
+      streak: before.streak,
+      streakFreezes: 3,
+      lastActivityDate: before.lastActivityDate,
+    });
+  });
+
   it('should keep the shown days when migration 0005 runs on old data (AC-178)', async () => {
     const files = await readMigrationFiles(
       path.join(__dirname, '../../migrations'),

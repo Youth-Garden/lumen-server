@@ -60,4 +60,15 @@ describe('date utils', () => {
     expect(daysBetween('2026-12-30', '2027-01-02')).toBe(3);
     expect(daysBetween('2026-09-02', '2026-09-01')).toBe(-1);
   });
+
+  it('should classify a moment that is Monday for the learner and Sunday on the server (AC-511)', () => {
+    const serverMonday = startOfServerWeek(new Date('2026-09-09T12:00:00Z'));
+    const moment = new Date(serverMonday.getTime() - 60_000);
+
+    expect(toDayInZone(moment, 'Pacific/Kiritimati')).toBe('2026-09-07');
+    expect(moment.getTime()).toBeLessThan(serverMonday.getTime());
+    expect(startOfServerWeek(moment).getTime()).toBeLessThan(
+      serverMonday.getTime(),
+    );
+  });
 });
