@@ -225,7 +225,8 @@ export class AdminMaterialRepository implements IAdminMaterialRepository {
         action: Permission.MATERIAL_UPDATE,
         targetType: AuditTargetType.MATERIAL,
         targetId: material.id,
-        targetLabel: i18nText(material.title, Locale.EN) || material.slug,
+        targetLabel:
+          i18nText(material.title, Locale.EN) || material.slug || undefined,
         before: beforeSnapshot,
         after: afterSnapshot,
       });

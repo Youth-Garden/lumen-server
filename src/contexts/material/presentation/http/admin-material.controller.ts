@@ -7,11 +7,16 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { Permission } from '../../../../shared/constants/enums';
+import {
+  Locale,
+  type I18nString,
+} from '../../../../shared/domain/types/translation.type';
 import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
 import { RequirePermissions } from '../../../../shared/presentation/decorators/require-permissions.decorator';
 import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
 import { UpdateAdminMaterialCommand } from '../../application/commands/update-admin-material.command';
 import {
+  AdminMaterialI18nDto,
   ListAdminMaterialsDto,
   UpdateAdminMaterialDto,
 } from '../../application/dtos/admin-material.dto';
@@ -97,11 +102,23 @@ export class AdminMaterialController {
         callerId,
         materialId,
         version: dto.version,
-        title: dto.title,
-        description: dto.description,
+        title: dto.title !== undefined ? toI18nPatch(dto.title) : undefined,
+        description:
+          dto.description === undefined
+            ? undefined
+            : dto.description === null
+              ? null
+              : toI18nPatch(dto.description),
         sentences: dto.sentences,
         approve: dto.approve,
       }),
     );
   }
+}
+
+function toI18nPatch(value: AdminMaterialI18nDto): I18nString {
+  return {
+    ...(value.en !== undefined && { [Locale.EN]: value.en }),
+    ...(value.vi !== undefined && { [Locale.VI]: value.vi }),
+  };
 }

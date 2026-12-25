@@ -1,4 +1,9 @@
-import type { PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConnectionOptions';
+import type { DataSourceOptions } from 'typeorm';
+
+type PostgresConnectionOptions = Extract<
+  DataSourceOptions,
+  { type: 'postgres' }
+>;
 
 const SAFE_TIME_ZONE_PATTERN = /^[A-Za-z0-9_/+.-]+$/;
 
