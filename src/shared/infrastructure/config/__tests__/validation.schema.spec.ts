@@ -69,4 +69,13 @@ describe('validationSchema', () => {
       'MEDIA_STORAGE',
     );
   });
+
+  it('should default PORT to 8080 when unset (BASE-03)', () => {
+    const result = validationSchema.validate(
+      { NODE_ENV: 'development' },
+      { abortEarly: false, allowUnknown: true },
+    );
+
+    expect((result.value as { PORT: number }).PORT).toBe(8080);
+  });
 });

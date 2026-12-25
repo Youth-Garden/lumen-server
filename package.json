@@ -4,6 +4,9 @@
   "description": "",
   "author": "",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "packageManager": "pnpm@9.4.0",
   "license": "UNLICENSED",
   "scripts": {
@@ -16,6 +19,7 @@
     "start:prod": "node dist/main",
     "db:up": "docker compose up -d --wait",
     "db:migrate": "ts-node -r tsconfig-paths/register src/shared/infrastructure/database/migrations/run-migrations.ts",
+    "db:migrate:prod": "node dist/shared/infrastructure/database/migrations/run-migrations.js",
     "admin:grant": "ts-node -r tsconfig-paths/register src/scripts/admin-grant.ts",
     "admin:list": "ts-node -r tsconfig-paths/register src/scripts/admin-list.ts",
     "memory:convert": "ts-node -r tsconfig-paths/register src/scripts/memory-convert.ts",

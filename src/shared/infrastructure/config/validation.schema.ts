@@ -4,7 +4,7 @@ export const validationSchema = Joi.object({
   NODE_ENV: Joi.string()
     .valid('development', 'staging', 'production', 'test')
     .required(),
-  PORT: Joi.number().default(3000),
+  PORT: Joi.number().default(8080),
   COOKIE_SECRET: Joi.string().required(),
   FRONTEND_URL: Joi.string().uri().required(),
   BACKEND_URL: Joi.string().uri().optional(),
