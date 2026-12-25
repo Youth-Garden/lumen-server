@@ -27,15 +27,12 @@ import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-
 import { BatchReviewFlashcardsCommand } from '../../application/commands/batch-review-flashcards.command';
 import { CreateFlashcardCommand } from '../../application/commands/create-flashcard.command';
 import { CreateFolderCommand } from '../../application/commands/create-folder.command';
-import { CreateVocabularyWordCommand } from '../../application/commands/create-vocabulary-word.command';
 import { DeleteFlashcardCommand } from '../../application/commands/delete-flashcard.command';
 import { DeleteFolderCommand } from '../../application/commands/delete-folder.command';
 import { DeleteVocabularyWordCommand } from '../../application/commands/delete-vocabulary-word.command';
 import { ReviewFlashcardCommand } from '../../application/commands/review-flashcard.command';
 import { UpdateFolderCommand } from '../../application/commands/update-folder.command';
-import { UpdateVocabularyWordCommand } from '../../application/commands/update-vocabulary-word.command';
 import { BatchReviewFlashcardsDto } from '../../application/dtos/batch-review-flashcards.dto';
-import { CreateVocabularyWordDto } from '../../application/dtos/create-vocabulary-word.dto';
 import {
   CreateFlashcardDto,
   CreateFolderDto,
@@ -46,7 +43,6 @@ import { ListTopicsDto } from '../../application/dtos/list-topics.dto';
 import { ListWordsFilterDto } from '../../application/dtos/list-words-filter.dto';
 import { ReviewFlashcardDto } from '../../application/dtos/review-flashcard.dto';
 import { UpdateFolderDto } from '../../application/dtos/update-folder.dto';
-import { UpdateVocabularyWordDto } from '../../application/dtos/update-vocabulary-word.dto';
 import { GetFolderByIdQuery } from '../../application/queries/get-folder-by-id.query';
 import { GetVocabularyOverviewQuery } from '../../application/queries/get-vocabulary-overview.query';
 import { GetVocabularyWordByIdQuery } from '../../application/queries/get-vocabulary-word-by-id.query';
@@ -74,75 +70,6 @@ export class VocabularyController {
     private readonly commandBus: CommandBus,
     private readonly queryBus: QueryBus,
   ) {}
-
-  @Post()
-  @RequirePermissions(Permission.VOCABULARY_CREATE)
-  @ApiOperation({
-    summary: 'Create a new vocabulary word',
-    description:
-      'Add a new word to the vocabulary bank. Includes phonetics, audio, CEFR level, definitions and example sentences.',
-  })
-  @ApiBody({ type: CreateVocabularyWordDto })
-  @ApiResponse({
-    status: 201,
-    description: 'Word created successfully. Returns the new word ID.',
-    type: CreatedEntityResponseDto,
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Validation error in the request body.',
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Unauthorized. Missing or invalid access token.',
-  })
-  async createWord(
-    @Body() dto: CreateVocabularyWordDto,
-  ): Promise<CreatedEntityResponseDto> {
-    const id = await this.commandBus.execute<
-      CreateVocabularyWordCommand,
-      string
-    >(
-      new CreateVocabularyWordCommand(
-        dto.term,
-        dto.phonetic,
-        dto.audioUrl,
-        dto.cefrLevel,
-        dto.definitions,
-        dto.audioUsUrl,
-        dto.audioUkUrl,
-        dto.phoneticUs,
-        dto.phoneticUk,
-      ),
-    );
-    return new CreatedEntityResponseDto(id);
-  }
-
-  @Put(':id')
-  @RequirePermissions(Permission.VOCABULARY_UPDATE)
-  @ApiOperation({ summary: 'Update a vocabulary word' })
-  @ApiParam({ name: 'id', description: 'The UUID of the word' })
-  @ApiBody({ type: UpdateVocabularyWordDto })
-  @ApiResponse({ status: 200, description: 'Word updated successfully.' })
-  async updateWord(
-    @Param('id', createUuidParamPipe('id')) id: string,
-    @Body() dto: UpdateVocabularyWordDto,
-  ): Promise<void> {
-    await this.commandBus.execute(
-      new UpdateVocabularyWordCommand(
-        id,
-        dto.term,
-        dto.phonetic,
-        dto.audioUrl,
-        dto.cefrLevel,
-        dto.definitions,
-        dto.audioUsUrl,
-        dto.audioUkUrl,
-        dto.phoneticUs,
-        dto.phoneticUk,
-      ),
-    );
-  }
 
   @Delete(':id')
   @RequirePermissions(Permission.VOCABULARY_DELETE)

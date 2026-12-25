@@ -1,3 +1,4 @@
+import type { PartOfSpeech } from '../../contexts/vocabulary/domain/types/part-of-speech';
 import type { Locale } from '../../shared/domain/types/translation.type';
 import type { TranslationStatus } from '../../shared/constants/enums';
 import type {
@@ -7,20 +8,6 @@ import type {
 } from '../../contexts/vocabulary/domain/types/word-source.type';
 
 export type BilingualText = Record<Locale, string>;
-
-export enum PartOfSpeech {
-  NOUN = 'noun',
-  VERB = 'verb',
-  ADJECTIVE = 'adjective',
-  ADVERB = 'adverb',
-  PREPOSITION = 'preposition',
-  CONJUNCTION = 'conjunction',
-  PRONOUN = 'pronoun',
-  DETERMINER = 'determiner',
-  INTERJECTION = 'interjection',
-  NUMERAL = 'numeral',
-  PHRASE = 'phrase',
-}
 
 export enum WordListId {
   NGSL = 'ngsl',

@@ -15,11 +15,7 @@ import { VocabularyController } from '../vocabulary.controller';
 
 const ID = '123e4567-e89b-42d3-a456-426614174000';
 const WORDS = '/vocabulary/words';
-const WORD_PERMISSIONS = [
-  Permission.VOCABULARY_CREATE,
-  Permission.VOCABULARY_UPDATE,
-  Permission.VOCABULARY_DELETE,
-];
+const WORD_PERMISSIONS = [Permission.VOCABULARY_DELETE];
 
 class HeaderAuthGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
@@ -66,21 +62,7 @@ describe('VocabularyController', () => {
     commandBus.execute.mockResolvedValue(ID);
   });
 
-  const pronunciation = {
-    phoneticUs: '/us/',
-    phoneticUk: '/uk/',
-    audioUsUrl: 'https://audio.com/us.mp3',
-    audioUkUrl: 'https://audio.com/uk.mp3',
-  };
-  const wordRequests = [
-    {
-      method: 'POST' as const,
-      url: WORDS,
-      payload: { term: 'apple', definitions: [], ...pronunciation },
-    },
-    { method: 'PUT' as const, url: `${WORDS}/${ID}`, payload: pronunciation },
-    { method: 'DELETE' as const, url: `${WORDS}/${ID}` },
-  ];
+  const wordRequests = [{ method: 'DELETE' as const, url: `${WORDS}/${ID}` }];
 
   it.each(wordRequests)(
     'should reject $method word without the permission',
@@ -109,56 +91,8 @@ describe('VocabularyController', () => {
     },
   );
 
-  it.each(wordRequests.slice(0, 2))(
-    'should pass US and UK pronunciation on $method',
-    async (request) => {
-      await app.inject({ ...request, headers: { staff: 'true' } });
-
-      expect(commandBus.execute).toHaveBeenCalledWith(
-        expect.objectContaining(pronunciation),
-      );
-    },
-  );
-
-  describe.each(wordRequests.slice(0, 2))('$method word term', (request) => {
-    const send = (term: unknown) =>
-      app.inject({
-        ...request,
-        payload: { ...request.payload, term },
-        headers: { staff: 'true' },
-      });
-
-    it.each(['', '   ', '\t\n', 'a'.repeat(101), 5, null])(
-      'should reject %j',
-      async (term) => {
-        const response = await send(term);
-
-        expect(response.statusCode).toBe(400);
-        expect(response.json()).toMatchObject({
-          code: 'VALIDATION_ERROR',
-          errors: [{ field: 'term' }],
-        });
-        expect(commandBus.execute).not.toHaveBeenCalled();
-      },
-    );
-
-    it.each([
-      [' new term ', 'new term'],
-      [' qa  zebra ', 'qa zebra'],
-      [` ${'a'.repeat(100)} `, 'a'.repeat(100)],
-    ])('should clean %j before saving', async (term, expected) => {
-      const response = await send(term);
-
-      expect(response.statusCode).toBeLessThan(300);
-      expect(commandBus.execute).toHaveBeenCalledWith(
-        expect.objectContaining({ term: expected }),
-      );
-    });
-  });
-
   it.each([
     ['GET', `${WORDS}/abc`],
-    ['PUT', `${WORDS}/abc`],
     ['DELETE', `${WORDS}/abc`],
     ['GET', `${WORDS}/folders/abc`],
     ['GET', `${WORDS}/folders/abc/topics`],

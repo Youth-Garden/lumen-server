@@ -18,6 +18,7 @@ import {
 } from './support/test-app';
 
 const WORDS = '/api/vocabulary/words';
+const ADMIN_WORDS = '/api/admin/vocabulary/words';
 
 describe('Access control (e2e)', () => {
   let test: TestApp;
@@ -64,7 +65,10 @@ describe('Access control (e2e)', () => {
       headers: { ...user?.headers, 'x-forwarded-for': randomAddress() },
     });
   const editWord = (user?: SignedInUser) =>
-    call('PUT', `${WORDS}/${wordId}`, user, { phoneticUs: '/x/' });
+    call('POST', `${ADMIN_WORDS}/bulk-level`, user, {
+      selection: { ids: [wordId] },
+      cefrLevel: 'B1',
+    });
   const deleteMissingWord = (user?: SignedInUser) =>
     call('DELETE', `${WORDS}/${randomUUID()}`, user);
 
@@ -78,15 +82,15 @@ describe('Access control (e2e)', () => {
     const word = await test.dataSource
       .getRepository(WordEntity)
       .findOneByOrFail({ id: wordId });
-    expect(word.phoneticUs).toBeNull();
+    expect(word.cefrLevel).toBeNull();
   });
 
   it.each([
-    [[SystemRole.CONTENT], 200, 403],
+    [[SystemRole.CONTENT], 201, 403],
     [[SystemRole.CS], 403, 403],
     [[SystemRole.MARKETING], 403, 403],
-    [[SystemRole.CS, SystemRole.CONTENT], 200, 403],
-    [[SystemRole.ADMIN], 200, 404],
+    [[SystemRole.CS, SystemRole.CONTENT], 201, 403],
+    [[SystemRole.ADMIN], 201, 404],
   ])(
     'should answer %p with %i for a word edit and %i for a delete',
     async (codes, editStatus, deleteStatus) => {
@@ -99,13 +103,13 @@ describe('Access control (e2e)', () => {
 
   it('should apply a role change on the next request of an open session', async () => {
     const user = await signInAs(SystemRole.CONTENT);
-    expect((await editWord(user)).statusCode).toBe(200);
+    expect((await editWord(user)).statusCode).toBe(201);
 
     await unassign(user, SystemRole.CONTENT);
     expect((await editWord(user)).statusCode).toBe(403);
 
     await assign(user, SystemRole.CONTENT);
-    expect((await editWord(user)).statusCode).toBe(200);
+    expect((await editWord(user)).statusCode).toBe(201);
   });
 
   it('should list the access of the caller', async () => {
@@ -143,7 +147,7 @@ describe('Access control (e2e)', () => {
     const runner = jest.spyOn(test.dataSource, 'createQueryRunner');
 
     // A malformed id stops the request right after the guards.
-    const response = await call('PUT', `${WORDS}/abc`, user, {});
+    const response = await call('PUT', `${ADMIN_WORDS}/abc`, user, {});
 
     expect(response.statusCode).toBe(400);
     expect(runner).toHaveBeenCalledTimes(1);
@@ -237,7 +241,7 @@ describe('Access control (e2e)', () => {
 
       await grant(email);
 
-      expect((await editWord(user)).statusCode).toBe(200);
+      expect((await editWord(user)).statusCode).toBe(201);
       const logs = await test.dataSource
         .getRepository(AuditLogEntity)
         .findBy({ targetId: user.id });

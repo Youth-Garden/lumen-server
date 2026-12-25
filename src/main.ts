@@ -8,13 +8,17 @@ import { AppModule } from './app.module';
 import { configureHttpApp } from './http-app';
 import { AppLogger } from './shared/infrastructure/logging/app-logger';
 import { describeError } from './shared/infrastructure/logging/describe-error';
+import { parseQueryString } from './shared/presentation/query-string';
 import { requestIdOptions } from './shared/presentation/request-id';
 import { TypedConfigService } from './shared/infrastructure/config/typed-config.service';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter(requestIdOptions),
+    new FastifyAdapter({
+      ...requestIdOptions,
+      querystringParser: parseQueryString,
+    }),
     { logger: new AppLogger() },
   );
 

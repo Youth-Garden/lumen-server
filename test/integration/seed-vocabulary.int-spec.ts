@@ -2,10 +2,10 @@ import { randomUUID } from 'node:crypto';
 import type { DataSource, EntityManager } from 'typeorm';
 import { TranslationStatus } from '../../src/shared/constants/enums';
 import { SeedExclusionKind } from '../../src/contexts/vocabulary/infrastructure/entities/seed-exclusion.entity';
+import { PartOfSpeech } from '../../src/contexts/vocabulary/domain/types/part-of-speech';
 import {
   type DatasetSense,
   type DatasetWord,
-  PartOfSpeech,
   WordListId,
 } from '../../src/seed/dataset/dataset.types';
 import { buildFolders } from '../../src/seed/dataset/folders';

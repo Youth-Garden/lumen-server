@@ -4,13 +4,13 @@ import {
   WordSources,
 } from '../../contexts/vocabulary/domain/types/word-source.type';
 import { CefrProfile, findCefrLevel } from './cefr';
+import { PartOfSpeech } from '../../contexts/vocabulary/domain/types/part-of-speech';
 import {
   DatasetExample,
   DatasetFolder,
   DatasetSense,
   DatasetWord,
   MissingData,
-  PartOfSpeech,
   SensePronunciation,
   WordListId,
 } from './dataset.types';

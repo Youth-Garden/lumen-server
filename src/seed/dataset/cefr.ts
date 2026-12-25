@@ -1,5 +1,5 @@
 import { parseCsv } from './csv';
-import { PartOfSpeech } from './dataset.types';
+import { PartOfSpeech } from '../../contexts/vocabulary/domain/types/part-of-speech';
 import { termKey } from './ngsl';
 
 const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];

@@ -1,5 +1,5 @@
 import { findCefrLevel, parseCefrProfile } from '../cefr';
-import { PartOfSpeech } from '../dataset.types';
+import { PartOfSpeech } from '../../../contexts/vocabulary/domain/types/part-of-speech';
 
 const profile = parseCefrProfile(
   'headword,pos,CEFR\nbook,noun,A1\nbook,verb,B1\ncolor/colour,noun,A1\nbe,be-verb,A1\n',

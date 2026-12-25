@@ -1,7 +1,8 @@
 import { TranslationStatus } from '../../../shared/constants/enums';
 import { buildDataset, DatasetInputs } from '../build-dataset';
 import { parseCefrProfile } from '../cefr';
-import { PartOfSpeech, WordListId } from '../dataset.types';
+import { PartOfSpeech } from '../../../contexts/vocabulary/domain/types/part-of-speech';
+import { WordListId } from '../dataset.types';
 import type { Oewn } from '../oewn';
 import { parseBritfone, parseCmudict } from '../pronunciation';
 import { COMMON_TOPIC } from '../topics';

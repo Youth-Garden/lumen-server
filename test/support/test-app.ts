@@ -6,6 +6,7 @@ import {
 import { Test } from '@nestjs/testing';
 import RedisMock from 'ioredis-mock';
 import { DataSource } from 'typeorm';
+import { parseQueryString } from '../../src/shared/presentation/query-string';
 import { requestIdOptions } from '../../src/shared/presentation/request-id';
 import { createTestDatabase } from '../integration/support/test-database';
 
@@ -96,7 +97,11 @@ async function startApp(
     })
     .compile();
   const app = module.createNestApplication<NestFastifyApplication>(
-    new FastifyAdapter({ ...requestIdOptions, trustProxy: true }),
+    new FastifyAdapter({
+      ...requestIdOptions,
+      querystringParser: parseQueryString,
+      trustProxy: true,
+    }),
   );
   await configureHttpApp(app);
   await app.init();

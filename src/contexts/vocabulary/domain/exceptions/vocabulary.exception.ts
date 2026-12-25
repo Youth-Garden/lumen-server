@@ -9,7 +9,7 @@ export const VocabEx = {
   WordAlreadyExists: {
     code: 'VOCAB_WORD_ALREADY_EXISTS',
     message: 'Word already exists',
-    httpStatus: 400,
+    httpStatus: 409,
   },
   FolderNotFound: {
     code: 'VOCAB_FOLDER_NOT_FOUND',

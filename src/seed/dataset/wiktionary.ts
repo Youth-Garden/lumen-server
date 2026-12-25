@@ -1,4 +1,4 @@
-import { PartOfSpeech } from './dataset.types';
+import { PartOfSpeech } from '../../contexts/vocabulary/domain/types/part-of-speech';
 import { splitRColoredVowels } from './ipa';
 import { termKey } from './ngsl';
 

@@ -1,11 +1,17 @@
 import { randomUUID } from 'crypto';
 import { DataSource } from 'typeorm';
 import { AuditLogWriter } from '../../src/contexts/iam/infrastructure/audit/audit-log.writer';
-import { CreateVocabularyWordCommand } from '../../src/contexts/vocabulary/application/commands/create-vocabulary-word.command';
-import { CreateVocabularyWordHandler } from '../../src/contexts/vocabulary/application/commands/create-vocabulary-word.handler';
-import type { DefinitionInput } from '../../src/contexts/vocabulary/application/commands/definition-input';
-import { UpdateVocabularyWordCommand } from '../../src/contexts/vocabulary/application/commands/update-vocabulary-word.command';
-import { UpdateVocabularyWordHandler } from '../../src/contexts/vocabulary/application/commands/update-vocabulary-word.handler';
+import { CreateWordCommand } from '../../src/contexts/vocabulary/application/commands/create-word.command';
+import { CreateWordHandler } from '../../src/contexts/vocabulary/application/commands/create-word.handler';
+import { UpdateWordCommand } from '../../src/contexts/vocabulary/application/commands/update-word.command';
+import { UpdateWordHandler } from '../../src/contexts/vocabulary/application/commands/update-word.handler';
+import type { DefinitionInput } from '../../src/contexts/vocabulary/domain/edit-word';
+import {
+  MediaKind,
+  MediaPreset,
+} from '../../src/contexts/media/domain/enums/media.enum';
+import { MediaAssetEntity } from '../../src/contexts/media/infrastructure/entities/media-asset.entity';
+import { MediaAssetRepository } from '../../src/contexts/media/infrastructure/repositories/media-asset.repository';
 import { GetVocabularyWordByIdHandler } from '../../src/contexts/vocabulary/application/queries/get-vocabulary-word-by-id.handler';
 import { GetVocabularyWordByIdQuery } from '../../src/contexts/vocabulary/application/queries/get-vocabulary-word-by-id.query';
 import { ListWordsHandler } from '../../src/contexts/vocabulary/application/queries/list-words.handler';
@@ -17,13 +23,13 @@ import { TopicEntity } from '../../src/contexts/vocabulary/infrastructure/entiti
 import { UserProgressEntity } from '../../src/contexts/vocabulary/infrastructure/entities/user-progress.entity';
 import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entities/word.entity';
 import { VocabularyQueryRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/vocabulary-query.repository';
+import { AdminWordRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/admin-word.repository';
 import { VocabularyWordRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/vocabulary-word.repository';
 import { createTestDatabase, TestDatabase } from './support/test-database';
 
 const noun: DefinitionInput = {
   partOfSpeech: 'noun',
-  definitionEn: 'A thing',
-  translationVi: 'đồ vật',
+  definition: { en: 'A thing', vi: 'đồ vật' },
   examples: [],
 };
 const own = {
@@ -43,6 +49,7 @@ describe('Definition pronunciation on Postgres', () => {
   let database: TestDatabase;
   let dataSource: DataSource;
   let words: VocabularyWordRepository;
+  let adminWords: AdminWordRepository;
 
   beforeAll(async () => {
     database = await createTestDatabase();
@@ -51,11 +58,24 @@ describe('Definition pronunciation on Postgres', () => {
       url: database.url,
       entities: ['src/contexts/*/infrastructure/entities/*.entity.ts'],
     }).initialize();
-    words = new VocabularyWordRepository(
-      dataSource.getRepository(WordEntity),
+    words = new VocabularyWordRepository(dataSource.getRepository(WordEntity));
+    const mediaAssets = dataSource.getRepository(MediaAssetEntity);
+    const auditLog = new AuditLogWriter();
+    adminWords = new AdminWordRepository(
       dataSource,
-      new AuditLogWriter(),
+      auditLog,
+      new MediaAssetRepository(mediaAssets, auditLog),
     );
+    await mediaAssets.insert({
+      kind: MediaKind.AUDIO,
+      preset: MediaPreset.WORD_AUDIO,
+      url: own.audioUsUrl,
+      storageKey: 'object-verb',
+      fileName: 'object-verb.mp3',
+      mimeType: 'audio/mpeg',
+      bytes: 1,
+      checksum: 'x',
+    });
   });
 
   afterAll(async () => {
@@ -64,21 +84,25 @@ describe('Definition pronunciation on Postgres', () => {
   });
 
   const create = (definitions: DefinitionInput[], term = randomUUID()) =>
-    new CreateVocabularyWordHandler(words).execute(
-      new CreateVocabularyWordCommand(term, null, null, null, definitions),
+    new CreateWordHandler(adminWords).execute(
+      new CreateWordCommand({ term, definitions }),
     );
 
-  const update = (wordId: string, definitions?: DefinitionInput[]) =>
-    new UpdateVocabularyWordHandler(words).execute(
-      new UpdateVocabularyWordCommand(
-        wordId,
-        undefined,
-        undefined,
-        undefined,
-        'B1',
-        definitions,
-      ),
+  /** Edits the definitions in their stored order. */
+  const update = async (wordId: string, definitions: DefinitionInput[]) => {
+    const word = await adminWords.findById(wordId);
+    if (!word) throw new Error('The word is missing.');
+    return new UpdateWordHandler(adminWords).execute(
+      new UpdateWordCommand(wordId, word.version, {
+        term: word.term,
+        cefrLevel: 'B1',
+        definitions: definitions.map((definition, index) => ({
+          ...definition,
+          id: word.definitions[index].id,
+        })),
+      }),
     );
+  };
 
   const stored = (wordId: string) =>
     dataSource
@@ -144,15 +168,13 @@ describe('Definition pronunciation on Postgres', () => {
     }
   });
 
-  it('should keep it when an edit does not send definitions', async () => {
+  it('should keep it when an edit leaves it out', async () => {
     const wordId = await createSourced();
     const before = await stored(wordId);
 
-    await update(wordId);
+    await update(wordId, [noun, { ...noun, partOfSpeech: 'verb' }]);
 
-    expect(await stored(wordId)).toEqual(
-      before.map((item) => ({ ...item, updatedAt: expect.any(Date) as Date })),
-    );
+    expect(await stored(wordId)).toEqual(before);
   });
 
   it('should drop the source of a changed value only', async () => {
@@ -171,17 +193,14 @@ describe('Definition pronunciation on Postgres', () => {
     });
   });
 
-  it.each([null, undefined])(
-    'should remove it when an edit sends %s',
-    async (pronunciation) => {
-      const wordId = await createSourced();
+  it('should remove it when an edit sends null', async () => {
+    const wordId = await createSourced();
 
-      await update(wordId, [noun, { ...verb, pronunciation }]);
+    await update(wordId, [noun, { ...verb, pronunciation: null }]);
 
-      const [, definition] = await stored(wordId);
-      expect(definition.pronunciation).toBeNull();
-    },
-  );
+    const [, definition] = await stored(wordId);
+    expect(definition.pronunciation).toBeNull();
+  });
 
   it('should refuse it on the first definition and save nothing', async () => {
     const error = {
@@ -200,6 +219,8 @@ describe('Definition pronunciation on Postgres', () => {
 
     expect(await stored(wordId)).toEqual(before);
     expect(await words.findById(wordId)).toMatchObject({ cefrLevel: null });
-    expect(await words.findByTerm(term)).toBeNull();
+    expect(await dataSource.getRepository(WordEntity).existsBy({ term })).toBe(
+      false,
+    );
   });
 });

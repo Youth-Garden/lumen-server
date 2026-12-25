@@ -10,7 +10,6 @@ import { UserProgressEntity } from './infrastructure/entities/user-progress.enti
 import { SeedVersionEntity } from './infrastructure/entities/seed-version.entity';
 import { TopicEntity } from './infrastructure/entities/topic.entity';
 import { VocabularyController } from './presentation/http/vocabulary.controller';
-import { CreateVocabularyWordHandler } from './application/commands/create-vocabulary-word.handler';
 import { CreateFolderHandler } from './application/commands/create-folder.handler';
 import { CreateFlashcardHandler } from './application/commands/create-flashcard.handler';
 import { ReviewFlashcardHandler } from './application/commands/review-flashcard.handler';
@@ -21,7 +20,15 @@ import { ListFoldersHandler } from './application/queries/list-folders.handler';
 import { GetFolderByIdHandler } from './application/queries/get-folder-by-id.handler';
 import { ListDueWordsHandler } from './application/queries/list-due-words.handler';
 import { GetVocabularyOverviewHandler } from './application/queries/get-vocabulary-overview.handler';
-import { UpdateVocabularyWordHandler } from './application/commands/update-vocabulary-word.handler';
+import { CreateWordHandler } from './application/commands/create-word.handler';
+import { SetWordLevelHandler } from './application/commands/set-word-level.handler';
+import { UpdateWordHandler } from './application/commands/update-word.handler';
+import { GetAdminWordHandler } from './application/queries/get-admin-word.handler';
+import { ListAdminWordsHandler } from './application/queries/list-admin-words.handler';
+import { ADMIN_WORD_REPOSITORY } from './application/ports/admin-word.repository';
+import { AdminWordRepository } from './infrastructure/repositories/admin-word.repository';
+import { AdminWordController } from './presentation/http/admin-word.controller';
+import { SeedExclusionEntity } from './infrastructure/entities/seed-exclusion.entity';
 import { DeleteVocabularyWordHandler } from './application/commands/delete-vocabulary-word.handler';
 import { UpdateFolderHandler } from './application/commands/update-folder.handler';
 import { DeleteFolderHandler } from './application/commands/delete-folder.handler';
@@ -47,11 +54,13 @@ import { ReviewLogEntity } from './infrastructure/entities/review-log.entity';
 import { SchedulerConfigEntity } from './infrastructure/entities/scheduler-config.entity';
 import { StudySettingsEntity } from './infrastructure/entities/study-settings.entity';
 import { AuditLogModule } from '../iam/infrastructure/audit/audit-log.module';
+import { MediaModule } from '../media/media.module';
 
 @Module({
   imports: [
     CqrsModule,
     AuditLogModule,
+    MediaModule,
     TypeOrmModule.forFeature([
       WordEntity,
       DefinitionEntity,
@@ -61,6 +70,7 @@ import { AuditLogModule } from '../iam/infrastructure/audit/audit-log.module';
       TopicEntity,
       UserProgressEntity,
       SeedVersionEntity,
+      SeedExclusionEntity,
       WordRelationEntity,
       SchedulerConfigEntity,
       MemoryStateEntity,
@@ -69,9 +79,8 @@ import { AuditLogModule } from '../iam/infrastructure/audit/audit-log.module';
       MemoryConversionEntity,
     ]),
   ],
-  controllers: [VocabularyController],
+  controllers: [VocabularyController, AdminWordController],
   providers: [
-    CreateVocabularyWordHandler,
     CreateFolderHandler,
     CreateFlashcardHandler,
     ReviewFlashcardHandler,
@@ -82,8 +91,13 @@ import { AuditLogModule } from '../iam/infrastructure/audit/audit-log.module';
     GetFolderByIdHandler,
     ListDueWordsHandler,
     GetVocabularyOverviewHandler,
-    UpdateVocabularyWordHandler,
+    CreateWordHandler,
+    UpdateWordHandler,
+    SetWordLevelHandler,
     DeleteVocabularyWordHandler,
+    ListAdminWordsHandler,
+    GetAdminWordHandler,
+    { provide: ADMIN_WORD_REPOSITORY, useClass: AdminWordRepository },
     UpdateFolderHandler,
     DeleteFolderHandler,
     DeleteFlashcardHandler,

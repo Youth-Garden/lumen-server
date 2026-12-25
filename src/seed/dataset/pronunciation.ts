@@ -1,4 +1,4 @@
-import { PartOfSpeech } from './dataset.types';
+import { PartOfSpeech } from '../../contexts/vocabulary/domain/types/part-of-speech';
 import { arpabetToIpa, britfoneToIpa, markCompound } from './ipa';
 
 export type PronunciationDictionary = Map<string, string[]>;
