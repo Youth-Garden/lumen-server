@@ -62,6 +62,7 @@ import { UndoReviewHandler } from './application/commands/undo-review.handler';
 import { UpdateStudySettingsHandler } from './application/commands/update-study-settings.handler';
 import { LEARNER_CALENDARS } from './application/ports/learner-calendar';
 import { STUDY_QUEUE_REPOSITORY } from './application/ports/study-queue.repository';
+import { GetStudyForecastHandler } from './application/queries/get-study-forecast.handler';
 import { GetStudyQueueHandler } from './application/queries/get-study-queue.handler';
 import { GetStudySettingsHandler } from './application/queries/get-study-settings.handler';
 import { MemoryScheduler } from './domain/memory/memory-scheduler';
@@ -146,6 +147,7 @@ import { MediaModule } from '../media/media.module';
     RecordReviewsHandler,
     UndoReviewHandler,
     ResetWordHandler,
+    GetStudyForecastHandler,
     GetStudyQueueHandler,
     GetStudySettingsHandler,
     UpdateStudySettingsHandler,

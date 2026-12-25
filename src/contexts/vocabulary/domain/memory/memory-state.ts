@@ -71,7 +71,7 @@ export function toMemoryLevel(
 }
 
 export function isMemoryDue(
-  { dueAt, intervalDays }: MemoryState,
+  { dueAt, intervalDays }: Pick<MemoryState, 'dueAt' | 'intervalDays'>,
   { now, endOfDay }: StudyTime,
 ): boolean {
   if (dueAt === null) return false;

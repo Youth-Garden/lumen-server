@@ -87,6 +87,7 @@ const EXPECTED_ACCESS: Record<string, string> = {
   [`DELETE ${WORDS}/flashcards/:id`]: SIGNED_IN,
   [`GET ${WORDS}/overview`]: SIGNED_IN,
   [`GET ${STUDY}/queue`]: SIGNED_IN,
+  [`GET ${STUDY}/forecast`]: SIGNED_IN,
   [`POST ${STUDY}/reviews`]: SIGNED_IN,
   [`POST ${STUDY}/reviews/:id/undo`]: SIGNED_IN,
   [`POST ${STUDY}/words/:wordId/reset`]: SIGNED_IN,
