@@ -1,3 +1,4 @@
-// XP multiplier per TOEIC score point.
-// Example: max TOEIC score 990 → up to 198 XP.
-export const XP_PER_TOEIC_SCORE_POINT = 0.2;
+export const MAX_STREAK_FREEZES = 5;
+export const STREAK_FREEZE_COST = 500;
+export const XP_PER_REVIEWED_FLASHCARD = 1;
+export const MINUTES_PER_REVIEWED_FLASHCARD = 1;

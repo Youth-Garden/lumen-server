@@ -1,52 +1,55 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { BuyStreakFreezeHandler } from '../buy-streak-freeze.handler';
-import { LEARNING_PROFILE_REPOSITORY } from '../../../domain/repositories/learning-profile.repository.interface';
-import { LearningProfile } from '../../../domain/aggregates/learning-profile.aggregate';
 import { AppException } from '../../../../../shared/domain/exceptions/app.exception';
+import { LearningProfile } from '../../../domain/aggregates/learning-profile.aggregate';
+import { ProgressEx } from '../../../domain/exceptions/progress.exception';
+import { BuyStreakFreezeCommand } from '../buy-streak-freeze.command';
+import { BuyStreakFreezeHandler } from '../buy-streak-freeze.handler';
 
 describe('BuyStreakFreezeHandler', () => {
-  let handler: BuyStreakFreezeHandler;
-  const mockProfileRepo = {
-    findByUserId: jest.fn(),
-    save: jest.fn(),
+  const setup = (points: number, freezes: number) => {
+    const profile = LearningProfile.reconstitute(
+      'user-1',
+      1,
+      '2026-09-01',
+      points,
+      points,
+      15,
+      freezes,
+    );
+    const handler = new BuyStreakFreezeHandler({
+      findByUserId: jest.fn(),
+      recordActivities: jest.fn(),
+      update: (_userId, change) =>
+        Promise.resolve().then(() => change(profile)),
+    });
+    return {
+      profile,
+      buy: () => handler.execute(new BuyStreakFreezeCommand('user-1')),
+    };
   };
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        BuyStreakFreezeHandler,
-        {
-          provide: LEARNING_PROFILE_REPOSITORY,
-          useValue: mockProfileRepo,
-        },
-      ],
-    }).compile();
+  it('should take 500 XP and add one freeze', async () => {
+    const { profile, buy } = setup(600, 4);
 
-    handler = module.get<BuyStreakFreezeHandler>(BuyStreakFreezeHandler);
-    jest.clearAllMocks();
+    await buy();
+
+    expect([profile.points, profile.streakFreezes]).toEqual([100, 5]);
   });
 
-  it('should throw AppException if profile has insufficient points', async () => {
-    const profile = LearningProfile.create('user-1'); // 0 points
-    mockProfileRepo.findByUserId.mockResolvedValue(profile);
+  it('should reject the purchase without enough XP', async () => {
+    const { profile, buy } = setup(499, 0);
 
-    await expect(handler.execute({ userId: 'user-1' })).rejects.toThrow(
-      AppException,
+    await expect(buy()).rejects.toThrow(
+      new AppException(ProgressEx.InsufficientPoints),
     );
-
-    expect(mockProfileRepo.save).not.toHaveBeenCalled();
+    expect([profile.points, profile.streakFreezes]).toEqual([499, 0]);
   });
 
-  it('should deduct 500 points and increment streakFreezeCount when points are sufficient', async () => {
-    const profile = LearningProfile.create('user-1');
-    profile.recordActivity(600); // has 600 points
-    mockProfileRepo.findByUserId.mockResolvedValue(profile);
-    mockProfileRepo.save.mockImplementation((p) => Promise.resolve(p));
+  it('should reject the purchase and keep the XP at five freezes', async () => {
+    const { profile, buy } = setup(5000, 5);
 
-    await handler.execute({ userId: 'user-1' });
-
-    expect(profile.points).toBe(100);
-    expect(profile.streakFreezes).toBe(2);
-    expect(mockProfileRepo.save).toHaveBeenCalledWith(profile);
+    await expect(buy()).rejects.toThrow(
+      new AppException(ProgressEx.StreakFreezeLimitReached),
+    );
+    expect([profile.points, profile.streakFreezes]).toEqual([5000, 5]);
   });
 });

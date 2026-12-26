@@ -2,7 +2,7 @@ import { BaseEntity } from '../../../../shared/infrastructure/database/base.enti
 import { Column, Entity, Index } from 'typeorm';
 
 @Entity('learning_profiles')
-@Index('idx_learning_profiles_leaderboard', ['totalPoints', 'streak'])
+@Index('idx_learning_profiles_xp_earned', ['totalXpEarned'])
 @Index('idx_learning_profiles_user_id', ['userId'], { unique: true })
 export class LearningProfileEntity extends BaseEntity {
   @Column({ type: 'uuid', unique: true })
@@ -11,11 +11,15 @@ export class LearningProfileEntity extends BaseEntity {
   @Column({ type: 'int', default: 0 })
   streak: number;
 
-  @Column({ type: 'timestamp', nullable: true })
-  lastActivityDate: Date | null;
+  /** The learner's last active day, or a later day saved by a freeze. */
+  @Column({ type: 'date', nullable: true })
+  lastActivityDate: string | null;
 
   @Column({ type: 'int', default: 0 })
   totalPoints: number;
+
+  @Column({ type: 'int', default: 0 })
+  totalXpEarned: number;
 
   @Column({ type: 'int', default: 15 })
   dailyGoalMinutes: number;

@@ -1,0 +1,2560 @@
+{
+  "cefrLevel": [
+    "accord",
+    "excite",
+    "ought",
+    "asset",
+    "poll",
+    "variable",
+    "protein",
+    "respectively",
+    "representation",
+    "framework",
+    "equivalent",
+    "underlie",
+    "incorporate",
+    "boundary",
+    "ratio",
+    "mode",
+    "intervention",
+    "subsequent",
+    "statistic",
+    "parallel",
+    "shareholder",
+    "exposure",
+    "advocate",
+    "random",
+    "depress",
+    "expenditure",
+    "chamber",
+    "abortion",
+    "distinct",
+    "indication",
+    "amendment",
+    "civilian",
+    "sanction",
+    "liability",
+    "implementation",
+    "bias",
+    "cluster",
+    "situate",
+    "pregnancy",
+    "experimental",
+    "institutional",
+    "subsequently",
+    "ownership",
+    "theoretical",
+    "density",
+    "module",
+    "faithfully",
+    "insure",
+    "beep",
+    "boo",
+    "chant",
+    "chorus",
+    "crayon",
+    "flashcard",
+    "goodbye",
+    "hurrah",
+    "mister",
+    "ooh",
+    "pant",
+    "peek",
+    "quack",
+    "shark",
+    "squeak",
+    "stomp",
+    "swish",
+    "teddy",
+    "upbeat",
+    "vroom",
+    "whoa",
+    "witch",
+    "yep",
+    "yum",
+    "abdominal",
+    "absorption",
+    "accelerate",
+    "acceleration",
+    "accumulation",
+    "activate",
+    "adaptation",
+    "adaptive",
+    "adjacent",
+    "adolescent",
+    "aerosol",
+    "affirm",
+    "aggregate",
+    "algebra",
+    "algorithm",
+    "alien",
+    "allocate",
+    "allocation",
+    "amino",
+    "amplitude",
+    "antibiotic",
+    "antibody",
+    "appendix",
+    "approximation",
+    "arbitrary",
+    "archaeology",
+    "array",
+    "artwork",
+    "auction",
+    "autonomy",
+    "bacteria",
+    "bacterial",
+    "behavioral",
+    "binary",
+    "biodiversity",
+    "biologist",
+    "bodily",
+    "bundle",
+    "calcium",
+    "calculus",
+    "capillary",
+    "capitalism",
+    "capitalist",
+    "censor",
+    "chloride",
+    "chromosome",
+    "chronic",
+    "circa",
+    "clay",
+    "coefficient",
+    "collective",
+    "colony",
+    "commentary",
+    "communist",
+    "compact",
+    "comparable",
+    "complication",
+    "composite",
+    "computation",
+    "conceptual",
+    "conduction",
+    "configuration",
+    "confound",
+    "congruent",
+    "connector",
+    "constrain",
+    "contour",
+    "converge",
+    "convergence",
+    "coordinate",
+    "coordination",
+    "cord",
+    "coronary",
+    "cortex",
+    "critique",
+    "crystal",
+    "cue",
+    "cyclic",
+    "cylinder",
+    "defect",
+    "deflection",
+    "delta",
+    "demonstrator",
+    "denominator",
+    "dependence",
+    "derivative",
+    "descendent",
+    "descriptor",
+    "detection",
+    "developmental",
+    "deviation",
+    "diagnose",
+    "diagnosis",
+    "diagnostic",
+    "dialect",
+    "dictate",
+    "differential",
+    "differentiate",
+    "differentiation",
+    "diffusion",
+    "dilute",
+    "dimensional",
+    "directive",
+    "discrete",
+    "displacement",
+    "dissertation",
+    "domain",
+    "dominance",
+    "donor",
+    "drift",
+    "economically",
+    "elimination",
+    "emission",
+    "emit",
+    "empirical",
+    "encode",
+    "enforcement",
+    "entity",
+    "entrant",
+    "enzyme",
+    "epidemic",
+    "epidemiology",
+    "equivalence",
+    "erase",
+    "ethics",
+    "evolutionary",
+    "ex",
+    "expertise",
+    "explicit",
+    "explicitly",
+    "exponential",
+    "facet",
+    "factorial",
+    "fertility",
+    "fetal",
+    "fin",
+    "finite",
+    "flux",
+    "formulation",
+    "forum",
+    "fracture",
+    "friction",
+    "fringe",
+    "fundamentally",
+    "fungus",
+    "gauge",
+    "globalization",
+    "gradient",
+    "grammatical",
+    "gravity",
+    "grid",
+    "gut",
+    "halfway",
+    "hawk",
+    "helix",
+    "hepatitis",
+    "herbicide",
+    "hierarchy",
+    "historically",
+    "horizontal",
+    "hormone",
+    "hydrogen",
+    "illusion",
+    "immune",
+    "implicit",
+    "incidence",
+    "incline",
+    "indicator",
+    "indifference",
+    "indigenous",
+    "individually",
+    "industrialization",
+    "inequality",
+    "inevitably",
+    "inferior",
+    "infinite",
+    "infinity",
+    "inhibit",
+    "inhibition",
+    "initiate",
+    "initiation",
+    "insert",
+    "instability",
+    "intensity",
+    "interestingly",
+    "interface",
+    "intervene",
+    "inversion",
+    "invert",
+    "ion",
+    "irrelevant",
+    "irrigation",
+    "justification",
+    "kidney",
+    "lateral",
+    "layout",
+    "lever",
+    "lexical",
+    "liable",
+    "linguistic",
+    "linguistics",
+    "locally",
+    "locus",
+    "longitudinal",
+    "loop",
+    "lump",
+    "machinery",
+    "magnitude",
+    "manuscript",
+    "marker",
+    "marrow",
+    "matrix",
+    "maximize",
+    "membrane",
+    "mercury",
+    "metabolism",
+    "mid",
+    "migrate",
+    "minimal",
+    "mole",
+    "molecular",
+    "momentum",
+    "monetary",
+    "monopoly",
+    "morphological",
+    "morphology",
+    "mortality",
+    "motif",
+    "multi",
+    "multinational",
+    "mutation",
+    "namely",
+    "nationalism",
+    "neo",
+    "nest",
+    "neural",
+    "neuron",
+    "nitrogen",
+    "node",
+    "nominal",
+    "non",
+    "nonlinear",
+    "norm",
+    "notation",
+    "novice",
+    "null",
+    "occurrence",
+    "onset",
+    "onwards",
+    "optical",
+    "optimal",
+    "optimum",
+    "orient",
+    "orientation",
+    "oscillation",
+    "overhead",
+    "overview",
+    "oxidize",
+    "par",
+    "paradigm",
+    "parenthesis",
+    "partially",
+    "partition",
+    "pathway",
+    "periodic",
+    "peripheral",
+    "pest",
+    "pesticide",
+    "phonological",
+    "phosphate",
+    "photographic",
+    "planner",
+    "plantation",
+    "polar",
+    "portfolio",
+    "postgraduate",
+    "potassium",
+    "pragmatic",
+    "pre",
+    "precipitate",
+    "precipitation",
+    "predator",
+    "predominantly",
+    "presume",
+    "prevalence",
+    "prey",
+    "primer",
+    "problematic",
+    "processor",
+    "productivity",
+    "progression",
+    "protocol",
+    "proton",
+    "purely",
+    "quantitative",
+    "quantum",
+    "radius",
+    "randomize",
+    "randomly",
+    "rationality",
+    "reactive",
+    "reactor",
+    "realm",
+    "receptor",
+    "reconstruct",
+    "regression",
+    "rehabilitation",
+    "reliability",
+    "replicate",
+    "replication",
+    "reproduction",
+    "reservoir",
+    "resistant",
+    "rotation",
+    "scripture",
+    "secrete",
+    "sediment",
+    "selective",
+    "semantic",
+    "semi",
+    "sensitivity",
+    "sensory",
+    "sexuality",
+    "shuttle",
+    "simulate",
+    "simulation",
+    "sin",
+    "sodium",
+    "soluble",
+    "solute",
+    "sophisticate",
+    "spectrum",
+    "sperm",
+    "splice",
+    "stance",
+    "standardize",
+    "static",
+    "statistical",
+    "statistically",
+    "stimulus",
+    "sub",
+    "subjective",
+    "subset",
+    "substitution",
+    "substrate",
+    "surgical",
+    "surplus",
+    "susceptible",
+    "syllabus",
+    "syntactic",
+    "syntax",
+    "tech",
+    "temporal",
+    "terminology",
+    "theorem",
+    "thermal",
+    "threshold",
+    "tolerance",
+    "trajectory",
+    "trans",
+    "transaction",
+    "transcribe",
+    "transcription",
+    "transparency",
+    "transplant",
+    "undermine",
+    "unintelligible",
+    "unity",
+    "unstable",
+    "uplift",
+    "urine",
+    "utterance",
+    "validity",
+    "valve",
+    "variability",
+    "variance",
+    "variant",
+    "vector",
+    "velocity",
+    "viable",
+    "volition",
+    "watershed",
+    "wavelength",
+    "whereby",
+    "yeast",
+    "dividend",
+    "inventory",
+    "premium",
+    "maturity",
+    "e-book",
+    "depreciation",
+    "valuation",
+    "payable",
+    "default",
+    "subsidiary",
+    "coupon",
+    "volatility",
+    "receivable",
+    "creditor",
+    "annuity",
+    "disclosure",
+    "leverage",
+    "broker",
+    "beta",
+    "lender",
+    "liquidity",
+    "stockholder",
+    "vendor",
+    "regulator",
+    "provider",
+    "turnover",
+    "stockmarket",
+    "breach",
+    "auditor",
+    "issuer",
+    "borrower",
+    "insurer",
+    "patent",
+    "respondent",
+    "takeover",
+    "infrastructure",
+    "disclose",
+    "offset",
+    "stakeholder",
+    "taxpayer",
+    "debtor",
+    "defer",
+    "payoff",
+    "governance",
+    "marketer",
+    "benchmark",
+    "statute",
+    "restructure",
+    "arbitrage",
+    "defendant",
+    "workforce",
+    "founder",
+    "warrant",
+    "tenant",
+    "telecom",
+    "diversify",
+    "referendum",
+    "taxation",
+    "plaintiff",
+    "tariff",
+    "operational",
+    "consolidate",
+    "taxable",
+    "managerial",
+    "inflow",
+    "pledge",
+    "collateral",
+    "convertible",
+    "ledger",
+    "ministry",
+    "headquarter",
+    "violation",
+    "applicable",
+    "quarterly",
+    "payroll",
+    "warehouse",
+    "sole",
+    "outsource",
+    "notably",
+    "diversification",
+    "insider",
+    "constitutional",
+    "privatization",
+    "accordance",
+    "parliamentary",
+    "franchise",
+    "purchaser",
+    "activist",
+    "vulnerable",
+    "subscription",
+    "lessee",
+    "downturn",
+    "intangible",
+    "successor",
+    "exempt",
+    "deduct",
+    "interim",
+    "payout",
+    "electoral",
+    "counterpart",
+    "repayment",
+    "marketplace",
+    "ongoing",
+    "automobile",
+    "proxy",
+    "municipal",
+    "tonne",
+    "efficiently",
+    "designate",
+    "consistently",
+    "mandate",
+    "developer",
+    "gamble",
+    "amend",
+    "expiration",
+    "appraisal",
+    "scrap",
+    "pipeline",
+    "quota",
+    "trustee",
+    "attorney",
+    "wireless",
+    "solely",
+    "capitalization",
+    "trademark",
+    "auto",
+    "lessor",
+    "yen",
+    "affiliate",
+    "statutory",
+    "exporter",
+    "cumulative",
+    "prosecutor",
+    "slump",
+    "lag",
+    "volatile",
+    "coup",
+    "issuance",
+    "capitalize",
+    "amortization",
+    "terminate",
+    "inter",
+    "consolidation",
+    "opt",
+    "exemption",
+    "deploy",
+    "macroeconomic",
+    "contingent",
+    "pharmaceutical",
+    "administer",
+    "repurchase",
+    "installment",
+    "treasury",
+    "militant",
+    "curb",
+    "brokerage",
+    "verify",
+    "devise",
+    "incremental",
+    "underwrite",
+    "multiplier",
+    "slowdown",
+    "wholesale",
+    "tangible",
+    "documentation",
+    "poorly",
+    "bail",
+    "outflow",
+    "albeit",
+    "contingency",
+    "recipient",
+    "judicial",
+    "mainstream",
+    "administrator",
+    "integrity",
+    "litigation",
+    "generic",
+    "shipment",
+    "handful",
+    "bidder",
+    "respective",
+    "deliverable",
+    "odds",
+    "subscriber",
+    "redemption",
+    "newsletter",
+    "depreciate",
+    "digit",
+    "foster",
+    "info",
+    "distress",
+    "withhold",
+    "sterling",
+    "thrive",
+    "incorporation",
+    "termination",
+    "bondholder",
+    "unveil",
+    "diplomatic",
+    "customize",
+    "optimization",
+    "tuple",
+    "halt",
+    "median",
+    "commissioner",
+    "installation",
+    "liquidation",
+    "impairment",
+    "migrant",
+    "macroeconomics",
+    "accommodate",
+    "accrual",
+    "dispose",
+    "payback",
+    "feasible",
+    "tier",
+    "levy",
+    "reliance",
+    "covenant",
+    "materially",
+    "procurement",
+    "clash",
+    "deter",
+    "prosecution",
+    "frustrate",
+    "operative",
+    "privatize",
+    "doctrine",
+    "distort",
+    "triple",
+    "textile",
+    "alpha",
+    "refine",
+    "deflation",
+    "antitrust",
+    "riot",
+    "cater",
+    "reinvest",
+    "advertiser",
+    "veto",
+    "ceasefire",
+    "handset",
+    "vest",
+    "combat",
+    "parity",
+    "notify",
+    "centralize",
+    "sovereign",
+    "militia",
+    "enact",
+    "controller",
+    "pact",
+    "discretion",
+    "endowment",
+    "inefficient",
+    "logistics",
+    "scarce",
+    "restraint",
+    "crunch",
+    "receiver",
+    "aversion",
+    "mandatory",
+    "yuan",
+    "recruitment",
+    "skeptical",
+    "negligence",
+    "determinant",
+    "redeem",
+    "tribunal",
+    "uranium",
+    "deductible",
+    "forge",
+    "freight",
+    "rig",
+    "accountable",
+    "predetermine",
+    "analytical",
+    "congressional",
+    "lure",
+    "populist",
+    "contemplate",
+    "raid",
+    "diplomacy",
+    "liquidate",
+    "debenture",
+    "outperform",
+    "optimize",
+    "promotional",
+    "entail",
+    "petition",
+    "attributable",
+    "carmaker",
+    "discretionary",
+    "subprime",
+    "consortium",
+    "amortize",
+    "loser",
+    "mainland",
+    "counterparty",
+    "consistency",
+    "unprecedented",
+    "rebate",
+    "harsh",
+    "contend",
+    "covariance",
+    "jointly",
+    "removal",
+    "omit",
+    "prospectus",
+    "placement",
+    "telecommunication",
+    "socialist",
+    "cyclical",
+    "cartel",
+    "rationale",
+    "delegation",
+    "arguably",
+    "ordinate",
+    "casualty",
+    "distinctive",
+    "inflationary",
+    "tort",
+    "constituency",
+    "liberalization",
+    "buyout",
+    "memo",
+    "competitiveness",
+    "outright",
+    "enlargement",
+    "hub",
+    "lesser",
+    "deteriorate",
+    "protester",
+    "haul",
+    "maximization",
+    "bureaucrat",
+    "competency",
+    "directory",
+    "spouse",
+    "dissolution",
+    "subscribe",
+    "renewal",
+    "interference",
+    "voucher",
+    "reorganization",
+    "mitigate",
+    "deregulation",
+    "macro",
+    "insurgent",
+    "relevance",
+    "setup",
+    "tranche",
+    "policymaker",
+    "baseline",
+    "template",
+    "peso",
+    "denominate",
+    "shortfall",
+    "periodically",
+    "stochastic",
+    "kidnap",
+    "dual",
+    "internally",
+    "erode",
+    "refinance",
+    "tribal",
+    "empower",
+    "oversight",
+    "segmentation",
+    "seemingly",
+    "wholesaler",
+    "renewable",
+    "bilateral",
+    "routinely",
+    "precedent",
+    "grocery",
+    "extremist",
+    "allegedly",
+    "annualize",
+    "salespeople",
+    "woe",
+    "capita",
+    "casino",
+    "downside",
+    "fragile",
+    "generator",
+    "marketable",
+    "overhaul",
+    "sensor",
+    "ideological",
+    "inappropriate",
+    "hurdle",
+    "morale",
+    "commentator",
+    "insurgency",
+    "enlarge",
+    "ethanol",
+    "fairness",
+    "dependency",
+    "prepayment",
+    "externality",
+    "confidential",
+    "perpetual",
+    "mini",
+    "inability",
+    "analytic",
+    "disruption",
+    "inefficiency",
+    "downgrade",
+    "oust",
+    "underwriter",
+    "pursuant",
+    "entrepreneurial",
+    "devaluation",
+    "outlay",
+    "continental",
+    "restrictive",
+    "nominate",
+    "sovereignty",
+    "asylum",
+    "overstate",
+    "homeowner",
+    "disposable",
+    "arbitration",
+    "boycott",
+    "consecutive",
+    "prototype",
+    "defensive",
+    "communism",
+    "unpaid",
+    "fret",
+    "undervalue",
+    "yearly",
+    "congressman",
+    "meantime",
+    "ratify",
+    "healthcare",
+    "eventual",
+    "separatist",
+    "imbalance",
+    "bolster",
+    "constructive",
+    "smuggle",
+    "commence",
+    "skeptic",
+    "defective",
+    "reformer",
+    "cheaply",
+    "depositor",
+    "cargo",
+    "clout",
+    "authorization",
+    "decree",
+    "collectively",
+    "conspiracy",
+    "enhancement",
+    "pensioner",
+    "unauthorize",
+    "prudent",
+    "dispatch",
+    "census",
+    "streamline",
+    "rigid",
+    "tenure",
+    "milestone",
+    "subsection",
+    "expectancy",
+    "syndicate",
+    "discontinue",
+    "unfavorable",
+    "proprietorship",
+    "franc",
+    "policyholder",
+    "sustainability",
+    "supervisory",
+    "electorate",
+    "reinvestment",
+    "dissent",
+    "intrigue",
+    "pending",
+    "annum",
+    "mar",
+    "restrain",
+    "reportedly",
+    "negotiator",
+    "deployment",
+    "synergy",
+    "incomplete",
+    "charitable",
+    "dictatorship",
+    "fraudulent",
+    "constituent",
+    "fiduciary",
+    "beverage",
+    "scorecard",
+    "referral",
+    "contributor",
+    "negotiable",
+    "reconstruction",
+    "restate",
+    "paramilitary",
+    "dismantle",
+    "duly",
+    "reformist",
+    "imminent",
+    "forecaster",
+    "clarity",
+    "rigorous",
+    "suite",
+    "flotation",
+    "launder",
+    "specialization",
+    "cleric",
+    "archive",
+    "redesign",
+    "rein",
+    "dismissal",
+    "empowerment",
+    "nationalize",
+    "swiftly",
+    "void",
+    "enforceable",
+    "dub",
+    "unsecured",
+    "seeker",
+    "accomplishment",
+    "alas",
+    "memorandum",
+    "prod",
+    "liberalize",
+    "revaluation",
+    "cancellation",
+    "resale",
+    "corrective",
+    "genocide",
+    "legitimacy",
+    "speculator",
+    "inconsistent",
+    "plainly",
+    "equate",
+    "timber",
+    "underpin",
+    "heir",
+    "relational",
+    "brutal",
+    "quasi",
+    "monopolist",
+    "histogram",
+    "outgoing",
+    "worksheet",
+    "intercept",
+    "dent",
+    "importer",
+    "peacekeeping",
+    "confrontation",
+    "reversal",
+    "saver",
+    "intensify",
+    "reluctance",
+    "aviation",
+    "confer",
+    "decimal",
+    "realizable",
+    "sincerely",
+    "résumé",
+    "technician",
+    "preview",
+    "attendant",
+    "cellphone",
+    "reschedule",
+    "renovation",
+    "dine",
+    "coworker",
+    "upcoming",
+    "attendee",
+    "inconvenience",
+    "banquet",
+    "closet",
+    "unreal",
+    "distractor",
+    "renovate",
+    "copier",
+    "submission",
+    "briefcase",
+    "commuter",
+    "cartridge",
+    "announcer",
+    "cart",
+    "stationery",
+    "refreshment",
+    "relocate",
+    "courier",
+    "photocopier",
+    "lounge",
+    "buffet",
+    "occupancy",
+    "proficiency",
+    "illogical",
+    "intern",
+    "congratulation",
+    "taker",
+    "paycheck",
+    "sightsee",
+    "cashier",
+    "internship",
+    "overdue",
+    "conditioner",
+    "flyer",
+    "reimburse",
+    "showroom",
+    "finalize",
+    "luncheon",
+    "projector",
+    "sender",
+    "vacuum",
+    "unattended",
+    "boardroom",
+    "caterer",
+    "outdated",
+    "anytime",
+    "coordinator",
+    "inexperience",
+    "reviewer",
+    "escort",
+    "realtor",
+    "reopen",
+    "spokesperson",
+    "airfare",
+    "businessperson",
+    "newsstand",
+    "remodel",
+    "auditorium",
+    "login",
+    "proofread",
+    "recruiter",
+    "gasoline",
+    "unspecified",
+    "diner",
+    "postage",
+    "recreational",
+    "rehearse",
+    "culinary",
+    "spam",
+    "concierge",
+    "hotline",
+    "intonation",
+    "locker",
+    "tow",
+    "webpage",
+    "entrée",
+    "introductory",
+    "ma'am",
+    "mileage",
+    "periodical",
+    "shorten",
+    "vend",
+    "authentic",
+    "compartment",
+    "cosmetic",
+    "dissatisfy",
+    "fundraise",
+    "humidity",
+    "paraphrase",
+    "renter",
+    "repairperson",
+    "restroom",
+    "stapler",
+    "toner",
+    "walkway",
+    "congestion",
+    "hesitant",
+    "reflexive",
+    "amenity",
+    "chairperson",
+    "checkup",
+    "crane",
+    "dealership",
+    "freelance",
+    "habitual",
+    "invaluable",
+    "paperback",
+    "recur",
+    "timer",
+    "vacate",
+    "wisely",
+    "anew",
+    "architectural",
+    "blueprint",
+    "counselor",
+    "flextime",
+    "freighter",
+    "hallway",
+    "overcharge",
+    "professionally",
+    "redecorate",
+    "refundable",
+    "reimbursement",
+    "sewer",
+    "unused",
+    "waive",
+    "affirmative",
+    "condominium",
+    "cordless",
+    "deluxe",
+    "discrepancy",
+    "handbook",
+    "hiker",
+    "misidentify",
+    "pastry",
+    "purser",
+    "underway",
+    "adapter",
+    "advisable",
+    "attire",
+    "contraction",
+    "cookbook",
+    "extinguisher",
+    "familiarity",
+    "housekeep",
+    "hurricane",
+    "layoff",
+    "lightweight",
+    "overpay",
+    "pamphlet",
+    "relocation",
+    "stereo",
+    "storeroom",
+    "wrinkle",
+    "appetizer",
+    "arc",
+    "ballroom",
+    "broom",
+    "cheeseburger",
+    "departmental",
+    "disgust",
+    "donut",
+    "doorman",
+    "enrollment",
+    "hacker",
+    "hardworking",
+    "letterhead",
+    "obligate",
+    "outage",
+    "overcrowd",
+    "paralegal",
+    "plow",
+    "smartphone",
+    "stockbroker",
+    "toiletry",
+    "validate",
+    "vanilla",
+    "abide",
+    "allergy",
+    "automotive",
+    "by-law",
+    "considerate",
+    "drastically",
+    "factual",
+    "footwear",
+    "gymnasium",
+    "hereby",
+    "homemade",
+    "incoming",
+    "intently",
+    "mower",
+    "restatement",
+    "sedan",
+    "sunscreen",
+    "wellness",
+    "workbook",
+    "cleanliness",
+    "contestant",
+    "healthful",
+    "timeline",
+    "acclaim",
+    "videoconference"
+  ],
+  "phoneticUs": [
+    "outside",
+    "nearby",
+    "everyday",
+    "factorial",
+    "innate",
+    "postgraduate",
+    "straightforward",
+    "uplift",
+    "widespread",
+    "e-book",
+    "offshore",
+    "ceasefire",
+    "overnight",
+    "ordinate",
+    "outright",
+    "downgrade",
+    "nationwide",
+    "worthwhile",
+    "unauthorize",
+    "trainee",
+    "revaluation",
+    "attendee",
+    "distractor",
+    "sightsee",
+    "businessperson",
+    "vend",
+    "repairperson",
+    "familiarity",
+    "housekeep",
+    "relocation",
+    "by-law"
+  ],
+  "phoneticUk": [
+    "statistic",
+    "depress",
+    "fulfill",
+    "immigrant",
+    "faithfully",
+    "flashcard",
+    "hurrah",
+    "squeak",
+    "upbeat",
+    "mid",
+    "multi",
+    "nonlinear",
+    "pre",
+    "solute",
+    "syntactic",
+    "e-book",
+    "receivable",
+    "annuity",
+    "liquidity",
+    "stockmarket",
+    "issuer",
+    "payoff",
+    "marketer",
+    "arbitrage",
+    "taxable",
+    "inflow",
+    "collateral",
+    "fluctuation",
+    "lessee",
+    "violate",
+    "payout",
+    "mislead",
+    "capitalization",
+    "diplomat",
+    "exporter",
+    "prosecutor",
+    "issuance",
+    "capitalize",
+    "contingent",
+    "repurchase",
+    "militant",
+    "incremental",
+    "underwrite",
+    "multiplier",
+    "slowdown",
+    "outflow",
+    "contingency",
+    "corrupt",
+    "redemption",
+    "bondholder",
+    "unveil",
+    "intrinsic",
+    "fluctuate",
+    "migrant",
+    "macroeconomics",
+    "accrual",
+    "payback",
+    "materially",
+    "privatize",
+    "antitrust",
+    "reinvest",
+    "ceasefire",
+    "handset",
+    "centralize",
+    "militia",
+    "bankrupt",
+    "inefficient",
+    "unpopular",
+    "skeptical",
+    "accountable",
+    "outperform",
+    "carmaker",
+    "speculative",
+    "counterparty",
+    "contend",
+    "formulate",
+    "cyclical",
+    "ordinate",
+    "inflationary",
+    "salesperson",
+    "liberalization",
+    "buyout",
+    "competitiveness",
+    "outright",
+    "denounce",
+    "protester",
+    "maximization",
+    "reorganization",
+    "mitigate",
+    "deregulation",
+    "computerize",
+    "policymaker",
+    "shortfall",
+    "segmentation",
+    "hugely",
+    "wholesaler",
+    "bilateral",
+    "extremist",
+    "annualize",
+    "salespeople",
+    "credible",
+    "capita",
+    "underestimate",
+    "downside",
+    "marketable",
+    "prepayment",
+    "analytic",
+    "inefficiency",
+    "downgrade",
+    "underwriter",
+    "devaluation",
+    "outlay",
+    "homeowner",
+    "tactical",
+    "undervalue",
+    "outweigh",
+    "congressman",
+    "ratify",
+    "separatist",
+    "smuggle",
+    "skeptic",
+    "reformer",
+    "cheaply",
+    "enrich",
+    "depositor",
+    "collectively",
+    "unauthorize",
+    "ineffective",
+    "streamline",
+    "discontinue",
+    "unfavorable",
+    "proprietorship",
+    "franc",
+    "policyholder",
+    "supervisory",
+    "reinvestment",
+    "annum",
+    "broaden",
+    "scorecard",
+    "restate",
+    "reformist",
+    "unrelated",
+    "rigorous",
+    "specialization",
+    "empowerment",
+    "nationalize",
+    "enforceable",
+    "unsecured",
+    "revaluation",
+    "genocide",
+    "credential",
+    "relational",
+    "monopolist",
+    "histogram",
+    "outgoing",
+    "worksheet",
+    "importer",
+    "dismal",
+    "reversal",
+    "intensify",
+    "attendant",
+    "renovation",
+    "attendee",
+    "unreal",
+    "distractor",
+    "photocopy",
+    "renovate",
+    "briefcase",
+    "commuter",
+    "weekday",
+    "waitress",
+    "presenter",
+    "photocopier",
+    "occupancy",
+    "proficiency",
+    "illogical",
+    "conductor",
+    "sightsee",
+    "reimburse",
+    "showroom",
+    "finalize",
+    "spacious",
+    "accustom",
+    "unattended",
+    "caterer",
+    "outdated",
+    "inexperience",
+    "pharmacist",
+    "congratulate",
+    "rearrange",
+    "reopen",
+    "businessperson",
+    "misplace",
+    "newsstand",
+    "remodel",
+    "proofread",
+    "apprentice",
+    "unspecified",
+    "rehearse",
+    "hotline",
+    "intonation",
+    "irritate",
+    "entrée",
+    "firework",
+    "seaside",
+    "vend",
+    "bakery",
+    "foreman",
+    "fundraise",
+    "renter",
+    "repairperson",
+    "restroom",
+    "environmentally",
+    "hesitant",
+    "chairperson",
+    "checkup",
+    "dependable",
+    "disconnect",
+    "enthusiastically",
+    "vacate",
+    "wisely",
+    "counselor",
+    "distraction",
+    "downsize",
+    "flextime",
+    "overcharge",
+    "publicize",
+    "redecorate",
+    "refinery",
+    "refundable",
+    "reimbursement",
+    "misidentify",
+    "signify",
+    "advisable",
+    "attire",
+    "centimeter",
+    "evacuate",
+    "extinguisher",
+    "housekeep",
+    "kilogram",
+    "layoff",
+    "overpay",
+    "storeroom",
+    "wrinkle",
+    "backpack",
+    "ballroom",
+    "consignment",
+    "doorman",
+    "getaway",
+    "hardworking",
+    "impatient",
+    "letterhead",
+    "lifeguard",
+    "overcrowd",
+    "plow",
+    "reconsider",
+    "stockbroker",
+    "tablecloth",
+    "toiletry",
+    "validate",
+    "considerate",
+    "daytime",
+    "drastically",
+    "gymnasium",
+    "intently",
+    "sunscreen",
+    "healthful",
+    "acclaim",
+    "unplug",
+    "videoconference"
+  ],
+  "examples": [
+    {
+      "term": "the",
+      "found": 1
+    },
+    {
+      "term": "to",
+      "found": 1
+    },
+    {
+      "term": "have",
+      "found": 1
+    },
+    {
+      "term": "go",
+      "found": 1
+    },
+    {
+      "term": "there",
+      "found": 1
+    },
+    {
+      "term": "get",
+      "found": 1
+    },
+    {
+      "term": "take",
+      "found": 1
+    },
+    {
+      "term": "well",
+      "found": 1
+    },
+    {
+      "term": "into",
+      "found": 1
+    },
+    {
+      "term": "over",
+      "found": 1
+    },
+    {
+      "term": "mean",
+      "found": 1
+    },
+    {
+      "term": "part",
+      "found": 1
+    },
+    {
+      "term": "late",
+      "found": 1
+    },
+    {
+      "term": "off",
+      "found": 1
+    },
+    {
+      "term": "case",
+      "found": 1
+    },
+    {
+      "term": "let",
+      "found": 1
+    },
+    {
+      "term": "run",
+      "found": 1
+    },
+    {
+      "term": "turn",
+      "found": 1
+    },
+    {
+      "term": "early",
+      "found": 1
+    },
+    {
+      "term": "side",
+      "found": 1
+    },
+    {
+      "term": "figure",
+      "found": 1
+    },
+    {
+      "term": "along",
+      "found": 1
+    },
+    {
+      "term": "forward",
+      "found": 1
+    },
+    {
+      "term": "bear",
+      "found": 1
+    },
+    {
+      "term": "detail",
+      "found": 1
+    },
+    {
+      "term": "regard",
+      "found": 1
+    },
+    {
+      "term": "accord",
+      "found": 0
+    },
+    {
+      "term": "due",
+      "found": 1
+    },
+    {
+      "term": "upon",
+      "found": 1
+    },
+    {
+      "term": "pick",
+      "found": 1
+    },
+    {
+      "term": "drop",
+      "found": 1
+    },
+    {
+      "term": "unit",
+      "found": 1
+    },
+    {
+      "term": "target",
+      "found": 1
+    },
+    {
+      "term": "pull",
+      "found": 1
+    },
+    {
+      "term": "advance",
+      "found": 1
+    },
+    {
+      "term": "dead",
+      "found": 0
+    },
+    {
+      "term": "flat",
+      "found": 1
+    },
+    {
+      "term": "cry",
+      "found": 1
+    },
+    {
+      "term": "mass",
+      "found": 1
+    },
+    {
+      "term": "murder",
+      "found": 1
+    },
+    {
+      "term": "sight",
+      "found": 1
+    },
+    {
+      "term": "concentrate",
+      "found": 1
+    },
+    {
+      "term": "master",
+      "found": 1
+    },
+    {
+      "term": "wed",
+      "found": 0
+    },
+    {
+      "term": "row",
+      "found": 1
+    },
+    {
+      "term": "cast",
+      "found": 0
+    },
+    {
+      "term": "ill",
+      "found": 1
+    },
+    {
+      "term": "kick",
+      "found": 1
+    },
+    {
+      "term": "hell",
+      "found": 0
+    },
+    {
+      "term": "stable",
+      "found": 0
+    },
+    {
+      "term": "hi",
+      "found": 0
+    },
+    {
+      "term": "complicate",
+      "found": 0
+    },
+    {
+      "term": "bet",
+      "found": 1
+    },
+    {
+      "term": "profile",
+      "found": 1
+    },
+    {
+      "term": "grand",
+      "found": 1
+    },
+    {
+      "term": "terrorist",
+      "found": 0
+    },
+    {
+      "term": "spare",
+      "found": 1
+    },
+    {
+      "term": "strip",
+      "found": 1
+    },
+    {
+      "term": "dimension",
+      "found": 1
+    },
+    {
+      "term": "tube",
+      "found": 1
+    },
+    {
+      "term": "rid",
+      "found": 1
+    },
+    {
+      "term": "burst",
+      "found": 1
+    },
+    {
+      "term": "versus",
+      "found": 1
+    },
+    {
+      "term": "flash",
+      "found": 1
+    },
+    {
+      "term": "stake",
+      "found": 1
+    },
+    {
+      "term": "evolve",
+      "found": 1
+    },
+    {
+      "term": "shell",
+      "found": 1
+    },
+    {
+      "term": "damn",
+      "found": 1
+    },
+    {
+      "term": "stability",
+      "found": 0
+    },
+    {
+      "term": "bless",
+      "found": 1
+    },
+    {
+      "term": "maker",
+      "found": 1
+    },
+    {
+      "term": "shine",
+      "found": 1
+    },
+    {
+      "term": "unite",
+      "found": 1
+    },
+    {
+      "term": "compute",
+      "found": 1
+    },
+    {
+      "term": "found",
+      "found": 0
+    },
+    {
+      "term": "bee",
+      "found": 0
+    },
+    {
+      "term": "hop",
+      "found": 0
+    },
+    {
+      "term": "hurrah",
+      "found": 0
+    },
+    {
+      "term": "ooh",
+      "found": 1
+    },
+    {
+      "term": "sock",
+      "found": 1
+    },
+    {
+      "term": "swish",
+      "found": 0
+    },
+    {
+      "term": "vroom",
+      "found": 0
+    },
+    {
+      "term": "aerosol",
+      "found": 1
+    },
+    {
+      "term": "anti",
+      "found": 0
+    },
+    {
+      "term": "assembly",
+      "found": 1
+    },
+    {
+      "term": "axiom",
+      "found": 1
+    },
+    {
+      "term": "cheat",
+      "found": 1
+    },
+    {
+      "term": "conceptual",
+      "found": 0
+    },
+    {
+      "term": "conduction",
+      "found": 1
+    },
+    {
+      "term": "convergence",
+      "found": 0
+    },
+    {
+      "term": "correlate",
+      "found": 1
+    },
+    {
+      "term": "cyclic",
+      "found": 1
+    },
+    {
+      "term": "descriptor",
+      "found": 0
+    },
+    {
+      "term": "differentiation",
+      "found": 0
+    },
+    {
+      "term": "diffusion",
+      "found": 1
+    },
+    {
+      "term": "discrete",
+      "found": 1
+    },
+    {
+      "term": "domain",
+      "found": 1
+    },
+    {
+      "term": "dye",
+      "found": 1
+    },
+    {
+      "term": "epidemiology",
+      "found": 1
+    },
+    {
+      "term": "equivalence",
+      "found": 1
+    },
+    {
+      "term": "fin",
+      "found": 0
+    },
+    {
+      "term": "incidence",
+      "found": 1
+    },
+    {
+      "term": "interviewer",
+      "found": 1
+    },
+    {
+      "term": "inversion",
+      "found": 1
+    },
+    {
+      "term": "junior",
+      "found": 1
+    },
+    {
+      "term": "lateral",
+      "found": 1
+    },
+    {
+      "term": "locus",
+      "found": 0
+    },
+    {
+      "term": "mercury",
+      "found": 1
+    },
+    {
+      "term": "multi",
+      "found": 0
+    },
+    {
+      "term": "naked",
+      "found": 0
+    },
+    {
+      "term": "neo",
+      "found": 0
+    },
+    {
+      "term": "non",
+      "found": 1
+    },
+    {
+      "term": "optimum",
+      "found": 1
+    },
+    {
+      "term": "periodic",
+      "found": 0
+    },
+    {
+      "term": "phonological",
+      "found": 1
+    },
+    {
+      "term": "photographic",
+      "found": 1
+    },
+    {
+      "term": "physiological",
+      "found": 0
+    },
+    {
+      "term": "pi",
+      "found": 0
+    },
+    {
+      "term": "portrayal",
+      "found": 1
+    },
+    {
+      "term": "pre",
+      "found": 0
+    },
+    {
+      "term": "primer",
+      "found": 1
+    },
+    {
+      "term": "protocol",
+      "found": 1
+    },
+    {
+      "term": "qualitative",
+      "found": 0
+    },
+    {
+      "term": "rationality",
+      "found": 1
+    },
+    {
+      "term": "replication",
+      "found": 1
+    },
+    {
+      "term": "solute",
+      "found": 1
+    },
+    {
+      "term": "sophisticate",
+      "found": 0
+    },
+    {
+      "term": "sperm",
+      "found": 1
+    },
+    {
+      "term": "sponsorship",
+      "found": 1
+    },
+    {
+      "term": "stabilize",
+      "found": 0
+    },
+    {
+      "term": "stripe",
+      "found": 0
+    },
+    {
+      "term": "subset",
+      "found": 1
+    },
+    {
+      "term": "temporal",
+      "found": 0
+    },
+    {
+      "term": "ton",
+      "found": 1
+    },
+    {
+      "term": "watershed",
+      "found": 1
+    },
+    {
+      "term": "whereby",
+      "found": 1
+    },
+    {
+      "term": "receivable",
+      "found": 0
+    },
+    {
+      "term": "annuity",
+      "found": 1
+    },
+    {
+      "term": "stockmarket",
+      "found": 0
+    },
+    {
+      "term": "issuer",
+      "found": 0
+    },
+    {
+      "term": "insurer",
+      "found": 0
+    },
+    {
+      "term": "profitability",
+      "found": 1
+    },
+    {
+      "term": "debit",
+      "found": 0
+    },
+    {
+      "term": "terrorism",
+      "found": 0
+    },
+    {
+      "term": "respondent",
+      "found": 1
+    },
+    {
+      "term": "takeover",
+      "found": 1
+    },
+    {
+      "term": "payoff",
+      "found": 1
+    },
+    {
+      "term": "arbitrage",
+      "found": 0
+    },
+    {
+      "term": "telecom",
+      "found": 1
+    },
+    {
+      "term": "purchaser",
+      "found": 0
+    },
+    {
+      "term": "consultancy",
+      "found": 1
+    },
+    {
+      "term": "lessee",
+      "found": 0
+    },
+    {
+      "term": "payout",
+      "found": 1
+    },
+    {
+      "term": "appraisal",
+      "found": 1
+    },
+    {
+      "term": "capitalization",
+      "found": 0
+    },
+    {
+      "term": "lessor",
+      "found": 0
+    },
+    {
+      "term": "statutory",
+      "found": 1
+    },
+    {
+      "term": "issuance",
+      "found": 0
+    },
+    {
+      "term": "amortization",
+      "found": 0
+    },
+    {
+      "term": "prospective",
+      "found": 1
+    },
+    {
+      "term": "conglomerate",
+      "found": 1
+    },
+    {
+      "term": "repurchase",
+      "found": 1
+    },
+    {
+      "term": "grip",
+      "found": 1
+    },
+    {
+      "term": "multiplier",
+      "found": 0
+    },
+    {
+      "term": "litigation",
+      "found": 1
+    },
+    {
+      "term": "deliverable",
+      "found": 1
+    },
+    {
+      "term": "incorporation",
+      "found": 0
+    },
+    {
+      "term": "bondholder",
+      "found": 0
+    },
+    {
+      "term": "optimization",
+      "found": 1
+    },
+    {
+      "term": "tuple",
+      "found": 1
+    },
+    {
+      "term": "liquidation",
+      "found": 1
+    },
+    {
+      "term": "macroeconomics",
+      "found": 0
+    },
+    {
+      "term": "accrual",
+      "found": 0
+    },
+    {
+      "term": "covenant",
+      "found": 0
+    },
+    {
+      "term": "materially",
+      "found": 0
+    },
+    {
+      "term": "procurement",
+      "found": 1
+    },
+    {
+      "term": "antitrust",
+      "found": 0
+    },
+    {
+      "term": "endowment",
+      "found": 1
+    },
+    {
+      "term": "determinant",
+      "found": 1
+    },
+    {
+      "term": "attributable",
+      "found": 1
+    },
+    {
+      "term": "carmaker",
+      "found": 0
+    },
+    {
+      "term": "discretionary",
+      "found": 0
+    },
+    {
+      "term": "subprime",
+      "found": 0
+    },
+    {
+      "term": "amortize",
+      "found": 0
+    },
+    {
+      "term": "counterparty",
+      "found": 1
+    },
+    {
+      "term": "covariance",
+      "found": 0
+    },
+    {
+      "term": "ordinate",
+      "found": 0
+    },
+    {
+      "term": "inflationary",
+      "found": 0
+    },
+    {
+      "term": "tort",
+      "found": 0
+    },
+    {
+      "term": "enlargement",
+      "found": 1
+    },
+    {
+      "term": "maximization",
+      "found": 0
+    },
+    {
+      "term": "dissolution",
+      "found": 1
+    },
+    {
+      "term": "slack",
+      "found": 1
+    },
+    {
+      "term": "reorganization",
+      "found": 1
+    },
+    {
+      "term": "macro",
+      "found": 0
+    },
+    {
+      "term": "policymaker",
+      "found": 1
+    },
+    {
+      "term": "baseline",
+      "found": 0
+    },
+    {
+      "term": "denominate",
+      "found": 1
+    },
+    {
+      "term": "stochastic",
+      "found": 0
+    },
+    {
+      "term": "segmentation",
+      "found": 0
+    },
+    {
+      "term": "annualize",
+      "found": 0
+    },
+    {
+      "term": "marketable",
+      "found": 1
+    },
+    {
+      "term": "prepayment",
+      "found": 0
+    },
+    {
+      "term": "externality",
+      "found": 0
+    },
+    {
+      "term": "analytic",
+      "found": 1
+    },
+    {
+      "term": "proliferation",
+      "found": 1
+    },
+    {
+      "term": "spite",
+      "found": 0
+    },
+    {
+      "term": "underwriter",
+      "found": 0
+    },
+    {
+      "term": "pursuant",
+      "found": 1
+    },
+    {
+      "term": "depositor",
+      "found": 0
+    },
+    {
+      "term": "unauthorize",
+      "found": 0
+    },
+    {
+      "term": "subsection",
+      "found": 0
+    },
+    {
+      "term": "proprietorship",
+      "found": 0
+    },
+    {
+      "term": "policyholder",
+      "found": 0
+    },
+    {
+      "term": "reinvestment",
+      "found": 0
+    },
+    {
+      "term": "annum",
+      "found": 0
+    },
+    {
+      "term": "mar",
+      "found": 0
+    },
+    {
+      "term": "rape",
+      "found": 1
+    },
+    {
+      "term": "synergy",
+      "found": 1
+    },
+    {
+      "term": "fiduciary",
+      "found": 0
+    },
+    {
+      "term": "scorecard",
+      "found": 0
+    },
+    {
+      "term": "reformist",
+      "found": 0
+    },
+    {
+      "term": "suite",
+      "found": 1
+    },
+    {
+      "term": "enforceable",
+      "found": 0
+    },
+    {
+      "term": "unsecured",
+      "found": 1
+    },
+    {
+      "term": "revaluation",
+      "found": 0
+    },
+    {
+      "term": "quasi",
+      "found": 0
+    },
+    {
+      "term": "monopolist",
+      "found": 0
+    },
+    {
+      "term": "histogram",
+      "found": 0
+    },
+    {
+      "term": "saver",
+      "found": 1
+    },
+    {
+      "term": "tick",
+      "found": 0
+    },
+    {
+      "term": "realizable",
+      "found": 1
+    },
+    {
+      "term": "explanatory",
+      "found": 0
+    },
+    {
+      "term": "distractor",
+      "found": 0
+    },
+    {
+      "term": "indoor",
+      "found": 1
+    },
+    {
+      "term": "taker",
+      "found": 0
+    },
+    {
+      "term": "airfare",
+      "found": 1
+    },
+    {
+      "term": "pie",
+      "found": 1
+    },
+    {
+      "term": "renown",
+      "found": 1
+    },
+    {
+      "term": "economize",
+      "found": 1
+    },
+    {
+      "term": "repairperson",
+      "found": 0
+    },
+    {
+      "term": "teller",
+      "found": 1
+    },
+    {
+      "term": "walkway",
+      "found": 1
+    },
+    {
+      "term": "staple",
+      "found": 1
+    },
+    {
+      "term": "flextime",
+      "found": 0
+    },
+    {
+      "term": "misidentify",
+      "found": 0
+    },
+    {
+      "term": "relocation",
+      "found": 1
+    },
+    {
+      "term": "consignment",
+      "found": 1
+    },
+    {
+      "term": "paralegal",
+      "found": 1
+    },
+    {
+      "term": "toiletry",
+      "found": 1
+    },
+    {
+      "term": "by-law",
+      "found": 0
+    },
+    {
+      "term": "restatement",
+      "found": 0
+    },
+    {
+      "term": "wellness",
+      "found": 1
+    },
+    {
+      "term": "videoconference",
+      "found": 1
+    }
+  ]
+}

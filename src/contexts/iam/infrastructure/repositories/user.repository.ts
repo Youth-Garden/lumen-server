@@ -2,14 +2,10 @@ import { BaseRepository } from '../../../../shared/infrastructure/database/base.
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import {
-  IUserRepository,
-  Session,
-  SessionMetadata,
-} from '../../domain/repositories/user.repository.interface';
+import { IUserRepository } from '../../domain/repositories/user.repository.interface';
+import { TimeZoneMode } from '../../domain/enums/time-zone-mode.enum';
 import { User } from '../../domain/entities/user.entity';
 import { UserEntity } from '../entities/user.entity';
-import { SessionEntity } from '../entities/session.entity';
 
 @Injectable()
 export class UserRepository
@@ -19,8 +15,6 @@ export class UserRepository
   constructor(
     @InjectRepository(UserEntity)
     private readonly userRepository: Repository<UserEntity>,
-    @InjectRepository(SessionEntity)
-    private readonly sessionRepository: Repository<SessionEntity>,
   ) {
     super(userRepository);
   }
@@ -31,13 +25,17 @@ export class UserRepository
       ormEntity.email,
       ormEntity.authProvider,
       ormEntity.providerId,
-      ormEntity.role,
       ormEntity.planId,
       ormEntity.createdAt,
       ormEntity.updatedAt,
       ormEntity.fullName,
       ormEntity.avatarUrl,
       ormEntity.phone,
+      ormEntity.lockedAt !== null,
+      ormEntity.isDeleted(),
+      ormEntity.timeZone,
+      ormEntity.timeZoneMode,
+      ormEntity.avatarStorageKey,
     );
   }
 
@@ -54,72 +52,49 @@ export class UserRepository
   }
 
   async save(user: User): Promise<User> {
-    const ormEntity = new UserEntity();
-    ormEntity.id = user.id;
-    ormEntity.email = user.email;
-    ormEntity.authProvider = user.authProvider;
-    ormEntity.providerId = user.providerId;
-    ormEntity.role = user.role;
-    ormEntity.planId = user.planId;
-    ormEntity.createdAt = user.createdAt;
-    ormEntity.updatedAt = user.updatedAt;
-    ormEntity.fullName = user.fullName;
-    ormEntity.avatarUrl = user.avatarUrl;
-    ormEntity.phone = user.phone;
-
-    const saved = await this.userRepository.save(ormEntity);
-    return this.mapToDomain(saved);
+    await this.userRepository.save(toOrmEntity(user));
+    return user;
   }
 
-  async createSession(
+  async update<T>(
     userId: string,
-    refreshToken: string,
-    expiresAt: Date,
-    userAgent?: string,
-    ipAddress?: string,
+    change: (user: User) => T,
+  ): Promise<{ user: User; result: T } | null> {
+    return this.userRepository.manager.transaction(async (manager) => {
+      const entity = await manager.findOne(UserEntity, {
+        where: { id: userId },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!entity) return null;
+
+      const user = this.mapToDomain(entity);
+      const result = change(user);
+      await manager.save(toOrmEntity(user));
+      return { user, result };
+    });
+  }
+
+  async updateTimeZone(
+    userId: string,
+    timeZone: string,
+    mode: TimeZoneMode,
   ): Promise<void> {
-    const session = this.sessionRepository.create({
-      userId,
-      refreshToken,
-      expiresAt,
-      userAgent,
-      ipAddress,
-    });
-    await this.sessionRepository.insert(session);
+    await this.userRepository.update(userId, { timeZone, timeZoneMode: mode });
   }
+}
 
-  async revokeSession(refreshToken: string): Promise<void> {
-    await this.sessionRepository.delete({ refreshToken });
-  }
-
-  async listSessions(userId: string): Promise<Session[]> {
-    const sessions = await this.sessionRepository.find({
-      where: { userId },
-      order: { createdAt: 'DESC' },
-    });
-
-    return sessions.map((session) => ({
-      id: session.id,
-      userAgent: session.userAgent,
-      ipAddress: session.ipAddress,
-      createdAt: session.createdAt,
-      expiresAt: session.expiresAt,
-    }));
-  }
-
-  async findSessionByRefreshToken(
-    refreshToken: string,
-  ): Promise<SessionMetadata | null> {
-    const session = await this.sessionRepository.findOne({
-      where: { refreshToken },
-      relations: { user: true },
-    });
-    if (!session || !session.user) return null;
-    return {
-      userId: session.userId,
-      role: session.user.role,
-      email: session.user.email,
-      expiresAt: session.expiresAt,
-    };
-  }
+function toOrmEntity(user: User): UserEntity {
+  const ormEntity = new UserEntity();
+  ormEntity.id = user.id;
+  ormEntity.email = user.email;
+  ormEntity.authProvider = user.authProvider;
+  ormEntity.providerId = user.providerId;
+  ormEntity.planId = user.planId;
+  ormEntity.createdAt = user.createdAt;
+  ormEntity.updatedAt = user.updatedAt;
+  ormEntity.fullName = user.fullName;
+  ormEntity.avatarUrl = user.avatarUrl;
+  ormEntity.avatarStorageKey = user.avatarStorageKey;
+  ormEntity.phone = user.phone;
+  return ormEntity;
 }

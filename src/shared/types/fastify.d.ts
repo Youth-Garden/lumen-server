@@ -1,8 +1,11 @@
-import { Role } from '../../contexts/iam/domain/enums/role.enum';
+import type { AccountAccess } from '../application/ports/account-access.repository';
 
-export interface RequestUser {
+export interface RequestUser extends Pick<
+  AccountAccess,
+  'isAdmin' | 'permissions'
+> {
   userId: string;
-  role: Role | string;
+  sessionId: string;
 }
 
 declare module 'fastify' {

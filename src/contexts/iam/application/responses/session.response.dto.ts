@@ -1,18 +1,18 @@
 import { ApiProperty } from '@nestjs/swagger';
 
 export class SessionResponseDto {
-  @ApiProperty({ example: 'uuid' })
+  @ApiProperty({ format: 'uuid' })
   id: string;
 
-  @ApiProperty({ example: 'Mozilla/5.0 ...', nullable: true })
+  @ApiProperty({ example: 'Mozilla/5.0 ...', type: String, nullable: true })
   userAgent: string | null;
 
-  @ApiProperty({ example: '127.0.0.1', nullable: true })
-  ipAddress: string | null;
+  @ApiProperty()
+  signedInAt: Date;
+
+  @ApiProperty({ description: 'The last time this device refreshed its token' })
+  lastUsedAt: Date;
 
   @ApiProperty()
-  createdAt: Date;
-
-  @ApiProperty()
-  expiresAt: Date;
+  isCurrent: boolean;
 }

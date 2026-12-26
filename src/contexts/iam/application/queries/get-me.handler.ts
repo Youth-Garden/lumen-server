@@ -1,5 +1,5 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { GetMeQuery } from './get-me.query';
+import { GetMeQuery, userProfileCacheKey } from './get-me.query';
 import { Inject } from '@nestjs/common';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
@@ -20,7 +20,7 @@ export class GetMeHandler implements IQueryHandler<
   ) {}
 
   async execute(query: GetMeQuery): Promise<UserResponseDto> {
-    const cacheKey = `user_profile_${query.userId}`;
+    const cacheKey = userProfileCacheKey(query.userId);
     const cachedProfile =
       await this.cacheManager.get<UserResponseDto>(cacheKey);
 

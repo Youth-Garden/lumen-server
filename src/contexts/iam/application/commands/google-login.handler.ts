@@ -1,20 +1,24 @@
-import { Inject } from '@nestjs/common';
+import { Inject, Logger, Optional } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import axios from 'axios';
+import { randomUUID } from 'crypto';
 import {
-  GoogleAuthService,
-  TokenService,
-} from '../../../../shared/application/services';
+  APP_SETTING_REPOSITORY,
+  type IAppSettingRepository,
+} from '../../../setting/application/ports/app-setting.repository';
+import { GoogleAuthService } from '../../../../shared/application/services';
+import { FILE_STORAGE } from '../../../../shared/application/ports/file-storage';
+import type { IFileStorage } from '../../../../shared/application/ports/file-storage';
 import { AppException } from '../../../../shared/domain/exceptions';
-import { StorageService } from '../../../../shared/infrastructure/storage/storage.service';
+import { describeError } from '../../../../shared/infrastructure/logging/describe-error';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
-import { Role } from '../../domain/enums/role.enum';
 import { AuthEx } from '../../domain/exceptions/auth.exception';
 import type { IUserRepository } from '../../domain/repositories/user.repository.interface';
 import { USER_REPOSITORY } from '../../domain/repositories/user.repository.interface';
 import { GoogleLoginCommand } from './google-login.command';
 
 import { User } from '../../domain/entities/user.entity';
+import { SignInService } from '../services/sign-in.service';
 import { GoogleLoginResponseDto } from '../responses/auth-tokens.response.dto';
 
 @CommandHandler(GoogleLoginCommand)
@@ -22,17 +26,21 @@ export class GoogleLoginHandler implements ICommandHandler<
   GoogleLoginCommand,
   GoogleLoginResponseDto
 > {
+  private readonly logger = new Logger(GoogleLoginHandler.name);
+
   constructor(
     @Inject(USER_REPOSITORY) private readonly userRepository: IUserRepository,
-    private readonly tokenService: TokenService,
+    private readonly signInService: SignInService,
     private readonly googleAuthService: GoogleAuthService,
-    private readonly storageService: StorageService,
+    @Inject(FILE_STORAGE) private readonly fileStorage: IFileStorage,
+    @Optional()
+    @Inject(APP_SETTING_REPOSITORY)
+    private readonly appSettings?: IAppSettingRepository,
   ) {}
 
   private async downloadAndUploadAvatar(
     googlePictureUrl: string,
-    tempId: string,
-  ): Promise<string> {
+  ): Promise<{ url: string; key: string | null }> {
     try {
       const response = await axios.get<Buffer>(googlePictureUrl, {
         responseType: 'arraybuffer',
@@ -46,21 +54,16 @@ export class GoogleLoginHandler implements ICommandHandler<
       const contentType =
         (response.headers['content-type'] as string) || 'image/jpeg';
       const ext = contentType.includes('png') ? 'png' : 'jpg';
-      const fileName = `avatars/google_${tempId}_${Date.now()}.${ext}`;
+      const key = `avatars/${randomUUID()}.${ext}`;
 
-      const uploadedUrl = await this.storageService.uploadFile(
-        buffer,
-        fileName,
-        contentType,
-      );
-      return uploadedUrl;
+      const url = await this.fileStorage.uploadFile(buffer, key, contentType);
+      return { url, key };
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : String(err);
-      console.error(
-        'Failed to download/upload Google avatar to storage:',
-        errorMessage,
+      this.logger.error(
+        'Copying the Google picture failed',
+        describeError(err),
       );
-      return googlePictureUrl;
+      return { url: googlePictureUrl, key: null };
     }
   }
 
@@ -70,52 +73,40 @@ export class GoogleLoginHandler implements ICommandHandler<
     if (!payload.email) {
       throw new AppException(AuthEx.InvalidCredentials);
     }
-    const email = payload.email;
+    const email = payload.email.toLowerCase();
     const googleName = payload.name || null;
     const rawGooglePicture = payload.picture || null;
 
-    let user = await this.userRepository.findByEmail(email);
+    // Accounts created before emails were lower-cased may keep capital letters.
+    let user =
+      (await this.userRepository.findByEmail(email)) ??
+      (await this.userRepository.findByEmail(payload.email));
 
     if (!user) {
-      // Download Google profile picture & upload to our system storage (R2/S3)
-      let storedAvatarUrl = rawGooglePicture;
-      if (rawGooglePicture) {
-        const cleanSub = payload.sub || 'user';
-        storedAvatarUrl = await this.downloadAndUploadAvatar(
-          rawGooglePicture,
-          cleanSub,
-        );
+      if (this.appSettings && !(await this.appSettings.isRegistrationOpen())) {
+        throw new AppException(AuthEx.RegistrationClosed);
       }
+      // Download Google profile picture & upload to our system storage (R2/S3)
+      const avatar = rawGooglePicture
+        ? await this.downloadAndUploadAvatar(rawGooglePicture)
+        : null;
 
       // Auto register with system-stored avatar and full name (first time registration only)
       const newUser = User.create(
         email,
         AuthProvider.GOOGLE,
         payload.sub,
-        Role.USER,
         null,
         googleName,
-        storedAvatarUrl,
+        avatar?.url,
+        avatar?.key,
       );
       user = await this.userRepository.save(newUser);
     }
-
-    const accessToken = this.tokenService.generateAccessToken(
-      user.id,
-      user.role,
-    );
-    const refreshToken = this.tokenService.generateRefreshToken(user.id);
-
-    const expiresAt = this.tokenService.getRefreshTokenExpiresAt();
-
-    await this.userRepository.createSession(
-      user.id,
-      refreshToken,
-      expiresAt,
+    return this.signInService.signIn(
+      user,
       command.userAgent,
       command.ipAddress,
     );
-
-    return new GoogleLoginResponseDto(accessToken, refreshToken, user);
   }
 }

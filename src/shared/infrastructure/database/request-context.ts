@@ -8,8 +8,8 @@ export class RequestContext {
   private static readonly storage =
     new AsyncLocalStorage<RequestContextStore>();
 
-  static run(store: RequestContextStore, callback: () => void): void {
-    this.storage.run(store, callback);
+  static run<T>(store: RequestContextStore, callback: () => T): T {
+    return this.storage.run(store, callback);
   }
 
   static getUserId(): string | undefined {

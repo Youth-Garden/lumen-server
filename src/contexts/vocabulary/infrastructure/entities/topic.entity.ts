@@ -26,12 +26,15 @@ export class TopicEntity extends BaseEntity {
   @Column({ type: 'int', default: 0 })
   orderIndex: number;
 
+  @Column({ type: 'int', default: 1 })
+  version: number;
+
   @ManyToOne(() => FolderEntity, (folder) => folder.topics, {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'folderId' })
   folder: FolderEntity;
 
-  @OneToMany(() => FlashcardEntity, (flashcard) => flashcard.topicEntity)
+  @OneToMany(() => FlashcardEntity, (flashcard) => flashcard.topic)
   flashcards: FlashcardEntity[];
 }

@@ -11,4 +11,9 @@ export const ProgressEx = {
     message: 'Not enough XP points to purchase a streak freeze',
     httpStatus: 400,
   },
+  StreakFreezeLimitReached: {
+    code: 'PROGRESS_STREAK_FREEZE_LIMIT_REACHED',
+    message: 'You already have the maximum number of streak freezes',
+    httpStatus: 400,
+  },
 } satisfies ExceptionMap;

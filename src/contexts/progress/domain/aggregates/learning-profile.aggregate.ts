@@ -1,9 +1,28 @@
+import { AppException } from '../../../../shared/domain/exceptions/app.exception';
+import { addDays, daysBetween } from '../../../../shared/utils';
+import {
+  MAX_STREAK_FREEZES,
+  STREAK_FREEZE_COST,
+} from '../constants/progress.constants';
+import {
+  BADGE_RULES,
+  BadgeMetric,
+  type BadgeRule,
+} from '../constants/badge.constants';
+import { ProgressEx } from '../exceptions/progress.exception';
+
+export interface BadgeProgress extends BadgeRule {
+  current: number;
+  unlocked: boolean;
+}
+
 export class LearningProfile {
   private constructor(
     private readonly userId: string,
     private streak: number,
-    private lastActivityDate: Date | null,
+    private lastActiveDay: string | null,
     private totalPoints: number,
+    private _totalXpEarned: number,
     private _dailyGoalMinutes: number,
     private _streakFreezes: number = 0,
     private _unlockedBadges: string[] = [],
@@ -11,14 +30,15 @@ export class LearningProfile {
   ) {}
 
   static create(userId: string): LearningProfile {
-    return new LearningProfile(userId, 0, null, 0, 15, 0, [], []);
+    return new LearningProfile(userId, 0, null, 0, 0, 15, 0, [], []);
   }
 
   static reconstitute(
     userId: string,
     streak: number,
-    lastActivityDate: Date | null,
+    lastActiveDay: string | null,
     totalPoints: number,
+    totalXpEarned: number,
     dailyGoalMinutes: number,
     streakFreezes: number,
     frozenDates: string[] = [],
@@ -26,8 +46,9 @@ export class LearningProfile {
     return new LearningProfile(
       userId,
       streak,
-      lastActivityDate,
+      lastActiveDay,
       totalPoints,
+      totalXpEarned,
       dailyGoalMinutes,
       streakFreezes,
       [],
@@ -39,123 +60,68 @@ export class LearningProfile {
     return this.userId;
   }
 
+  /** The stored streak, which may already be lost. See `streakOn`. */
   get currentStreak(): number {
-    if (this.streak <= 0) {
-      return 0;
-    }
-
-    if (!this.lastActivityDate) {
-      return this.streak;
-    }
-
-    const now = new Date();
-    const lastDate = new Date(
-      this.lastActivityDate.getFullYear(),
-      this.lastActivityDate.getMonth(),
-      this.lastActivityDate.getDate(),
-    );
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const diffTime = today.getTime() - lastDate.getTime();
-    if (diffTime < 0) {
-      return Math.max(1, this.streak);
-    }
-
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) {
-      return Math.max(1, this.streak);
-    }
-
-    if (diffDays === 1) {
-      return this.streak;
-    }
-
-    const missedDays = diffDays - 1;
-    if (this._streakFreezes >= missedDays) {
-      return this.streak;
-    }
-
-    return 0;
+    return this.streak;
   }
 
-  public syncStreak(
-    now: Date = new Date(),
-    hasActivityToday: boolean = false,
-  ): boolean {
+  streakOn(today: string): number {
+    if (this.streak === 0 || !this.lastActiveDay) return this.streak;
+    const missedDays = daysBetween(this.lastActiveDay, today) - 1;
+    return missedDays <= this._streakFreezes ? this.streak : 0;
+  }
+
+  /** Frozen days join two parts of a streak but do not count. */
+  longestStreak(activeDays: Iterable<string>): number {
+    const studied = new Set(activeDays);
+    const days = [...new Set([...studied, ...this._frozenDates])].sort();
+    let longest = this.streak;
+    let current = 0;
+    days.forEach((day, index) => {
+      if (index > 0 && day !== addDays(days[index - 1], 1)) current = 0;
+      if (studied.has(day)) current += 1;
+      longest = Math.max(longest, current);
+    });
+    return longest;
+  }
+
+  /** Uses freezes for missed days, or ends the streak when they run out. */
+  syncStreak(today: string, hasActivityToday: boolean): boolean {
     let changed = false;
-
-    if (hasActivityToday) {
-      if (this.streak === 0) {
-        this.streak = 1;
-        changed = true;
-      }
-      if (!this.lastActivityDate) {
-        this.lastActivityDate = now;
-        changed = true;
-      }
-    }
-
-    if (!this.lastActivityDate) {
-      return changed;
-    }
-
-    const lastDate = new Date(
-      this.lastActivityDate.getFullYear(),
-      this.lastActivityDate.getMonth(),
-      this.lastActivityDate.getDate(),
-    );
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const diffTime = today.getTime() - lastDate.getTime();
-    if (diffTime < 0) {
-      return changed;
-    }
-
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) {
-      if (this.streak === 0) {
-        this.streak = 1;
-        changed = true;
-      }
-      return changed;
-    }
-
-    if (diffDays > 1) {
-      let availableFreezes = this._streakFreezes;
-
-      const missedDays = diffDays - 1;
-      const usedFreezes = Math.min(availableFreezes, missedDays);
-      this._streakFreezes = Math.max(0, availableFreezes - usedFreezes);
-
-      if (usedFreezes > 0) {
-        for (let k = 1; k <= usedFreezes; k++) {
-          const freezeDate = new Date(this.lastActivityDate.getTime());
-          freezeDate.setDate(freezeDate.getDate() + k);
-          this.recordFrozenDate(freezeDate);
-        }
-        const protectedDate = new Date(this.lastActivityDate.getTime());
-        protectedDate.setDate(protectedDate.getDate() + usedFreezes);
-        this.lastActivityDate = protectedDate;
-      }
-
-      if (usedFreezes < missedDays) {
-        this.streak = 0;
-        this._streakFreezes = 0;
-      }
-
+    if (hasActivityToday && !this.lastActiveDay) {
+      this.lastActiveDay = today;
       changed = true;
-      return changed;
     }
+    if (!this.lastActiveDay) return changed;
 
-    return changed;
+    const missedDays = daysBetween(this.lastActiveDay, today) - 1;
+    if (missedDays < 0 && this.streak === 0 && hasActivityToday) {
+      this.streak = 1;
+      return true;
+    }
+    if (missedDays <= 0) return changed;
+
+    if (!this.useFreezes(missedDays)) {
+      this.streak = 0;
+      this._streakFreezes = 0;
+    }
+    return true;
   }
 
-  get lastActivity(): Date | null {
-    return this.lastActivityDate;
+  get lastActivityDay(): string | null {
+    return this.lastActiveDay;
   }
 
   get points(): number {
     return this.totalPoints;
+  }
+
+  get totalXpEarned(): number {
+    return this._totalXpEarned;
+  }
+
+  badgeProgressOn(today: string): BadgeProgress[] {
+    return this.badgeProgressFor(this.streakOn(today));
   }
 
   get dailyGoalMinutes(): number {
@@ -174,23 +140,8 @@ export class LearningProfile {
     return [...this._frozenDates];
   }
 
-  private recordFrozenDate(date: Date) {
-    const dStr = date.toISOString().slice(0, 10);
-    if (!this._frozenDates.includes(dStr)) {
-      this._frozenDates.push(dStr);
-    }
-  }
-
   public restoreBadges(badges: string[]) {
     this._unlockedBadges = [...badges];
-  }
-
-  private unlockBadge(badge: string): boolean {
-    if (!this._unlockedBadges.includes(badge)) {
-      this._unlockedBadges.push(badge);
-      return true;
-    }
-    return false;
   }
 
   public updateSettings(dailyGoalMinutes: number): void {
@@ -199,98 +150,120 @@ export class LearningProfile {
     }
   }
 
-  public buyStreakFreeze(cost: number = 500): boolean {
-    if (this.totalPoints < cost) {
-      return false;
+  public buyStreakFreeze(): void {
+    if (this._streakFreezes >= MAX_STREAK_FREEZES) {
+      throw new AppException(ProgressEx.StreakFreezeLimitReached);
     }
-    this.totalPoints -= cost;
+    if (this.totalPoints < STREAK_FREEZE_COST) {
+      throw new AppException(ProgressEx.InsufficientPoints);
+    }
+    this.totalPoints -= STREAK_FREEZE_COST;
     this._streakFreezes += 1;
-    return true;
   }
 
-  public recordActivity(points: number, activityDate: Date = new Date()) {
+  /** Whether recording this day again cannot change the streak. */
+  isLastActiveDay(day: string): boolean {
+    return (
+      this.streak > 0 &&
+      this.lastActiveDay === day &&
+      !this._frozenDates.includes(day)
+    );
+  }
+
+  /**
+   * Records activity on a day that may be in the past. `activeDays` holds the
+   * other days with activity; it is not needed when `isLastActiveDay` is true.
+   */
+  recordActivity(
+    points: number,
+    day: string,
+    activeDays: Iterable<string> = [],
+  ): void {
     this.totalPoints += points;
-    const MAX_STREAK_FREEZES = 5;
+    this._totalXpEarned += points;
 
-    if (!this.lastActivityDate || this.streak === 0) {
-      this.streak = 1;
-      this._streakFreezes = Math.max(this._streakFreezes, 1);
-      this.lastActivityDate = activityDate;
-      this.checkAndUnlockBadges();
-      return;
+    const studied = new Set(activeDays);
+    if (!this.isLastActiveDay(day) && !studied.has(day)) {
+      this.addActiveDay(day, studied);
     }
-
-    const lastDate = new Date(
-      this.lastActivityDate.getFullYear(),
-      this.lastActivityDate.getMonth(),
-      this.lastActivityDate.getDate(),
-    );
-    const currentDate = new Date(
-      activityDate.getFullYear(),
-      activityDate.getMonth(),
-      activityDate.getDate(),
-    );
-
-    const diffTime = Math.abs(currentDate.getTime() - lastDate.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 1) {
-      // Consecutive day
-      this.streak += 1;
-      this._streakFreezes = Math.min(
-        MAX_STREAK_FREEZES,
-        this._streakFreezes + 1,
-      );
-      this.lastActivityDate = activityDate;
-    } else if (diffDays > 1) {
-      // Missed a day
-      const missedDays = diffDays - 1;
-      const usedFreezes = Math.min(this._streakFreezes, missedDays);
-      this._streakFreezes -= usedFreezes;
-
-      if (usedFreezes > 0) {
-        for (let k = 1; k <= usedFreezes; k++) {
-          const freezeDate = new Date(lastDate.getTime());
-          freezeDate.setDate(freezeDate.getDate() + k);
-          this.recordFrozenDate(freezeDate);
-        }
-      }
-
-      if (usedFreezes >= missedDays) {
-        // Used freeze to cover all missed days
-        this.streak += 1;
-        this._streakFreezes = Math.min(
-          MAX_STREAK_FREEZES,
-          this._streakFreezes + 1,
-        );
-      } else {
-        // Streak lost (insufficient freezes)
-        this.streak = 1;
-        this._streakFreezes = 1;
-      }
-      this.lastActivityDate = activityDate;
-    } else {
-      // Same day
-      if (this.streak === 0) {
-        this.streak = 1;
-      }
-      this.lastActivityDate = activityDate;
-    }
-
     this.checkAndUnlockBadges();
   }
 
-  private checkAndUnlockBadges() {
-    // Check points badges
-    if (this.totalPoints >= 1000) this.unlockBadge('XP_1000');
-    if (this.totalPoints >= 5000) this.unlockBadge('XP_5000');
+  private addActiveDay(day: string, studied: Set<string>): void {
+    const last = this.lastActiveDay;
+    // Days of a streak that have no stored activity, as in old accounts.
+    let unexplainedDays = last
+      ? Math.max(0, this.streak - this.countStreakEndingOn(last, studied))
+      : 0;
 
-    // Check streak badges
-    if (this.streak >= 3) this.unlockBadge('STREAK_3_DAYS');
-    if (this.streak >= 7) this.unlockBadge('STREAK_7_DAYS');
-    if (this.streak >= 30) this.unlockBadge('STREAK_30_DAYS');
+    if (this._frozenDates.includes(day)) {
+      this._frozenDates = this._frozenDates.filter((frozen) => frozen !== day);
+      this.addFreeze();
+    } else if (!last || (this.streak === 0 && day > addDays(last, 1))) {
+      this._streakFreezes = Math.max(this._streakFreezes, 1);
+    } else if (day > last) {
+      if (this.useFreezes(daysBetween(last, day) - 1)) {
+        this.addFreeze();
+      } else {
+        unexplainedDays = 0;
+        this._streakFreezes = 1;
+      }
+    }
 
-    // FIRST_BLOOD
-    if (this.totalPoints > 0) this.unlockBadge('FIRST_BLOOD');
+    studied.add(day);
+    if (!this.lastActiveDay || day > this.lastActiveDay) {
+      this.lastActiveDay = day;
+    }
+    this.streak =
+      this.countStreakEndingOn(this.lastActiveDay, studied) + unexplainedDays;
+  }
+
+  private countStreakEndingOn(lastDay: string, studied: Set<string>): number {
+    const frozen = new Set(this._frozenDates);
+    let count = 0;
+    for (
+      let day = lastDay;
+      studied.has(day) || frozen.has(day);
+      day = addDays(day, -1)
+    ) {
+      if (studied.has(day)) count += 1;
+    }
+    return count;
+  }
+
+  /** Freezes the days after the last active one; false when some are left. */
+  private useFreezes(missedDays: number): boolean {
+    const used = Math.min(this._streakFreezes, missedDays);
+    for (let count = 0; this.lastActiveDay && count < used; count++) {
+      this.lastActiveDay = addDays(this.lastActiveDay, 1);
+      this._frozenDates.push(this.lastActiveDay);
+    }
+    this._streakFreezes -= used;
+    return used === missedDays;
+  }
+
+  private addFreeze(): void {
+    this._streakFreezes = Math.min(MAX_STREAK_FREEZES, this._streakFreezes + 1);
+  }
+
+  private badgeProgressFor(streak: number): BadgeProgress[] {
+    return BADGE_RULES.map((rule) => {
+      const value =
+        rule.metric === BadgeMetric.XP ? this._totalXpEarned : streak;
+      const unlocked =
+        this._unlockedBadges.includes(rule.code) || value >= rule.target;
+      return { ...rule, unlocked, current: unlocked ? rule.target : value };
+    });
+  }
+
+  private checkAndUnlockBadges(): void {
+    this._unlockedBadges = [
+      ...new Set([
+        ...this._unlockedBadges,
+        ...this.badgeProgressFor(this.streak)
+          .filter((badge) => badge.unlocked)
+          .map((badge) => badge.code),
+      ]),
+    ];
   }
 }

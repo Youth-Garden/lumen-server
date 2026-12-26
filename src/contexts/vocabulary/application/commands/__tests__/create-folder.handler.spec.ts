@@ -10,6 +10,7 @@ describe('CreateFolderHandler', () => {
     save: jest
       .fn()
       .mockImplementation((folder: Folder) => Promise.resolve(folder)),
+    update: jest.fn(),
     findById: jest.fn(),
     delete: jest.fn(),
   };

@@ -1,6 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
+import { WordDefinitionResponseDto } from './word-definition.response.dto';
+import { WordMemoryResponseDto } from './word-memory.response.dto';
 
 export class FolderResponseDto {
   @ApiProperty()
@@ -42,23 +44,6 @@ export class FolderResponseDto {
 
 export class FolderDetailResponseDto extends FolderResponseDto {}
 
-export class FlashcardDefinitionDto {
-  @ApiProperty()
-  id: string;
-
-  @ApiProperty()
-  partOfSpeech: string;
-
-  @ApiProperty()
-  definition: Record<string, string>;
-
-  @ApiProperty({ required: false })
-  examples?: Array<{
-    id: string;
-    sentence: Record<string, string>;
-  }>;
-}
-
 export class FlashcardSummaryDto {
   @ApiProperty()
   id: string;
@@ -96,23 +81,17 @@ export class FlashcardSummaryDto {
   @ApiProperty({ nullable: true })
   cefrLevel: string | null;
 
+  @ApiProperty()
+  cefrLevelEstimated: boolean;
+
   @ApiProperty({ nullable: true, required: false })
   imageUrl?: string | null;
 
-  @ApiProperty({ nullable: true, required: false })
-  level?: number;
+  @ApiProperty({ type: WordMemoryResponseDto })
+  memory: WordMemoryResponseDto;
 
-  @ApiProperty({ nullable: true, required: false })
-  learningStep?: number;
-
-  @ApiProperty({ nullable: true, required: false })
-  masteryScore?: number;
-
-  @ApiProperty({ nullable: true, required: false })
-  isWilted?: boolean;
-
-  @ApiProperty({ type: [FlashcardDefinitionDto], required: false })
-  definitions?: FlashcardDefinitionDto[];
+  @ApiProperty({ type: [WordDefinitionResponseDto] })
+  definitions: WordDefinitionResponseDto[];
 }
 
 export class FolderFlashcardsResponseDto extends PaginatedResponseDto<FlashcardSummaryDto> {}

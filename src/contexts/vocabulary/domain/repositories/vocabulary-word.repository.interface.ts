@@ -3,19 +3,24 @@ import { VocabularyWord } from '../aggregates/vocabulary-word.aggregate';
 
 export const VOCABULARY_WORD_REPOSITORY = Symbol('VOCABULARY_WORD_REPOSITORY');
 
+export const WORD_SORT_FIELDS = [
+  'createdAt',
+  'term',
+  'cefrLevel',
+  'frequencyRank',
+] as const;
+export type WordSortField = (typeof WORD_SORT_FIELDS)[number];
+
 export interface IVocabularyWordRepository {
-  save(word: VocabularyWord): Promise<void>;
   findById(id: string): Promise<VocabularyWord | null>;
-  findByTerm(term: string): Promise<VocabularyWord | null>;
   findRandom(limit: number): Promise<VocabularyWord[]>;
   findAll(filter: {
     search?: string;
-    sortBy?: string;
+    sortBy?: WordSortField;
     sortOrder?: 'ASC' | 'DESC';
     cefrLevel?: string;
     partOfSpeech?: string;
     page: number;
     limit: number;
   }): Promise<PaginatedResult<VocabularyWord>>;
-  delete(id: string): Promise<void>;
 }

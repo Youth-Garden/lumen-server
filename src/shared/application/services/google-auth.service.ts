@@ -1,6 +1,8 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { OAuth2Client } from 'google-auth-library';
+import { AuthEx } from '../../../contexts/iam/domain/exceptions/auth.exception';
+import { AppException } from '../../domain/exceptions';
 import { HttpClientService } from './http-client.service';
 
 export interface GoogleAuthPayload {
@@ -29,6 +31,12 @@ export class GoogleAuthService {
 
   async verifyIdToken(accessToken: string): Promise<GoogleAuthPayload> {
     try {
+      // Without this check, a token issued to any other app would sign in here.
+      const { aud } = await this.googleClient.getTokenInfo(accessToken);
+      if (aud !== this.clientId) {
+        throw new AppException(AuthEx.InvalidCredentials);
+      }
+
       const payload = await this.httpClientService.get<GoogleAuthPayload>(
         'https://www.googleapis.com/oauth2/v3/userinfo',
         {
@@ -36,8 +44,8 @@ export class GoogleAuthService {
         },
       );
 
-      if (!payload || !payload.email || !payload.sub) {
-        throw new UnauthorizedException('Invalid Google credentials');
+      if (!payload.email || !payload.sub || payload.email_verified !== true) {
+        throw new AppException(AuthEx.InvalidCredentials);
       }
 
       const picture = payload.picture || payload.avatar_url || '';
@@ -52,7 +60,7 @@ export class GoogleAuthService {
         family_name: payload.family_name || '',
       };
     } catch {
-      throw new UnauthorizedException('Invalid Google credentials');
+      throw new AppException(AuthEx.InvalidCredentials);
     }
   }
 }

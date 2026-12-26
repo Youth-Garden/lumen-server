@@ -26,11 +26,14 @@ export class CreateFlashcardHandler implements ICommandHandler<
   ) {}
 
   async execute(command: CreateFlashcardCommand): Promise<string> {
-    const { folderId, wordId } = command;
+    const { folderId, wordId, userId } = command;
 
     const folder = await this.folderRepo.findById(folderId);
-    if (!folder) {
+    if (!folder || !folder.isVisibleTo(userId)) {
       throw new AppException(VocabEx.FolderNotFound);
+    }
+    if (!folder.isEditableBy(userId)) {
+      throw new AppException(VocabEx.NotFolderOwner);
     }
 
     const word = await this.wordRepo.findById(wordId);

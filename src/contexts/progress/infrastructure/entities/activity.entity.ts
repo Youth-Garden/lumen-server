@@ -3,6 +3,8 @@ import { Entity, Column, CreateDateColumn, Index } from 'typeorm';
 
 @Entity('activities')
 @Index('idx_activities_user_timestamp', ['userId', 'timestamp'])
+@Index('idx_activities_user_local_date', ['userId', 'localDate'])
+@Index('idx_activities_timestamp', ['timestamp'])
 export class ActivityEntity extends BaseEntity {
   @Column('uuid')
   userId: string;
@@ -24,4 +26,7 @@ export class ActivityEntity extends BaseEntity {
 
   @CreateDateColumn()
   timestamp: Date;
+
+  @Column('date')
+  localDate: string;
 }

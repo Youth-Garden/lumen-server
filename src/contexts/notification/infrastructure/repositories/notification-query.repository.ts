@@ -39,6 +39,7 @@ export class NotificationQueryRepository
       title: entity.title,
       description: entity.description,
       isRead: entity.isRead,
+      path: entity.path ?? null,
       createdAt: entity.createdAt,
     }));
   }

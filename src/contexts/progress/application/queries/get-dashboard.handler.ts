@@ -2,6 +2,9 @@ import { QueryHandler, IQueryHandler } from '@nestjs/cqrs';
 import { Inject } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { LEARNER_TIME_ZONE_REPOSITORY } from '../../../../shared/application/ports/learner-time-zone.repository';
+import type { ILearnerTimeZoneRepository } from '../../../../shared/application/ports/learner-time-zone.repository';
+import { startOfDayInZone, toDayInZone } from '../../../../shared/utils';
 import { GetDashboardQuery } from './get-dashboard.query';
 import { LEARNING_PROFILE_REPOSITORY } from '../../domain/repositories/learning-profile.repository.interface';
 import type { ILearningProfileRepository } from '../../domain/repositories/learning-profile.repository.interface';
@@ -26,20 +29,22 @@ export class GetDashboardHandler implements IQueryHandler<
     private readonly activityRepo: IActivityRepository,
     @InjectRepository(DailyGoalHistoryEntity)
     private readonly goalHistoryRepo: Repository<DailyGoalHistoryEntity>,
+    @Inject(LEARNER_TIME_ZONE_REPOSITORY)
+    private readonly timeZoneRepo: ILearnerTimeZoneRepository,
   ) {}
 
   async execute(query: GetDashboardQuery): Promise<DashboardResponseDto> {
-    const profile = await this.profileRepo.findByUserId(query.userId);
-    const todayActivities = await this.activityRepo.findTodayActivities(
+    const timeZone = await this.timeZoneRepo.findTimeZone(query.userId);
+    const today = toDayInZone(new Date(), timeZone);
+    const todayStudyMinutes = await this.activityRepo.findStudyMinutes(
       query.userId,
+      today,
     );
-    const todayStudyMinutes = todayActivities.reduce(
-      (sum, activity) => sum + (activity.durationMinutes || 1),
-      0,
+    const profile = await this.loadProfile(
+      query.userId,
+      today,
+      todayStudyMinutes > 0,
     );
-
-    const hasTodayActivities =
-      todayActivities.length > 0 || todayStudyMinutes > 0;
 
     let rawHistories = await this.goalHistoryRepo.find({
       where: { userId: query.userId },
@@ -47,10 +52,9 @@ export class GetDashboardHandler implements IQueryHandler<
     });
 
     if (rawHistories.length === 0) {
-      const initialGoal = profile ? profile.dailyGoalMinutes : 15;
       const initialHistory = this.goalHistoryRepo.create({
         userId: query.userId,
-        targetMinutes: initialGoal,
+        targetMinutes: profile.dailyGoalMinutes,
         effectiveFrom: new Date(2020, 0, 1),
         effectiveTo: null,
       });
@@ -66,32 +70,11 @@ export class GetDashboardHandler implements IQueryHandler<
       }),
     );
 
-    if (!profile) {
-      const newProfile = LearningProfile.create(query.userId);
-      if (hasTodayActivities) {
-        newProfile.recordActivity(0);
-      }
-      await this.profileRepo.save(newProfile);
-      return new DashboardResponseDto(
-        newProfile.currentStreak,
-        newProfile.lastActivity,
-        newProfile.points,
-        newProfile.dailyGoalMinutes,
-        todayStudyMinutes,
-        newProfile.unlockedBadges,
-        newProfile.streakFreezes,
-        mappedHistories,
-        newProfile.frozenDates,
-      );
-    }
-
-    if (profile.syncStreak(new Date(), hasTodayActivities)) {
-      await this.profileRepo.save(profile);
-    }
-
     return new DashboardResponseDto(
-      profile.currentStreak,
-      profile.lastActivity,
+      profile.streakOn(today),
+      profile.lastActivityDay
+        ? startOfDayInZone(profile.lastActivityDay, timeZone)
+        : null,
       profile.points,
       profile.dailyGoalMinutes,
       todayStudyMinutes,
@@ -100,5 +83,21 @@ export class GetDashboardHandler implements IQueryHandler<
       mappedHistories,
       profile.frozenDates,
     );
+  }
+
+  private async loadProfile(
+    userId: string,
+    today: string,
+    hasActivityToday: boolean,
+  ): Promise<LearningProfile> {
+    const profile = await this.profileRepo.findByUserId(userId);
+    if (profile && !profile.syncStreak(today, hasActivityToday)) {
+      return profile;
+    }
+
+    return this.profileRepo.update(userId, (current) => {
+      current.syncStreak(today, hasActivityToday);
+      return current;
+    });
   }
 }

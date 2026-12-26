@@ -1,53 +1,28 @@
 import { AggregateRoot } from '@nestjs/cqrs';
-import { randomUUID } from 'crypto';
 import { VocabularyDefinition } from '../entities/vocabulary-definition.entity';
 import { VocabularyWordRelation } from '../entities/vocabulary-word-relation.entity';
+import {
+  isCefrLevelEstimated,
+  type WordSources,
+} from '../types/word-source.type';
 
 export class VocabularyWord extends AggregateRoot {
   private constructor(
     private readonly _id: string,
-    private _term: string,
-    private _phonetic: string | null,
-    private _audioUrl: string | null,
-    private _cefrLevel: string | null,
-    private _definitions: VocabularyDefinition[] = [],
-    private _imageUrl: string | null = null,
-    private _audioUsUrl: string | null = null,
-    private _audioUkUrl: string | null = null,
-    private _phoneticUs: string | null = null,
-    private _phoneticUk: string | null = null,
-    private _relations: VocabularyWordRelation[] = [],
+    private readonly _term: string,
+    private readonly _phonetic: string | null,
+    private readonly _audioUrl: string | null,
+    private readonly _cefrLevel: string | null,
+    private readonly _definitions: VocabularyDefinition[] = [],
+    private readonly _imageUrl: string | null = null,
+    private readonly _audioUsUrl: string | null = null,
+    private readonly _audioUkUrl: string | null = null,
+    private readonly _phoneticUs: string | null = null,
+    private readonly _phoneticUk: string | null = null,
+    private readonly _relations: VocabularyWordRelation[] = [],
+    private readonly _sources: WordSources | null = null,
   ) {
     super();
-  }
-
-  static create(
-    term: string,
-    phonetic: string | null,
-    audioUrl: string | null,
-    cefrLevel: string | null,
-    definitions: VocabularyDefinition[],
-    imageUrl: string | null = null,
-    audioUsUrl: string | null = null,
-    audioUkUrl: string | null = null,
-    phoneticUs: string | null = null,
-    phoneticUk: string | null = null,
-    relations: VocabularyWordRelation[] = [],
-  ): VocabularyWord {
-    return new VocabularyWord(
-      randomUUID(),
-      term,
-      phonetic,
-      audioUrl,
-      cefrLevel,
-      definitions,
-      imageUrl,
-      audioUsUrl,
-      audioUkUrl,
-      phoneticUs,
-      phoneticUk,
-      relations,
-    );
   }
 
   static restore(
@@ -63,6 +38,7 @@ export class VocabularyWord extends AggregateRoot {
     phoneticUs: string | null = null,
     phoneticUk: string | null = null,
     relations: VocabularyWordRelation[] = [],
+    sources: WordSources | null = null,
   ): VocabularyWord {
     return new VocabularyWord(
       id,
@@ -77,6 +53,7 @@ export class VocabularyWord extends AggregateRoot {
       phoneticUs,
       phoneticUk,
       relations,
+      sources,
     );
   }
 
@@ -128,29 +105,11 @@ export class VocabularyWord extends AggregateRoot {
     return this._relations;
   }
 
-  update(
-    term?: string,
-    phonetic?: string | null,
-    audioUrl?: string | null,
-    cefrLevel?: string | null,
-    definitions?: VocabularyDefinition[],
-    imageUrl?: string | null,
-    audioUsUrl?: string | null,
-    audioUkUrl?: string | null,
-    phoneticUs?: string | null,
-    phoneticUk?: string | null,
-    relations?: VocabularyWordRelation[],
-  ): void {
-    if (term !== undefined) this._term = term;
-    if (phonetic !== undefined) this._phonetic = phonetic;
-    if (audioUrl !== undefined) this._audioUrl = audioUrl;
-    if (cefrLevel !== undefined) this._cefrLevel = cefrLevel;
-    if (definitions !== undefined) this._definitions = definitions;
-    if (imageUrl !== undefined) this._imageUrl = imageUrl;
-    if (audioUsUrl !== undefined) this._audioUsUrl = audioUsUrl;
-    if (audioUkUrl !== undefined) this._audioUkUrl = audioUkUrl;
-    if (phoneticUs !== undefined) this._phoneticUs = phoneticUs;
-    if (phoneticUk !== undefined) this._phoneticUk = phoneticUk;
-    if (relations !== undefined) this._relations = relations;
+  get sources(): WordSources | null {
+    return this._sources;
+  }
+
+  get cefrLevelEstimated(): boolean {
+    return isCefrLevelEstimated(this._sources);
   }
 }

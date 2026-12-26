@@ -3,8 +3,8 @@ import * as Joi from 'joi';
 export const validationSchema = Joi.object({
   NODE_ENV: Joi.string()
     .valid('development', 'staging', 'production', 'test')
-    .default('development'),
-  PORT: Joi.number().default(3000),
+    .required(),
+  PORT: Joi.number().default(8080),
   COOKIE_SECRET: Joi.string().required(),
   FRONTEND_URL: Joi.string().uri().required(),
   BACKEND_URL: Joi.string().uri().optional(),
@@ -19,7 +19,28 @@ export const validationSchema = Joi.object({
   GOOGLE_CLIENT_ID: Joi.string().required(),
 
   UPSTASH_REDIS_URL: Joi.string().uri().required(),
-  RESEND_API_KEY: Joi.string().required(),
+  RESEND_API_KEY: Joi.string().when('NODE_ENV', {
+    is: 'development',
+    then: Joi.string().allow('').optional(),
+    otherwise: Joi.string().required(),
+  }),
+  EMAIL_FROM: Joi.string().when('RESEND_API_KEY', {
+    is: Joi.string().min(1).required(),
+    then: Joi.string().email().required(),
+    otherwise: Joi.string().allow('').optional(),
+  }),
+
+  MEDIA_STORAGE: Joi.string()
+    .valid('local', 'remote')
+    .allow('')
+    .optional()
+    .when('NODE_ENV', {
+      is: 'production',
+      then: Joi.string().invalid('local').messages({
+        'any.invalid': 'MEDIA_STORAGE cannot be local in production',
+      }),
+    }),
+  MEDIA_DIRECTORY: Joi.string().allow('').optional(),
 
   R2_ACCESS_KEY: Joi.string().required(),
   R2_SECRET_KEY: Joi.string().required(),

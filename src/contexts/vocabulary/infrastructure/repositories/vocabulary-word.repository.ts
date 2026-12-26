@@ -3,15 +3,16 @@ import { BaseRepository } from '../../../../shared/infrastructure/database/base.
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, DataSource } from 'typeorm';
-import type { IVocabularyWordRepository } from '../../domain/repositories/vocabulary-word.repository.interface';
+import { Repository } from 'typeorm';
+import type {
+  IVocabularyWordRepository,
+  WordSortField,
+} from '../../domain/repositories/vocabulary-word.repository.interface';
 import { PaginatedResult } from '../../../../shared/domain/interfaces/paginated-result.interface';
 import { VocabularyWord } from '../../domain/aggregates/vocabulary-word.aggregate';
 import { VocabularyDefinition } from '../../domain/entities/vocabulary-definition.entity';
 import { VocabularyExample } from '../../domain/entities/vocabulary-example.entity';
 import { WordEntity } from '../entities/word.entity';
-import { DefinitionEntity } from '../entities/definition.entity';
-import { ExampleEntity } from '../entities/example.entity';
 
 import { VocabularyWordRelation } from '../../domain/entities/vocabulary-word-relation.entity';
 
@@ -23,7 +24,6 @@ export class VocabularyWordRepository
   constructor(
     @InjectRepository(WordEntity)
     private readonly wordRepo: Repository<WordEntity>,
-    private readonly dataSource: DataSource,
   ) {
     super(wordRepo);
   }
@@ -31,18 +31,6 @@ export class VocabularyWordRepository
   async findById(id: string): Promise<VocabularyWord | null> {
     const entity = await this.wordRepo.findOne({
       where: { id },
-      relations: {
-        definitions: { examples: true, relations: true },
-        relations: true,
-      },
-    });
-    if (!entity) return null;
-    return this.toDomain(entity);
-  }
-
-  async findByTerm(term: string): Promise<VocabularyWord | null> {
-    const entity = await this.wordRepo.findOne({
-      where: { term },
       relations: {
         definitions: { examples: true, relations: true },
         relations: true,
@@ -78,41 +66,6 @@ export class VocabularyWordRepository
     return entities.map((entity) => this.toDomain(entity));
   }
 
-  async save(word: VocabularyWord): Promise<void> {
-    const wordEntity = new WordEntity();
-    wordEntity.id = word.id;
-    wordEntity.term = word.term;
-    wordEntity.phonetic = word.phonetic;
-    wordEntity.phoneticUs = word.phoneticUs;
-    wordEntity.phoneticUk = word.phoneticUk;
-    wordEntity.audioUrl = word.audioUrl;
-    wordEntity.audioUsUrl = word.audioUsUrl;
-    wordEntity.audioUkUrl = word.audioUkUrl;
-    wordEntity.cefrLevel = word.cefrLevel;
-    wordEntity.imageUrl = word.imageUrl;
-
-    wordEntity.definitions = word.definitions.map(
-      (def: VocabularyDefinition) => {
-        const defEntity = new DefinitionEntity();
-        defEntity.id = def.id;
-        defEntity.wordId = word.id;
-        defEntity.partOfSpeech = def.partOfSpeech;
-        defEntity.definition = def.definition;
-
-        defEntity.examples = def.examples.map((ex: VocabularyExample) => {
-          const exEntity = new ExampleEntity();
-          exEntity.id = ex.id;
-          exEntity.definitionId = def.id;
-          exEntity.sentence = ex.sentence;
-          return exEntity;
-        });
-        return defEntity;
-      },
-    );
-
-    await this.wordRepo.save(wordEntity);
-  }
-
   private toDomain(entity: WordEntity): VocabularyWord {
     const definitions =
       entity.definitions?.map((defEntity) => {
@@ -120,9 +73,22 @@ export class VocabularyWordRepository
           defEntity.id,
           defEntity.partOfSpeech,
           defEntity.definition,
+          defEntity.orderIndex,
+          defEntity.translationStatus,
+          defEntity.pronunciation,
         );
         defEntity.examples?.forEach((exEntity) => {
-          def.addExample(new VocabularyExample(exEntity.id, exEntity.sentence));
+          def.addExample(
+            new VocabularyExample(
+              exEntity.id,
+              exEntity.sentence,
+              exEntity.orderIndex,
+              exEntity.translationStatus,
+              exEntity.source,
+              exEntity.sourceRef,
+              exEntity.attribution,
+            ),
+          );
         });
         defEntity.relations?.forEach((relEntity) => {
           def.addRelation(
@@ -169,12 +135,13 @@ export class VocabularyWordRepository
       entity.phoneticUs,
       entity.phoneticUk,
       wordRelations,
+      entity.sources,
     );
   }
 
   async findAll(filter: {
     search?: string;
-    sortBy?: string;
+    sortBy?: WordSortField;
     sortOrder?: 'ASC' | 'DESC';
     cefrLevel?: string;
     partOfSpeech?: string;
@@ -216,12 +183,7 @@ export class VocabularyWordRepository
     const sortBy = filter.sortBy || 'createdAt';
     const sortOrder = filter.sortOrder || 'DESC';
 
-    // Support sorting by word fields
-    if (sortBy === 'term') {
-      query.orderBy('word.term', sortOrder);
-    } else {
-      query.orderBy(`word.${sortBy}`, sortOrder);
-    }
+    query.orderBy(`word.${sortBy}`, sortOrder).addOrderBy('word.id', 'ASC');
 
     const [entities, total] = await query
       .skip((filter.page - 1) * filter.limit)
@@ -230,9 +192,5 @@ export class VocabularyWordRepository
 
     const items = entities.map((entity) => this.toDomain(entity));
     return { items, total };
-  }
-
-  async delete(id: string): Promise<void> {
-    await this.wordRepo.delete(id);
   }
 }

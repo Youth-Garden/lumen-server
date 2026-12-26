@@ -1,40 +1,11 @@
 import { Expose, Type } from 'class-transformer';
-import type { I18nString } from '../../../../shared/domain/types/translation.type';
+import { WordDefinitionResponseDto } from './word-definition.response.dto';
 import { WordRelationResponseDto } from './word-relation.response.dto';
 
-export class VocabularyExampleResponseDto {
-  @Expose()
-  id: string;
-
-  @Expose()
-  sentence: I18nString;
-
-  constructor(partial: Partial<VocabularyExampleResponseDto>) {
-    Object.assign(this, partial);
-  }
-}
-
-export class VocabularyDefinitionResponseDto {
-  @Expose()
-  id: string;
-
-  @Expose()
-  partOfSpeech: string;
-
-  @Expose()
-  definition: I18nString;
-
-  @Expose()
-  @Type(() => VocabularyExampleResponseDto)
-  examples: VocabularyExampleResponseDto[];
-
+export class VocabularyDefinitionResponseDto extends WordDefinitionResponseDto {
   @Expose()
   @Type(() => WordRelationResponseDto)
-  relations: WordRelationResponseDto[] = [];
-
-  constructor(partial: Partial<VocabularyDefinitionResponseDto>) {
-    Object.assign(this, partial);
-  }
+  relations: WordRelationResponseDto[];
 }
 
 export class VocabularyWordResponseDto {
@@ -43,12 +14,6 @@ export class VocabularyWordResponseDto {
 
   @Expose()
   term: string;
-
-  @Expose()
-  topic: I18nString | null;
-
-  @Expose()
-  topicImageUrl: string | null;
 
   @Expose()
   phonetic: string | null;
@@ -70,6 +35,9 @@ export class VocabularyWordResponseDto {
 
   @Expose()
   cefrLevel: string | null;
+
+  @Expose()
+  cefrLevelEstimated: boolean;
 
   @Expose()
   imageUrl: string | null;

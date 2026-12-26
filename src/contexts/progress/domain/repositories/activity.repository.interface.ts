@@ -1,18 +1,26 @@
-import { Activity } from '../entities/activity.entity';
+import { PaginatedResult } from '../../../../shared/domain/interfaces/paginated-result.interface';
+import { ActivityType } from '../enums/progress.enum';
 
 export const ACTIVITY_REPOSITORY = 'ACTIVITY_REPOSITORY';
 
+export interface DailyActivityTotal {
+  date: string;
+  type: ActivityType;
+  count: number;
+  xpEarned: number;
+  durationMinutes: number;
+}
+
 export interface IActivityRepository {
-  findByUserId(
+  findDailyTotals(
     userId: string,
     page: number,
     limit: number,
-  ): Promise<Activity[]>;
-  findTodayActivities(userId: string): Promise<Activity[]>;
+  ): Promise<PaginatedResult<DailyActivityTotal>>;
+  findStudyMinutes(userId: string, day: string): Promise<number>;
   getHeatmapData(
     userId: string,
-    startDate: Date,
-    endDate?: Date,
+    firstDay: string,
+    lastDay?: string,
   ): Promise<{ date: string; count: number }[]>;
-  save(activity: Activity): Promise<void>;
 }

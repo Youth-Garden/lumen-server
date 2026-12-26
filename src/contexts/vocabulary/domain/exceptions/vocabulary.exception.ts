@@ -9,7 +9,7 @@ export const VocabEx = {
   WordAlreadyExists: {
     code: 'VOCAB_WORD_ALREADY_EXISTS',
     message: 'Word already exists',
-    httpStatus: 400,
+    httpStatus: 409,
   },
   FolderNotFound: {
     code: 'VOCAB_FOLDER_NOT_FOUND',
@@ -31,9 +31,19 @@ export const VocabEx = {
     message: 'Not authorized to modify this folder',
     httpStatus: 403,
   },
-  InvalidReviewQuality: {
-    code: 'VOCAB_INVALID_REVIEW_QUALITY',
-    message: 'Quality must be between 1 and 4',
-    httpStatus: 400,
+  ReviewNotFound: {
+    code: 'VOCAB_REVIEW_NOT_FOUND',
+    message: 'Review not found',
+    httpStatus: 404,
+  },
+  ReviewNotUndoable: {
+    code: 'VOCAB_REVIEW_NOT_UNDOABLE',
+    message: 'Only the latest review of a word can be undone, within 24 hours',
+    httpStatus: 409,
+  },
+  DeleteImpactChanged: {
+    code: 'VOCAB_DELETE_IMPACT_CHANGED',
+    message: 'More learners are affected than expected',
+    httpStatus: 409,
   },
 } satisfies ExceptionMap;

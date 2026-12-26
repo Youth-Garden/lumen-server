@@ -44,9 +44,12 @@ describe('GetVocabularyWordByIdHandler', () => {
   });
 
   it('should return VocabularyWordResponseDto with mapped sense and word-level relations', async () => {
-    const def = new VocabularyDefinition('def-1', 'adjective', {
-      en: 'Low in price',
-    });
+    const def = new VocabularyDefinition(
+      'def-1',
+      'adjective',
+      { en: 'Low in price' },
+      0,
+    );
     const senseRelation = new VocabularyWordRelation(
       'rel-1',
       'word-1',

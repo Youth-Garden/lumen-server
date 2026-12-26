@@ -2,9 +2,10 @@ import { PaginatedQuery } from '../../../../shared/application/cqrs/paginated.qu
 
 export class ListAllTopicsQuery extends PaginatedQuery {
   constructor(
+    public readonly userId: string,
     public readonly search?: string,
-    page = 1,
-    limit = 20,
+    page?: number,
+    limit?: number,
   ) {
     super(page, limit);
   }

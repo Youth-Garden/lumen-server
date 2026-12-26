@@ -1,9 +1,24 @@
 {
   "moduleFileExtensions": ["js", "json", "ts"],
-  "rootDir": ".",
+  "rootDir": "..",
   "testEnvironment": "node",
-  "testRegex": ".e2e-spec.ts$",
+  "testRegex": "test/[^/]+\\.e2e-spec\\.ts$",
+  "testTimeout": 60000,
   "transform": {
+    "[/\\\\]node_modules[/\\\\]cookie[/\\\\].+\\.js$": [
+      "ts-jest",
+      {
+        "diagnostics": false,
+        "tsconfig": {
+          "allowJs": true,
+          "module": "commonjs",
+          "moduleResolution": "node10",
+          "isolatedModules": true,
+          "target": "ES2023"
+        }
+      }
+    ],
     "^.+\\.(t|j)s$": "ts-jest"
-  }
+  },
+  "transformIgnorePatterns": ["[/\\\\]node_modules[/\\\\](?!\\.pnpm|cookie[/\\\\])"]
 }

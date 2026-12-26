@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "counts": {
+    "words": 5693,
+    "senses": 10474,
+    "examples": 11033,
+    "folders": 6,
+    "flashcards": 8355
+  },
+  "files": {
+    "words.jsonl": "0de7850294656500083cd0d3afd587731cb93cf9ffaa613da9ea9047bb9390cb",
+    "folders.json": "63b26bc5e796736eeec888db8f25670e673debb76f0e58a5e75655b7375ea3d8",
+    "missing.json": "80b8995eac328bc62bd31b91717c81db9a4c7080bb5fa0e53cabfe3fea343c89"
+  },
+  "inputs": {
+    "NGSL_12_stats.csv": "2098bab8955a120a9766c6282a51d7d578c6cb0a7d946600d2ffb73ba25a0b44",
+    "NGSL-Spoken_12_stats.csv": "07708940c50a07cac4f507fd1e87bdd50081d7b87713a66a99beb3c8c4d11ac8",
+    "NDL_11_stats.csv": "9f12cae8005ba99e44266ef4653c5b455254d4860a07a0a1f4856ace294453d3",
+    "NAWL_12_stats.csv": "4c99a9512730496fb19b7fbdd69831a1333ac3dd5f10cafb71487dd03c8f41f0",
+    "BSL_120_stats.csv": "45055265eb4e74c65f5d26edabbc1a0da38c45bbb924cd9bd01fd391b74ff157",
+    "TSL_12_stats.csv": "2259df25a1077b04067ef0c0e9e4c98b46c91e4d539741dfaceba88651ff486d",
+    "cefrj-vocabulary-profile-1.5.csv": "b0dd3c635f1c9a4fdf1490c7e5b7c48e8bbe55b652ad0c9860a95f98e10ae498",
+    "octanove-vocabulary-profile-c1c2-1.0.csv": "18c33a407f2f89f7b8de9671c6d45fe3ea0bce45e7d2d7dcaab48d73e0f7b380",
+    "cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "britfone.main.3.0.1.csv": "59f197e98520856d1cc88e380beb54e4314d8712efc4d588b6778819c502d920",
+    "english-wordnet-2025.xml.gz": "9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe",
+    "wiktionary-en.jsonl": "a8b5f783aecbd06596529d3e4d7c49cdd102f55e54b9bba03166fe380e711d3d",
+    "tatoeba.jsonl": "50537560aca06c6f2a9a59074e14f08b06d7ed11baf02ebbfc165de31b1b63f0"
+  }
+}

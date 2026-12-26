@@ -2,6 +2,7 @@ import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 import type { FastifyRequest } from 'fastify';
 import { AuthEx } from '../../../contexts/iam/domain/exceptions/auth.exception';
 import { AppException } from '../../domain/exceptions/app.exception';
+import { rejectNulCharacters } from '../pipes/validation.pipe';
 
 export interface RefreshTokenOptions {
   required?: boolean;
@@ -22,7 +23,9 @@ export const RefreshToken = createParamDecorator(
     const bodyToken =
       typeof body?.refreshToken === 'string' ? body.refreshToken : undefined;
 
-    const token = bodyToken || headerToken || request.cookies?.jwtr || '';
+    const token = bodyToken || headerToken;
+    // Custom decorators are not covered by the global validation pipe.
+    rejectNulCharacters(token, 'refreshToken');
 
     if (!token && isRequired) {
       throw new AppException(AuthEx.MissingRefreshToken);

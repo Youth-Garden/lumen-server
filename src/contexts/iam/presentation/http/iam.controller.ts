@@ -1,17 +1,35 @@
-import { Body, Controller, Get, Post, Put, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Header,
+  Param,
+  Post,
+  Put,
+  Req,
+} from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { FastifyRequest } from 'fastify';
 import { TypedConfigService } from '../../../../shared/infrastructure/config/typed-config.service';
-import { CurrentUser } from '../../../../shared/presentation/decorators/current-user.decorator';
+import {
+  CurrentSession,
+  CurrentUser,
+} from '../../../../shared/presentation/decorators/current-user.decorator';
 import { Public } from '../../../../shared/presentation/decorators/public.decorator';
+import { SignedIn } from '../../../../shared/presentation/decorators/signed-in.decorator';
 import { RefreshToken } from '../../../../shared/presentation/decorators/refresh-token.decorator';
+import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
 import { GoogleLoginCommand } from '../../application/commands/google-login.command';
 import { LogoutCommand } from '../../application/commands/logout.command';
 import { RefreshTokenCommand } from '../../application/commands/refresh-token.command';
+import { RevokeOtherSessionsCommand } from '../../application/commands/revoke-other-sessions.command';
+import { RevokeSessionCommand } from '../../application/commands/revoke-session.command';
 import { SendEmailOtpCommand } from '../../application/commands/send-email-otp.command';
 import { UpdateProfileCommand } from '../../application/commands/update-profile.command';
+import { UpdateTimeZoneCommand } from '../../application/commands/update-time-zone.command';
 import { VerifyEmailOtpCommand } from '../../application/commands/verify-email-otp.command';
 import {
   SendEmailOtpDto,
@@ -19,13 +37,17 @@ import {
 } from '../../application/dtos/email-otp.dto';
 import { GoogleLoginDto } from '../../application/dtos/google-login.dto';
 import { UpdateProfileDto } from '../../application/dtos/update-profile.dto';
+import { UpdateTimeZoneDto } from '../../application/dtos/update-time-zone.dto';
 import { GetMeQuery } from '../../application/queries/get-me.query';
+import { GetMyAccessQuery } from '../../application/queries/get-my-access.query';
 import { ListSessionsQuery } from '../../application/queries/list-sessions.query';
 import {
   AuthTokensResponseDto,
   GoogleLoginResponseDto,
 } from '../../application/responses/auth-tokens.response.dto';
+import { MyAccessResponseDto } from '../../application/responses/my-access.response.dto';
 import { SessionResponseDto } from '../../application/responses/session.response.dto';
+import { TimeZoneResponseDto } from '../../application/responses/time-zone.response.dto';
 import { UserResponseDto } from '../../application/responses/user.response.dto';
 
 @ApiTags('IAM')
@@ -47,9 +69,10 @@ export class IamController {
   })
   @ApiBody({ type: SendEmailOtpDto })
   @ApiResponse({ status: 201, description: 'OTP sent to the email address.' })
+  @ApiResponse({ status: 503, description: 'The email could not be sent.' })
   async sendEmailOtp(@Body() dto: SendEmailOtpDto): Promise<void> {
     await this.commandBus.execute<SendEmailOtpCommand, void>(
-      new SendEmailOtpCommand(dto.email),
+      new SendEmailOtpCommand(dto.email, dto.language),
     );
   }
 
@@ -68,6 +91,7 @@ export class IamController {
     type: AuthTokensResponseDto,
   })
   @ApiResponse({ status: 401, description: 'Invalid email or OTP.' })
+  @ApiResponse({ status: 403, description: 'The account is locked.' })
   async login(
     @Body() dto: VerifyEmailOtpDto,
     @Req() req: FastifyRequest,
@@ -137,6 +161,7 @@ export class IamController {
   }
 
   @Get('me')
+  @SignedIn()
   @ApiOperation({
     summary: 'Get current logged-in user',
     description:
@@ -158,6 +183,20 @@ export class IamController {
     return result;
   }
 
+  @Get('me/access')
+  @SignedIn()
+  @Header('Cache-Control', 'no-store')
+  @ApiOperation({ summary: 'Get the roles and permissions of the caller' })
+  @ApiResponse({ status: 200, type: MyAccessResponseDto })
+  async getMyAccess(
+    @CurrentUser() userId: string,
+    @CurrentSession() sessionId: string,
+  ): Promise<MyAccessResponseDto> {
+    return this.queryBus.execute<GetMyAccessQuery, MyAccessResponseDto>(
+      new GetMyAccessQuery(userId, sessionId),
+    );
+  }
+
   @Public()
   @Post('logout')
   @ApiOperation({
@@ -177,9 +216,10 @@ export class IamController {
   }
 
   @Get('sessions')
+  @SignedIn()
   @ApiOperation({
-    summary: 'List active sessions',
-    description: 'Get all active sessions for the current logged-in user.',
+    summary: 'List the devices that are signed in',
+    description: 'The device of the caller comes first.',
   })
   @ApiResponse({
     status: 200,
@@ -189,15 +229,44 @@ export class IamController {
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
   async getSessions(
     @CurrentUser() userId: string,
+    @CurrentSession() sessionId: string,
   ): Promise<SessionResponseDto[]> {
-    const result = await this.queryBus.execute<
-      ListSessionsQuery,
-      SessionResponseDto[]
-    >(new ListSessionsQuery(userId));
-    return result;
+    return this.queryBus.execute<ListSessionsQuery, SessionResponseDto[]>(
+      new ListSessionsQuery(userId, sessionId),
+    );
+  }
+
+  @Delete('sessions')
+  @SignedIn()
+  @ApiOperation({ summary: 'Sign out all devices except this one' })
+  @ApiResponse({ status: 200, description: 'The other devices are out.' })
+  async revokeOtherSessions(
+    @CurrentUser() userId: string,
+    @CurrentSession() sessionId: string,
+  ): Promise<void> {
+    await this.commandBus.execute<RevokeOtherSessionsCommand, void>(
+      new RevokeOtherSessionsCommand(userId, sessionId),
+    );
+  }
+
+  @Delete('sessions/:id')
+  @SignedIn()
+  @ApiOperation({ summary: 'Sign out another device' })
+  @ApiResponse({ status: 200, description: 'The device is signed out.' })
+  @ApiResponse({ status: 404, description: 'The caller has no such session.' })
+  @ApiResponse({ status: 409, description: 'This is the session in use.' })
+  async revokeSession(
+    @CurrentUser() userId: string,
+    @CurrentSession() currentSessionId: string,
+    @Param('id', createUuidParamPipe('id')) sessionId: string,
+  ): Promise<void> {
+    await this.commandBus.execute<RevokeSessionCommand, void>(
+      new RevokeSessionCommand(userId, currentSessionId, sessionId),
+    );
   }
 
   @Put('profile')
+  @SignedIn()
   @ApiOperation({
     summary: 'Update user profile',
     description: 'Update the profile details of the current logged-in user.',
@@ -208,6 +277,8 @@ export class IamController {
     description: 'Profile updated successfully.',
     type: UserResponseDto,
   })
+  @ApiResponse({ status: 400, description: 'Validation error.' })
+  @ApiResponse({ status: 404, description: 'User not found.' })
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
   async updateProfile(
     @CurrentUser() userId: string,
@@ -215,6 +286,23 @@ export class IamController {
   ): Promise<UserResponseDto> {
     return this.commandBus.execute<UpdateProfileCommand, UserResponseDto>(
       new UpdateProfileCommand(userId, dto.fullName, dto.avatarUrl, dto.phone),
+    );
+  }
+
+  @Put('time-zone')
+  @SignedIn()
+  @ApiOperation({
+    summary: 'Set the time zone that decides the days of the learner',
+  })
+  @ApiBody({ type: UpdateTimeZoneDto })
+  @ApiResponse({ status: 200, type: TimeZoneResponseDto })
+  @ApiResponse({ status: 400, description: 'Validation error.' })
+  async updateTimeZone(
+    @CurrentUser() userId: string,
+    @Body() dto: UpdateTimeZoneDto,
+  ): Promise<TimeZoneResponseDto> {
+    return this.commandBus.execute<UpdateTimeZoneCommand, TimeZoneResponseDto>(
+      new UpdateTimeZoneCommand(userId, dto.timeZone, dto.mode),
     );
   }
 }

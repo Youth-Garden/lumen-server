@@ -1,5 +1,11 @@
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import {
+  DeleteObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import type { IFileStorage } from '../../application/ports/file-storage';
+import { describeError } from '../logging/describe-error';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { v2 as cloudinary, UploadApiResponse } from 'cloudinary';
@@ -7,7 +13,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 @Injectable()
-export class StorageService {
+export class StorageService implements IFileStorage {
   private readonly logger = new Logger(StorageService.name);
   private s3Client: S3Client;
   private bucketName: string;
@@ -110,7 +116,7 @@ export class StorageService {
             if (error || !result) {
               this.logger.error(
                 `Failed to upload file ${fileName} to Cloudinary`,
-                error,
+                describeError(error),
               );
               reject(
                 (error as Error) ||
@@ -136,8 +142,32 @@ export class StorageService {
       await this.s3Client.send(command);
       return `${this.publicUrl}/${fileName}`;
     } catch (error) {
-      this.logger.error(`Failed to upload file ${fileName} to R2`, error);
+      this.logger.error(
+        `Failed to upload file ${fileName} to R2`,
+        describeError(error),
+      );
       throw error;
+    }
+  }
+
+  async deleteFile(fileName: string): Promise<void> {
+    if (!this.isCloudinaryConfigured) {
+      await this.s3Client.send(
+        new DeleteObjectCommand({ Bucket: this.bucketName, Key: fileName }),
+      );
+      return;
+    }
+    const { dir, name, ext } = path.posix.parse(fileName);
+    const response: unknown = await cloudinary.uploader.destroy(
+      ['lumen', dir, name].filter(Boolean).join('/'),
+      { resource_type: ext === '.mp3' ? 'video' : 'image', invalidate: true },
+    );
+    const result =
+      typeof response === 'object' && response !== null && 'result' in response
+        ? response.result
+        : undefined;
+    if (result !== 'ok' && result !== 'not found') {
+      throw new Error(`Cloudinary did not delete the file: ${String(result)}`);
     }
   }
 
@@ -162,7 +192,7 @@ export class StorageService {
             if (error || !result) {
               this.logger.error(
                 `Failed to upload stream ${fileName} to Cloudinary`,
-                error,
+                describeError(error),
               );
               reject(
                 (error as Error) ||
@@ -190,7 +220,10 @@ export class StorageService {
       await this.s3Client.send(command);
       return `${this.publicUrl}/${fileName}`;
     } catch (error) {
-      this.logger.error(`Failed to upload stream ${fileName} to R2`, error);
+      this.logger.error(
+        `Failed to upload stream ${fileName} to R2`,
+        describeError(error),
+      );
       throw error;
     }
   }
@@ -224,7 +257,7 @@ export class StorageService {
         urlMap[file] = publicUrl;
         this.logger.log(`Uploaded ${file} -> ${publicUrl}`);
       } catch (error) {
-        this.logger.error(`Error uploading ${file}:`, error);
+        this.logger.error(`Error uploading ${file}`, describeError(error));
       }
     }
 
@@ -269,7 +302,7 @@ export class StorageService {
     } catch (error) {
       this.logger.error(
         `Failed to generate presigned URL for ${fileName}`,
-        error,
+        describeError(error),
       );
       throw error;
     }
