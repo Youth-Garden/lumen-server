@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Put,
+  Query,
+  Res,
+} from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import {
   ApiBearerAuth,
@@ -6,16 +15,19 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import type { FastifyReply } from 'fastify';
 import { Permission } from '../../../../shared/constants/enums';
 import { RequirePermissions } from '../../../../shared/presentation/decorators/require-permissions.decorator';
 import { BulkResultResponseDto } from '../../../../shared/presentation/dtos/bulk-result.response.dto';
 import { CreatedEntityResponseDto } from '../../../../shared/presentation/dtos/created-entity.response.dto';
 import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-param.pipe';
+import { ExportAdminWordsQuery } from '../../application/commands/admin-word-import.handlers';
 import { BulkDeleteWordsCommand } from '../../application/commands/bulk-delete-words.command';
 import { CreateWordCommand } from '../../application/commands/create-word.command';
 import { SetWordLevelCommand } from '../../application/commands/set-word-level.command';
 import { UpdateWordCommand } from '../../application/commands/update-word.command';
 import {
+  AdminWordFilterDto,
   ListAdminWordsDto,
   toWordSelection,
 } from '../../application/dtos/admin-word-filter.dto';
@@ -58,6 +70,26 @@ export class AdminWordController {
     return this.queryBus.execute<ListAdminWordsQuery, AdminWordListResponseDto>(
       new ListAdminWordsQuery(page),
     );
+  }
+
+  @Get('export')
+  @RequirePermissions(Permission.VOCABULARY_EXPORT)
+  @ApiOperation({ summary: 'Export filtered vocabulary words as CSV' })
+  @ApiResponse({ status: 200, description: 'UTF-8 CSV file with BOM.' })
+  async exportCsv(
+    @Query() filter: AdminWordFilterDto,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const csv = await this.queryBus.execute<ExportAdminWordsQuery, string>(
+      new ExportAdminWordsQuery(filter),
+    );
+    await reply
+      .type('text/csv; charset=utf-8')
+      .header(
+        'Content-Disposition',
+        'attachment; filename="vocabulary-words.csv"',
+      )
+      .send(csv);
   }
 
   @Get(':id')

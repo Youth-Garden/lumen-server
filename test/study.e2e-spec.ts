@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import { setTimeout as delay } from 'timers/promises';
 import type { FolderFlashcardsResponseDto } from '../src/contexts/vocabulary/application/responses/folder.response.dto';
+import type { ForecastDayDto } from '../src/contexts/vocabulary/application/responses/study-forecast.response.dto';
 import type { StudyQueueResponseDto } from '../src/contexts/vocabulary/application/responses/study-queue.response.dto';
 import type {
   RecordReviewsResponseDto,
@@ -96,6 +97,7 @@ describe('Study (e2e)', () => {
     const id = randomUUID();
     for (const [method, path] of [
       ['GET', 'queue?mode=LEARN'],
+      ['GET', 'forecast'],
       ['POST', 'reviews'],
       ['POST', `reviews/${id}/undo`],
       ['POST', `words/${id}/reset`],
@@ -331,5 +333,111 @@ describe('Study (e2e)', () => {
       expect(status).toBe(404);
     }
     expect((await call('GET', `${WORDS}/due`)).status).toBe(400);
+  });
+
+  it('should fast-track INTRO KNOWN and skip INTRO on an already-started word (AC-152)', async () => {
+    const first = await send(
+      review(wordIds[0], {
+        kind: 'INTRO',
+        rating: undefined,
+        answer: 'KNOWN',
+      }),
+    );
+    expect(first.status).toBe(200);
+    expect(first.data.results[0]).toMatchObject({
+      wordId: wordIds[0],
+      outcome: 'APPLIED',
+      memory: { stage: 'REVIEW' },
+    });
+
+    const repeat = await send(
+      review(wordIds[0], {
+        kind: 'INTRO',
+        rating: undefined,
+        answer: 'LEARN',
+      }),
+    );
+    expect(repeat.status).toBe(200);
+    expect(repeat.data.results[0]).toMatchObject({
+      wordId: wordIds[0],
+      outcome: 'SKIPPED',
+      reason: 'ALREADY_STARTED',
+    });
+  });
+
+  it('should serve REVIEW, AHEAD, and 7-day forecast consistently (AC-423)', async () => {
+    const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * MINUTE);
+    await send(
+      review(wordIds[0], {
+        reviewedAt: twoDaysAgo.toISOString(),
+        kind: 'SELF_RATING',
+        rating: 'GOOD',
+      }),
+    );
+
+    const dueQueue = await getQueue(`mode=REVIEW&folderId=${folderId}`);
+    expect(dueQueue.status).toBe(200);
+    expect(dueQueue.data.items.map(({ wordId }) => wordId)).toEqual([
+      wordIds[0],
+    ]);
+
+    const forecast = await call<ForecastDayDto[]>('GET', `${STUDY}/forecast`);
+    expect(forecast.status).toBe(200);
+    expect(forecast.data).toHaveLength(7);
+    expect(forecast.data[0].dueCount).toBe(dueQueue.data.summary.dueCount);
+
+    await send(
+      review(wordIds[0], {
+        kind: 'SELF_RATING',
+        rating: 'GOOD',
+      }),
+    );
+
+    const afterReview = await getQueue(`mode=REVIEW&folderId=${folderId}`);
+    expect(afterReview.data.items).toEqual([]);
+    const ahead = await getQueue(`mode=AHEAD&folderId=${folderId}`);
+    expect(ahead.data.items.map(({ wordId }) => wordId)).toEqual([wordIds[0]]);
+  });
+
+  it('should share memory across folders and hide words in another private folder (AC-153, AC-425)', async () => {
+    const otherUser = await test.signIn(`${randomUUID()}@example.com`);
+    const secondFolder = await test.dataSource
+      .getRepository(FolderEntity)
+      .save({
+        name: { en: 'Second' },
+        isSystem: false,
+        authorId: user.id,
+      });
+    const privateFolder = await test.dataSource
+      .getRepository(FolderEntity)
+      .save({
+        name: { en: 'Other Private' },
+        isSystem: false,
+        authorId: otherUser.id,
+      });
+    const privateWord = await test.dataSource
+      .getRepository(WordEntity)
+      .save({ term: `priv-${randomUUID()}` });
+    await test.dataSource.getRepository(FlashcardEntity).save([
+      { folderId: secondFolder.id, wordId: wordIds[0] },
+      { folderId: privateFolder.id, wordId: privateWord.id },
+    ]);
+
+    await send(review(wordIds[0]));
+
+    const secondList = await call<FolderFlashcardsResponseDto>(
+      'GET',
+      `${WORDS}/folders/${secondFolder.id}/words`,
+    );
+    expect(secondList.data.items[0].memory).toMatchObject({
+      stage: 'REVIEW',
+    });
+
+    const hiddenReview = await send(review(privateWord.id));
+    expect(hiddenReview.data.results[0]).toMatchObject({
+      wordId: privateWord.id,
+      outcome: 'SKIPPED',
+      reason: 'WORD_NOT_AVAILABLE',
+    });
   });
 });

@@ -46,4 +46,58 @@ export const VocabEx = {
     message: 'More learners are affected than expected',
     httpStatus: 409,
   },
+  ReviewConflict: (ids: string[]) => ({
+    code: 'VOCAB_REVIEW_CONFLICT',
+    message: 'Some items changed after they were loaded',
+    httpStatus: 409,
+    errors: ids.map((id) => ({
+      field: id,
+      message: 'Text changed after it was loaded',
+    })),
+  }),
+  FolderNameTaken: {
+    code: 'VOCAB_FOLDER_NAME_TAKEN',
+    message: 'A system folder with this name already exists',
+    httpStatus: 409,
+  },
+  TopicNotFound: {
+    code: 'VOCAB_TOPIC_NOT_FOUND',
+    message: 'Topic not found',
+    httpStatus: 404,
+  },
+  TopicNameTaken: {
+    code: 'VOCAB_TOPIC_NAME_TAKEN',
+    message: 'A topic with this name already exists in this folder',
+    httpStatus: 409,
+  },
+  TopicOrderChanged: {
+    code: 'VOCAB_TOPIC_ORDER_CHANGED',
+    message: 'The topics in this folder changed before reordering',
+    httpStatus: 409,
+  },
+  ImportInvalidFile: {
+    code: 'IMPORT_INVALID_FILE',
+    message: 'The uploaded file is not a valid CSV import file',
+    httpStatus: 400,
+  },
+  ImportTooLarge: {
+    code: 'IMPORT_TOO_LARGE',
+    message: 'The uploaded CSV file exceeds the 5 MB limit',
+    httpStatus: 413,
+  },
+  ImportHasErrors: {
+    code: 'IMPORT_HAS_ERRORS',
+    message: 'The CSV file contains validation errors and cannot be imported',
+    httpStatus: 400,
+  },
+  ImportFileChanged: {
+    code: 'IMPORT_FILE_CHANGED',
+    message: 'The uploaded file differs from the previewed file',
+    httpStatus: 409,
+  },
+  ReportDailyLimit: {
+    code: 'VOCAB_REPORT_DAILY_LIMIT',
+    message: 'Daily report limit reached',
+    httpStatus: 429,
+  },
 } satisfies ExceptionMap;

@@ -95,4 +95,23 @@ describe('word definition response', () => {
       translationAuthor: null,
     });
   });
+
+  it('should hide rejected Vietnamese definition text and omit rejected examples (AC-289)', () => {
+    const result = toWordDefinition({
+      ...definition,
+      translationStatus: TranslationStatus.AI_REJECTED,
+      examples: [
+        example,
+        {
+          ...example,
+          id: 'ex-rejected',
+          orderIndex: 1,
+          translationStatus: TranslationStatus.AI_REJECTED,
+        },
+      ],
+    });
+
+    expect(result.definition).toEqual({ en: 'A fruit', vi: '' });
+    expect(result.examples.map(({ id }) => id)).toEqual(['ex-1']);
+  });
 });
