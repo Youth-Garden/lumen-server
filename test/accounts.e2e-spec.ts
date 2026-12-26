@@ -277,6 +277,8 @@ describe('Managing people (e2e)', () => {
         userId: person.id,
         localDate,
         type: ActivityType.FLASHCARD_REVIEWED,
+        title: 'Reviewed flashcards',
+        description: '',
         xpEarned: 10,
       })),
     );

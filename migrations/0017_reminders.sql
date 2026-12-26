@@ -37,5 +37,5 @@ CREATE TABLE "reminder_deliveries" (
 CREATE INDEX "idx_reminder_deliveries_retry"
   ON "reminder_deliveries" ("status", "lastAttemptAt");
 
-ALTER TABLE "notifications" ADD COLUMN "path" varchar(255);
-ALTER TABLE "notifications" ADD COLUMN "kind" varchar(20);
+ALTER TABLE "notifications" ADD COLUMN IF NOT EXISTS "path" varchar(255);
+ALTER TABLE "notifications" ADD COLUMN IF NOT EXISTS "kind" varchar(20);

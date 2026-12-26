@@ -16,6 +16,7 @@ import { ReminderDeliveryEntity } from './infrastructure/entities/reminder-deliv
 import { ReminderService } from './application/services/reminder.service';
 import { EmailModule } from '../../shared/infrastructure/mail/email.module';
 import { ReminderController } from './presentation/http/reminder.controller';
+import { TypedConfigService } from '../../shared/infrastructure/config';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { ReminderController } from './presentation/http/reminder.controller';
     MarkAllNotificationsReadHandler,
     CreateNotificationHandler,
     ReminderService,
+    TypedConfigService,
     {
       provide: NOTIFICATION_REPOSITORY,
       useClass: NotificationRepository,
