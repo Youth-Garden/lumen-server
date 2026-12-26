@@ -20,6 +20,7 @@ import { GetVocabularyOverviewHandler } from './application/queries/get-vocabula
 import { ADMIN_FOLDER_COMMAND_HANDLERS } from './application/commands/admin-folder.commands';
 import { ADMIN_WORD_IMPORT_HANDLERS } from './application/commands/admin-word-import.handlers';
 import { BulkDeleteWordsHandler } from './application/commands/bulk-delete-words.handler';
+import { CONTENT_REPORT_HANDLERS } from './application/commands/content-report.handlers';
 import { CreateWordHandler } from './application/commands/create-word.handler';
 import { SetWordLevelHandler } from './application/commands/set-word-level.handler';
 import { SubmitReviewsHandler } from './application/commands/submit-reviews.handler';
@@ -35,14 +36,19 @@ import { ADMIN_FOLDER_REPOSITORY } from './application/ports/admin-folder.reposi
 import { ADMIN_REVIEW_REPOSITORY } from './application/ports/admin-review.repository';
 import { ADMIN_WORD_IMPORT_REPOSITORY } from './application/ports/admin-word-import.repository';
 import { ADMIN_WORD_REPOSITORY } from './application/ports/admin-word.repository';
+import { CONTENT_REPORT_REPOSITORY } from './application/ports/content-report.repository';
 import { AdminFolderRepository } from './infrastructure/repositories/admin-folder.repository';
 import { AdminReviewRepository } from './infrastructure/repositories/admin-review.repository';
 import { AdminWordImportRepository } from './infrastructure/repositories/admin-word-import.repository';
 import { AdminWordRepository } from './infrastructure/repositories/admin-word.repository';
+import { ContentReportRepository } from './infrastructure/repositories/content-report.repository';
 import { AdminFolderController } from './presentation/http/admin-folder.controller';
 import { AdminImportController } from './presentation/http/admin-import.controller';
+import { AdminReportController } from './presentation/http/admin-report.controller';
 import { AdminReviewController } from './presentation/http/admin-review.controller';
 import { AdminWordController } from './presentation/http/admin-word.controller';
+import { ContentReportController } from './presentation/http/content-report.controller';
+import { ContentReportEntity } from './infrastructure/entities/content-report.entity';
 import { SeedExclusionEntity } from './infrastructure/entities/seed-exclusion.entity';
 import { UpdateFolderHandler } from './application/commands/update-folder.handler';
 import { DeleteFolderHandler } from './application/commands/delete-folder.handler';
@@ -109,6 +115,7 @@ import { MediaModule } from '../media/media.module';
       ReviewLogEntity,
       StudySettingsEntity,
       MemoryConversionEntity,
+      ContentReportEntity,
     ]),
   ],
   controllers: [
@@ -117,6 +124,8 @@ import { MediaModule } from '../media/media.module';
     AdminReviewController,
     AdminFolderController,
     AdminImportController,
+    AdminReportController,
+    ContentReportController,
     StudyController,
   ],
   providers: [
@@ -141,12 +150,17 @@ import { MediaModule } from '../media/media.module';
     ...ADMIN_FOLDER_COMMAND_HANDLERS,
     ...ADMIN_FOLDER_QUERY_HANDLERS,
     ...ADMIN_WORD_IMPORT_HANDLERS,
+    ...CONTENT_REPORT_HANDLERS,
     { provide: ADMIN_WORD_REPOSITORY, useClass: AdminWordRepository },
     { provide: ADMIN_REVIEW_REPOSITORY, useClass: AdminReviewRepository },
     { provide: ADMIN_FOLDER_REPOSITORY, useClass: AdminFolderRepository },
     {
       provide: ADMIN_WORD_IMPORT_REPOSITORY,
       useClass: AdminWordImportRepository,
+    },
+    {
+      provide: CONTENT_REPORT_REPOSITORY,
+      useClass: ContentReportRepository,
     },
     UpdateFolderHandler,
     DeleteFolderHandler,
