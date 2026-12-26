@@ -41,16 +41,30 @@ describe('StudyQueueDto', () => {
     ).toMatchObject({ ignoreDailyLimits: false });
   });
 
+  it('should lower-case an upper-case folder id', async () => {
+    expect(
+      await parse({ mode: 'REVIEW', folderId: FOLDER_ID.toUpperCase() }),
+    ).toMatchObject({ folderId: FOLDER_ID });
+  });
+
   it.each([
     ['mode', {}],
     ['mode', { mode: 'ALL' }],
+    ['mode', { mode: 'review' }],
     ['folderId', { topic: 'Travel' }],
     ['folderId', { folderId: 'x' }],
+    ['folderId', { folderId: '' }],
+    ['topic', { folderId: FOLDER_ID, topic: '' }],
     ['limit', { limit: '0' }],
+    ['limit', { limit: '-1' }],
+    ['limit', { limit: '1.5' }],
+    ['limit', { limit: 'abc' }],
     ['limit', { limit: '201' }],
+    ['newLimit', { newLimit: '-1' }],
     ['newLimit', { newLimit: '101' }],
     ['newLimit', { newLimit: '1.5' }],
     ['ignoreDailyLimits', { ignoreDailyLimits: 'yes' }],
+    ['ignoreDailyLimits', { ignoreDailyLimits: '1' }],
   ])('should refuse a bad %s', async (field, change) => {
     const query: Record<string, string> =
       field === 'mode' ? change : { mode: 'LEARN', ...change };

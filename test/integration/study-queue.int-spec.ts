@@ -71,6 +71,14 @@ describe('Study queue on Postgres', () => {
   let settings: StudySettingsRepository;
   let userId: string;
 
+  const addUser = async (id = randomUUID()): Promise<string> => {
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING',
+      [id, `${id}@example.com`],
+    );
+    return id;
+  };
+
   beforeAll(async () => {
     database = await createTestDatabase();
     dataSource = await new DataSource({
@@ -97,8 +105,8 @@ describe('Study queue on Postgres', () => {
   });
 
   beforeEach(async () => {
-    userId = randomUUID();
     await dataSource.query('TRUNCATE vocab_folders, vocab_words CASCADE');
+    userId = await addUser();
   });
 
   const addFolder = (change: Partial<FolderEntity> = {}) =>
@@ -153,7 +161,7 @@ describe('Study queue on Postgres', () => {
     const system = await addFolder({
       name: { en: 'System' },
       isSystem: true,
-      authorId: randomUUID(),
+      authorId: await addUser(),
     });
     const mine = await addFolder();
     const wordId = await addWord(
@@ -185,9 +193,12 @@ describe('Study queue on Postgres', () => {
   });
 
   it('should order new words by folder and topic, and hide foreign folders', async () => {
-    const system = await addFolder({ isSystem: true, authorId: randomUUID() });
+    const system = await addFolder({
+      isSystem: true,
+      authorId: await addUser(),
+    });
     const mine = await addFolder();
-    const foreign = await addFolder({ authorId: randomUUID() });
+    const foreign = await addFolder({ authorId: await addUser() });
     const [last, first] = [
       await addTopic(mine.id, 'Last', 2),
       await addTopic(mine.id, 'First', 1),

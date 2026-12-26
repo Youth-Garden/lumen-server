@@ -64,6 +64,20 @@ describe('RecordReviewsDto', () => {
     });
   });
 
+  it('should lower-case upper-case ids', async () => {
+    const review = intro();
+    const [parsed] = await parse([
+      {
+        ...review,
+        id: review.id.toUpperCase(),
+        wordId: review.wordId.toUpperCase(),
+      },
+    ]);
+
+    expect(parsed.id).toBe(review.id);
+    expect(parsed.wordId).toBe(review.wordId);
+  });
+
   it('should refuse the same id in another letter case', async () => {
     const review = intro();
 
@@ -115,7 +129,31 @@ describe('RecordReviewsDto', () => {
       'reviewedAt',
     ],
     ['a long answer time', { ...intro(), answerMs: 3_600_001 }, 'answerMs'],
+    ['a negative answer time', { ...intro(), answerMs: -1 }, 'answerMs'],
+    ['a fractional answer time', { ...intro(), answerMs: 1.5 }, 'answerMs'],
     ['a bad id', { ...intro(), id: 'x' }, 'id'],
+    ['a bad word id', { ...intro(), wordId: 'x' }, 'wordId'],
+    ['an unknown intro answer', { ...intro(), answer: 'MAYBE' }, 'answer'],
+    ['a lower-case kind', { ...intro(), kind: 'intro' }, 'kind'],
+    ['a lower-case rating', { ...rating(), rating: 'hard' }, 'rating'],
+    [
+      'an answer with an exercise',
+      { ...exercise(), answer: 'LEARN' },
+      'answer',
+    ],
+    ['a result with a rating', { ...rating(), result: 'PASSED' }, 'result'],
+    [
+      'exercises with an intro',
+      { ...intro(), exercises: ['TYPING'] },
+      'exercises',
+    ],
+    [
+      'exercises that are not a list',
+      { ...exercise(), exercises: 'TYPING' },
+      'exercises',
+    ],
+    ['negative hints', { ...exercise(), hintsUsed: -1 }, 'hintsUsed'],
+    ['fractional hints', { ...exercise(), hintsUsed: 1.5 }, 'hintsUsed'],
   ])('should refuse %s', async (_, review, field) => {
     expect(await getErrorFields([review])).toContain(`reviews.0.${field}`);
   });
@@ -127,5 +165,12 @@ describe('RecordReviewsDto', () => {
       'reviews',
     ]);
     expect(await getErrorFields([intro()], 'now')).toEqual(['sentAt']);
+    expect(await getErrorFields([intro()], '2026-01-05T08:00:00')).toEqual([
+      'sentAt',
+    ]);
+    expect(await getErrorFields([intro()], '2026-01-05T08:00:60Z')).toEqual([
+      'sentAt',
+    ]);
+    expect(await getErrorFields('not-a-list')).toContain('reviews');
   });
 });

@@ -80,6 +80,14 @@ describe('Study reviews on Postgres', () => {
   let accountCreatedAt: Date;
   let studied: StudiedWord[];
 
+  const addUser = async (id = randomUUID()): Promise<string> => {
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING',
+      [id, `${id}@example.com`],
+    );
+    return id;
+  };
+
   beforeAll(async () => {
     database = await createTestDatabase();
     dataSource = await new DataSource({
@@ -122,9 +130,11 @@ describe('Study reviews on Postgres', () => {
     recordHandler = module.get(RecordReviewsHandler);
     undoHandler = module.get(UndoReviewHandler);
     resetHandler = module.get(ResetWordHandler);
-    const folder = await dataSource
-      .getRepository(FolderEntity)
-      .save({ name: { en: 'System' }, isSystem: true, authorId: randomUUID() });
+    const folder = await dataSource.getRepository(FolderEntity).save({
+      name: { en: 'System' },
+      isSystem: true,
+      authorId: await addUser(),
+    });
     folderId = folder.id;
   });
 
@@ -133,8 +143,8 @@ describe('Study reviews on Postgres', () => {
     await database?.drop();
   });
 
-  beforeEach(() => {
-    userId = randomUUID();
+  beforeEach(async () => {
+    userId = await addUser();
     accountCreatedAt = new Date(0);
     studied = [];
   });
@@ -319,7 +329,7 @@ describe('Study reviews on Postgres', () => {
     await dataSource.getRepository(WordEntity).delete(removed);
     const { id: foreignFolder } = await dataSource
       .getRepository(FolderEntity)
-      .save({ name: { en: 'Other' }, authorId: randomUUID() });
+      .save({ name: { en: 'Other' }, authorId: await addUser() });
     const foreign = await addWord(foreignFolder);
 
     const results = await send(
@@ -439,7 +449,7 @@ describe('Study reviews on Postgres', () => {
     await expect(undo(item.id, randomUUID())).rejects.toMatchObject({
       code: 'VOCAB_REVIEW_NOT_FOUND',
     });
-    userId = randomUUID();
+    userId = await addUser();
     expect((await send([item]))[0].outcome).toBe('APPLIED');
 
     userId = owner;

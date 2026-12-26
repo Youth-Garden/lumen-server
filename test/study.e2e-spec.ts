@@ -30,9 +30,14 @@ describe('Study (e2e)', () => {
 
   beforeAll(async () => {
     test = await createTestApp();
+    const authorId = randomUUID();
+    await test.dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2)',
+      [authorId, `${authorId}@example.com`],
+    );
     const folder = await test.dataSource
       .getRepository(FolderEntity)
-      .save({ name: { en: 'System' }, isSystem: true, authorId: randomUUID() });
+      .save({ name: { en: 'System' }, isSystem: true, authorId });
     folderId = folder.id;
     const words = await test.dataSource
       .getRepository(WordEntity)
