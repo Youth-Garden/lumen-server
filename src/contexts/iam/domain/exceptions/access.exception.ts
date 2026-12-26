@@ -56,4 +56,9 @@ export const AccessEx = {
     message: 'At least one active admin must remain',
     httpStatus: 409,
   },
+  DeletionCodeInvalid: {
+    code: 'IAM_DELETION_CODE_INVALID',
+    message: 'Invalid or expired deletion code',
+    httpStatus: 400,
+  },
 } satisfies ExceptionMap;

@@ -61,7 +61,9 @@ import { ACCOUNT_REPOSITORY } from './application/ports/account.repository';
 import { GetAccountHandler } from './application/queries/get-account.handler';
 import { ListAccountsHandler } from './application/queries/list-accounts.handler';
 import { AccountRepository } from './infrastructure/repositories/account.repository';
+import { AccountDataService } from './application/services/account-data.service';
 import { AccountController } from './presentation/http/account.controller';
+import { AccountDataController } from './presentation/http/account-data.controller';
 import { RoleController } from './presentation/http/role.controller';
 import { SessionEntity } from './infrastructure/entities/session.entity';
 import { ConfigService } from '@nestjs/config';
@@ -97,6 +99,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
   ],
   controllers: [
     IamController,
+    AccountDataController,
     AuditLogController,
     RoleController,
     AccountController,
@@ -137,6 +140,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     GoogleAuthService,
     JwtStrategy,
     IamEmailService,
+    AccountDataService,
     {
       provide: USER_REPOSITORY,
       useClass: UserRepository,
