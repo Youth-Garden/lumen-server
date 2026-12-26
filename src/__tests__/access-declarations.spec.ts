@@ -34,6 +34,7 @@ const EXPECTED_ACCESS: Record<string, string> = {
   'DELETE /iam/sessions/:id': SIGNED_IN,
   'PUT /iam/profile': SIGNED_IN,
   'PUT /iam/time-zone': SIGNED_IN,
+  'PUT /iam/language': SIGNED_IN,
   'GET /admin/audit-logs': 'audit.read',
   'GET /admin/permissions': 'role.read',
   'GET /admin/media': 'media.read',

@@ -386,6 +386,10 @@ export class AccountDataService {
       }
 
       await manager.query(
+        `UPDATE "content_reports" SET "userId" = NULL, "note" = NULL WHERE "userId" = $1`,
+        [userId],
+      );
+      await manager.query(
         `UPDATE "vocab_folders" SET "authorId" = NULL WHERE "authorId" = $1 AND "isSystem" = true`,
         [userId],
       );

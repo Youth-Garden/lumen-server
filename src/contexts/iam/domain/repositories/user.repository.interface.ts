@@ -1,3 +1,4 @@
+import { Locale } from '../../../../shared/domain/types/translation.type';
 import { TimeZoneMode } from '../enums/time-zone-mode.enum';
 import { User } from '../entities/user.entity';
 
@@ -18,6 +19,7 @@ export interface IUserRepository {
     timeZone: string,
     mode: TimeZoneMode,
   ): Promise<void>;
+  updateLanguage(userId: string, language: Locale): Promise<void>;
 }
 
 export const USER_REPOSITORY = Symbol('USER_REPOSITORY');

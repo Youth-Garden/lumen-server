@@ -16,7 +16,10 @@ import { ListMediaDto } from '../../../../contexts/media/application/dtos/list-m
 import { ListNotificationsDto } from '../../../../contexts/notification/application/dtos/list-notifications.dto';
 import { GetLeaderboardDto } from '../../../../contexts/progress/application/dtos/get-leaderboard.dto';
 import { ListActivitiesDto } from '../../../../contexts/progress/application/dtos/list-activities.dto';
+import { ListAdminFoldersDto } from '../../../../contexts/vocabulary/application/dtos/admin-folder.dto';
+import { ListAdminReviewsDto } from '../../../../contexts/vocabulary/application/dtos/admin-review.dto';
 import { ListAdminWordsDto } from '../../../../contexts/vocabulary/application/dtos/admin-word-filter.dto';
+import { ListAdminReportsDto } from '../../../../contexts/vocabulary/application/dtos/content-report.dto';
 import { ListFolderFlashcardsDto } from '../../../../contexts/vocabulary/application/dtos/list-folder-flashcards.dto';
 import { ListTopicsDto } from '../../../../contexts/vocabulary/application/dtos/list-topics.dto';
 import { ListWordsFilterDto } from '../../../../contexts/vocabulary/application/dtos/list-words-filter.dto';
@@ -47,6 +50,9 @@ const PAGINATED_DTOS: ReadonlyArray<
   ['ListBroadcastsDto', ListBroadcastsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListAdminMaterialsDto', ListAdminMaterialsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListMediaDto', ListMediaDto, MAX_ADMIN_PAGE_LIMIT],
+  ['ListAdminFoldersDto', ListAdminFoldersDto, MAX_ADMIN_PAGE_LIMIT],
+  ['ListAdminReportsDto', ListAdminReportsDto, MAX_ADMIN_PAGE_LIMIT],
+  ['ListAdminReviewsDto', ListAdminReviewsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListAdminWordsDto', ListAdminWordsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListMaterialsDto', ListMaterialsDto, MAX_PAGE_LIMIT],
   ['ListNotificationsDto', ListNotificationsDto, MAX_PAGE_LIMIT],

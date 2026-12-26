@@ -2,6 +2,7 @@ import { BaseRepository } from '../../../../shared/infrastructure/database/base.
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { Locale } from '../../../../shared/domain/types/translation.type';
 import { IUserRepository } from '../../domain/repositories/user.repository.interface';
 import { TimeZoneMode } from '../../domain/enums/time-zone-mode.enum';
 import { User } from '../../domain/entities/user.entity';
@@ -36,6 +37,7 @@ export class UserRepository
       ormEntity.timeZone,
       ormEntity.timeZoneMode,
       ormEntity.avatarStorageKey,
+      ormEntity.language,
     );
   }
 
@@ -80,6 +82,10 @@ export class UserRepository
     mode: TimeZoneMode,
   ): Promise<void> {
     await this.userRepository.update(userId, { timeZone, timeZoneMode: mode });
+  }
+
+  async updateLanguage(userId: string, language: Locale): Promise<void> {
+    await this.userRepository.update(userId, { language });
   }
 }
 

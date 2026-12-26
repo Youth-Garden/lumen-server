@@ -56,6 +56,14 @@ export const USER_DATA_REGISTRY: readonly UserDataTablePolicy[] = [
     exportSection: 'progress',
   },
   {
+    entityFile: 'vocabulary/infrastructure/entities/content-report.entity.ts',
+    column: 'userId',
+    fkRule: 'SET_NULL',
+    exportSection: 'reports',
+    reason:
+      'Reports are kept anonymized (userId and note set to null) on deletion',
+  },
+  {
     entityFile: 'vocabulary/infrastructure/entities/folder.entity.ts',
     column: 'authorId',
     fkRule: 'SET_NULL',

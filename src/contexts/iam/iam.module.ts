@@ -10,6 +10,7 @@ import { GoogleLoginHandler } from './application/commands/google-login.handler'
 import { LogoutHandler } from './application/commands/logout.handler';
 import { GetMeHandler } from './application/queries/get-me.handler';
 import { ListSessionsHandler } from './application/queries/list-sessions.handler';
+import { UpdateLanguageHandler } from './application/commands/update-language.handler';
 import { UpdateProfileHandler } from './application/commands/update-profile.handler';
 import { UpdateTimeZoneHandler } from './application/commands/update-time-zone.handler';
 import { RevokeOtherSessionsHandler } from './application/commands/revoke-other-sessions.handler';
@@ -135,6 +136,7 @@ import { TypedConfigService } from '../../shared/infrastructure/config';
     ExpiredSessionCleanupJob,
     UpdateProfileHandler,
     UpdateTimeZoneHandler,
+    UpdateLanguageHandler,
     HashingService,
     TokenService,
     GoogleAuthService,

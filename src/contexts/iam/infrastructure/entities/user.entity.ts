@@ -1,4 +1,5 @@
 import { Column, Entity, OneToMany } from 'typeorm';
+import { Locale } from '../../../../shared/domain/types/translation.type';
 import { BaseEntity } from '../../../../shared/infrastructure/database/base.entity';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
 import { DEFAULT_TIME_ZONE } from '../../../../shared/constants/time-zone.constants';
@@ -37,6 +38,9 @@ export class UserEntity extends BaseEntity {
 
   @Column({ type: 'varchar', length: 6, default: TimeZoneMode.AUTO })
   timeZoneMode: TimeZoneMode;
+
+  @Column({ type: 'varchar', length: 2, default: Locale.VI })
+  language: Locale;
 
   @Column({ type: 'timestamp', nullable: true })
   lockedAt: Date | null;

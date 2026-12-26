@@ -1,6 +1,7 @@
 import { AuthProvider } from '../enums/auth-provider.enum';
 import { AppException } from '../../../../shared/domain/exceptions';
 import { DEFAULT_TIME_ZONE } from '../../../../shared/constants/time-zone.constants';
+import { Locale } from '../../../../shared/domain/types/translation.type';
 import { TimeZoneMode } from '../enums/time-zone-mode.enum';
 import { AuthEx } from '../exceptions/auth.exception';
 import { AggregateRoot } from '@nestjs/cqrs';
@@ -23,6 +24,7 @@ export class User extends AggregateRoot {
     private readonly _timeZone = DEFAULT_TIME_ZONE,
     private readonly _timeZoneMode = TimeZoneMode.AUTO,
     private _avatarStorageKey: string | null = null,
+    private readonly _language: Locale = Locale.VI,
   ) {
     super();
   }
@@ -72,6 +74,7 @@ export class User extends AggregateRoot {
     timeZone: string,
     timeZoneMode: TimeZoneMode,
     avatarStorageKey: string | null,
+    language: Locale = Locale.VI,
   ): User {
     return new User(
       id,
@@ -89,6 +92,7 @@ export class User extends AggregateRoot {
       timeZone,
       timeZoneMode,
       avatarStorageKey,
+      language,
     );
   }
 
@@ -115,6 +119,9 @@ export class User extends AggregateRoot {
   }
   get fullName(): string | null {
     return this._fullName;
+  }
+  get language(): Locale {
+    return this._language;
   }
   get avatarUrl(): string | null {
     return this._avatarUrl;

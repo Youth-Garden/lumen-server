@@ -28,6 +28,7 @@ import { RefreshTokenCommand } from '../../application/commands/refresh-token.co
 import { RevokeOtherSessionsCommand } from '../../application/commands/revoke-other-sessions.command';
 import { RevokeSessionCommand } from '../../application/commands/revoke-session.command';
 import { SendEmailOtpCommand } from '../../application/commands/send-email-otp.command';
+import { UpdateLanguageCommand } from '../../application/commands/update-language.command';
 import { UpdateProfileCommand } from '../../application/commands/update-profile.command';
 import { UpdateTimeZoneCommand } from '../../application/commands/update-time-zone.command';
 import { VerifyEmailOtpCommand } from '../../application/commands/verify-email-otp.command';
@@ -36,6 +37,7 @@ import {
   VerifyEmailOtpDto,
 } from '../../application/dtos/email-otp.dto';
 import { GoogleLoginDto } from '../../application/dtos/google-login.dto';
+import { UpdateLanguageDto } from '../../application/dtos/update-language.dto';
 import { UpdateProfileDto } from '../../application/dtos/update-profile.dto';
 import { UpdateTimeZoneDto } from '../../application/dtos/update-time-zone.dto';
 import { GetMeQuery } from '../../application/queries/get-me.query';
@@ -303,6 +305,21 @@ export class IamController {
   ): Promise<TimeZoneResponseDto> {
     return this.commandBus.execute<UpdateTimeZoneCommand, TimeZoneResponseDto>(
       new UpdateTimeZoneCommand(userId, dto.timeZone, dto.mode),
+    );
+  }
+
+  @Put('language')
+  @SignedIn()
+  @ApiOperation({ summary: 'Set the account language for emails and UI' })
+  @ApiBody({ type: UpdateLanguageDto })
+  @ApiResponse({ status: 200 })
+  @ApiResponse({ status: 400, description: 'Validation error.' })
+  async updateLanguage(
+    @CurrentUser() userId: string,
+    @Body() dto: UpdateLanguageDto,
+  ): Promise<void> {
+    await this.commandBus.execute<UpdateLanguageCommand, void>(
+      new UpdateLanguageCommand(userId, dto.language),
     );
   }
 }
