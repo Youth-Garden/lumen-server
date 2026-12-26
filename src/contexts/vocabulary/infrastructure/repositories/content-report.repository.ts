@@ -17,7 +17,7 @@ import {
 } from '../../application/ports/content-report.repository';
 import {
   buildReportClosedNotification,
-  type CloseReportStatus,
+  CloseReportStatus,
   type ContentReportReason,
   ContentReportStatus,
   MAX_DAILY_REPORTS,
@@ -232,11 +232,15 @@ export class ContentReportRepository implements IContentReportRepository {
 
       const actorId = RequestContext.getUserId();
       const now = new Date();
+      const targetStatus =
+        status === CloseReportStatus.FIXED
+          ? ContentReportStatus.FIXED
+          : ContentReportStatus.REJECTED;
       await manager.update(
         ContentReportEntity,
         { id: In(openReports.map(({ id }) => id)) },
         {
-          status,
+          status: targetStatus,
           closedAt: now,
           closedBy: actorId,
           updatedBy: actorId,

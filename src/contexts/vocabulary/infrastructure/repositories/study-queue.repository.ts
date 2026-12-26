@@ -15,6 +15,8 @@ import {
 } from '../../domain/memory/memory-state';
 import { ReviewStatus } from '../../domain/memory/review';
 import type { StartedWord, StudyCounts } from '../../domain/memory/study-queue';
+import { getLevelsBelow } from '../../domain/study-preferences';
+import type { CefrLevel } from '../../domain/types/cefr-level';
 import { isCefrLevelEstimated } from '../../domain/types/word-source.type';
 import { FlashcardEntity } from '../entities/flashcard.entity';
 import { MemoryStateEntity } from '../entities/memory-state.entity';
@@ -72,8 +74,11 @@ export class StudyQueueRepository implements IStudyQueueRepository {
     }));
   }
 
-  async findNewWordIds(scope: StudyScope): Promise<string[]> {
-    const rows = await this.orderCards(this.selectCards(scope))
+  async findNewWordIds(
+    scope: StudyScope,
+    learnerLevel?: CefrLevel | null,
+  ): Promise<string[]> {
+    const query = this.selectCards(scope)
       .select('flashcard.wordId', 'wordId')
       .leftJoin(
         MemoryStateEntity,
@@ -81,8 +86,29 @@ export class StudyQueueRepository implements IStudyQueueRepository {
         'state.userId = :userId AND state.wordId = flashcard.wordId AND state.stage <> :newStage',
         { newStage: MemoryStage.NEW },
       )
-      .andWhere('state.wordId IS NULL')
-      .getRawMany<{ wordId: string }>();
+      .andWhere('state.wordId IS NULL');
+
+    const belowLevels =
+      !scope.topic && learnerLevel ? getLevelsBelow(learnerLevel) : [];
+    if (belowLevels.length > 0) {
+      query
+        .innerJoin('flashcard.word', 'word')
+        .orderBy(
+          'CASE WHEN word.cefrLevel IN (:...belowLevels) THEN 1 ELSE 0 END',
+          'ASC',
+        )
+        .setParameter('belowLevels', belowLevels)
+        .addOrderBy('(folder.authorId = :userId)', 'DESC')
+        .addOrderBy('folder.createdAt', 'ASC')
+        .addOrderBy('folder.id', 'ASC')
+        .addOrderBy('topic.orderIndex', 'ASC', 'NULLS LAST')
+        .addOrderBy('flashcard.createdAt', 'ASC')
+        .addOrderBy('flashcard.id', 'ASC');
+    } else {
+      this.orderCards(query);
+    }
+
+    const rows = await query.getRawMany<{ wordId: string }>();
     return [...new Set(rows.map(({ wordId }) => wordId))];
   }
 

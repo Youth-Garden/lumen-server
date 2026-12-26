@@ -30,6 +30,7 @@ import { StudySettingsEntity } from '../../src/contexts/vocabulary/infrastructur
 import { TopicEntity } from '../../src/contexts/vocabulary/infrastructure/entities/topic.entity';
 import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entities/word.entity';
 import { FolderRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/folder.repository';
+import { StudyPreferencesRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/study-preferences.repository';
 import { StudyQueueRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/study-queue.repository';
 import { StudySettingsRepository } from '../../src/contexts/vocabulary/infrastructure/repositories/study-settings.repository';
 import { createTestDatabase, TestDatabase } from './support/test-database';
@@ -83,6 +84,7 @@ describe('Study queue on Postgres', () => {
     handler = new GetStudyQueueHandler(
       new StudyQueueRepository(dataSource),
       settings,
+      new StudyPreferencesRepository(dataSource),
       new FolderRepository(dataSource.getRepository(FolderEntity)),
       calendars,
       await MemoryScheduler.create(),

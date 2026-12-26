@@ -21,6 +21,7 @@ import { ADMIN_FOLDER_COMMAND_HANDLERS } from './application/commands/admin-fold
 import { ADMIN_WORD_IMPORT_HANDLERS } from './application/commands/admin-word-import.handlers';
 import { BulkDeleteWordsHandler } from './application/commands/bulk-delete-words.handler';
 import { CONTENT_REPORT_HANDLERS } from './application/commands/content-report.handlers';
+import { STUDY_PREFERENCES_HANDLERS } from './application/commands/study-preferences.handlers';
 import { CreateWordHandler } from './application/commands/create-word.handler';
 import { SetWordLevelHandler } from './application/commands/set-word-level.handler';
 import { SubmitReviewsHandler } from './application/commands/submit-reviews.handler';
@@ -71,6 +72,7 @@ import { ResetWordHandler } from './application/commands/reset-word.handler';
 import { UndoReviewHandler } from './application/commands/undo-review.handler';
 import { UpdateStudySettingsHandler } from './application/commands/update-study-settings.handler';
 import { LEARNER_CALENDARS } from './application/ports/learner-calendar';
+import { STUDY_PREFERENCES_REPOSITORY } from './application/ports/study-preferences.repository';
 import { STUDY_QUEUE_REPOSITORY } from './application/ports/study-queue.repository';
 import { GetStudyForecastHandler } from './application/queries/get-study-forecast.handler';
 import { GetStudyQueueHandler } from './application/queries/get-study-queue.handler';
@@ -80,6 +82,7 @@ import { STUDY_SETTINGS_REPOSITORY } from './domain/repositories/study-settings.
 import { WORD_MEMORY_REPOSITORY } from './domain/repositories/word-memory.repository.interface';
 import { LearnerCalendars } from './infrastructure/learner-calendars';
 import { MemoryConversionCheck } from './infrastructure/memory-conversion/memory-conversion.check';
+import { StudyPreferencesRepository } from './infrastructure/repositories/study-preferences.repository';
 import { StudyQueueRepository } from './infrastructure/repositories/study-queue.repository';
 import { StudySettingsRepository } from './infrastructure/repositories/study-settings.repository';
 import { WordMemoryRepository } from './infrastructure/repositories/word-memory.repository';
@@ -151,6 +154,7 @@ import { MediaModule } from '../media/media.module';
     ...ADMIN_FOLDER_QUERY_HANDLERS,
     ...ADMIN_WORD_IMPORT_HANDLERS,
     ...CONTENT_REPORT_HANDLERS,
+    ...STUDY_PREFERENCES_HANDLERS,
     { provide: ADMIN_WORD_REPOSITORY, useClass: AdminWordRepository },
     { provide: ADMIN_REVIEW_REPOSITORY, useClass: AdminReviewRepository },
     { provide: ADMIN_FOLDER_REPOSITORY, useClass: AdminFolderRepository },
@@ -203,6 +207,10 @@ import { MediaModule } from '../media/media.module';
     {
       provide: STUDY_SETTINGS_REPOSITORY,
       useClass: StudySettingsRepository,
+    },
+    {
+      provide: STUDY_PREFERENCES_REPOSITORY,
+      useClass: StudyPreferencesRepository,
     },
     {
       provide: STUDY_QUEUE_REPOSITORY,

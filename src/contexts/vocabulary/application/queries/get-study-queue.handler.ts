@@ -21,6 +21,10 @@ import {
   LEARNER_CALENDARS,
 } from '../ports/learner-calendar';
 import {
+  type IStudyPreferencesRepository,
+  STUDY_PREFERENCES_REPOSITORY,
+} from '../ports/study-preferences.repository';
+import {
   type IStudyQueueRepository,
   STUDY_QUEUE_REPOSITORY,
   type StudyScope,
@@ -39,6 +43,8 @@ export class GetStudyQueueHandler implements IQueryHandler<
     private readonly queueRepo: IStudyQueueRepository,
     @Inject(STUDY_SETTINGS_REPOSITORY)
     private readonly settingsRepo: IStudySettingsRepository,
+    @Inject(STUDY_PREFERENCES_REPOSITORY)
+    private readonly preferencesRepo: IStudyPreferencesRepository,
     @Inject(FOLDER_REPOSITORY)
     private readonly folderRepo: IFolderRepository,
     @Inject(LEARNER_CALENDARS)
@@ -59,13 +65,17 @@ export class GetStudyQueueHandler implements IQueryHandler<
     const now = new Date();
     const calendar = await this.calendars.findByUserId(userId);
     const time = calendar.getStudyTime(now);
-    const [startedWords, newWordIds, studiedToday, settings] =
+    const [startedWords, studiedToday, settings, preferences] =
       await Promise.all([
         this.queueRepo.findStartedWords(scope),
-        this.queueRepo.findNewWordIds(scope),
         this.queueRepo.countStudied(userId, calendar.toLocalDate(now)),
         this.settingsRepo.findByUserId(userId),
+        this.preferencesRepo.findByUserId(userId),
       ]);
+    const newWordIds = await this.queueRepo.findNewWordIds(
+      scope,
+      preferences.level,
+    );
 
     const { items, summary } = planStudyQueue({
       mode,

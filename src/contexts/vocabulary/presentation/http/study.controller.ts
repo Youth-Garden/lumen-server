@@ -17,17 +17,33 @@ import { createUuidParamPipe } from '../../../../shared/presentation/pipes/uuid-
 import { RecordReviewsCommand } from '../../application/commands/record-reviews.command';
 import { ResetWordCommand } from '../../application/commands/reset-word.command';
 import { UndoReviewCommand } from '../../application/commands/undo-review.command';
+import {
+  CompleteOnboardingCommand,
+  GetStudyPreferencesQuery,
+  GetStudySuggestionsQuery,
+  UpdateStudyPreferencesCommand,
+} from '../../application/commands/study-preferences.handlers';
 import { UpdateStudySettingsCommand } from '../../application/commands/update-study-settings.command';
 import {
   RecordReviewsDto,
   toReviewInput,
 } from '../../application/dtos/record-reviews.dto';
+import {
+  CompleteOnboardingDto,
+  ListStudySuggestionsDto,
+  UpdateStudyPreferencesDto,
+} from '../../application/dtos/study-preferences.dto';
 import { StudyQueueDto } from '../../application/dtos/study-queue.dto';
 import { StudySettingsDto } from '../../application/dtos/study-settings.dto';
 import { GetStudyForecastQuery } from '../../application/queries/get-study-forecast.query';
 import { GetStudyQueueQuery } from '../../application/queries/get-study-queue.query';
 import { GetStudySettingsQuery } from '../../application/queries/get-study-settings.query';
 import { ForecastDayDto } from '../../application/responses/study-forecast.response.dto';
+import {
+  SavedStudyPreferencesResponseDto,
+  StudyPreferencesResponseDto,
+  StudySuggestionDto,
+} from '../../application/responses/study-preferences.response.dto';
 import { StudyQueueResponseDto } from '../../application/responses/study-queue.response.dto';
 import {
   RecordReviewsResponseDto,
@@ -158,5 +174,67 @@ export class StudyController {
       UpdateStudySettingsCommand,
       StudySettingsDto
     >(new UpdateStudySettingsCommand(userId, settings));
+  }
+
+  @Get('preferences')
+  @SignedIn()
+  @ApiOperation({
+    summary: 'Get study level, current folder, and onboarding state',
+  })
+  @ApiResponse({ status: 200, type: StudyPreferencesResponseDto })
+  getPreferences(
+    @CurrentUser() userId: string,
+  ): Promise<StudyPreferencesResponseDto> {
+    return this.queryBus.execute<
+      GetStudyPreferencesQuery,
+      StudyPreferencesResponseDto
+    >(new GetStudyPreferencesQuery(userId));
+  }
+
+  @Put('preferences')
+  @SignedIn()
+  @ApiOperation({ summary: 'Update study level and current folder' })
+  @ApiResponse({ status: 200, type: SavedStudyPreferencesResponseDto })
+  updatePreferences(
+    @CurrentUser() userId: string,
+    @Body() { level, currentFolderId }: UpdateStudyPreferencesDto,
+  ): Promise<SavedStudyPreferencesResponseDto> {
+    return this.commandBus.execute<
+      UpdateStudyPreferencesCommand,
+      SavedStudyPreferencesResponseDto
+    >(new UpdateStudyPreferencesCommand(userId, level, currentFolderId));
+  }
+
+  @Get('suggestions')
+  @SignedIn()
+  @ApiOperation({ summary: 'Suggest up to 3 system folders for a CEFR level' })
+  @ApiResponse({ status: 200, type: [StudySuggestionDto] })
+  getSuggestions(
+    @Query() { level }: ListStudySuggestionsDto,
+  ): Promise<StudySuggestionDto[]> {
+    return this.queryBus.execute<
+      GetStudySuggestionsQuery,
+      StudySuggestionDto[]
+    >(new GetStudySuggestionsQuery(level));
+  }
+
+  @Post('onboarding')
+  @SignedIn()
+  @ApiOperation({ summary: 'Complete initial onboarding choices' })
+  @ApiResponse({ status: 201 })
+  async completeOnboarding(
+    @CurrentUser() userId: string,
+    @Body()
+    { level, folderId, newPerDay, dailyGoalMinutes }: CompleteOnboardingDto,
+  ): Promise<void> {
+    await this.commandBus.execute(
+      new CompleteOnboardingCommand(
+        userId,
+        level,
+        folderId,
+        newPerDay,
+        dailyGoalMinutes,
+      ),
+    );
   }
 }
