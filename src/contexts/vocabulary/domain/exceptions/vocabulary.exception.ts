@@ -95,4 +95,9 @@ export const VocabEx = {
     message: 'The uploaded file differs from the previewed file',
     httpStatus: 409,
   },
+  ReportDailyLimit: {
+    code: 'VOCAB_REPORT_DAILY_LIMIT',
+    message: 'Daily report limit reached',
+    httpStatus: 429,
+  },
 } satisfies ExceptionMap;
