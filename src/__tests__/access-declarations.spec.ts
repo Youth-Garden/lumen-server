@@ -5,7 +5,10 @@ import {
   PATH_METADATA,
 } from '@nestjs/common/constants';
 import { IS_PUBLIC_KEY } from '../shared/presentation/decorators/public.decorator';
-import { REQUIRED_PERMISSIONS_KEY } from '../shared/presentation/decorators/require-permissions.decorator';
+import {
+  REQUIRED_ANY_PERMISSIONS_KEY,
+  REQUIRED_PERMISSIONS_KEY,
+} from '../shared/presentation/decorators/require-permissions.decorator';
 import { IS_SIGNED_IN_KEY } from '../shared/presentation/decorators/signed-in.decorator';
 
 const PUBLIC = 'Public';
@@ -41,6 +44,29 @@ const EXPECTED_ACCESS: Record<string, string> = {
   'GET /admin/settings': 'setting.read',
   'PUT /admin/settings/:key': 'setting.update',
   'GET /settings/public': PUBLIC,
+  'GET /admin/marketing/audiences':
+    'campaign.read | banner.read | notification.read',
+  'GET /admin/marketing/campaigns': 'campaign.read',
+  'GET /admin/marketing/campaigns/:id': 'campaign.read',
+  'POST /admin/marketing/campaigns': 'campaign.create',
+  'PUT /admin/marketing/campaigns/:id': 'campaign.update',
+  'PUT /admin/marketing/campaigns/:id/status': 'campaign.publish',
+  'DELETE /admin/marketing/campaigns/:id': 'campaign.delete',
+  'GET /admin/marketing/banners': 'banner.read',
+  'GET /admin/marketing/banners/:id': 'banner.read',
+  'POST /admin/marketing/banners': 'banner.create',
+  'PUT /admin/marketing/banners/:id': 'banner.update',
+  'PUT /admin/marketing/banners/:id/status': 'banner.publish',
+  'DELETE /admin/marketing/banners/:id': 'banner.delete',
+  'GET /admin/marketing/broadcasts': 'notification.read',
+  'GET /admin/marketing/broadcasts/:id': 'notification.read',
+  'POST /admin/marketing/broadcasts': 'notification.create',
+  'PUT /admin/marketing/broadcasts/:id': 'notification.update',
+  'DELETE /admin/marketing/broadcasts/:id': 'notification.delete',
+  'POST /admin/marketing/broadcasts/:id/send': 'notification.send',
+  'DELETE /admin/marketing/broadcasts/:id/schedule': 'notification.send',
+  'GET /banners/active': SIGNED_IN,
+  'POST /banners/:id/events': SIGNED_IN,
   'GET /admin/roles': 'role.read',
   'POST /admin/roles': 'role.create',
   'PUT /admin/roles/:id': 'role.update',
@@ -157,6 +183,7 @@ function readRoutes(controller: Type): [string, string][] {
         read(IS_PUBLIC_KEY) ? PUBLIC : null,
         read(IS_SIGNED_IN_KEY) ? SIGNED_IN : null,
         read<string[] | undefined>(REQUIRED_PERMISSIONS_KEY)?.join(', '),
+        read<string[] | undefined>(REQUIRED_ANY_PERMISSIONS_KEY)?.join(' | '),
       ].filter(Boolean);
       const method = RequestMethod[read<RequestMethod>(METHOD_METADATA)];
       return [`${method} /${path}`, declarations.join(' + ') || 'NONE'];

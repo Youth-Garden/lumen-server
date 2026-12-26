@@ -12,4 +12,5 @@ export enum MediaUsageType {
   WORD = 'WORD',
   FOLDER = 'FOLDER',
   TOPIC = 'TOPIC',
+  BANNER = 'BANNER',
 }

@@ -51,7 +51,11 @@ const USAGES = `
   SELECT '${MediaUsageType.TOPIC}', topic."id", topic."name", topic."imageUrl"
   FROM "vocab_topics" topic
   JOIN "vocab_folders" folder ON folder."id" = topic."folderId"
-  WHERE folder."isSystem"`;
+  WHERE folder."isSystem"
+  UNION
+  SELECT '${MediaUsageType.BANNER}', banner."id", banner."title", banner."imageUrl"
+  FROM "marketing_banners" banner
+  WHERE banner."deleted_at" IS NULL AND banner."imageUrl" IS NOT NULL`;
 
 @Injectable()
 export class MediaAssetRepository

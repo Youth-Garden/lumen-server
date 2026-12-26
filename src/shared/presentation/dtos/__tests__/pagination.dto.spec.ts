@@ -5,6 +5,11 @@ import { validateSync } from 'class-validator';
 import { ListAccountsDto } from '../../../../contexts/iam/application/dtos/account.dto';
 import { ListAuditLogsDto } from '../../../../contexts/iam/application/dtos/list-audit-logs.dto';
 import { ListStaffDto } from '../../../../contexts/iam/application/dtos/role-assignment.dto';
+import {
+  ListBannersDto,
+  ListBroadcastsDto,
+  ListCampaignsDto,
+} from '../../../../contexts/marketing/application/dtos/marketing.dto';
 import { ListAdminMaterialsDto } from '../../../../contexts/material/application/dtos/admin-material.dto';
 import { ListMaterialsDto } from '../../../../contexts/material/application/dtos/list-materials.dto';
 import { ListMediaDto } from '../../../../contexts/media/application/dtos/list-media.dto';
@@ -37,6 +42,9 @@ const PAGINATED_DTOS: ReadonlyArray<
   ['ListAccountsDto', ListAccountsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListAuditLogsDto', ListAuditLogsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListStaffDto', ListStaffDto, MAX_ADMIN_PAGE_LIMIT],
+  ['ListCampaignsDto', ListCampaignsDto, MAX_ADMIN_PAGE_LIMIT],
+  ['ListBannersDto', ListBannersDto, MAX_ADMIN_PAGE_LIMIT],
+  ['ListBroadcastsDto', ListBroadcastsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListAdminMaterialsDto', ListAdminMaterialsDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListMediaDto', ListMediaDto, MAX_ADMIN_PAGE_LIMIT],
   ['ListAdminWordsDto', ListAdminWordsDto, MAX_ADMIN_PAGE_LIMIT],
@@ -58,7 +66,7 @@ function findExtendingDtos(directory: string): string[] {
     } else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.spec.ts')) {
       const content = readFileSync(fullPath, 'utf8');
       for (const match of content.matchAll(
-        /export\s+class\s+(\w+)\s+extends\s+(?:IntersectionType\([^)]*,\s*)?(?:PaginationDto|AdminPaginationDto|AdminListDto|BaseFilterDto)\b/g,
+        /export\s+class\s+(\w+)\s+extends\s+(?:IntersectionType\([^)]*,\s*)?(?:PaginationDto|AdminPaginationDto|AdminListDto|BaseFilterDto|ListCampaignsDto)\b/g,
       )) {
         results.push(match[1]);
       }

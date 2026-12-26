@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 
 export class NotificationResponseDto {
@@ -16,6 +16,9 @@ export class NotificationResponseDto {
 
   @ApiProperty()
   isRead: boolean;
+
+  @ApiPropertyOptional({ nullable: true })
+  path: string | null;
 
   @ApiProperty()
   createdAt: Date;

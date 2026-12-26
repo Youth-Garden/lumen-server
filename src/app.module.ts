@@ -7,6 +7,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { IamModule } from './contexts/iam/iam.module';
+import { MarketingModule } from './contexts/marketing/marketing.module';
 import { MaterialModule } from './contexts/material/material.module';
 import { MediaModule } from './contexts/media/media.module';
 import { NotificationModule } from './contexts/notification/notification.module';
@@ -66,6 +67,7 @@ import { RequestContextInterceptor } from './shared/presentation/interceptors/re
     DatabaseModule,
     ProgressModule,
     MaterialModule,
+    MarketingModule,
     MediaModule,
     NotificationModule,
     SettingModule,

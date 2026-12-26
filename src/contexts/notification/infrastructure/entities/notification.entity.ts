@@ -16,4 +16,10 @@ export class NotificationEntity extends BaseEntity {
 
   @Column({ type: 'boolean', default: false })
   isRead: boolean;
+
+  @Column({ type: 'uuid', nullable: true })
+  broadcastId: string | null;
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  path: string | null;
 }
