@@ -1,4 +1,4 @@
-export type EmailTemplateName = 'verify-email';
+export type EmailTemplateName = 'verify-email' | 'reminder';
 
 export interface EmailPayload<T = Record<string, unknown>> {
   to: string;
@@ -7,4 +7,5 @@ export interface EmailPayload<T = Record<string, unknown>> {
   data: T;
   cc?: string[];
   bcc?: string[];
+  headers?: Record<string, string>;
 }

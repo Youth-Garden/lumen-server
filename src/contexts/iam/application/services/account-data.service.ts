@@ -78,6 +78,7 @@ export class AccountDataService {
       activities,
       dictation,
       notifications,
+      reminderSettings,
     ] = await Promise.all([
       this.dataSource.query<Array<{ code: string; name: unknown }>>(
         `SELECT r."code", r."name"
@@ -218,6 +219,19 @@ export class AccountDataService {
          ORDER BY "created_at" DESC`,
         [userId],
       ),
+      this.dataSource.query<
+        Array<{
+          inAppEnabled: boolean;
+          emailEnabled: boolean;
+          localTime: string;
+          weekdays: number[];
+        }>
+      >(
+        `SELECT "inAppEnabled", "emailEnabled", "localTime", "weekdays"
+         FROM "reminder_settings"
+         WHERE "userId" = $1`,
+        [userId],
+      ),
     ]);
 
     const today = new Date().toISOString().slice(0, 10);
@@ -239,6 +253,7 @@ export class AccountDataService {
       settings: {
         study: studySettings[0] ?? null,
         dailyGoalHistory: goalHistory,
+        reminders: reminderSettings[0] ?? null,
       },
       sessions,
       folders,
@@ -420,6 +435,14 @@ export class AccountDataService {
       await manager.query(`DELETE FROM "notifications" WHERE "userId" = $1`, [
         userId,
       ]);
+      await manager.query(
+        `DELETE FROM "reminder_deliveries" WHERE "userId" = $1`,
+        [userId],
+      );
+      await manager.query(
+        `DELETE FROM "reminder_settings" WHERE "userId" = $1`,
+        [userId],
+      );
       await manager.query(
         `DELETE FROM "vocab_memory_states" WHERE "userId" = $1`,
         [userId],

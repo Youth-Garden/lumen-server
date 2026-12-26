@@ -22,4 +22,7 @@ export class NotificationEntity extends BaseEntity {
 
   @Column({ type: 'varchar', length: 255, nullable: true })
   path: string | null;
+
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  kind: string | null;
 }

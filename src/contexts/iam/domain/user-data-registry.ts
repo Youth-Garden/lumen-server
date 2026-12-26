@@ -38,6 +38,21 @@ export const USER_DATA_REGISTRY: readonly UserDataTablePolicy[] = [
     exportSection: 'notifications',
   },
   {
+    entityFile:
+      'notification/infrastructure/entities/reminder-settings.entity.ts',
+    column: 'userId',
+    fkRule: 'CASCADE',
+    exportSection: 'settings.reminders',
+  },
+  {
+    entityFile:
+      'notification/infrastructure/entities/reminder-delivery.entity.ts',
+    column: 'userId',
+    fkRule: 'CASCADE',
+    exportSection: 'EXCLUDED',
+    reason: 'Delivery history is operational state and erased on deletion',
+  },
+  {
     entityFile: 'progress/infrastructure/entities/activity.entity.ts',
     column: 'userId',
     fkRule: 'CASCADE',

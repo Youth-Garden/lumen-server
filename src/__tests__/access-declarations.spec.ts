@@ -154,6 +154,9 @@ const EXPECTED_ACCESS: Record<string, string> = {
   'PATCH /notifications/:id/read': SIGNED_IN,
   'PATCH /notifications/read-all': SIGNED_IN,
   'POST /notifications/debug': 'notification.send',
+  'GET /reminders/settings': SIGNED_IN,
+  'PUT /reminders/settings': SIGNED_IN,
+  'POST /reminders/unsubscribe': PUBLIC,
 };
 
 const REQUIRED_ENV = {

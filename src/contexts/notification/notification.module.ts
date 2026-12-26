@@ -11,15 +11,29 @@ import { NOTIFICATION_REPOSITORY } from './domain/repositories/notification.repo
 import { NOTIFICATION_QUERY_REPOSITORY } from './application/ports/notification-query.repository';
 import { NotificationRepository } from './infrastructure/repositories/notification.repository';
 import { NotificationQueryRepository } from './infrastructure/repositories/notification-query.repository';
+import { ReminderSettingsEntity } from './infrastructure/entities/reminder-settings.entity';
+import { ReminderDeliveryEntity } from './infrastructure/entities/reminder-delivery.entity';
+import { ReminderService } from './application/services/reminder.service';
+import { EmailModule } from '../../shared/infrastructure/mail/email.module';
+import { ReminderController } from './presentation/http/reminder.controller';
 
 @Module({
-  imports: [CqrsModule, TypeOrmModule.forFeature([NotificationEntity])],
-  controllers: [NotificationController],
+  imports: [
+    CqrsModule,
+    EmailModule,
+    TypeOrmModule.forFeature([
+      NotificationEntity,
+      ReminderSettingsEntity,
+      ReminderDeliveryEntity,
+    ]),
+  ],
+  controllers: [NotificationController, ReminderController],
   providers: [
     GetNotificationsHandler,
     MarkNotificationReadHandler,
     MarkAllNotificationsReadHandler,
     CreateNotificationHandler,
+    ReminderService,
     {
       provide: NOTIFICATION_REPOSITORY,
       useClass: NotificationRepository,

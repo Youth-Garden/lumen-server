@@ -8,7 +8,7 @@ import { TypedConfigService } from '../config';
 import { hideEmailAddresses } from '../logging/describe-error';
 import { EmailPayload, EmailTemplateName } from './email.types';
 
-const TEMPLATE_NAMES: EmailTemplateName[] = ['verify-email'];
+const TEMPLATE_NAMES: EmailTemplateName[] = ['verify-email', 'reminder'];
 const SEND_TIMEOUT_MS = 10_000;
 
 interface CompiledTemplate {
@@ -71,7 +71,7 @@ export class EmailService implements OnModuleInit {
   async send<T extends Record<string, unknown>>(
     payload: EmailPayload<T>,
   ): Promise<{ success: boolean }> {
-    const { to, templateName, subject, data, cc, bcc } = payload;
+    const { to, templateName, subject, data, cc, bcc, headers } = payload;
 
     try {
       const { apiKey, from } = this.configService.infrastructure.resend;
@@ -84,6 +84,7 @@ export class EmailService implements OnModuleInit {
           cc,
           bcc,
           subject,
+          headers,
           ...this.renderTemplate(templateName, data),
         }),
         SEND_TIMEOUT_MS,

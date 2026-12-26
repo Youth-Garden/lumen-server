@@ -1,0 +1,7 @@
+{{title}}
+
+{{countText}}
+
+{{reviewText}}: {{reviewUrl}}
+
+{{unsubscribeText}}: {{unsubscribeUrl}}
