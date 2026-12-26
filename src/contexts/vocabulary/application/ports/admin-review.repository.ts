@@ -2,7 +2,7 @@ import type { AuditEntry } from '../../../../shared/application/ports/audit-log.
 import type { TranslationStatus } from '../../../../shared/constants/enums';
 import type { PaginatedResult } from '../../../../shared/domain/interfaces/paginated-result.interface';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
-import type { DefinitionPronunciation } from '../../domain/definition-pronunciation';
+import type { PronunciationFields } from '../../domain/definition-pronunciation';
 import type {
   ReviewItemType,
   ReviewItemUpdate,
@@ -42,7 +42,7 @@ export interface AdminReviewItem {
   };
   partOfSpeech: string;
   definition: I18nString;
-  pronunciation: DefinitionPronunciation | null;
+  pronunciation: PronunciationFields | null;
   source: string | null;
   translationStatus: TranslationStatus | null;
   reviewReason: string | null;

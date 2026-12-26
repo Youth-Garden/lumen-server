@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { TranslationStatus } from '../../../../shared/constants/enums';
 import type { I18nString } from '../../../../shared/domain/types/translation.type';
 import { PaginatedResponseDto } from '../../../../shared/presentation/dtos/paginated-response.dto';
-import type { DefinitionPronunciation } from '../../domain/definition-pronunciation';
+import type { PronunciationFields } from '../../domain/definition-pronunciation';
 import type {
   AdminContentSummary,
   AdminReviewExample,
@@ -57,7 +57,7 @@ export class AdminReviewItemDto implements AdminReviewItem {
   definition: I18nString;
 
   @ApiProperty({ type: Object, nullable: true })
-  pronunciation: DefinitionPronunciation | null;
+  pronunciation: PronunciationFields | null;
 
   @ApiProperty({ type: String, nullable: true })
   source: string | null;

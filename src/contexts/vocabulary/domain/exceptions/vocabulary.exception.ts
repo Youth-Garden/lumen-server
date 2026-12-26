@@ -75,4 +75,24 @@ export const VocabEx = {
     message: 'The topics in this folder changed before reordering',
     httpStatus: 409,
   },
+  ImportInvalidFile: {
+    code: 'IMPORT_INVALID_FILE',
+    message: 'The uploaded file is not a valid CSV import file',
+    httpStatus: 400,
+  },
+  ImportTooLarge: {
+    code: 'IMPORT_TOO_LARGE',
+    message: 'The uploaded CSV file exceeds the 5 MB limit',
+    httpStatus: 413,
+  },
+  ImportHasErrors: {
+    code: 'IMPORT_HAS_ERRORS',
+    message: 'The CSV file contains validation errors and cannot be imported',
+    httpStatus: 400,
+  },
+  ImportFileChanged: {
+    code: 'IMPORT_FILE_CHANGED',
+    message: 'The uploaded file differs from the previewed file',
+    httpStatus: 409,
+  },
 } satisfies ExceptionMap;

@@ -25,7 +25,7 @@ export class SubmitReviewsHandler implements ICommandHandler<
     return this.reviews.change(async (changes) => {
       const targets = await changes.findTargets(input.items);
       const { updates, unchanged } = applyReviewDecision(input, targets);
-      const batchId = updates.length > 1 ? randomUUID() : null;
+      const batchId = updates.length > 1 ? randomUUID() : undefined;
       await changes.applyUpdates(
         updates,
         updates.map((update) => ({

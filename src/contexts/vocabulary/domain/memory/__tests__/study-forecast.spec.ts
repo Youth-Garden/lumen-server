@@ -14,7 +14,7 @@ function forecast(
 ) {
   return forecastReviews(
     words.map(({ dueAt, intervalDays = 4 }) => ({
-      dueAt: dueAt && new Date(dueAt),
+      dueAt: dueAt ? new Date(dueAt) : null,
       intervalDays,
     })),
     { now: new Date(now), endOfDay: startOfDayInZone(nextDay, timeZone) },

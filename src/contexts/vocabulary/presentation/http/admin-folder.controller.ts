@@ -16,6 +16,10 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { Permission } from '../../../../shared/constants/enums';
+import {
+  Locale,
+  type I18nString,
+} from '../../../../shared/domain/types/translation.type';
 import { RequirePermissions } from '../../../../shared/presentation/decorators/require-permissions.decorator';
 import { BulkResultResponseDto } from '../../../../shared/presentation/dtos/bulk-result.response.dto';
 import { CreatedEntityResponseDto } from '../../../../shared/presentation/dtos/created-entity.response.dto';
@@ -55,6 +59,21 @@ import {
   FolderDeleteImpactResponseDto,
 } from '../../application/responses/admin-folder.response.dto';
 import { WordVersionResponseDto } from '../../application/responses/admin-word.response.dto';
+
+const toBilingual = (value: { en: string; vi: string }): I18nString => ({
+  [Locale.EN]: value.en,
+  [Locale.VI]: value.vi,
+});
+
+const toOptionalBilingual = (
+  value: { en?: string; vi?: string } | null | undefined,
+): I18nString | null => {
+  if (!value) return null;
+  const result: I18nString = {};
+  if (value.en !== undefined) result[Locale.EN] = value.en;
+  if (value.vi !== undefined) result[Locale.VI] = value.vi;
+  return result;
+};
 
 @ApiTags('Admin')
 @ApiBearerAuth()
@@ -101,9 +120,9 @@ export class AdminFolderController {
     return new CreatedEntityResponseDto(
       await this.commandBus.execute<CreateAdminFolderCommand, string>(
         new CreateAdminFolderCommand({
-          name: dto.name,
-          description: dto.description ?? null,
-          category: dto.category,
+          name: toBilingual(dto.name),
+          description: toOptionalBilingual(dto.description),
+          category: toBilingual(dto.category),
           imageUrl: dto.imageUrl ?? null,
         }),
       ),
@@ -121,9 +140,9 @@ export class AdminFolderController {
     return {
       version: await this.commandBus.execute<UpdateAdminFolderCommand, number>(
         new UpdateAdminFolderCommand(id, version, {
-          name: dto.name,
-          description: dto.description ?? null,
-          category: dto.category,
+          name: toBilingual(dto.name),
+          description: toOptionalBilingual(dto.description),
+          category: toBilingual(dto.category),
           imageUrl: dto.imageUrl ?? null,
         }),
       ),
@@ -206,7 +225,7 @@ export class AdminFolderController {
     return new CreatedEntityResponseDto(
       await this.commandBus.execute<CreateAdminTopicCommand, string>(
         new CreateAdminTopicCommand(id, {
-          name: dto.name,
+          name: toBilingual(dto.name),
           imageUrl: dto.imageUrl ?? null,
         }),
       ),
@@ -235,7 +254,7 @@ export class AdminFolderController {
     return {
       version: await this.commandBus.execute<UpdateAdminTopicCommand, number>(
         new UpdateAdminTopicCommand(id, version, {
-          name: dto.name,
+          name: toBilingual(dto.name),
           imageUrl: dto.imageUrl ?? null,
         }),
       ),
