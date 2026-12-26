@@ -6,6 +6,7 @@ import { Readable } from 'stream';
 import { DataSource } from 'typeorm';
 import { HashingService } from '../../../../shared/application/services';
 import { AppException } from '../../../../shared/domain/exceptions';
+import { Locale } from '../../../../shared/domain/types/translation.type';
 import { RedisService } from '../../../../shared/infrastructure/redis/redis.service';
 import { StoredFileRemover } from '../../../../shared/infrastructure/storage/stored-file-remover';
 import { SystemRole } from '../../domain/enums/system-role.enum';
@@ -315,7 +316,7 @@ export class AccountDataService {
     await client.del(deletionAttemptsKey(userId));
 
     try {
-      await this.iamEmailService.sendOtpEmail(account.email, code);
+      await this.iamEmailService.sendOtpEmail(account.email, code, Locale.EN);
     } catch (error) {
       await client.del(deletionCodeKey(userId), deletionAttemptsKey(userId));
       throw error;

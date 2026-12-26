@@ -20,29 +20,31 @@ describe('runMigrations', () => {
     let hasHistory = history !== undefined;
     const executed: string[] = [];
 
-    const query = jest.fn((sql: string, params: unknown[] = []) => {
-      if (sql.includes('to_regclass')) {
-        return Promise.resolve([{ table: hasHistory ? 'found' : null }]);
-      }
-      if (sql.includes('pg_tables')) {
-        return Promise.resolve([{ count: options.tableCount ?? 0 }]);
-      }
-      if (sql.startsWith('CREATE TABLE')) hasHistory = true;
-      if (sql.startsWith('SELECT name')) {
-        return Promise.resolve(
-          [...recorded].map(([name, checksum]) => ({ name, checksum })),
-        );
-      }
-      if (sql.startsWith('INSERT'))
-        recorded.set(String(params[0]), String(params[1]));
-      if (sql.startsWith('-- ')) {
-        if (sql === `-- ${options.failOn}`) {
-          return Promise.reject(new Error('syntax error'));
+    const query = jest.fn(
+      (sql: string, params: unknown[] = []): Promise<unknown> => {
+        if (sql.includes('to_regclass')) {
+          return Promise.resolve([{ table: hasHistory ? 'found' : null }]);
         }
-        executed.push(sql.slice(3));
-      }
-      return Promise.resolve([]);
-    });
+        if (sql.includes('pg_tables')) {
+          return Promise.resolve([{ count: options.tableCount ?? 0 }]);
+        }
+        if (sql.startsWith('CREATE TABLE')) hasHistory = true;
+        if (sql.startsWith('SELECT name')) {
+          return Promise.resolve(
+            [...recorded].map(([name, checksum]) => ({ name, checksum })),
+          );
+        }
+        if (sql.startsWith('INSERT'))
+          recorded.set(String(params[0]), String(params[1]));
+        if (sql.startsWith('-- ')) {
+          if (sql === `-- ${options.failOn}`) {
+            return Promise.reject(new Error('syntax error'));
+          }
+          executed.push(sql.slice(3));
+        }
+        return Promise.resolve([]);
+      },
+    );
     const runner = {
       query,
       startTransaction: jest.fn(() => {
