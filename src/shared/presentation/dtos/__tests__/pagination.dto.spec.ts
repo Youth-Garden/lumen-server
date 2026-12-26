@@ -36,6 +36,7 @@ const PAGINATED_DTOS: ReadonlyArray<
   readonly [string, PaginationConstructor, number]
 > = [
   ['PaginationDto', PaginationDto, MAX_PAGE_LIMIT],
+  ['AdminListDto', AdminListDto, MAX_ADMIN_PAGE_LIMIT],
   ['AdminPaginationDto', AdminPaginationDto, MAX_ADMIN_PAGE_LIMIT],
   ['AdminListDto', AdminListDto, MAX_ADMIN_PAGE_LIMIT],
   ['BaseFilterDto', BaseFilterDto, MAX_PAGE_LIMIT],

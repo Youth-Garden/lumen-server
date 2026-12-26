@@ -17,16 +17,31 @@ import { ListWordsHandler } from './application/queries/list-words.handler';
 import { ListFoldersHandler } from './application/queries/list-folders.handler';
 import { GetFolderByIdHandler } from './application/queries/get-folder-by-id.handler';
 import { GetVocabularyOverviewHandler } from './application/queries/get-vocabulary-overview.handler';
+import { ADMIN_FOLDER_COMMAND_HANDLERS } from './application/commands/admin-folder.commands';
+import { ADMIN_WORD_IMPORT_HANDLERS } from './application/commands/admin-word-import.handlers';
 import { BulkDeleteWordsHandler } from './application/commands/bulk-delete-words.handler';
 import { CreateWordHandler } from './application/commands/create-word.handler';
 import { SetWordLevelHandler } from './application/commands/set-word-level.handler';
+import { SubmitReviewsHandler } from './application/commands/submit-reviews.handler';
 import { UpdateWordHandler } from './application/commands/update-word.handler';
+import { ADMIN_FOLDER_QUERY_HANDLERS } from './application/queries/admin-folder.queries';
 import { GetAdminWordHandler } from './application/queries/get-admin-word.handler';
 import { GetBulkWordImpactHandler } from './application/queries/get-bulk-word-impact.handler';
+import { GetContentSummaryHandler } from './application/queries/get-content-summary.handler';
 import { GetWordImpactHandler } from './application/queries/get-word-impact.handler';
+import { ListAdminReviewsHandler } from './application/queries/list-admin-reviews.handler';
 import { ListAdminWordsHandler } from './application/queries/list-admin-words.handler';
+import { ADMIN_FOLDER_REPOSITORY } from './application/ports/admin-folder.repository';
+import { ADMIN_REVIEW_REPOSITORY } from './application/ports/admin-review.repository';
+import { ADMIN_WORD_IMPORT_REPOSITORY } from './application/ports/admin-word-import.repository';
 import { ADMIN_WORD_REPOSITORY } from './application/ports/admin-word.repository';
+import { AdminFolderRepository } from './infrastructure/repositories/admin-folder.repository';
+import { AdminReviewRepository } from './infrastructure/repositories/admin-review.repository';
+import { AdminWordImportRepository } from './infrastructure/repositories/admin-word-import.repository';
 import { AdminWordRepository } from './infrastructure/repositories/admin-word.repository';
+import { AdminFolderController } from './presentation/http/admin-folder.controller';
+import { AdminImportController } from './presentation/http/admin-import.controller';
+import { AdminReviewController } from './presentation/http/admin-review.controller';
 import { AdminWordController } from './presentation/http/admin-word.controller';
 import { SeedExclusionEntity } from './infrastructure/entities/seed-exclusion.entity';
 import { UpdateFolderHandler } from './application/commands/update-folder.handler';
@@ -51,6 +66,7 @@ import { UndoReviewHandler } from './application/commands/undo-review.handler';
 import { UpdateStudySettingsHandler } from './application/commands/update-study-settings.handler';
 import { LEARNER_CALENDARS } from './application/ports/learner-calendar';
 import { STUDY_QUEUE_REPOSITORY } from './application/ports/study-queue.repository';
+import { GetStudyForecastHandler } from './application/queries/get-study-forecast.handler';
 import { GetStudyQueueHandler } from './application/queries/get-study-queue.handler';
 import { GetStudySettingsHandler } from './application/queries/get-study-settings.handler';
 import { MemoryScheduler } from './domain/memory/memory-scheduler';
@@ -95,7 +111,14 @@ import { MediaModule } from '../media/media.module';
       MemoryConversionEntity,
     ]),
   ],
-  controllers: [VocabularyController, AdminWordController, StudyController],
+  controllers: [
+    VocabularyController,
+    AdminWordController,
+    AdminReviewController,
+    AdminFolderController,
+    AdminImportController,
+    StudyController,
+  ],
   providers: [
     CreateFolderHandler,
     CreateFlashcardHandler,
@@ -108,11 +131,23 @@ import { MediaModule } from '../media/media.module';
     UpdateWordHandler,
     SetWordLevelHandler,
     BulkDeleteWordsHandler,
+    SubmitReviewsHandler,
     ListAdminWordsHandler,
     GetAdminWordHandler,
     GetWordImpactHandler,
     GetBulkWordImpactHandler,
+    ListAdminReviewsHandler,
+    GetContentSummaryHandler,
+    ...ADMIN_FOLDER_COMMAND_HANDLERS,
+    ...ADMIN_FOLDER_QUERY_HANDLERS,
+    ...ADMIN_WORD_IMPORT_HANDLERS,
     { provide: ADMIN_WORD_REPOSITORY, useClass: AdminWordRepository },
+    { provide: ADMIN_REVIEW_REPOSITORY, useClass: AdminReviewRepository },
+    { provide: ADMIN_FOLDER_REPOSITORY, useClass: AdminFolderRepository },
+    {
+      provide: ADMIN_WORD_IMPORT_REPOSITORY,
+      useClass: AdminWordImportRepository,
+    },
     UpdateFolderHandler,
     DeleteFolderHandler,
     DeleteFlashcardHandler,
@@ -122,6 +157,7 @@ import { MediaModule } from '../media/media.module';
     RecordReviewsHandler,
     UndoReviewHandler,
     ResetWordHandler,
+    GetStudyForecastHandler,
     GetStudyQueueHandler,
     GetStudySettingsHandler,
     UpdateStudySettingsHandler,

@@ -2,6 +2,8 @@ import type { EntityManager } from 'typeorm';
 
 export enum AuditTargetType {
   WORD = 'WORD',
+  FOLDER = 'FOLDER',
+  TOPIC = 'TOPIC',
   ROLE = 'ROLE',
   USER = 'USER',
   MEDIA = 'MEDIA',

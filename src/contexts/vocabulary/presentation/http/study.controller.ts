@@ -24,8 +24,10 @@ import {
 } from '../../application/dtos/record-reviews.dto';
 import { StudyQueueDto } from '../../application/dtos/study-queue.dto';
 import { StudySettingsDto } from '../../application/dtos/study-settings.dto';
+import { GetStudyForecastQuery } from '../../application/queries/get-study-forecast.query';
 import { GetStudyQueueQuery } from '../../application/queries/get-study-queue.query';
 import { GetStudySettingsQuery } from '../../application/queries/get-study-settings.query';
+import { ForecastDayDto } from '../../application/responses/study-forecast.response.dto';
 import { StudyQueueResponseDto } from '../../application/responses/study-queue.response.dto';
 import {
   RecordReviewsResponseDto,
@@ -66,6 +68,16 @@ export class StudyController {
         newLimit,
         ignoreDailyLimits,
       ),
+    );
+  }
+
+  @Get('forecast')
+  @SignedIn()
+  @ApiOperation({ summary: 'Count the words to review in the next 7 days' })
+  @ApiResponse({ status: 200, type: [ForecastDayDto] })
+  getForecast(@CurrentUser() userId: string): Promise<ForecastDayDto[]> {
+    return this.queryBus.execute<GetStudyForecastQuery, ForecastDayDto[]>(
+      new GetStudyForecastQuery(userId),
     );
   }
 
