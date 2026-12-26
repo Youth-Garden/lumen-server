@@ -1,7 +1,11 @@
-import { Inject, Logger } from '@nestjs/common';
+import { Inject, Logger, Optional } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import axios from 'axios';
 import { randomUUID } from 'crypto';
+import {
+  APP_SETTING_REPOSITORY,
+  type IAppSettingRepository,
+} from '../../../setting/application/ports/app-setting.repository';
 import { GoogleAuthService } from '../../../../shared/application/services';
 import { FILE_STORAGE } from '../../../../shared/application/ports/file-storage';
 import type { IFileStorage } from '../../../../shared/application/ports/file-storage';
@@ -29,6 +33,9 @@ export class GoogleLoginHandler implements ICommandHandler<
     private readonly signInService: SignInService,
     private readonly googleAuthService: GoogleAuthService,
     @Inject(FILE_STORAGE) private readonly fileStorage: IFileStorage,
+    @Optional()
+    @Inject(APP_SETTING_REPOSITORY)
+    private readonly appSettings?: IAppSettingRepository,
   ) {}
 
   private async downloadAndUploadAvatar(
@@ -76,6 +83,9 @@ export class GoogleLoginHandler implements ICommandHandler<
       (await this.userRepository.findByEmail(payload.email));
 
     if (!user) {
+      if (this.appSettings && !(await this.appSettings.isRegistrationOpen())) {
+        throw new AppException(AuthEx.RegistrationClosed);
+      }
       // Download Google profile picture & upload to our system storage (R2/S3)
       const avatar = rawGooglePicture
         ? await this.downloadAndUploadAvatar(rawGooglePicture)

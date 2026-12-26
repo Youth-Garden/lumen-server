@@ -1,10 +1,14 @@
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { Inject } from '@nestjs/common';
+import { Inject, Optional } from '@nestjs/common';
 import { VerifyEmailOtpCommand } from './verify-email-otp.command';
 import type { IUserRepository } from '../../domain/repositories/user.repository.interface';
 import { USER_REPOSITORY } from '../../domain/repositories/user.repository.interface';
 import type { IOtpRepository } from '../../domain/repositories/otp.repository.interface';
 import { OTP_REPOSITORY } from '../../domain/repositories/otp.repository.interface';
+import {
+  APP_SETTING_REPOSITORY,
+  type IAppSettingRepository,
+} from '../../../setting/application/ports/app-setting.repository';
 import { HashingService } from '../../../../shared/application/services';
 import { AuthProvider } from '../../domain/enums/auth-provider.enum';
 import { AppException } from '../../../../shared/domain/exceptions';
@@ -23,6 +27,9 @@ export class VerifyEmailOtpHandler implements ICommandHandler<
     private readonly signInService: SignInService,
     private readonly hashingService: HashingService,
     @Inject(OTP_REPOSITORY) private readonly otpRepository: IOtpRepository,
+    @Optional()
+    @Inject(APP_SETTING_REPOSITORY)
+    private readonly appSettings?: IAppSettingRepository,
   ) {}
 
   async execute(
@@ -47,6 +54,9 @@ export class VerifyEmailOtpHandler implements ICommandHandler<
 
     let user = await this.userRepository.findByEmail(email);
     if (!user) {
+      if (this.appSettings && !(await this.appSettings.isRegistrationOpen())) {
+        throw new AppException(AuthEx.RegistrationClosed);
+      }
       user = await this.userRepository.save(
         User.create(email, AuthProvider.EMAIL),
       );

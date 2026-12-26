@@ -11,6 +11,7 @@ import { MaterialModule } from './contexts/material/material.module';
 import { MediaModule } from './contexts/media/media.module';
 import { NotificationModule } from './contexts/notification/notification.module';
 import { ProgressModule } from './contexts/progress/progress.module';
+import { SettingModule } from './contexts/setting/setting.module';
 import { VocabularyModule } from './contexts/vocabulary/vocabulary.module';
 import {
   appConfig,
@@ -67,6 +68,7 @@ import { RequestContextInterceptor } from './shared/presentation/interceptors/re
     MaterialModule,
     MediaModule,
     NotificationModule,
+    SettingModule,
   ],
   controllers: [AppController],
   providers: [

@@ -26,6 +26,11 @@ export const AuthEx = {
     message: 'This account is locked',
     httpStatus: 403,
   },
+  RegistrationClosed: {
+    code: 'AUTH_REGISTRATION_CLOSED',
+    message: 'Registration is currently closed',
+    httpStatus: 403,
+  },
   EmailSendFailed: {
     code: 'AUTH_EMAIL_SEND_FAILED',
     message: 'Could not send the login code. Please try again.',

@@ -6,6 +6,7 @@ export enum AuditTargetType {
   USER = 'USER',
   MEDIA = 'MEDIA',
   MATERIAL = 'MATERIAL',
+  SETTING = 'SETTING',
 }
 
 /** Only fields chosen for the log. Never email, phone, name, picture or IP. */
