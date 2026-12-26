@@ -21,11 +21,7 @@ describe('runMigrations', () => {
     const executed: string[] = [];
 
     const query = jest.fn(
-<<<<<<< HEAD
-      (sql: string, params: unknown[] = []): Promise<unknown> => {
-=======
       (sql: string, params: unknown[] = []): Promise<unknown[]> => {
->>>>>>> origin/lumen-complete
         if (sql.includes('to_regclass')) {
           return Promise.resolve([{ table: hasHistory ? 'found' : null }]);
         }
