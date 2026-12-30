@@ -24,6 +24,7 @@ import { WordEntity } from '../../src/contexts/vocabulary/infrastructure/entitie
 import { VocabularyModule } from '../../src/contexts/vocabulary/vocabulary.module';
 import { SharedCqrsModule } from '../../src/shared/application/cqrs/shared-cqrs.module';
 import { createTestDatabase, TestDatabase } from './support/test-database';
+import { testConfigModule } from '../support/test-config.module';
 
 describe('Learning XP on Postgres', () => {
   let database: TestDatabase;
@@ -38,6 +39,7 @@ describe('Learning XP on Postgres', () => {
     database = await createTestDatabase();
     module = await Test.createTestingModule({
       imports: [
+        testConfigModule(),
         TypeOrmModule.forRoot({
           type: 'postgres',
           url: database.url,
@@ -73,7 +75,7 @@ describe('Learning XP on Postgres', () => {
   const createSystemWords = async (count: number): Promise<string[]> => {
     const folder = await dataSource.getRepository(FolderEntity).save({
       name: { en: 'System' },
-      authorId: randomUUID(),
+      authorId: null,
       isSystem: true,
     });
     const words = await dataSource

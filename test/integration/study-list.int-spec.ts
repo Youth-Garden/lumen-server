@@ -39,6 +39,7 @@ import { VocabularyModule } from '../../src/contexts/vocabulary/vocabulary.modul
 import { SharedCqrsModule } from '../../src/shared/application/cqrs/shared-cqrs.module';
 import { addDays, startOfDayInZone, toDayInZone } from '../../src/shared/utils';
 import { createTestDatabase, TestDatabase } from './support/test-database';
+import { testConfigModule } from '../support/test-config.module';
 
 const ZONE = 'Asia/Ho_Chi_Minh';
 const HOUR = 60 * 60 * 1000;
@@ -54,6 +55,7 @@ describe('Study lists on Postgres', () => {
     database = await createTestDatabase();
     module = await Test.createTestingModule({
       imports: [
+        testConfigModule(),
         TypeOrmModule.forRoot({
           type: 'postgres',
           url: database.url,
@@ -152,7 +154,12 @@ describe('Study lists on Postgres', () => {
   it('should count the same learned and due words everywhere, and a word of two folders once', async () => {
     const { id: folderId } = await addFolder();
     const other = await addFolder({ name: { en: 'Other' } });
-    const foreign = await addFolder({ authorId: randomUUID() });
+    const foreignUserId = randomUUID();
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2)',
+      [foreignUserId, `${foreignUserId}@example.com`],
+    );
+    const foreign = await addFolder({ authorId: foreignUserId });
     const topic = await dataSource
       .getRepository(TopicEntity)
       .save({ folderId, name: { en: 'Topic' } });
@@ -264,7 +271,12 @@ describe('Study lists on Postgres', () => {
 
   it('should list the words missed most often (AC-122, AC-123)', async () => {
     const { id: folderId } = await addFolder();
-    const foreign = await addFolder({ authorId: randomUUID() });
+    const foreignUserId = randomUUID();
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2)',
+      [foreignUserId, `${foreignUserId}@example.com`],
+    );
+    const foreign = await addFolder({ authorId: foreignUserId });
     const { AGAIN, GOOD } = MemoryRating;
     const answer = (
       wordId: string,

@@ -30,7 +30,7 @@ export class LearningProfile {
   ) {}
 
   static create(userId: string): LearningProfile {
-    return new LearningProfile(userId, 0, null, 0, 0, 15, 0, [], []);
+    return new LearningProfile(userId, 0, null, 0, 0, 10, 0, [], []);
   }
 
   static reconstitute(

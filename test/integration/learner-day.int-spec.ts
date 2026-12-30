@@ -137,14 +137,17 @@ describe('Days of the learner on Postgres', () => {
     return items.map(({ date }) => date);
   };
 
-  it('should have tables that match the entities', async () => {
+  it('should expose only migration-owned user foreign keys', async () => {
     const { upQueries } = await dataSource.driver.createSchemaBuilder().log();
 
     expect(
       upQueries
         .map(({ query }) => query)
         .filter((query) => /"(activities|learning_profiles)"/.test(query)),
-    ).toEqual([]);
+    ).toEqual([
+      'ALTER TABLE "learning_profiles" DROP CONSTRAINT "FK_learning_profiles_user"',
+      'ALTER TABLE "activities" DROP CONSTRAINT "FK_activities_user"',
+    ]);
   });
 
   it('should put 23:59 and 00:01 of the learner on two days (AC-173)', async () => {
@@ -335,21 +338,21 @@ describe('Days of the learner on Postgres', () => {
     await record('2026-09-12');
     expect(await dashboard(userId)).toMatchObject({
       streak: 10,
-      streakFreezes: 1,
+      streakFreezes: 2,
     });
 
     await record('2026-09-11');
     const afterReturn = await dashboard(userId);
     expect(afterReturn).toMatchObject({
       streak: 11,
-      streakFreezes: 2,
+      streakFreezes: 3,
       lastActivityDate: new Date('2026-09-11T17:00:00Z'),
     });
 
     await record('2026-09-11');
     expect(await dashboard(userId)).toMatchObject({
       streak: 11,
-      streakFreezes: 2,
+      streakFreezes: 3,
     });
   });
 

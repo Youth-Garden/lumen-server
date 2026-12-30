@@ -21,7 +21,7 @@ export class LearningProfileEntity extends BaseEntity {
   @Column({ type: 'int', default: 0 })
   totalXpEarned: number;
 
-  @Column({ type: 'int', default: 15 })
+  @Column({ type: 'int', default: 10 })
   dailyGoalMinutes: number;
 
   @Column({ type: 'simple-array', nullable: true })

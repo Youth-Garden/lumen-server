@@ -19,6 +19,7 @@ import { VocabularyModule } from '../../src/contexts/vocabulary/vocabulary.modul
 import { SharedCqrsModule } from '../../src/shared/application/cqrs/shared-cqrs.module';
 import type { I18nString } from '../../src/shared/domain/types/translation.type';
 import { createTestDatabase, TestDatabase } from './support/test-database';
+import { testConfigModule } from '../support/test-config.module';
 
 const NAME = { en: 'Travel' };
 const DESCRIPTION = { en: 'Words for a trip' };
@@ -35,6 +36,7 @@ describe('Folders on Postgres', () => {
     database = await createTestDatabase();
     module = await Test.createTestingModule({
       imports: [
+        testConfigModule(),
         TypeOrmModule.forRoot({
           type: 'postgres',
           url: database.url,

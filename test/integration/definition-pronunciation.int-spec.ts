@@ -129,6 +129,10 @@ describe('Definition pronunciation on Postgres', () => {
     const term = randomUUID();
     const wordId = await create([noun, verb], term);
     const authorId = randomUUID();
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2)',
+      [authorId, `${authorId}@example.com`],
+    );
     const folder = await dataSource
       .getRepository(FolderEntity)
       .save({ name: { en: 'Mine' }, authorId });

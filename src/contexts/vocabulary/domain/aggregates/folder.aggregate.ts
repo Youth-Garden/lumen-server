@@ -10,7 +10,7 @@ export class Folder extends AggregateRoot {
     private _id: string,
     private _name: I18nString,
     private _description: I18nString | null,
-    private _authorId: string,
+    private _authorId: string | null,
     private _category: I18nString | null = null,
     private _isSystem: boolean = false,
   ) {
@@ -40,7 +40,7 @@ export class Folder extends AggregateRoot {
     id: string,
     name: I18nString,
     description: I18nString | null,
-    authorId: string,
+    authorId: string | null,
     category: I18nString | null = null,
     isSystem: boolean = false,
   ): Folder {
@@ -56,7 +56,7 @@ export class Folder extends AggregateRoot {
   get description(): I18nString | null {
     return this._description;
   }
-  get authorId(): string {
+  get authorId(): string | null {
     return this._authorId;
   }
   get category(): I18nString | null {

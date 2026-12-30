@@ -371,10 +371,10 @@ describe('Study (e2e)', () => {
   });
 
   it('should serve REVIEW, AHEAD, and 7-day forecast consistently (AC-423)', async () => {
-    const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * MINUTE);
+    const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * MINUTE);
     await send(
       review(wordIds[0], {
-        reviewedAt: twoDaysAgo.toISOString(),
+        reviewedAt: oneWeekAgo.toISOString(),
         kind: 'SELF_RATING',
         rating: 'GOOD',
       }),

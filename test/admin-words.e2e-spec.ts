@@ -165,7 +165,7 @@ describe('Admin words (e2e)', () => {
     const addFolder = async (isSystem: boolean, ...wordIds: string[]) => {
       const { id: folderId } = await repository(FolderEntity).save({
         name: { en: 'Food', vi: 'Đồ ăn' },
-        authorId: randomUUID(),
+        authorId: editor.id,
         isSystem,
       });
       await repository(FlashcardEntity).insert(

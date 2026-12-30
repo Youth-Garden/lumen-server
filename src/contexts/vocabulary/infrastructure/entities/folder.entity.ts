@@ -13,8 +13,8 @@ export class FolderEntity extends BaseEntity {
   @Column({ type: 'jsonb', nullable: true })
   description: I18nString | null;
 
-  @Column({ type: 'uuid', nullable: false })
-  authorId: string;
+  @Column({ type: 'uuid', nullable: true })
+  authorId: string | null;
 
   @Column({ type: 'jsonb', nullable: true })
   category: I18nString | null;

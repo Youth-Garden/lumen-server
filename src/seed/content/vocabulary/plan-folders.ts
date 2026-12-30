@@ -30,9 +30,6 @@ export class FolderPlan {
   readonly cards = new RowChanges<CardFields>();
 }
 
-// System folders belong to nobody. The column has no foreign key.
-const NO_AUTHOR = '00000000-0000-0000-0000-000000000000';
-
 // The old seed gave its folders random ids, and this one had another name.
 const FORMER_NAMES = new Map([['TOEIC Advanced', 'Workplace English']]);
 
@@ -85,7 +82,7 @@ export function planFolders(
         category: data.category,
         imageUrl: data.imageUrl,
         isSystem: true,
-        authorId: NO_AUTHOR,
+        authorId: null,
       };
       // Folders are listed by creation time.
       const createdAt = new Date(now.getTime() + index);

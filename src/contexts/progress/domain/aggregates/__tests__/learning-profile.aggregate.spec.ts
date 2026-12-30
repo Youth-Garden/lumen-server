@@ -31,7 +31,7 @@ describe('LearningProfile', () => {
     frozen: profile.frozenDates,
   });
 
-  it('should start empty with a goal of 15 minutes', () => {
+  it('should start empty with a goal of 10 minutes', () => {
     const profile = LearningProfile.create('user-1');
 
     expect(state(profile)).toEqual({
@@ -40,7 +40,7 @@ describe('LearningProfile', () => {
       last: null,
       frozen: [],
     });
-    expect(profile.dailyGoalMinutes).toBe(15);
+    expect(profile.dailyGoalMinutes).toBe(10);
     expect(profile.unlockedBadges).toEqual([]);
   });
 

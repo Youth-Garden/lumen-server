@@ -40,6 +40,10 @@ describe('Memory states on Postgres', () => {
       url: database.url,
       entities: ['src/contexts/*/infrastructure/entities/*.entity.ts'],
     }).initialize();
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2)',
+      [userId, `${userId}@example.com`],
+    );
     scheduler = await MemoryScheduler.create();
   });
 

@@ -177,6 +177,10 @@ describe('Vocabulary seed on Postgres', () => {
       port: url.port,
       database: url.pathname.slice(1),
     }).initialize();
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2), ($3, $4)',
+      [ADMIN, `${ADMIN}@example.com`, LEARNER, `${LEARNER}@example.com`],
+    );
   });
 
   afterAll(async () => {

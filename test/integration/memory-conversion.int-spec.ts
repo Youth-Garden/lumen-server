@@ -22,6 +22,7 @@ describe('Memory conversion on Postgres', () => {
   let dataSource: DataSource;
   let folderIds: string[];
   let userId: string;
+  const folderAuthors = [randomUUID(), randomUUID()];
 
   beforeAll(async () => {
     database = await createTestDatabase();
@@ -30,11 +31,21 @@ describe('Memory conversion on Postgres', () => {
       url: database.url,
       entities: ['src/contexts/*/infrastructure/entities/*.entity.ts'],
     }).initialize();
-    const folders = await dataSource
-      .getRepository(FolderEntity)
-      .save(
-        ['One', 'Two'].map((en) => ({ name: { en }, authorId: randomUUID() })),
-      );
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2), ($3, $4)',
+      [
+        folderAuthors[0],
+        `${folderAuthors[0]}@example.com`,
+        folderAuthors[1],
+        `${folderAuthors[1]}@example.com`,
+      ],
+    );
+    const folders = await dataSource.getRepository(FolderEntity).save(
+      ['One', 'Two'].map((en, index) => ({
+        name: { en },
+        authorId: folderAuthors[index],
+      })),
+    );
     folderIds = folders.map(({ id }) => id);
   });
 
@@ -45,6 +56,10 @@ describe('Memory conversion on Postgres', () => {
 
   beforeEach(async () => {
     userId = randomUUID();
+    await dataSource.query(
+      'INSERT INTO iam_users (id, email) VALUES ($1, $2)',
+      [userId, `${userId}@example.com`],
+    );
     await dataSource.query(
       'TRUNCATE vocab_user_progress, vocab_memory_states, vocab_memory_conversions',
     );
@@ -118,6 +133,10 @@ describe('Memory conversion on Postgres', () => {
         .countBy({ userId: learnerId });
 
     beforeEach(async () => {
+      await dataSource.query(
+        'INSERT INTO iam_users (id, email) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING',
+        [bulkUserId, `${bulkUserId}@example.com`],
+      );
       await addWord({ level: 1, intervalDays: 0.16, nextReviewAt: DUE });
       await dataSource.query(
         `WITH words AS (
